@@ -75,19 +75,21 @@
 | C27 | Parallel: 20 identical keyed releases with requires give one result. 50 in flight with as_of reads at full volume are each under 1 s | §12 + time limit |
 | C28 | Dashboard and every stage-1/2 rule hold (tests unchanged, failures traced to DECISIONS lines) | first paragraph |
 
-## The 8 planned bugs (one rule each, planted after the gate)
-These are planned now on the kinds the Lead named. I will map them to the 8 planted-bug rows of RULES.md "Stage 3" once the Spec Tester writes them, and I will swap any bug whose rule is not among those rows.
+## The 8 planned bugs, mapped to the RULES.md planted-bug rows (Lead, 227ab26)
+Each bug breaks one rule and is planted after the gate. PB2 ("at most once" dropped) is out, and PB7-alt takes its place on S3-19.
 
-| PB | Kind | Rule | Planned slip |
-|---|---|---|---|
-| PB1 | boundary | C1 | `requires` limit off by one: 11 entries accepted, or 10 refused |
-| PB2 | rejected input | C3 | the "at most once per release" check dropped: the same package twice accepted |
-| PB3 | ordering | C9 | `via` in the order found by the walk (or with repeats) instead of package order |
-| PB4 | as_of time | C16 | a request with `day` = as_of left out of the view (`<` instead of `≤`), or the next day's let in |
-| PB5 | as_of time | C17 | `overdue` against as_of with `>=` instead of `>`, or `exploited` against today instead of as_of |
-| PB6 | past after restart | C26 | the end-of-day history kept only in memory, or not journalled for one record kind, such as scans, so after a kill as_of shows today's state |
-| PB7 | parallel calls / rule 3 | C11/C12 | requirements checked one upgrade at a time rather than on the state after all of a deployment's upgrades, so api, worker and libz cannot move together and the 3-slot example stays open. Alternative: the "on an upgraded package" half dropped, so libz 2.0.0 breaks worker |
-| PB8 | rejected input / import | C23 | the floor after a stage-2 import not enforced: as_of below the document's highest day answers 200 |
+| Row | PB | Kind | Planned slip | The row's example that must catch it |
+|---|---|---|---|---|
+| S3-02 | PB1 | boundary | `requires` limit off by one: 11 entries accepted | app 1.0.1 with 11 entries on day 7 → 422, nothing released, highest day not 7 |
+| S3-12 | PB3 | ordering | `via` names every package that requires it (mid too), or names app twice | diamond app→mid→libz, app→libz: (d1,L1) via ["app"] |
+| S3-19 | PB7-alt | rule 3, second half | the "every requirement on an upgraded package" check dropped: libz moves to 1.1.0 and breaks api's requirement | slots 5 → `upgrades: []` under every policy |
+| S3-23 | PB7 | upgrades together | requirements checked one upgrade at a time, not on the state after the set, so with 2 slots the plan holds part of the set | 2, 1 and 0 slots → `upgrades: []` |
+| S3-30 | PB4 | as_of time | a request with `day` = as_of left out (`<` for `<=`), or the next day let in | as_of 3/4 show version 1.0.0/1.0.5, via ["api"]/["libz"]; as_of 11 open, 12 closed |
+| S3-32 | PB5 | as_of time | `overdue` worked out against the highest accepted day, not as_of | fix_by 9: as_of 9 false, 10 true, 3 false |
+| S3-37 | PB6 | past after restart | the end-of-day history for one record kind (scans) not journalled, so after a hard kill as_of shows today's version | S3-30..36 answers equal after the kill; export/import round trip |
+| S3-39 | PB8 | rejected input / import | the as_of floor after a stage-2 import not enforced | as_of 8 and 0 → 422 on all three reads; 9 → 200 |
+
+S3-14 (an empty `via` in a cycle) stays high-risk with no planted bug. I audit it as C9.
 
 **Spare bugs:**
 - `as_of` checked before `limit` (C15);
