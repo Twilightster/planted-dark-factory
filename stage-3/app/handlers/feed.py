@@ -1,5 +1,5 @@
 """What the feed publishes: releases, advisories, the exploited flag. Ops reads advisories."""
-from .. import validate, versions
+from .. import requires, validate, versions
 from ..errors import conflict, not_found
 
 
@@ -16,11 +16,13 @@ class Releases:
 
     @staticmethod
     def parse(body):
-        validate.obj(body, ("package", "version", "day"), ("ecosystem",))
+        validate.obj(body, ("package", "version", "day"), ("ecosystem", "requires"))
         eco = versions.ecosystem(body)
         versions.package(body["package"])
         versions.version(body["version"], eco)
         validate.day(body["day"])
+        if "requires" in body:
+            requires.parse(body["requires"], eco, body["package"])
         return body
 
     @staticmethod
@@ -28,9 +30,10 @@ class Releases:
         package = versions.pkey(versions.ecosystem(clean), clean["package"])
         if state.released_as(package, clean["version"]) is not None:   # the same version, however written
             raise conflict("already_released", "this package and version are already released")
-        op = {"t": "release", "package": package, "version": clean["version"], "day": clean["day"]}
+        op = {"t": "release", "package": package, "version": clean["version"], "day": clean["day"],
+              "requires": requires.recorded(clean.get("requires", ()))}
         state.apply(op)
-        shown = dict(versions.shown(package), version=op["version"], day=op["day"])
+        shown = dict(versions.shown(package), version=op["version"], day=op["day"], requires=op["requires"])
         return 201, {"release": shown}, op
 
 

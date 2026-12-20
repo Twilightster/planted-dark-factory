@@ -24,6 +24,7 @@ which upgrades to make each day. HTTP API only; Python standard library, no depe
 | `app/planner.py` | the plan policies by name; unset `PLAN_POLICY` runs the kept one, `PLAN_POLICY=baseline` the §14 starting policy |
 | `app/policy_common.py` | what the improved policies share: pairs, versions worth looking at, the planning clock |
 | `app/policy_gain.py`, `policy_ahead.py`, `policy_odds.py`, `policy_spare.py`, `policy_fade.py` | one measured way each (see `NOTES-builder.md`) |
+| `app/requires.py` | stage 3: the `requires` of a release as input and as kept, requires and holds, top-level packages and `via` |
 | `app/policy_group.py`, `policy_ride.py`, `policy_guard.py` | the stage 2 ways: upgrades that share a slot chosen together, free rides on slots taken (the kept policy), exposures kept from opening |
 | `app/policy_trace.py`, `policy_boot.py` | a diagnostic line per plan (`PLAN_TRACE`), not used in normal running |
 | `app/transfer.py` | export and import with a checksum (§13); reads a stage-1 export as well |

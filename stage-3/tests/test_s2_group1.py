@@ -92,9 +92,9 @@ class Records(unittest.TestCase):
 
     def test_ecosystem_field_and_default(self):
         self.assertEqual(self.release("heron", "libz", "2.0"),
-                         (201, {"release": {"ecosystem": "heron", "package": "libz", "version": "2.0", "day": 0}}))
+                         (201, {"release": {"ecosystem": "heron", "package": "libz", "version": "2.0", "day": 0, "requires": []}}))
         self.assertEqual(self.release(None, "libz", "2.0.0"),     # without the field: plain, another package
-                         (201, {"release": {"ecosystem": "plain", "package": "libz", "version": "2.0.0", "day": 0}}))
+                         (201, {"release": {"ecosystem": "plain", "package": "libz", "version": "2.0.0", "day": 0, "requires": []}}))
         for eco in ("", "Heron", "npm", 1, None, ["heron"]):
             self.is422(self.release(eco if eco is not None else 0, "libz", "3.0.0"), eco)
             self.is422(self.advisory("A9", eco, "libz", [(None, None)]), eco)
@@ -159,7 +159,7 @@ class Records(unittest.TestCase):
         r = self.scan("d1", 4, ("wren", "libz", "1.4.0-rc.2+exp.7"), ("plain", "libz", "1.4.0"))
         self.assertEqual(r[0], 200, r)
         want = {"deployment_id": "d1", "advisory_id": "A1", "ecosystem": "wren", "package": "libz",
-                "version": "1.4.0-rc.2+exp.7", "opened_day": 4, "fix_by": 34, "exploited": False, "overdue": False}
+                "version": "1.4.0-rc.2+exp.7", "via": ["libz"], "opened_day": 4, "fix_by": 34, "exploited": False, "overdue": False}
         self.assertEqual(self.s.call("GET", "/exposures", token=OPS), (200, {"exposures": [want], "has_more": False}))
         r = self.scan("d1", 5, ("wren", "libz", "1.4.0+exp.7"), ("plain", "libz", "1.4.0"))   # fixed is outside
         self.assertEqual(self.s.call("GET", "/exposures", token=OPS)[1]["exposures"], [])

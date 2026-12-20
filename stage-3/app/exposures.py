@@ -3,7 +3,7 @@
 state.open maps deployment_id -> {advisory_id: [opened_day, fix_by]} for the exposures that
 hold now; state.closed lists the ones that stopped holding.
 """
-from . import versions
+from . import requires, versions
 
 
 def fix_by(opened_day, severity):
@@ -73,6 +73,7 @@ def view(state, dep_id, adv_id):
     eco, name = versions.split(adv["package"])
     return {"deployment_id": dep_id, "advisory_id": adv_id, "ecosystem": eco, "package": name,
             "version": state.deployments[dep_id]["packages"][adv["package"]],   # as the latest scan wrote it
+            "via": requires.via(state, dep_id, adv["package"]),
             "opened_day": opened, "fix_by": due,
             "exploited": adv["exploited_day"] is not None, "overdue": state.day > due}
 

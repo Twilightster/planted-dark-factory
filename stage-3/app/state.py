@@ -7,7 +7,7 @@ import bisect
 import hashlib
 import json
 
-from . import exposures, versions
+from . import exposures, requires, versions
 
 FORMAT = "exposure-state/2"
 
@@ -29,6 +29,9 @@ class State:
         self.token_log = []      # every new token given: op dicts
         self.releases = {}       # package key -> {version as released: release day}
         self.rel_text = {}       # package key -> {version key: version as released}, derived
+        self.requires = {}       # package key -> {version as released: its requirements as published}, none left out
+        self.req_keys = {}       # package key -> {version key: [(required package key, low, high)]}, derived
+        self.reach_at = {}       # deployment_id -> requires.Reach of what it runs now, derived
         self.advisories = {}     # advisory_id -> advisory record
         self.by_package = {}     # package -> [advisory_id], derived
         self.sorted_rel = {}     # package -> [(version key, version)] oldest first, derived
@@ -93,6 +96,9 @@ class State:
         bisect.insort(self.sorted_rel.setdefault(op["package"], []), (vkey, op["version"]))
         bisect.insort(self.live_rel.setdefault(op["package"], []), (vkey, op["version"]))
         self.close_cache.pop(op["package"], None)  # a new release can change which version closes
+        if op.get("requires"):
+            self.requires.setdefault(op["package"], {})[op["version"]] = op["requires"]
+            self.req_keys.setdefault(op["package"], {})[vkey] = requires.keys(op["package"], op["requires"])
 
     def _op_advisory(self, op):
         adv = dict(op["advisory"])
@@ -139,6 +145,7 @@ class State:
         before = d["packages"]
         d["packages"] = dict(op["packages"])
         d["last_scan_day"] = op["day"]
+        self.reach_at.pop(op["deployment_id"], None)
         exposures.after_scan(self, op["deployment_id"], before, op["day"])
 
     def _op_plan(self, op):
@@ -184,6 +191,7 @@ class State:
             "idem": [[c, k] + rec for (c, k), rec in self.idem.items()],
             "token_log": self.token_log,
             "releases": self.releases,
+            "requires": self.requires,
             "advisories": self.advisories,
             "change_log": self.change_log,
             "open": self.open,
@@ -219,6 +227,9 @@ class State:
             s.sorted_rel[package] = sorted((versions.key(package, v), v) for v in released)
             s.rel_text[package] = {vkey: v for vkey, v in s.sorted_rel[package]}
             s.live_rel[package] = list(s.sorted_rel[package])
+        s.requires = {package: dict(mine) for package, mine in doc.get("requires", {}).items()}
+        for package, mine in s.requires.items():
+            s.req_keys[package] = {versions.key(package, v): requires.keys(package, listed) for v, listed in mine.items()}
         for package, version, day in doc.get("yanks", []):
             s.yanks.append([package, version, day])
             s._index_yank(package, version)

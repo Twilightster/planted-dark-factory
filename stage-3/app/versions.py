@@ -64,14 +64,19 @@ def ranges(value, eco):
     if not 1 <= len(value) <= 10:
         raise invalid("ranges must hold 1 to 10 ranges")
     for r in value:
-        validate.obj(r, ("introduced", "fixed"), what="a range")
-        for end in ("introduced", "fixed"):
-            if r[end] is not None:
-                version(r[end], eco, end)
-        if r["introduced"] is not None and r["fixed"] is not None:
-            if not _key(eco, r["introduced"]) < _key(eco, r["fixed"]):
-                raise invalid("introduced must be older than fixed")
+        one_range(r, eco)
     return value
+
+
+def one_range(r, eco):
+    validate.obj(r, ("introduced", "fixed"), what="a range")
+    for end in ("introduced", "fixed"):
+        if r[end] is not None:
+            version(r[end], eco, end)
+    if r["introduced"] is not None and r["fixed"] is not None:
+        if not _key(eco, r["introduced"]) < _key(eco, r["fixed"]):
+            raise invalid("introduced must be older than fixed")
+    return r
 
 
 def range_keys(package_key, rngs):

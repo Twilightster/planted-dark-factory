@@ -380,3 +380,33 @@ with up to six runs side by side: 0.252 s.
 - Yanks ahead: by the text a yank costs nothing ("A scan may still report a yanked release"), so nothing to gain.
 - A value for exposures kept from opening on `plain` pairs (it would cost a slot each; the same idea on shared
   slots, way `guard`, measured worse).
+
+## Stage 3 (handed over 20 Dec 23:51) — group 1, "Requirements" and "Top-level packages"
+
+My own examples, from the stage 3 text alone (unit tests: `stage-3/tests/test_s3_group1.py`).
+
+**`requires` on a release**
+- wren `app 2.1.0` with `requires: [{libz, 1.2.0 .. 2.0.0}]`, `libz` not released yet -> 201, the record shows the
+  same list; a release without the field, or with `[]`, shows `"requires": []`; a plain release may carry it too.
+- Ten requirements -> 201; eleven -> 422. Naming `app` itself -> 422. `libz` twice -> 422.
+- Not a list (`null`, `{}`, a text), an entry that is not an object, a missing `package` or `range`, a field the
+  text does not name (also `ecosystem`), a bad name, `introduced` not older than `fixed`, a version that is not
+  one of the release's ecosystem (heron `1.0.post1` on a plain release) -> 422, and nothing is released.
+- Heron order: `1.0 .. 1.0.post1` is a range (a post-release is newer), `1.0.post1 .. 1.0` is 422.
+- The same release again, with the same `requires`, is 409 `already_released`, also after a restart.
+
+**requires and holds**
+- `app 2.1.0` lists `libz 1.2.0 .. 2.0.0`; `app 2.2.0` lists nothing. A deployment that runs `app 2.1.0`: app
+  requires libz. With `libz 1.4.0` the requirement holds; with `libz 2.0.0` it does not (`fixed` is outside);
+  without `libz` it does not; a plain `libz` is another package and does not count.
+
+**top-level and `via`**
+- d1 runs `libz 1.4.0`, `worker 1.0.0`, `api 1.0.0`; both clients list `libz`; A1 on `libz`, A2 on `api`:
+  A1 `via: ["api", "worker"]` (package order: names as strings), A2 `via: ["api"]` (top-level itself).
+- d1 runs only `libz`: `via: ["libz"]`.
+- Add `top 1.0.0`, which lists `api`: A1 `via: ["top", "worker"]`, A2 `via: ["top"]`; `api` is not top-level now.
+- A package requires another whether or not the requirement holds: `api` lists `libz >= 9.0.0`, d1 runs
+  `libz 1.4.0` -> `libz` is not top-level, `via: ["api"]`.
+- `a` lists `b` and `b` lists `a`, both run: neither is top-level, an exposure on `a` has `via: []`.
+- A listed package the deployment does not run changes nothing. heron `libz` beside wren `libz` and wren `api`
+  (lists `libz`): the heron exposure has `via: ["libz"]`.

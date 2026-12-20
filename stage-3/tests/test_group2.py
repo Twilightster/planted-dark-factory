@@ -28,7 +28,7 @@ class Group2(unittest.TestCase):
 
     def test_release(self):
         self.assertEqual(self.release("libz", "1.2.0"),
-                         (201, {"release": {"ecosystem": "plain", "package": "libz", "version": "1.2.0", "day": 0}}))
+                         (201, {"release": {"ecosystem": "plain", "package": "libz", "version": "1.2.0", "day": 0, "requires": []}}))
         r = self.release("libz", "1.2.0", day=1)
         self.assertEqual((r[0], code(r)), (409, "already_released"))
         self.assertEqual(self.release("libz", "1.10.0")[0], 201)
