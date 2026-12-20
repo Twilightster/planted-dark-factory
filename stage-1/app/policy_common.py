@@ -168,6 +168,11 @@ def quick(state, pair, day):
     return best
 
 
+def newest_wanted():
+    """PLAN_VERSION=newest: among the versions that leave the same advisories, take the newest."""
+    return os.environ.get("PLAN_VERSION", "oldest") == "newest"
+
+
 def choose(state, day, slots, value):
     """Greedy plan: score each pair's best upgrade with value(pair, advisories left), best first.
 
@@ -177,6 +182,7 @@ def choose(state, day, slots, value):
     pairs are scored the quick way, which keeps rules 3 and 4 as well.
     """
     clock = Clock()
+    newest = newest_wanted()
     scored = []
     for count, pair in enumerate(pairs(state, day)):
         if not pair.closable():
@@ -188,10 +194,10 @@ def choose(state, day, slots, value):
             scored.append((fast[0], pair.dep_id, pair.package, fast[1]))
             continue
         best = None
-        for first, _, left in pair.choices:
+        for first, last, left in pair.choices:
             worth = value(pair, left)
             if best is None or worth > best[0]:
-                best = (worth, first)
+                best = (worth, last if newest else first)
         scored.append((best[0], pair.dep_id, pair.package, best[1]))
     scored.sort(key=lambda s: (-s[0], s[1], s[2]))
     return [{"deployment_id": dep_id, "package": package, "version": version}

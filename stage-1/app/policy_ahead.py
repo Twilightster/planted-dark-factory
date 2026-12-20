@@ -7,7 +7,8 @@ upgrade is worth the weight it removes on every day up to that window, not on to
 §11 also multiplies by 5 once the day is past fix_by, so a fix-by day that falls before the
 next window is counted on the days it applies.
 
-PLAN_AHEAD_EXTRA adds days to that span (0 when unset).
+PLAN_AHEAD_EXTRA adds days to that span (0 when unset); PLAN_AHEAD_GAP=0 leaves the days to
+the next window out, so the span is the same for every pair.
 """
 import os
 
@@ -19,6 +20,15 @@ def extra_days():
         return max(0, int(os.environ.get("PLAN_AHEAD_EXTRA", "0")))
     except ValueError:
         return 0
+
+
+def use_gap():
+    return os.environ.get("PLAN_AHEAD_GAP", "1") != "0"
+
+
+def horizon(pair):
+    """The days an upgrade of this pair is scored over."""
+    return max(1, (pair.gap if use_gap() else 0) + extra_days())
 
 
 def span(state, crit, adv_id, due, day, days, chance=0.0):
@@ -59,8 +69,6 @@ def value_over(state, pair, left, day, days, chance_of=None):
 
 
 def plan(state, day, slots):
-    more = extra_days()
-
     def value(pair, left):
-        return value_over(state, pair, left, day, pair.gap + more)
+        return value_over(state, pair, left, day, horizon(pair))
     return common.choose(state, day, slots, value)
