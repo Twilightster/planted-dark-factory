@@ -257,3 +257,48 @@ class Sets(Case):
                                 ups(("d1", "api", "3.0.0"), ("d1", "libz", "1.1.0"),
                                     ("d1", "worker", "2.0.0"))),
                           "a set that closes (d1,L1) and leaves every requirement holding")
+
+
+class AfterASet(ExampleCase):
+    """ "add such a set with the fewest upgrades and walk again": the example, and beside it
+    tool 1.0.0 (requires nothing) and tool 2.0.0, which requires libz 1.1.0 or newer; advisory
+    T1 covers tool below 2.0.0 and weighs less than L1. Alone, tool 2.0.0 leaves its own
+    requirement not holding; once the three upgrades are in the plan, rule 3 allows it.
+
+    The lawful sets of upgrades of d1 are none, the three, and the three with tool 2.0.0: a
+    move of libz needs both clients moved, a move of a client or of tool needs libz moved, and
+    worker 2.0.0 keeps libz below 2.0.0. So rules 3 and 4 leave one plan for every `slots`."""
+
+    def with_tool(self):
+        self.example()
+        self.released(("tool", "1.0.0"), ("tool", "2.0.0", [req("libz", "1.1.0", None)]))
+        self.ok(advise("T1", "wren", "tool", [rng(None, "2.0.0")], severity=10), 201, "T1 on tool")
+        self.runs("d1", 1, ("libz", "1.0.0"), ("api", "1.0.0"), ("worker", "1.0.0"),
+                  ("tool", "1.0.0"))
+        self.assertEqual(self.row("d1", "T1")["version"], "1.0.0", "T1 is open on d1")
+
+    @staticmethod
+    def four():
+        return ups(("d1", "api", "2.0.0"), ("d1", "libz", "1.1.0"), ("d1", "tool", "2.0.0"),
+                   ("d1", "worker", "2.0.0"))
+
+    def test_four_slots_add_the_single_upgrade_after_the_set(self):           # S3-25, S3-20
+        self.with_tool()
+        self.assertEqual(self.plan_set(plan(1, 4)), self.four(),
+                         "the walk after the set adds tool 2.0.0: libz is then at 1.1.0; three "
+                         "upgrades alone would take fewer than `slots` with T1 still closable")
+
+    def test_a_thousand_slots_add_it_too(self):                               # S3-25, S3-20
+        self.with_tool()
+        self.assertEqual(self.plan_set(plan(1, 1000)), self.four())
+
+    def test_three_slots_hold_the_set_and_no_more(self):                      # S3-25
+        self.with_tool()
+        self.assertEqual(self.plan_set(plan(1, 3)), self.triple(),
+                         "tool 2.0.0 would be a fourth slot")
+
+    def test_two_slots_hold_neither(self):                                    # S3-23, S3-25
+        self.with_tool()
+        self.assertEqual(self.upgrades(plan(1, 2)), [],
+                         "the set needs three slots, and tool 2.0.0 alone would leave its "
+                         "requirement on libz not holding")
