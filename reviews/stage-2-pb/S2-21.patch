@@ -1,0 +1,13 @@
+diff --git a/stage-2/app/orders.py b/stage-2/app/orders.py
+index f55f181..7781cbc 100644
+--- a/stage-2/app/orders.py
++++ b/stage-2/app/orders.py
+@@ -63,7 +63,7 @@ def heron(text):
+ 
+ def _crane_rank(char):
+     if char == "~":
+-        return 0
++        return 2   # PB S2-21: ~ newer than the end of a run
+     if char == ".":
+         return 300
+     if char == "+":

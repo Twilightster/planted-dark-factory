@@ -1,0 +1,10 @@
+FAIL: test_heron (test_02_versions.EndToEnd.test_heron)
+FAIL: test_rule_3_each_kind_against_each_other (test_02_versions.HeronOrder.test_rule_3_each_kind_against_each_other) (ecosystem='heron', older='3.1', newer='3.1.post0')
+FAIL: test_rule_4_the_suffix_number_is_a_number (test_02_versions.HeronOrder.test_rule_4_the_suffix_number_is_a_number)
+FAIL: test_rules_3_and_4_the_suffix (test_02_versions.HeronOrder.test_rules_3_and_4_the_suffix) (ecosystem='heron', older='2.0', newer='2.0.post1')
+FAIL: test_rules_3_and_4_the_suffix (test_02_versions.HeronOrder.test_rules_3_and_4_the_suffix) (ecosystem='heron', older='2.0', newer='2.0.post2')
+----------------------------------------------------------------------
+Ran 66 tests in 21.200s
+
+FAILED (failures=5)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st2-_4rycwir\tests.txt

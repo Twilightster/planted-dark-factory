@@ -1,0 +1,18 @@
+FAIL: test_the_characters_of_a_run (test_02_versions.CraneOrder.test_the_characters_of_a_run) (ecosystem='crane', older='1.0~~', newer='1.0~')
+FAIL: test_the_characters_of_a_run (test_02_versions.CraneOrder.test_the_characters_of_a_run) (ecosystem='crane', older='1.0~~', newer='1.0')
+FAIL: test_the_characters_of_a_run (test_02_versions.CraneOrder.test_the_characters_of_a_run) (ecosystem='crane', older='1.0~', newer='1.0')
+FAIL: test_the_characters_of_a_run (test_02_versions.CraneOrder.test_the_characters_of_a_run) (ecosystem='crane', older='1.0~rc1', newer='1.0')
+FAIL: test_the_characters_of_a_run_in_the_revision (test_02_versions.CraneOrder.test_the_characters_of_a_run_in_the_revision) (ecosystem='crane', older='1.2-1~~', newer='1.2-1~')
+FAIL: test_the_characters_of_a_run_in_the_revision (test_02_versions.CraneOrder.test_the_characters_of_a_run_in_the_revision) (ecosystem='crane', older='1.2-1~~', newer='1.2-1~1')
+FAIL: test_the_characters_of_a_run_in_the_revision (test_02_versions.CraneOrder.test_the_characters_of_a_run_in_the_revision) (ecosystem='crane', older='1.2-1~~', newer='1.2-1')
+FAIL: test_the_characters_of_a_run_in_the_revision (test_02_versions.CraneOrder.test_the_characters_of_a_run_in_the_revision) (ecosystem='crane', older='1.2-1~', newer='1.2-1')
+FAIL: test_the_characters_of_a_run_in_the_revision (test_02_versions.CraneOrder.test_the_characters_of_a_run_in_the_revision) (ecosystem='crane', older='1.2-1~1', newer='1.2-1')
+FAIL: test_the_end_of_a_run (test_02_versions.CraneOrder.test_the_end_of_a_run)
+FAIL: test_the_upstream_part_decides_before_the_revision (test_02_versions.CraneOrder.test_the_upstream_part_decides_before_the_revision)
+FAIL: test_crane (test_02_versions.EndToEnd.test_crane)
+FAIL: test_crane_a_tilde_revision_is_older (test_02_versions.EndToEnd.test_crane_a_tilde_revision_is_older)
+----------------------------------------------------------------------
+Ran 66 tests in 22.974s
+
+FAILED (failures=13)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st2-_4es5f24\tests.txt
