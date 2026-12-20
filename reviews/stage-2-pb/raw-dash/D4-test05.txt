@@ -1,0 +1,7 @@
+FAIL: test_another_token_shows_the_error_and_nothing_of_the_fleet (test_05_dashboard.Dashboard.test_another_token_shows_the_error_and_nothing_of_the_fleet) (width=390)
+FAIL: test_another_token_shows_the_error_and_nothing_of_the_fleet (test_05_dashboard.Dashboard.test_another_token_shows_the_error_and_nothing_of_the_fleet) (width=1280)
+----------------------------------------------------------------------
+Ran 7 tests in 30.818s
+
+FAILED (failures=2)
+exit 1; full output: C:\Users\HP\Desktop\df26\c10\result-c10\reviews\stage-2-pb\raw-dash\D4-test05-full.txt

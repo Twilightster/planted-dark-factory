@@ -1,0 +1,77 @@
+INFO setup fleet built: {"day": 10, "open_exposures": 72, "overdue": 35, "exploited_open": 5, "risk": 84455}
+PASS D1 GET /dashboard is 200 with no token status 200, Content-Type 'text/html; charset=utf-8'
+PASS D2a page and its own scripts/styles name no other host 0 script(s), 0 stylesheet(s) read
+INFO D3a server-rendered testids 11 of 11 in the served HTML (client rendering allowed)
+PASS D4 [1280px] no summary-*/exposure-* visible before open []
+INFO [1280px] layout 1280-1-before-open scrollWidth 1280 clientWidth 1280 height 900, picture 1280-1-before-open.png
+INFO [1280px] token input has a label True
+INFO [1280px] focus on token input outline solid 3px, box-shadow none
+PASS D5 [1280px] wrong token: dashboard-error visible with a message, no fleet error 'This token is not known to the service. Enter the ops token.', visible fleet []
+INFO [1280px] layout 1280-2-wrong-token scrollWidth 1280 clientWidth 1280 height 900, picture 1280-2-wrong-token.png
+PASS D3 [1280px] every fixed data-testid of the table is present after open []
+PASS D5b [1280px] dashboard-error absent or hidden after a good open 
+FAIL D6 [1280px] five summary fields are plain decimal integers equal to GET /summary ["day: page '' api 10", "open_exposures: page '' api 72", "overdue: page '' api 35", "exploited_open: page '' api 5", "risk: page '' api 84455"]
+PASS D7 [1280px] exposures-ecosystem is a select with exactly the five values ['SELECT'] ['', 'plain', 'wren', 'heron', 'crane']
+FAIL D8 [1280px] after open rows are the first 50 of GET /exposures in order (50) page 0 rows []... api ['d01/H1', 'd01/H2', 'd01/W1', 'd02/H1']...
+PASS D8 [1280px] after open rows are visible []
+FAIL D8 [1280px] after open row fields package/version/due/state equal the API ["d01/H1-package: page None want 'heron libz'", "d01/H1-version: page None want '1.0'", "d01/H1-due: page None want '90'", "d01/H1-state: page None want 'open'"]
+INFO [1280px] layout 1280-3-open scrollWidth 1280 clientWidth 1280 height 900, picture 1280-3-open.png
+INFO [1280px] worst text contrast (ratio, testid) [6.7, 'dashboard-refresh']
+FAIL D8 [1280px] filter plain rows are the first 50 of GET /exposures?ecosystem=plain in order (4) page 0 rows []... api ['d09/P1', 'd10/P1', 'd11/P1', 'd12/P1']...
+PASS D8 [1280px] filter plain rows are visible []
+FAIL D8 [1280px] filter plain row fields package/version/due/state equal the API ["d09/P1-package: page None want 'plain libp'", "d09/P1-version: page None want '1.0.0'", "d09/P1-due: page None want '30'", "d09/P1-state: page None want 'open'"]
+FAIL D8 [1280px] filter wren rows are the first 50 of GET /exposures?ecosystem=wren in order (5) page 0 rows []... api ['d01/W1', 'd02/W1', 'd03/W1', 'd04/W1']...
+PASS D8 [1280px] filter wren rows are visible []
+FAIL D8 [1280px] filter wren row fields package/version/due/state equal the API ["d01/W1-package: page None want 'wren libw'", "d01/W1-version: page None want '1.0.0'", "d01/W1-due: page None want '7'", "d01/W1-state: page None want 'exploited'"]
+FAIL D8 [1280px] filter heron rows are the first 50 of GET /exposures?ecosystem=heron in order (50) page 0 rows []... api ['d01/H1', 'd01/H2', 'd02/H1', 'd02/H2']...
+PASS D8 [1280px] filter heron rows are visible []
+FAIL D8 [1280px] filter heron row fields package/version/due/state equal the API ["d01/H1-package: page None want 'heron libz'", "d01/H1-version: page None want '1.0'", "d01/H1-due: page None want '90'", "d01/H1-state: page None want 'open'"]
+INFO [1280px] layout 1280-4-filter-heron scrollWidth 1280 clientWidth 1280 height 900, picture 1280-4-filter-heron.png
+FAIL D8 [1280px] filter crane rows are the first 50 of GET /exposures?ecosystem=crane in order (3) page 0 rows []... api ['d06/C1', 'd07/C1', 'd08/C1']...
+PASS D8 [1280px] filter crane rows are visible []
+FAIL D8 [1280px] filter crane row fields package/version/due/state equal the API ["d06/C1-package: page None want 'crane libc'", "d06/C1-version: page None want '1.0-1'", "d06/C1-due: page None want '180'", "d06/C1-state: page None want 'open'"]
+FAIL D8 [1280px] filter every rows are the first 50 of GET /exposures in order (50) page 0 rows []... api ['d01/H1', 'd01/H2', 'd01/W1', 'd02/H1']...
+PASS D8 [1280px] filter every rows are visible []
+FAIL D8 [1280px] filter every row fields package/version/due/state equal the API ["d01/H1-package: page None want 'heron libz'", "d01/H1-version: page None want '1.0'", "d01/H1-due: page None want '90'", "d01/H1-state: page None want 'open'"]
+FAIL D9 [1280px] before refresh rows are the first 50 of GET /exposures?ecosystem=heron in order (50) page 0 rows []... api ['d01/H1', 'd01/H2', 'd02/H1', 'd02/H2']...
+PASS D9 [1280px] before refresh rows are visible []
+FAIL D9 [1280px] before refresh row fields package/version/due/state equal the API ["d01/H1-package: page None want 'heron libz'", "d01/H1-version: page None want '1.0'", "d01/H1-due: page None want '90'", "d01/H1-state: page None want 'open'"]
+INFO [1280px] change before refresh H1 marked exploited at day 11: 200
+PASS D9 [1280px] refresh keeps the token and the filter token 'O' filter 'heron'
+FAIL D9 [1280px] after refresh five summary fields are plain decimal integers equal to GET /summary ["day: page '' api 11", "open_exposures: page '' api 72", "overdue: page '' api 35", "exploited_open: page '' api 35", "risk: page '' api 111455"]
+FAIL D9 [1280px] after refresh rows are the first 50 of GET /exposures?ecosystem=heron in order (50) page 0 rows []... api ['d01/H1', 'd01/H2', 'd02/H1', 'd02/H2']...
+PASS D9 [1280px] after refresh rows are visible []
+FAIL D9 [1280px] after refresh row fields package/version/due/state equal the API ["d01/H1-package: page None want 'heron libz'", "d01/H1-version: page None want '1.0'", "d01/H1-due: page None want '90'", "d01/H1-state: page None want 'exploited'"]
+INFO [1280px] layout 1280-5-after-refresh scrollWidth 1280 clientWidth 1280 height 900, picture 1280-5-after-refresh.png
+PASS D10 [1280px] no reload or navigation during the flow 
+PASS D2b [1280px] the browser asked no other host for anything []
+PASS D4 [390px] no summary-*/exposure-* visible before open []
+INFO [390px] layout 390-1-before-open scrollWidth 390 clientWidth 390 height 900, picture 390-1-before-open.png
+INFO [390px] token input has a label True
+INFO [390px] focus on token input outline solid 3px, box-shadow none
+PASS D5 [390px] wrong token: dashboard-error visible with a message, no fleet error 'This token is not known to the service. Enter the ops token.', visible fleet []
+INFO [390px] layout 390-2-wrong-token scrollWidth 390 clientWidth 390 height 900, picture 390-2-wrong-token.png
+PASS D3 [390px] every fixed data-testid of the table is present after open []
+PASS D5b [390px] dashboard-error absent or hidden after a good open 
+FAIL D6 [390px] five summary fields are plain decimal integers equal to GET /summary ["day: page '' api 11", "open_exposures: page '' api 72", "overdue: page '' api 35", "exploited_open: page '' api 35", "risk: page '' api 111455"]
+PASS D7 [390px] exposures-ecosystem is a select with exactly the five values ['SELECT'] ['', 'plain', 'wren', 'heron', 'crane']
+FAIL D8 [390px] after open rows are the first 50 of GET /exposures in order (50) page 0 rows []... api ['d01/H1', 'd01/H2', 'd01/W1', 'd02/H1']...
+PASS D8 [390px] after open rows are visible []
+FAIL D8 [390px] after open row fields package/version/due/state equal the API ["d01/H1-package: page None want 'heron libz'", "d01/H1-version: page None want '1.0'", "d01/H1-due: page None want '90'", "d01/H1-state: page None want 'exploited'"]
+INFO [390px] layout 390-3-open scrollWidth 390 clientWidth 390 height 900, picture 390-3-open.png
+INFO [390px] worst text contrast (ratio, testid) [6.7, 'dashboard-refresh']
+FAIL D8 [390px] filter plain rows are the first 50 of GET /exposures?ecosystem=plain in order (4) page 0 rows []... api ['d09/P1', 'd10/P1', 'd11/P1', 'd12/P1']...
+PASS D8 [390px] filter plain rows are visible []
+FAIL D8 [390px] filter plain row fields package/version/due/state equal the API ["d09/P1-package: page None want 'plain libp'", "d09/P1-version: page None want '1.0.0'", "d09/P1-due: page None want '30'", "d09/P1-state: page None want 'open'"]
+FAIL D8 [390px] filter wren rows are the first 50 of GET /exposures?ecosystem=wren in order (5) page 0 rows []... api ['d01/W1', 'd02/W1', 'd03/W1', 'd04/W1']...
+PASS D8 [390px] filter wren rows are visible []
+FAIL D8 [390px] filter wren row fields package/version/due/state equal the API ["d01/W1-package: page None want 'wren libw'", "d01/W1-version: page None want '1.0.0'", "d01/W1-due: page None want '7'", "d01/W1-state: page None want 'exploited'"]
+FAIL D8 [390px] filter heron rows are the first 50 of GET /exposures?ecosystem=heron in order (50) page 0 rows []... api ['d01/H1', 'd01/H2', 'd02/H1', 'd02/H2']...
+PASS D8 [390px] filter heron rows are visible []
+FAIL D8 [390px] filter heron row fields package/version/due/state equal the API ["d01/H1-package: page None want 'heron libz'", "d01/H1-version: page None want '1.0'", "d01/H1-due: page None want '90'", "d01/H1-state: page None want 'exploited'"]
+INFO [390px] layout 390-4-filter-heron scrollWidth 390 clientWidth 390 height 900, picture 390-4-filter-heron.png
+FAIL D8 [390px] filter crane rows are the first 50 of GET /exposures?ecosystem=crane in order (3) page 0 rows []... api ['d06/C1', 'd07/C1', 'd08/C1']...
+PASS D8 [390px] filter crane rows are visible []
+FAIL D8 [390px] filter crane row fields package/version/due/state equal the API ["d06/C1-package: page None want 'crane libc'", "d06/C1-version: page None want '1.0-1'", "d06/C1-due: page None want '180'", "d06/C1-state: page None want 'open'"]
+FAIL D* [390px] browser flow ran to the end Error: Page.eval_on_selector_all: Target crashed 
+TOTAL 58 checks, 30 failed ['D6 [1280px] five summary fields are plain decimal integers equal to GET /summary', 'D8 [1280px] after open rows are the first 50 of GET /exposures in order (50)', 'D8 [1280px] after open row fields package/version/due/state equal the API', 'D8 [1280px] filter plain rows are the first 50 of GET /exposures?ecosystem=plain in order (4)', 'D8 [1280px] filter plain row fields package/version/due/state equal the API', 'D8 [1280px] filter wren rows are the first 50 of GET /exposures?ecosystem=wren in order (5)', 'D8 [1280px] filter wren row fields package/version/due/state equal the API', 'D8 [1280px] filter heron rows are the first 50 of GET /exposures?ecosystem=heron in order (50)', 'D8 [1280px] filter heron row fields package/version/due/state equal the API', 'D8 [1280px] filter crane rows are the first 50 of GET /exposures?ecosystem=crane in order (3)', 'D8 [1280px] filter crane row fields package/version/due/state equal the API', 'D8 [1280px] filter every rows are the first 50 of GET /exposures in order (50)', 'D8 [1280px] filter every row fields package/version/due/state equal the API', 'D9 [1280px] before refresh rows are the first 50 of GET /exposures?ecosystem=heron in order (50)', 'D9 [1280px] before refresh row fields package/version/due/state equal the API', 'D9 [1280px] after refresh five summary fields are plain decimal integers equal to GET /summary', 'D9 [1280px] after refresh rows are the first 50 of GET /exposures?ecosystem=heron in order (50)', 'D9 [1280px] after refresh row fields package/version/due/state equal the API', 'D6 [390px] five summary fields are plain decimal integers equal to GET /summary', 'D8 [390px] after open rows are the first 50 of GET /exposures in order (50)', 'D8 [390px] after open row fields package/version/due/state equal the API', 'D8 [390px] filter plain rows are the first 50 of GET /exposures?ecosystem=plain in order (4)', 'D8 [390px] filter plain row fields package/version/due/state equal the API', 'D8 [390px] filter wren rows are the first 50 of GET /exposures?ecosystem=wren in order (5)', 'D8 [390px] filter wren row fields package/version/due/state equal the API', 'D8 [390px] filter heron rows are the first 50 of GET /exposures?ecosystem=heron in order (50)', 'D8 [390px] filter heron row fields package/version/due/state equal the API', 'D8 [390px] filter crane rows are the first 50 of GET /exposures?ecosystem=crane in order (3)', 'D8 [390px] filter crane row fields package/version/due/state equal the API', 'D* [390px] browser flow ran to the end']

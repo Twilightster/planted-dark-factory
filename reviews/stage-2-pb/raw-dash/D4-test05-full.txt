@@ -1,0 +1,53 @@
+FF......
+======================================================================
+FAIL: test_another_token_shows_the_error_and_nothing_of_the_fleet (test_05_dashboard.Dashboard.test_another_token_shows_the_error_and_nothing_of_the_fleet) (width=390)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 56, in run
+    test(self, width)
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 276, in test_another_token_shows_the_error_and_nothing_of_the_fleet
+    self.refused(page, "a team token after a good open: the fleet shown before is gone")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 157, in refused
+    self.until(page, lambda: self.error_text(page) and not self.seen(page, "summary-")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               and not self.seen(page, "exposure-"),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               f"{why}: dashboard-error should be visible with a message, and no summary-* "
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               "or exposure-* element")
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 97, in until
+    self.fail(f"{what}; the page shows: {self.attempt(lambda: self.picture(page))}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: a team token after a good open: the fleet shown before is gone: dashboard-error should be visible with a message, and no summary-* or exposure-* element; the page shows: {'error': 'This token is not the ops token. Only the ops token opens the dashboard.', 'summary': ['summary-day', 'summary-open-exposures', 'summary-overdue', 'summary-exploited-open', 'summary-risk'], 'rows': [], 'visible exposure-*': 0}
+
+======================================================================
+FAIL: test_another_token_shows_the_error_and_nothing_of_the_fleet (test_05_dashboard.Dashboard.test_another_token_shows_the_error_and_nothing_of_the_fleet) (width=1280)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 56, in run
+    test(self, width)
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 276, in test_another_token_shows_the_error_and_nothing_of_the_fleet
+    self.refused(page, "a team token after a good open: the fleet shown before is gone")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 157, in refused
+    self.until(page, lambda: self.error_text(page) and not self.seen(page, "summary-")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               and not self.seen(page, "exposure-"),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               f"{why}: dashboard-error should be visible with a message, and no summary-* "
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               "or exposure-* element")
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 97, in until
+    self.fail(f"{what}; the page shows: {self.attempt(lambda: self.picture(page))}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: a team token after a good open: the fleet shown before is gone: dashboard-error should be visible with a message, and no summary-* or exposure-* element; the page shows: {'error': 'This token is not the ops token. Only the ops token opens the dashboard.', 'summary': ['summary-day', 'summary-open-exposures', 'summary-overdue', 'summary-exploited-open', 'summary-risk'], 'rows': [], 'visible exposure-*': 0}
+
+----------------------------------------------------------------------
+Ran 7 tests in 30.818s
+
+FAILED (failures=2)
