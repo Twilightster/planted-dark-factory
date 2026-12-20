@@ -49,6 +49,17 @@ class Record(Case):
         self.assertEqual({k: v for k, v in release_.items() if k != "requires"},
                          {"ecosystem": "wren", "package": "app", "version": "1.0.0", "day": 0})
 
+    def test_the_record_keeps_the_order_the_request_gave(self):               # S3-01
+        requires = [req("zeta", "1.0.0", None), req("alpha", None, "2.0.0")]
+        key = new_key()
+        got = self.ok(release("wren", "app", "1.0.0", requires=requires, key=key), 201,
+                      "zeta, then alpha")
+        self.assertEqual(got.json, record("wren", "app", "1.0.0", requires=requires),
+                         "DECISIONS, Lead S3 reading 2: the record repeats the request's order")
+        again = self.ok(release("wren", "app", "1.0.0", requires=requires, key=key), 201,
+                        "the same call under its key")
+        self.assertEqual(again.json, got.json)
+
     def test_a_requirement_in_plain(self):                                    # S3-01
         got = self.ok(release(None, "app", "1.0.0", requires=[req("libz", "1.0.0", "2.0.0")]),
                       201, "a plain release with a requirement")
