@@ -1,0 +1,7 @@
+started pid 36188 on port 18472, data C:\Users\HP\AppData\Local\Temp\loss-data-8b1lkj0n
+world 2 seed 11 [default] loss 16325931  (calls 6264, slowest 0.042 s, wall 59.1 s)
+world 2 seed 23 [default] loss 20961421  (calls 5944, slowest 0.122 s, wall 57.8 s)
+world 2 seed 37 [default] loss 18941331  (calls 6188, slowest 0.142 s, wall 57.8 s)
+stopped pid 36188
+TOTAL loss 56228683 over 3 quarters; broken 0 []; slowest answer 0.142 s
+exit 0

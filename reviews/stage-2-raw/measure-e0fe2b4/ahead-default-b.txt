@@ -1,0 +1,7 @@
+started pid 37404 on port 18476, data C:\Users\HP\AppData\Local\Temp\loss-data-lv42vm4v
+world 2 seed 4 [default] loss 18487816  (calls 5707, slowest 0.049 s, wall 57.3 s)
+world 2 seed 5 [default] loss 25466579  (calls 5731, slowest 0.219 s, wall 56.4 s)
+world 2 seed 11 [default] loss 18541266  (calls 5785, slowest 0.219 s, wall 49.9 s)
+stopped pid 37404
+TOTAL loss 62495661 over 3 quarters; broken 0 []; slowest answer 0.219 s
+exit 0

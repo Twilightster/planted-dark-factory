@@ -1,0 +1,7 @@
+started pid 10512 on port 18476, data C:\Users\HP\AppData\Local\Temp\loss-data-bcy86h_u
+world 2 seed 1 [default] loss 39858334  (calls 5520, slowest 0.04 s, wall 53.0 s)
+world 2 seed 2 [default] loss 16080914  (calls 5766, slowest 0.122 s, wall 54.4 s)
+world 2 seed 3 [default] loss 22423741  (calls 5688, slowest 0.137 s, wall 53.4 s)
+stopped pid 10512
+TOTAL loss 78362989 over 3 quarters; broken 0 []; slowest answer 0.137 s
+exit 0

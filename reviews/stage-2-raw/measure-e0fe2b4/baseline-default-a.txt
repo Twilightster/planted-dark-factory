@@ -1,0 +1,7 @@
+started pid 37816 on port 18473, data C:\Users\HP\AppData\Local\Temp\loss-data-t030s9j5
+world 2 seed 1 [default] loss 86292676  (calls 5312, slowest 0.035 s, wall 52.5 s)
+world 2 seed 2 [default] loss 33545621  (calls 5612, slowest 0.154 s, wall 54.5 s)
+world 2 seed 3 [default] loss 54541659  (calls 5571, slowest 0.142 s, wall 53.3 s)
+stopped pid 37816
+TOTAL loss 174379956 over 3 quarters; broken 0 []; slowest answer 0.154 s
+exit 0

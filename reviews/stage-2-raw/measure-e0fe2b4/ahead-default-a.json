@@ -1,0 +1,26 @@
+[
+ {
+  "seed": 1,
+  "size": "default",
+  "loss": 39858334,
+  "calls": 5520,
+  "slowest_s": 0.04,
+  "wall_s": 53.0
+ },
+ {
+  "seed": 2,
+  "size": "default",
+  "loss": 16080914,
+  "calls": 5766,
+  "slowest_s": 0.122,
+  "wall_s": 54.4
+ },
+ {
+  "seed": 3,
+  "size": "default",
+  "loss": 22423741,
+  "calls": 5688,
+  "slowest_s": 0.137,
+  "wall_s": 53.4
+ }
+]

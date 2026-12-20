@@ -1,0 +1,6 @@
+started pid 29408 on port 18477, data C:\Users\HP\AppData\Local\Temp\loss-data-pd6m6ty0
+world 2 seed 23 [default] loss 25642323  (calls 5584, slowest 0.046 s, wall 56.1 s)
+world 2 seed 37 [default] loss 21311204  (calls 5602, slowest 0.216 s, wall 54.9 s)
+stopped pid 29408
+TOTAL loss 46953527 over 2 quarters; broken 0 []; slowest answer 0.216 s
+exit 0

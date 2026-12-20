@@ -1,0 +1,6 @@
+started pid 31740 on port 18474, data C:\Users\HP\AppData\Local\Temp\loss-data-dhyn16dq
+world 2 seed 23 [default] loss 60692931  (calls 5524, slowest 0.044 s, wall 56.6 s)
+world 2 seed 37 [default] loss 55114132  (calls 5431, slowest 0.131 s, wall 54.4 s)
+stopped pid 31740
+TOTAL loss 115807063 over 2 quarters; broken 0 []; slowest answer 0.131 s
+exit 0

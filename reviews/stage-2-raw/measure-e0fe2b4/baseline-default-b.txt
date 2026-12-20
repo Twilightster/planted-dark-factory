@@ -1,0 +1,7 @@
+started pid 35420 on port 18473, data C:\Users\HP\AppData\Local\Temp\loss-data-9p051riu
+world 2 seed 4 [default] loss 59667185  (calls 5365, slowest 0.046 s, wall 55.6 s)
+world 2 seed 5 [default] loss 59748301  (calls 5589, slowest 0.221 s, wall 56.1 s)
+world 2 seed 11 [default] loss 36314584  (calls 5407, slowest 0.139 s, wall 48.0 s)
+stopped pid 35420
+TOTAL loss 155730070 over 3 quarters; broken 0 []; slowest answer 0.221 s
+exit 0
