@@ -1,0 +1,13 @@
+diff --git a/stage-2/app/orders.py b/stage-2/app/orders.py
+index f55f181..1088f8d 100644
+--- a/stage-2/app/orders.py
++++ b/stage-2/app/orders.py
+@@ -27,7 +27,7 @@ def plain(text):
+ def _wren_identifier(text):
+     """A pre-release identifier's key: numeric ones are newer than alphanumeric ones."""
+     if text.isdigit():
+-        return (1, int(text), "") if _NUMBER.fullmatch(text) else None
++        return (-1, int(text), "") if _NUMBER.fullmatch(text) else None   # PB S2-14: numeric older than alphanumeric
+     return (0, 0, text)
+ 
+ 

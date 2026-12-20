@@ -1,0 +1,14 @@
+diff --git a/stage-2/app/state.py b/stage-2/app/state.py
+index 3f31249..66e3a83 100644
+--- a/stage-2/app/state.py
++++ b/stage-2/app/state.py
+@@ -106,7 +106,8 @@ class State:
+ 
+     def released_as(self, package, version):
+         """The text this version of the package was released under, or None: the same version, however written."""
+-        return self.rel_text.get(package, {}).get(versions.key(package, version))
++        text = self.rel_text.get(package, {}).get(versions.key(package, version))
++        return text if text == version else None   # PB S2-08: the same version taken as the same text
+ 
+     def _op_yank(self, op):
+         self.yanks.append([op["package"], op["version"], op["day"]])

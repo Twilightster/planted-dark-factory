@@ -1,0 +1,27 @@
+# Reviewer step 3: planted bugs 1–4, stage 2, on a frozen clone of 4462423
+
+**Clone:** `%TEMP%\rev-c10-pb-s2-4462423`, HEAD 4462423.
+
+**Tree note:** the clone's `stage-2/` tree is 19d5828, not the gated 7c1893c. `git diff --stat 31085ad 4462423 -- stage-2` shows three changes, all from the Builder's improvement work:
+- a new opt-in `policy_group.py`;
+- its line in `planner.py` (`DEFAULT = "ahead"` is unchanged);
+- `policy_trace.py`, which runs only with PLAN_TRACE.
+
+The files these bugs touch (`orders.py`, `state.py`) are byte-identical to the gated tree. So is the behaviour under both policies tested here: default (`ahead`) and `baseline`.
+
+**Method:**
+- `make_patches.py`, the dry-run maker, wrote one patch per bug against this clone into `stage-2-pb/final-4462423/`. Every anchor matched once.
+- `final-4462423/run_one.sh <bug> <part>` handles one bug and one set of tests: it applies the patch with `git apply`, runs the tests, restores with `git checkout -- stage-2`, and prints the number of dirty files. It was 0 after every run.
+- The sets of tests:
+  - **shipped:** `harness run --track exposure --repo <clone> --stage 2`, host mode. The harness reads the working tree. Its stage 1 and stage 2 lines are recorded.
+  - **team:** `tests/stage-2/local.py --src <clone>/stage-2`, under PLAN_POLICY unset and under PLAN_POLICY=baseline.
+- Raw output is in `final-4462423/raw/`:
+  - `<bug>-harness.txt`
+  - `<bug>-harness-stage-1.log` and `<bug>-harness-stage-2.log`
+  - `<bug>-team-<policy>-full.txt`
+- Controls: the unbugged code gave harness stage 1 and stage 2 pass in the gate (1171fe9), and the team suite gave 127 OK in both policies in the audit (dab14ad). The files the bugs touch and the plan code for both policies are unchanged since then.
+
+| # | Row | Planted bug | Shipped harness (stage 1 / stage 2) | Team, default | Team, baseline |
+|---|---|---|---|---|---|
+| 1 | S2-08 same version, not same text | `state.py` `released_as` returns the release only when its text equals the request's | pass / **FAIL** (2 of 12): `test_one_version_written_two_ways`, `test_a_small_quarter_in_four_ecosystems_adds_up` | **FAILED** (failures=28), 19 tests, e.g. `test_a_release_of_the_same_version_is_already_released` ×10, `test_two_writings_of_one_version_at_once` | **FAILED** (failures=28), the same tests |
+| 2 | S2-14 wren: numeric newer than alphanumeric | `orders.py`: a numeric identifier's rank 1 → -1 (numeric older) | pass / pass (8/8, 12/12): **not caught** | **FAILED** (failures=28): `test_rule_3_pre_releases` ×25, `test_rule_3_a_numeric_identifier_is_newer_than_an_alphanumeric_one`, `test_wren`, `test_wren_the_newest_pre_release_is_the_numeric_one` | **FAILED** (failures=28), the same tests |

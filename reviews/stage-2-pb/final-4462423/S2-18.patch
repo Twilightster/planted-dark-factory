@@ -1,0 +1,13 @@
+diff --git a/stage-2/app/orders.py b/stage-2/app/orders.py
+index f55f181..f59ffa9 100644
+--- a/stage-2/app/orders.py
++++ b/stage-2/app/orders.py
+@@ -15,7 +15,7 @@ _CRANE = re.compile(r"(?:(%s):)?([0-9][0-9A-Za-z.+~]*)(?:-([0-9A-Za-z.+~]+))?" %
+ _NUMBER = re.compile(NUM)
+ _RUNS = re.compile(r"([^0-9]*)([0-9]*)")
+ _TOO_LONG_RUN = re.compile(r"[0-9]{10}")
+-_HERON_RANK = {"dev": 0, "a": 1, "b": 2, "rc": 3, None: 4, "post": 5}
++_HERON_RANK = {"dev": 0, "a": 1, "b": 2, "rc": 3, None: 5, "post": 4}   # PB S2-18: .post older than no suffix
+ _END = (1,)   # crane: the end of a run of non-digits; also what a part is followed by
+ 
+ 
