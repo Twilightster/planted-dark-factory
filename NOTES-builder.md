@@ -108,3 +108,12 @@ Left untried when the box ended (21:17):
 Holding slots back and filling spare slots had nothing to work with: the plan is full nearly every day.
 One unexplained event: `test_policies` once printed "errors=2" right after file edits while
 containers were being removed; it passed in every run since (8 runs) and could not be reproduced.
+
+### Timing repair after the step (commit named in STATE.md)
+
+Asked by the Lead after the Reviewer's finding 3b9a48f. `tools/time_plans_s1.py --src stage-1` alone, default
+policy, full volume, 50 in flight: slowest POST /plans 0.916 s (slowest of all 1.003 s) before. Where the
+time went, each kind of request timed alone: plan 0.13-0.26 s, summary 0.035 s x 14, exposures page and
+scan about 0.01 s each. Changes: clock read for every scored pair; span sum closed-form (0.723 s);
+summary kept until its figures change (0.328 s and 0.404 s, slowest of all 0.391 s and 0.437 s).
+Plans unchanged: seed 1 default loss 36,548,651 before and after.

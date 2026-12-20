@@ -30,8 +30,10 @@ def _settle(state, dep_id, adv_id, day):
     now = holds(state, dep, adv)
     if now and adv_id not in mine:
         mine[adv_id] = [day, fix_by(day, adv["severity"])]
+        state.figures += 1
     elif not now and adv_id in mine:
         opened, due = mine.pop(adv_id)
+        state.figures += 1
         state.closed.append([dep_id, adv_id, opened, due, day])
 
 
@@ -74,9 +76,14 @@ def view(state, dep_id, adv_id):
 
 
 def summary(state):
-    """The figures of GET /summary; kept until the next op changes the state (every change is an op)."""
+    """The figures of GET /summary, kept until something they rest on changes.
+
+    They rest on the day, the open exposures, the exploited marks and the criticalities; each
+    place that changes one of the last three counts state.figures up.
+    """
+    key = (state.figures, state.day)
     kept = state.summary_at
-    if kept is not None and kept[0] == state.changes:
+    if kept is not None and kept[0] == key:
         return dict(kept[1])
     day = state.day
     count = overdue = exploited = risk = 0
@@ -97,5 +104,5 @@ def summary(state):
                 w *= 5
             risk += w
     found = {"day": day, "open_exposures": count, "overdue": overdue, "exploited_open": exploited, "risk": risk}
-    state.summary_at = (state.changes, found)
+    state.summary_at = (key, found)
     return dict(found)

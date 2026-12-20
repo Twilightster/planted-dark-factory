@@ -37,8 +37,8 @@ class State:
         self.open = {}           # deployment_id -> {advisory_id: [opened_day, fix_by]}
         self.closed = []         # [deployment_id, advisory_id, opened_day, fix_by, closed_day]
         self.plans = {}          # day -> plan
-        self.changes = 0         # ops applied to this state; what a derived figure was worked out at
-        self.summary_at = None   # (changes, summary) of the last GET /summary, derived
+        self.figures = 0         # counts the changes GET /summary can see, apart from the day
+        self.summary_at = None   # ((figures, day), summary) of the last GET /summary, derived
 
     # ---- reset -------------------------------------------------------------------
     @classmethod
@@ -69,7 +69,6 @@ class State:
     # ---- ops ---------------------------------------------------------------------
     def apply(self, op):
         getattr(self, "_op_" + op["t"])(op)
-        self.changes += 1
         if op["day"] > self.day:
             self.day = op["day"]
 
@@ -98,6 +97,7 @@ class State:
 
     def _op_exploited(self, op):
         self.advisories[op["advisory_id"]]["exploited_day"] = op["day"]
+        self.figures += 1
 
     def _op_scan(self, op):
         d = self.deployments[op["deployment_id"]]
@@ -113,6 +113,7 @@ class State:
         d = self.deployments[op["deployment_id"]]
         if "criticality" in op:
             d["criticality"] = op["criticality"]
+            self.figures += 1
         if "windows" in op:
             d["windows"] = list(op["windows"])
         d["history"].append([op["day"], d["criticality"], list(d["windows"])])
