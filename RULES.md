@@ -172,3 +172,7 @@ PB (8, proposed to the Lead): S2-08 same version in already_released and unknown
 - R2-b: under every policy, each upgrade names the release as it was released (its released text). Tests may assert that under both the default and baseline policies.
 - R2-c: a yanked release is still released. Releasing the same version again is 409 already_released, and yanking it again is 409 already_yanked.
 - R2-d: two freezes with the same body and different keys are two freezes, both 201.
+
+### Lead comparison, group 1 (S2-01..S2-21), Builder examples in NOTES-builder.md "Stage 2 group 1" (cdbd7d8)
+
+Agreed on every row; no rule reads two ways. Checked points: wren numeric newer than alphanumeric and the prefix rule (S2-14); heron `2` = `2.0.0.0.0` = `0!2.0`, and `.dev` < `a` < `b` < `rc` < none < `.post` (S2-17/18); crane `~` < end < letter < `.` < `+`, an empty digit run is 0 (`1.0a` = `1a0`-style and `1.2.` = `1.2.0`), a 10-digit run is 422 even with leading zeros, and `1.2-3-4` is 422 (S2-19..21); wren build identifiers may have leading zeros (S2-12); same version in already_released and unknown_release (S2-08). The Builder's choices in DECISIONS (crane empty run, 10-digit run, wren build zeros) follow the text and stand. Status: waiting on the tests.
