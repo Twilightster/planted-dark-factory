@@ -1,0 +1,257 @@
+.....................FFFFFFFFFFFFF.........................................ss.................ss......................................
+======================================================================
+FAIL: test_the_characters_of_a_run (test_02_versions.CraneOrder.test_the_characters_of_a_run) (ecosystem='crane', older='1.0~~', newer='1.0~')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 153, in chain
+    self.older(ecosystem, old, new)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 134, in older
+    self.ok(self.bounds(ecosystem, old, new), 201,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{ecosystem}: {old!r} is older than {new!r}, range [{old}, {new})")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 110, in ok
+    return self.status(got, want, why)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 201 : crane: '1.0~~' is older than '1.0~', range [1.0~~, 1.0~) -> <422 {"error":{"code":"validation_failed","message":"introduced must be older than fixed"}}>
+
+======================================================================
+FAIL: test_the_characters_of_a_run (test_02_versions.CraneOrder.test_the_characters_of_a_run) (ecosystem='crane', older='1.0~~', newer='1.0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 155, in chain
+    self.ok(self.bounds(ecosystem, old, new), 201,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{ecosystem}: {old!r} is older than {new!r}")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 110, in ok
+    return self.status(got, want, why)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 201 : crane: '1.0~~' is older than '1.0' -> <422 {"error":{"code":"validation_failed","message":"introduced must be older than fixed"}}>
+
+======================================================================
+FAIL: test_the_characters_of_a_run (test_02_versions.CraneOrder.test_the_characters_of_a_run) (ecosystem='crane', older='1.0~', newer='1.0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 155, in chain
+    self.ok(self.bounds(ecosystem, old, new), 201,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{ecosystem}: {old!r} is older than {new!r}")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 110, in ok
+    return self.status(got, want, why)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 201 : crane: '1.0~' is older than '1.0' -> <422 {"error":{"code":"validation_failed","message":"introduced must be older than fixed"}}>
+
+======================================================================
+FAIL: test_the_characters_of_a_run (test_02_versions.CraneOrder.test_the_characters_of_a_run) (ecosystem='crane', older='1.0~rc1', newer='1.0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 153, in chain
+    self.older(ecosystem, old, new)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 134, in older
+    self.ok(self.bounds(ecosystem, old, new), 201,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{ecosystem}: {old!r} is older than {new!r}, range [{old}, {new})")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 110, in ok
+    return self.status(got, want, why)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 201 : crane: '1.0~rc1' is older than '1.0', range [1.0~rc1, 1.0) -> <422 {"error":{"code":"validation_failed","message":"introduced must be older than fixed"}}>
+
+======================================================================
+FAIL: test_the_characters_of_a_run_in_the_revision (test_02_versions.CraneOrder.test_the_characters_of_a_run_in_the_revision) (ecosystem='crane', older='1.2-1~~', newer='1.2-1~')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 153, in chain
+    self.older(ecosystem, old, new)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 134, in older
+    self.ok(self.bounds(ecosystem, old, new), 201,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{ecosystem}: {old!r} is older than {new!r}, range [{old}, {new})")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 110, in ok
+    return self.status(got, want, why)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 201 : crane: '1.2-1~~' is older than '1.2-1~', range [1.2-1~~, 1.2-1~) -> <422 {"error":{"code":"validation_failed","message":"introduced must be older than fixed"}}>
+
+======================================================================
+FAIL: test_the_characters_of_a_run_in_the_revision (test_02_versions.CraneOrder.test_the_characters_of_a_run_in_the_revision) (ecosystem='crane', older='1.2-1~~', newer='1.2-1~1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 155, in chain
+    self.ok(self.bounds(ecosystem, old, new), 201,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{ecosystem}: {old!r} is older than {new!r}")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 110, in ok
+    return self.status(got, want, why)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 201 : crane: '1.2-1~~' is older than '1.2-1~1' -> <422 {"error":{"code":"validation_failed","message":"introduced must be older than fixed"}}>
+
+======================================================================
+FAIL: test_the_characters_of_a_run_in_the_revision (test_02_versions.CraneOrder.test_the_characters_of_a_run_in_the_revision) (ecosystem='crane', older='1.2-1~~', newer='1.2-1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 155, in chain
+    self.ok(self.bounds(ecosystem, old, new), 201,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{ecosystem}: {old!r} is older than {new!r}")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 110, in ok
+    return self.status(got, want, why)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 201 : crane: '1.2-1~~' is older than '1.2-1' -> <422 {"error":{"code":"validation_failed","message":"introduced must be older than fixed"}}>
+
+======================================================================
+FAIL: test_the_characters_of_a_run_in_the_revision (test_02_versions.CraneOrder.test_the_characters_of_a_run_in_the_revision) (ecosystem='crane', older='1.2-1~', newer='1.2-1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 155, in chain
+    self.ok(self.bounds(ecosystem, old, new), 201,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{ecosystem}: {old!r} is older than {new!r}")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 110, in ok
+    return self.status(got, want, why)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 201 : crane: '1.2-1~' is older than '1.2-1' -> <422 {"error":{"code":"validation_failed","message":"introduced must be older than fixed"}}>
+
+======================================================================
+FAIL: test_the_characters_of_a_run_in_the_revision (test_02_versions.CraneOrder.test_the_characters_of_a_run_in_the_revision) (ecosystem='crane', older='1.2-1~1', newer='1.2-1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 153, in chain
+    self.older(ecosystem, old, new)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 134, in older
+    self.ok(self.bounds(ecosystem, old, new), 201,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{ecosystem}: {old!r} is older than {new!r}, range [{old}, {new})")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 110, in ok
+    return self.status(got, want, why)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 201 : crane: '1.2-1~1' is older than '1.2-1', range [1.2-1~1, 1.2-1) -> <422 {"error":{"code":"validation_failed","message":"introduced must be older than fixed"}}>
+
+======================================================================
+FAIL: test_the_end_of_a_run (test_02_versions.CraneOrder.test_the_end_of_a_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_02_versions.py", line 330, in test_the_end_of_a_run
+    self.older("crane", "1.0~a", "1.0")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 134, in older
+    self.ok(self.bounds(ecosystem, old, new), 201,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{ecosystem}: {old!r} is older than {new!r}, range [{old}, {new})")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 110, in ok
+    return self.status(got, want, why)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 201 : crane: '1.0~a' is older than '1.0', range [1.0~a, 1.0) -> <422 {"error":{"code":"validation_failed","message":"introduced must be older than fixed"}}>
+
+======================================================================
+FAIL: test_the_upstream_part_decides_before_the_revision (test_02_versions.CraneOrder.test_the_upstream_part_decides_before_the_revision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_02_versions.py", line 316, in test_the_upstream_part_decides_before_the_revision
+    self.older("crane", "1.0~rc1-9", "1.0-1")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 134, in older
+    self.ok(self.bounds(ecosystem, old, new), 201,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{ecosystem}: {old!r} is older than {new!r}, range [{old}, {new})")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 110, in ok
+    return self.status(got, want, why)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 201 : crane: '1.0~rc1-9' is older than '1.0-1', range [1.0~rc1-9, 1.0-1) -> <422 {"error":{"code":"validation_failed","message":"introduced must be older than fixed"}}>
+
+======================================================================
+FAIL: test_crane (test_02_versions.EndToEnd.test_crane)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_02_versions.py", line 472, in test_crane
+    self.run_through("crane", ["1.0~rc1", "1.0-1", "1.0.1"], "1.0", "1.0.1",
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ("d2", "1.0-1"), "1.0.1")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_02_versions.py", line 446, in run_through
+    self.assertEqual([(r["deployment_id"], r["version"]) for r in self.open_exposures()],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [exposed])
+                     ^^^^^^^^^^
+AssertionError: Lists differ: [('d1', '1.0~rc1'), ('d2', '1.0-1')] != [('d2', '1.0-1')]
+
+First differing element 0:
+('d1', '1.0~rc1')
+('d2', '1.0-1')
+
+First list contains 1 additional elements.
+First extra element 1:
+('d2', '1.0-1')
+
+- [('d1', '1.0~rc1'), ('d2', '1.0-1')]
++ [('d2', '1.0-1')]
+
+======================================================================
+FAIL: test_crane_a_tilde_revision_is_older (test_02_versions.EndToEnd.test_crane_a_tilde_revision_is_older)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_02_versions.py", line 476, in test_crane_a_tilde_revision_is_older
+    self.run_through("crane", ["1.2-1~1", "1.2-1", "1.2"], "1.2-1~", "1.2-1",
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ("d1", "1.2-1~1"), "1.2-1")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_02_versions.py", line 443, in run_through
+    self.ok(advise("E1", ecosystem, "libz", [rng(introduced, fixed)]), 201)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 110, in ok
+    return self.status(got, want, why)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 201 :  -> <422 {"error":{"code":"validation_failed","message":"introduced must be older than fixed"}}>
+
+----------------------------------------------------------------------
+Ran 127 tests in 64.791s
+
+FAILED (failures=13, skipped=4)

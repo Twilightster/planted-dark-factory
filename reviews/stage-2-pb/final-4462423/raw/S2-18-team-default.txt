@@ -1,0 +1,11 @@
+FAIL: test_heron (test_02_versions.EndToEnd.test_heron)
+FAIL: test_rule_3_each_kind_against_each_other (test_02_versions.HeronOrder.test_rule_3_each_kind_against_each_other) (ecosystem='heron', older='3.1', newer='3.1.post0')
+FAIL: test_rule_4_the_suffix_number_is_a_number (test_02_versions.HeronOrder.test_rule_4_the_suffix_number_is_a_number)
+FAIL: test_rules_3_and_4_the_suffix (test_02_versions.HeronOrder.test_rules_3_and_4_the_suffix) (ecosystem='heron', older='2.0', newer='2.0.post1')
+FAIL: test_rules_3_and_4_the_suffix (test_02_versions.HeronOrder.test_rules_3_and_4_the_suffix) (ecosystem='heron', older='2.0', newer='2.0.post2')
+FAIL: test_a_plan_before_the_yank_may_upgrade_to_it (test_03_plans_yanks_freezes.Yanks.test_a_plan_before_the_yank_may_upgrade_to_it)
+----------------------------------------------------------------------
+Ran 127 tests in 71.107s
+
+FAILED (failures=6, skipped=4)
+exit 1; full output: C:\Users\HP\Desktop\df26\c10\result-c10\reviews\stage-2-pb\final-4462423\raw\S2-18-team-default-full.txt

@@ -1,0 +1,124 @@
+...........................F......FF.FF..........................................................F..............................
+======================================================================
+FAIL: test_heron (test_02_versions.EndToEnd.test_heron)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_02_versions.py", line 464, in test_heron
+    self.run_through("heron", ["2.0.dev1", "2.0", "2.0.post1"], "2.0rc1", "2.0.post1",
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ("d2", "2.0"), "2.0.post1")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_02_versions.py", line 446, in run_through
+    self.assertEqual([(r["deployment_id"], r["version"]) for r in self.open_exposures()],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [exposed])
+                     ^^^^^^^^^^
+AssertionError: Lists differ: [] != [('d2', '2.0')]
+
+Second list contains 1 additional elements.
+First extra element 0:
+('d2', '2.0')
+
+- []
++ [('d2', '2.0')]
+
+======================================================================
+FAIL: test_rule_3_each_kind_against_each_other (test_02_versions.HeronOrder.test_rule_3_each_kind_against_each_other) (ecosystem='heron', older='3.1', newer='3.1.post0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 153, in chain
+    self.older(ecosystem, old, new)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 134, in older
+    self.ok(self.bounds(ecosystem, old, new), 201,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{ecosystem}: {old!r} is older than {new!r}, range [{old}, {new})")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 110, in ok
+    return self.status(got, want, why)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 201 : heron: '3.1' is older than '3.1.post0', range [3.1, 3.1.post0) -> <422 {"error":{"code":"validation_failed","message":"introduced must be older than fixed"}}>
+
+======================================================================
+FAIL: test_rule_4_the_suffix_number_is_a_number (test_02_versions.HeronOrder.test_rule_4_the_suffix_number_is_a_number)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_02_versions.py", line 285, in test_rule_4_the_suffix_number_is_a_number
+    self.older("heron", "2.0", "2.0.post0")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 134, in older
+    self.ok(self.bounds(ecosystem, old, new), 201,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{ecosystem}: {old!r} is older than {new!r}, range [{old}, {new})")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 110, in ok
+    return self.status(got, want, why)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 201 : heron: '2.0' is older than '2.0.post0', range [2.0, 2.0.post0) -> <422 {"error":{"code":"validation_failed","message":"introduced must be older than fixed"}}>
+
+======================================================================
+FAIL: test_rules_3_and_4_the_suffix (test_02_versions.HeronOrder.test_rules_3_and_4_the_suffix) (ecosystem='heron', older='2.0', newer='2.0.post1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 153, in chain
+    self.older(ecosystem, old, new)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 134, in older
+    self.ok(self.bounds(ecosystem, old, new), 201,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{ecosystem}: {old!r} is older than {new!r}, range [{old}, {new})")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 110, in ok
+    return self.status(got, want, why)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 201 : heron: '2.0' is older than '2.0.post1', range [2.0, 2.0.post1) -> <422 {"error":{"code":"validation_failed","message":"introduced must be older than fixed"}}>
+
+======================================================================
+FAIL: test_rules_3_and_4_the_suffix (test_02_versions.HeronOrder.test_rules_3_and_4_the_suffix) (ecosystem='heron', older='2.0', newer='2.0.post2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 155, in chain
+    self.ok(self.bounds(ecosystem, old, new), 201,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{ecosystem}: {old!r} is older than {new!r}")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\api.py", line 110, in ok
+    return self.status(got, want, why)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 201 : heron: '2.0' is older than '2.0.post2' -> <422 {"error":{"code":"validation_failed","message":"introduced must be older than fixed"}}>
+
+======================================================================
+FAIL: test_a_plan_before_the_yank_may_upgrade_to_it (test_03_plans_yanks_freezes.Yanks.test_a_plan_before_the_yank_may_upgrade_to_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_03_plans_yanks_freezes.py", line 352, in test_a_plan_before_the_yank_may_upgrade_to_it
+    self.assertEqual(self.upgrades(plan(2, 1)), [up("d1", "heron", "libz", "2.0.post1")])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [{'deployment_id': 'd1', 'ecosystem': 'her[43 chars]t1'}]
+
+Second list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd1', 'ecosystem': 'heron', 'package': 'libz', 'version': '2.0.post1'}
+
+- []
++ [{'deployment_id': 'd1',
++   'ecosystem': 'heron',
++   'package': 'libz',
++   'version': '2.0.post1'}]
+
+----------------------------------------------------------------------
+Ran 127 tests in 71.478s
+
+FAILED (failures=6)

@@ -25,3 +25,20 @@ The files these bugs touch (`orders.py`, `state.py`) are byte-identical to the g
 |---|---|---|---|---|---|
 | 1 | S2-08 same version, not same text | `state.py` `released_as` returns the release only when its text equals the request's | pass / **FAIL** (2 of 12): `test_one_version_written_two_ways`, `test_a_small_quarter_in_four_ecosystems_adds_up` | **FAILED** (failures=28), 19 tests, e.g. `test_a_release_of_the_same_version_is_already_released` ×10, `test_two_writings_of_one_version_at_once` | **FAILED** (failures=28), the same tests |
 | 2 | S2-14 wren: numeric newer than alphanumeric | `orders.py`: a numeric identifier's rank 1 → -1 (numeric older) | pass / pass (8/8, 12/12): **not caught** | **FAILED** (failures=28): `test_rule_3_pre_releases` ×25, `test_rule_3_a_numeric_identifier_is_newer_than_an_alphanumeric_one`, `test_wren`, `test_wren_the_newest_pre_release_is_the_numeric_one` | **FAILED** (failures=28), the same tests |
+| 3 | S2-18 heron: `.dev < a < b < rc < (none) < .post` | `orders.py` `_HERON_RANK`: no suffix 4 ↔ post 5 swapped (`.post` older than no suffix) | pass / pass (8/8, 12/12): **not caught** | **FAILED** (failures=6): `test_rules_3_and_4_the_suffix` ×2, `test_rule_3_each_kind_against_each_other`, `test_rule_4_the_suffix_number_is_a_number`, `test_heron`, `test_a_plan_before_the_yank_may_upgrade_to_it` | **FAILED** (failures=6), the same tests |
+| 4 | S2-21 crane: `~` older than the end of a run | `orders.py` `_crane_rank("~")` 0 → 2 (between the end of a run and the letters) | pass / **FAIL** (1 of 12): `test_versions_compare_in_their_ecosystem[crane-1.0~rc1-1-1.0-1]` | **FAILED** (failures=13): `test_the_characters_of_a_run_in_the_revision` ×5, `test_the_characters_of_a_run` ×4, `test_the_end_of_a_run`, `test_crane`, `test_crane_a_tilde_revision_is_older`, `test_the_upstream_part_decides_before_the_revision` | **FAILED** (failures=13), the same tests |
+
+Failure counts include subtests.
+
+## Result, bugs 1–4
+
+| Caught by | Count | Bugs |
+|---|---|---|
+| The tests that came with the job (shipped harness) | **2 of 4** | S2-08, S2-21 |
+| The team's own tests (tests/stage-2), under both policies | **4 of 4** | all four |
+
+- The shipped harness missed S2-14 and S2-18. Each of those still fails 28 and 6 team tests respectively.
+- Every bug was caught by a test that was run, so no bug needs the "can it be seen through the API" check. Nothing goes to the Spec Tester.
+- Stage 1 passed on the shipped harness for all four bugs. That is expected: stage 1 knows only plain, and none of these patches changes the plain order.
+- The earlier-stage team tests (tests/stage-1) are left for the verdict, as RULES.md says.
+- Bugs 5–8 (S2-22, 27, 32, 33) follow.
