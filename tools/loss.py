@@ -1,14 +1,15 @@
-"""Play world_1 quarters against an Exposure service and print the loss per seed and in total.
+"""Play world_1 or world_2 quarters against an Exposure service and print the loss per seed and in total.
 
 Run with the kickoff package's Python (it has httpx):
   <kickoff>\\.venv\\Scripts\\python.exe tools/loss.py --url http://127.0.0.1:18431 --seeds 1-3
+  ... --world 2                 play stage 2 quarters (world_2.py) instead of stage 1's
   ... --size largest            the largest quarter inside spec §2's data volume
   ... --start "python stage-1/app.py" --port 18431
         starts the service from source with PORT=<port> and DATA_DIR=<fresh folder>
         (placeholders {port} and {data} are also replaced in the command), waits for
         GET /health, plays, then stops that one process by its PID.
 
-The simulator (challenges/exposure/test/world_1.py) is imported read-only from the kickoff
+The simulator (challenges/exposure/test/world_<n>.py) is imported read-only from the kickoff
 package. Each seed: reset, play every day, then the simulator's end-of-quarter audit. A quarter
 on which the service breaks a rule, answers late or misreports prints BROKE with the reason and
 counts as broken in the total line. Exit status 0 only when no quarter broke.
@@ -57,7 +58,7 @@ def wait_healthy(url: str, limit: float) -> None:
     raise SystemExit(f"service at {url} not healthy within {limit:g} s")
 
 
-def play(sim, url: str, seed: int, size: str) -> dict:
+def play(sim, url: str, seed: int, size: str, stage: int = 1) -> dict:
     sizes = {} if size == "default" else sim.largest()
     if sizes:
         sizes = {"deployments": sizes["deployments"], "teams": sizes["teams"],
@@ -68,7 +69,7 @@ def play(sim, url: str, seed: int, size: str) -> dict:
     entry: dict = {"seed": seed, "size": size}
     started = time.monotonic()
     try:
-        world = sim.World(quarter, service, 1)
+        world = sim.World(quarter, service, stage)
         world.play()
         sim.audit(world)
         entry["loss"] = world.result.loss
@@ -90,11 +91,14 @@ def main() -> int:
     ap.add_argument("--size", choices=("default", "largest"), default="default")
     ap.add_argument("--start", help="command that starts the service from source")
     ap.add_argument("--cwd", help="folder to run --start in (e.g. stage-1)")
+    ap.add_argument("--world", type=int, choices=(1, 2), default=1,
+                    help="which stage's world to play: 1 (world_1.py) or 2 (world_2.py)")
     ap.add_argument("--json", help="also write the per-seed results to this file")
     args = ap.parse_args()
 
     sys.path.insert(0, str(TEST_DIR))
-    import world_1 as sim  # pylint: disable=import-outside-toplevel,import-error
+    import importlib  # pylint: disable=import-outside-toplevel
+    sim = importlib.import_module(f"world_{args.world}")
 
     url = args.url or f"http://127.0.0.1:{args.port}"
     proc = None
@@ -110,15 +114,16 @@ def main() -> int:
         if proc:
             wait_healthy(url, 60)
         results = []
+        tag = "" if args.world == 1 else f"world {args.world} "
         for seed in seeds_of(args.seeds):
-            entry = play(sim, url, seed, args.size)
+            entry = play(sim, url, seed, args.size, args.world)
             results.append(entry)
             if entry["loss"] is None:
-                print(f"seed {seed} [{args.size}] BROKE day {entry.get('day')}: "
+                print(f"{tag}seed {seed} [{args.size}] BROKE day {entry.get('day')}: "
                       f"{entry['broke']}  (calls {entry['calls']}, slowest "
                       f"{entry['slowest_s']} s)", flush=True)
             else:
-                print(f"seed {seed} [{args.size}] loss {entry['loss']}  (calls "
+                print(f"{tag}seed {seed} [{args.size}] loss {entry['loss']}  (calls "
                       f"{entry['calls']}, slowest {entry['slowest_s']} s, wall "
                       f"{entry['wall_s']} s)", flush=True)
     finally:
