@@ -16,6 +16,10 @@ which upgrades to make each day. HTTP API only; Python standard library, no depe
 | `app/state.py` | in-memory records; changes only through ops |
 | `app/store.py` | durable storage: snapshot + synced journal |
 | `app/handlers/` | one file per group of endpoints |
+| `app/versions.py` | versions, ranges and package names (§3) |
+| `app/exposures.py` | open, close, fix-by, weight, summary (§9, §11) |
+| `app/planner.py` | plan policies; `PLAN_POLICY=baseline` is the §14 starting policy |
+| `app/transfer.py` | export and import with a checksum (§13) |
 | `tests/` | unit tests |
 
 ## Durability
