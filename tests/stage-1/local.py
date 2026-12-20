@@ -12,6 +12,7 @@ instead of `app`, for this run and for the restart tests.
 from __future__ import annotations
 
 import argparse
+import http.client
 import os
 import pathlib
 import socket
@@ -44,8 +45,8 @@ def wait_healthy(port: int, limit: float = 60.0) -> bool:
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=2) as got:
                 if got.status == 200:
                     return True
-        except OSError:
-            time.sleep(0.2)
+        except (OSError, http.client.HTTPException):
+            time.sleep(0.2)     # not listening yet; on Windows a connect can even reach itself
     return False
 
 
