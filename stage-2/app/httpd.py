@@ -76,13 +76,13 @@ class Handler(BaseHTTPRequestHandler):
     def _send(self, status, body):
         if body is None:
             data = b""
-        elif type(body) is bytes:  # already serialised
+        elif isinstance(body, bytes):  # already serialised
             data = body
         else:
             data = json.dumps(body, separators=(",", ":")).encode("utf-8")
         self.send_response(status)
         if body is not None:
-            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Type", getattr(body, "content_type", "application/json"))
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)

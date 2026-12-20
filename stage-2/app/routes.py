@@ -1,4 +1,5 @@
 """The route table: which path goes to which handler, and who may call it."""
+from .dashboard import Dashboard
 from .handlers import deployments, exposures, feed, freezes, plans, system, tokens
 
 
@@ -24,6 +25,7 @@ class Route:
 
 ROUTES = [
     Route("GET", "/health", system.Health, "open"),
+    Route("GET", "/dashboard", Dashboard, "open"),
     Route("POST", "/_test/reset", system.Reset, "open"),
     Route("GET", "/_test/export", system.Export, "open"),
     Route("POST", "/_test/import", system.Import, "open"),
