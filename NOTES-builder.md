@@ -172,3 +172,66 @@ Starting policy
 - "The oldest that ... leaves the plan's upgrades taking at most `slots` slots": heron libq 1.0, 1.5, 1.6, 2.0;
   d1 runs 1.6 (advisory fixed 2.0, heavier), d2 runs 1.0 (advisory fixed 1.5). slots 2 -> d2 goes to 1.5;
   slots 1 -> d2 goes to 2.0, the only closing version that still fits.
+
+## Stage 2 group 3 — my own examples, from the stage-2 text alone (20 Dec)
+
+Upgrades (import of a stage-1 export)
+- The stage-1 service plays: releases liba 1.0.0 and 1.1.0, advisory A1 fixed 1.1.0, scans of d1 and d2 with liba
+  1.0.0, A1 exploited on day 2, a plan of day 2 with 1 slot -> d2 liba 1.1.0. Its export is imported into stage 2
+  (204). Then `GET /deployments/d1` shows `{"ecosystem": "plain", "package": "liba", "version": "1.0.0"}`, both
+  exposures and the advisory say `plain`, the summary's day is 2.
+- "A response completed before the export is repeated exactly as it was": the plan call again under key `p1` ->
+  201 with `{"deployment_id": "d2", "package": "liba", "version": "1.1.0"}`, no `ecosystem` in it; the refused
+  release under `r3` -> the same 409. Also after a restart.
+- "the quarter continues from where the export left it": plain liba 1.1.0 again -> 409 already_released; a release
+  with day 1 -> 409 stale_time; a plan of day 2 under a new key -> 409 already_planned; a plan of day 3 -> 201 with
+  `"ecosystem": "plain"` in its upgrades; heron liba 1.1 -> 201 (another package). The next export is
+  `exposure-export/2` and imports back to the same exposures.
+- A foreign document: the stage-1 export with one figure changed (checksum no longer fits), with format
+  `exposure-export/3`, a stage-1 state under the name `exposure-export/2`, `{}`, `[]`, `"x"`, the bare state
+  -> 422 validation_failed each, and the export afterwards is what it was before.
+Dashboard
+- `GET /dashboard` with no token, a team token or an unknown token -> 200, an HTML page; `POST /dashboard` -> 405.
+- At the start: `dashboard-error` hidden, no `summary-*`, no `exposure-*` to be seen. Refresh or the select before
+  any open: still nothing.
+- Token `tok-t1` (a team), `nope`, or empty, then Open -> `dashboard-error` visible with a message, nothing of the
+  fleet on the page. The same after the fleet was open: the figures and rows go away.
+- Token `tok-ops`, Open -> `summary-day` `40`, `summary-open-exposures` `93`, `summary-overdue` `93`,
+  `summary-exploited-open` `30`, `summary-risk` `380100` (no grouping, no unit); `exposures` holds 50 rows, the
+  first `exposure-dep-000/ADV-crane` with `-package` `crane libz`, `-version` `1.0~rc1-1`, `-due` `31`, `-state`
+  `overdue`; `exposure-dep-000/ADV-heron-state` is `exploited` (exploited and overdue: exploited wins).
+- Select `crane` -> only the 3 crane rows, in `GET /exposures?limit=50&ecosystem=crane` order; select the empty
+  value -> the first 50 of all, and the request carries no `ecosystem` parameter (R2-a).
+- A scan closes dep-000's exposures, the token field is emptied, Refresh -> day `41`, filter still `plain`, the
+  list starts at `exposure-dep-001/ADV-plain`: the token and the filter were kept.
+- Seen in Chromium at 1280 px and at 390 px: no sideways scrolling, a row takes two lines on the phone.
+R2-e
+- After a scan on day 1 the summary says day 1. A yank with day 3 -> day 3, the other four figures as before. A
+  freeze with day fix_by + 1 -> that day, `overdue` 1 and five times the risk: the kept summary follows the day.
+
+### Stage 2 group 3 — POST /plans at full volume with shared slots (measured 20 Dec, about 21:50)
+
+Script outside the repo (`scratch-builder/time_shared.py`): the service from source on port 18642 with a fresh
+data folder; 300 deployments, 100 packages (25 of each ecosystem), 3,000 releases, 600 advisories, 30 packages per
+deployment, every deployment far behind: 54,000 open exposures on every plan day. A plan of 1,000 slots then holds
+about 7,600 upgrades (2,250 each of wren, heron and crane on 75 slots, 925 plain) in a 630 kB answer.
+Five plans alone, then five with 49 clients reading without a pause (summary, 500 exposures by ecosystem, 500
+exposures after a row, one deployment), so 50 are in flight all the time.
+
+| Run | Policy | Slowest plan alone | Slowest plan, 50 in flight | Slowest read, 50 in flight |
+|---|---|---|---|---|
+| a | default | 0.308 s | 0.777 s (the others 0.36 to 0.47) | 0.957 s |
+| b | `baseline` | 0.403 s | 3.659 s once (the others 0.43 to 0.48) | 3.530 s |
+| c | `baseline` | 0.262 s | 0.508 s | 0.963 s |
+| d | default | 0.266 s | 0.410 s | 0.445 s |
+
+- Every plan kept its slots (the script counts them) and every read was 200.
+- Run d is the only one during which nothing else of mine ran; in b I was writing and running other things on the
+  machine, and other seats run services and containers here all the time. The 3.7 s of run b did not come back
+  in c or d, and in d the slow reads are the ones that arrive while a plan is being made: they wait for it
+  (0.33 to 0.41 s) and then for the reads queued before them.
+- Where a plan's time goes (profile of one call on the same state): scoring the 9,000 pairs about a third,
+  building the pairs about a third, fitting the slots 15%, the answer and the journal line 10%. Sharing slots is
+  not what costs: the starting policy, which has no scoring, takes as long.
+- Not done: making the plan itself faster (the weight of an exposure over the days ahead is worked out 54,000
+  times a plan and could be kept per advisory and fix-by day). It would take perhaps a fifth off.

@@ -15,6 +15,8 @@ docker run -d --name exposure-2 -e PORT=8080 -p 8080:8080 exposure-stage-2
 curl http://localhost:8080/health
 ```
 
+The operations dashboard is then at `http://localhost:8080/dashboard` (it asks for the ops token).
+
 State lives in `/data` inside the container (`DATA_DIR`) and survives `docker restart` and
 `docker kill` followed by `docker start`.
 

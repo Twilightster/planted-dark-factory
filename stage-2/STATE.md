@@ -22,16 +22,29 @@
   - The default policy (`ahead`) takes its upgrades in order of worth while they fit the slots; with every
     slot taken a wren, heron or crane pair may ride on a version that already has one.
   - Yanks and freezes are journal ops and part of the state document: kept over a restart and an export.
-- Not yet in stage 2: import of a stage-1 export, dashboard (group 3).
-- Next: group 3 when the Lead hands it over. The default policy has not been improved for stage 2 yet
-  (slots shared across deployments are only used when they fall out of the stage-1 ranking).
-- Last test results (20 Dec, about 21:40):
-  - `cd stage-2 && python -m unittest discover -s tests` -> 59 passed, 0 failed.
-  - Container `c10-builder-s2`, `--network none`: yank, freeze, plan on one slot, kill and start,
-    already_yanked, plans of the next two days (frozen, then thawed): all held.
-  - `python tools/time_plans_s1.py --src stage-2`, alone, default policy, full volume (plain packages),
-    50 in flight: slowest POST /plans 0.471 s, slowest of all requests 0.500 s over 6 rounds.
-  - `tools/loss.py --world 2 --seeds 1 --size default` against the service from source on port 18642:
-    default policy loss 39,858,334, broken 0, slowest answer 0.035 s; `PLAN_POLICY=baseline` loss
-    86,292,676, broken 0, slowest answer 0.033 s.
+- Group 3, Upgrades and Dashboard — done (commits 4503117 import, ad7e5f9 dashboard, then this commit).
+  - `POST /_test/import` takes an `exposure-export/1` document: every package `plain`, the day, plans and kept
+    answers stay; a stage-1 answer is repeated as stage 1 gave it. Fixture made by the stage-1 service itself.
+  - `GET /dashboard` (`app/dashboard/`): one HTML document, style and script inside; every `data-testid` of the
+    text; Open reads `/summary` then `/exposures?limit=50[&ecosystem=]`; a token that is not the ops token shows
+    `dashboard-error` and nothing of the fleet; Refresh keeps the token of the last open and the filter.
+  - R2-e: a yank or a freeze moves the summary's day (test `tests/test_s2_group3_day.py`); no code change was
+    needed, the kept summary is keyed by the day.
+- Next: the Lead's gate for stage 2, then the improvement step for the default policy (it has not been improved
+  for stage 2 yet: shared slots are only used when they fall out of the stage-1 ranking).
+- Last test results (20 Dec, about 21:57), each run once:
+  - `cd stage-2 && python -m unittest discover -s tests` -> 67 passed, 0 failed.
+  - Dashboard in Chromium (Playwright) at 1280 px and 390 px against the service from source: start, three
+    refused tokens, open, the four ecosystems, refresh after a change with the token field emptied, the empty
+    choice sending no `ecosystem`, a refused token after a good one, no sideways scrolling, no script error,
+    no request to another host -> all held at both widths.
+  - Container `c10-builder-s2`, built from `stage-2/`, `--network none`: import of the stage-1 export, the eight
+    stage-1 answers repeated, `GET /dashboard`, a yank moving the summary day; then kill and start: the answers
+    again, a freeze moving the day -> 16 and 15 checks, 0 failed.
+  - `POST /plans` at full volume with wren, heron and crane packages sharing slots (54,000 open exposures, 1,000
+    slots, about 7,600 upgrades a plan): alone 0.27 to 0.31 s (default), 0.26 to 0.40 s (`baseline`); with 50 in
+    flight without a pause 0.41 s in the run with nothing else of mine running, 0.78 s and one 3.66 s in runs
+    made while other work ran on the machine. The four runs are in `NOTES-builder.md`.
+  - From group 2, not rerun: `tools/loss.py --world 2 --seeds 1 --size default`: default policy 39,858,334,
+    `PLAN_POLICY=baseline` 86,292,676, broken 0, slowest answer 0.035 s.
   - Not run: `tests/stage-2` (Spec Tester) and the harness.

@@ -25,7 +25,8 @@ which upgrades to make each day. HTTP API only; Python standard library, no depe
 | `app/policy_common.py` | what the improved policies share: pairs, versions worth looking at, the planning clock |
 | `app/policy_gain.py`, `policy_ahead.py`, `policy_odds.py`, `policy_spare.py`, `policy_fade.py` | one measured way each (see `NOTES-builder.md`) |
 | `app/policy_trace.py`, `policy_boot.py` | a diagnostic line per plan (`PLAN_TRACE`), not used in normal running |
-| `app/transfer.py` | export and import with a checksum (§13) |
+| `app/transfer.py` | export and import with a checksum (§13); reads a stage-1 export as well |
+| `app/dashboard/` | `GET /dashboard`: `page.html` (markup), `page.css` (design system and layout), `page.js` (behaviour), put into one document |
 | `tests/` | unit tests |
 
 ## Ecosystems and versions (stage 2)
@@ -46,6 +47,20 @@ and all upgrades of one `wren`, `heron` or `crane` package to the same version t
 be released again and a scan may still report it. `POST /freezes` (the deployment's team, or ops)
 keeps a deployment out of every plan from `from` to `until`, both days included. Yanks and freezes
 are journal entries like every other change and are read back at start.
+
+## Dashboard and upgrades (stage 2)
+
+`GET /dashboard` needs no token and serves one HTML document with its style and script inside it,
+so the browser loads nothing else. The page asks for the ops token, reads `GET /summary` and then
+`GET /exposures?limit=50` (with `&ecosystem=` only when an ecosystem is chosen) and shows the five
+figures and the first 50 open exposures. Any other token shows a message and nothing of the fleet.
+Refresh reads again with the token the fleet was opened with and the chosen ecosystem. The
+elements the text names carry its `data-testid`s and hold the exact value only; a reading such as
+"9 days late" sits beside them.
+
+`POST /_test/import` also takes an export of the stage-1 service (`exposure-export/1`): every
+package becomes a `plain` one, the day, the plans and the kept answers stay, so a stage-1 answer
+is repeated as stage 1 gave it. The next export is a stage-2 one.
 
 ## Plans
 
