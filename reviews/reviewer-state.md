@@ -1,3 +1,4 @@
 # Reviewer state
 - Stage 1: prep 524651e; GATE c22343c PASS 06ad553; AUDIT c22343c PASS 7b84be6; PB1-8 af3952b + PB6 recheck 664336a (harness 2/8, team 8/8, driver 7/8). Policy audit 6bbd744 PASS 3b9a48f (clock probe withdrawn). Loss 40eb0ac db9fb76: ahead 187,262,529 vs baseline 419,396,677 (seeds 71,83,97 default + 109 largest), 0 broken. Recheck fc05056 PASS 67bf010 (worst answer 0.506 s, summary cache 16/16). Clone %TEMP%/rev-c10-s1-loss-40eb0ac (now at fc05056). VERDICT 90a0d3c PASS (stage-1-verdict-90a0d3c.md).
 - Lesson: on Windows, start services through Python Popen (real PID) and check the port is free before each run; Git Bash `$!`/kill stops only the wrapper.
+- Stage 2: tools/loss.py --world 2 72627b7 (world 1 seed 71 unchanged 33,932,442). Prep reviews/stage-2-prep.md (audit B1-B28, PB1-8 planned, from the job text only). Next: gate on the Lead's hand-in commit.
