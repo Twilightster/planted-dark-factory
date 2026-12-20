@@ -19,3 +19,8 @@
 - (Spec Tester) Range object with a missing `introduced` or `fixed` key? | 422 (conservative) | §3 gives both keys, §4 "a missing field ... is `422 validation_failed`".
 - (Spec Tester) Unknown route or method? | Test accepts 404 (or 405 for a wrong method) with the §4 error shape, never 200 or 5xx | the text names no status for them.
 - (Spec Tester) Left untested, the text does not settle them | `day` as `3.0`; a missing Idempotency-Key against a 404; "same body" as bytes or as JSON; unknown team in `POST /tokens` against stale_time and token_taken | Lead may rule.
+- (Lead ruling) `day` sent as `3.0`? | 422 validation_failed | §3 "`day`, an integer"; a JSON number with a fraction part is not an integer — conservative.
+- (Lead ruling) Missing Idempotency-Key on a path with an unknown id? | 404 not_found | §4 order: path ids are checked before the body and the key.
+- (Lead ruling) "Same body" in §12? | equal as parsed JSON (Builder's reading accepted) | key order and whitespace carry no meaning in JSON; a byte-level reading would refuse honest retries.
+- (Lead ruling) POST /tokens unknown team vs stale_time vs token_taken? | stale_time first, then 404 unknown team, then 409 token_taken | §4 order: stale_time before state; the team must exist before its token can be judged.
+- (Lead ruling) Where does the Builder's example go? | Builder fills the "Builder example" column of RULES.md for each rule in the group it hands in | PLAN: a rule is done when it has an agreed example and a test.
