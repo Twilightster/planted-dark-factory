@@ -14,3 +14,4 @@ Stages in job: 4. Finished: none. Current: stage 1.
 
 - 20:02 Audit PASS 7b84be6 (28 rules, 216 checks, 5 probes; A27 stalled body has no team test). Driver e100b1a: 0 product differences (baseline seeds 1-20; gain policy rules 3/4). Driver blind to the weight tie-break. Builder way 1 'gain' at bb86503: 121,233,228 vs baseline 222,951,335.
 - 20:04 Sent: Reviewer PB1-PB4 on c22343c. Spec Tester: A27 team test + re-run 174 on HEAD + tie-break sensitivity in driver. Builder: improvement box running (ends ~21:20).
+- 20:22 PB1-4 recorded (c26ddcd). PB5-8 sent to Reviewer. Spec Tester items done (a672b07, f7d526d, 778b868); its earlier 'gain' runs were baseline (policy_boot); next: tests + driver + plan timing against Builder HEAD via python -m app. Builder best so far 104,590,735 (7b57831).
