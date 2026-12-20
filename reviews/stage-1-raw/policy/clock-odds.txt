@@ -1,0 +1,4 @@
+advisories 586 summary 200 {'day': 0, 'open_exposures': 175800, 'overdue': 0, 'exploited_open': 900, 'risk': 24890400}
+POST /plans day 7: 201, upgrades 1000, 0.643 s
+POST /plans day 14: 201, upgrades 1000, 0.528 s
+SLOWEST PLAN 0.643 s (limit 1 s; Lead's target 0.5 s)
