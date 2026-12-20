@@ -37,6 +37,8 @@ class State:
         self.open = {}           # deployment_id -> {advisory_id: [opened_day, fix_by]}
         self.closed = []         # [deployment_id, advisory_id, opened_day, fix_by, closed_day]
         self.plans = {}          # day -> plan
+        self.changes = 0         # ops applied to this state; what a derived figure was worked out at
+        self.summary_at = None   # (changes, summary) of the last GET /summary, derived
 
     # ---- reset -------------------------------------------------------------------
     @classmethod
@@ -67,6 +69,7 @@ class State:
     # ---- ops ---------------------------------------------------------------------
     def apply(self, op):
         getattr(self, "_op_" + op["t"])(op)
+        self.changes += 1
         if op["day"] > self.day:
             self.day = op["day"]
 

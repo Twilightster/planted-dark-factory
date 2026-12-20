@@ -166,6 +166,53 @@ class Policies(unittest.TestCase):
         self.assertEqual(shares[:3], [1.0, 10 / 30, 1.0])
         self.assertEqual(shares[3:], [1.0] * 4)                      # not planned yet: like today
 
+    def small(self):
+        """d1 has an exposure no release closes and comes first; d2 has one that 1.1.0 closes."""
+        running = self.running
+        deps = [{"deployment_id": d, "team_id": "t1", "criticality": 3, "windows": list(range(7))}
+                for d in ("d1", "d2")]
+        self.assertEqual(running.reset(dict(helpers.RESET, deployments=deps))[0], 204)
+        for package in ("stuck", "liba"):
+            for version in ("1.0.0", "1.1.0"):
+                body = {"day": 0, "package": package, "version": version}
+                self.assertEqual(running.post("/releases", body, "tok-feed")[0], 201)
+        for adv_id, package, fixed in (("A1", "stuck", None), ("A2", "liba", "1.1.0")):
+            body = {"advisory_id": adv_id, "package": package, "severity": 50, "likelihood": 0, "day": 0,
+                    "ranges": [{"introduced": None, "fixed": fixed}]}
+            self.assertEqual(running.post("/advisories", body, "tok-feed")[0], 201)
+        for dep_id, package in (("d1", "stuck"), ("d2", "liba")):
+            body = {"day": 0, "packages": [{"package": package, "version": "1.0.0"}]}
+            self.assertEqual(running.post("/deployments/%s/scans" % dep_id, body, "tok-scan")[0], 200)
+        return running.service.state
+
+    def test_the_clock_is_read_even_when_the_first_pair_cannot_be_closed(self):
+        from app import policy_common
+        state = self.small()
+        scored = []
+
+        def value(pair, left):
+            scored.append(pair.dep_id)
+            return 1.0
+        want = [{"deployment_id": "d2", "package": "liba", "version": "1.1.0"}]
+        os.environ["PLAN_CLOCK_SHARE"] = "0"       # the improving work stops at once
+        self.assertEqual(policy_common.choose(state, 0, 5, value), want)
+        self.assertEqual(scored, [])               # every pair was finished the quick way
+        os.environ["PLAN_CLOCK_SHARE"] = "0.5"
+        self.assertEqual(policy_common.choose(state, 0, 5, value), want)
+        self.assertEqual(scored, ["d2"])
+
+    def test_summary_is_kept_only_until_the_next_change(self):
+        from app import exposures
+        state = self.small()
+        first = exposures.summary(state)
+        self.assertEqual((first["open_exposures"], first["exploited_open"], first["risk"]), (2, 0, 300))
+        first["risk"] = -1                         # a caller's copy is its own
+        self.assertEqual(exposures.summary(state)["risk"], 300)
+        self.assertEqual(self.running.post("/advisories/A2/exploited", {"day": 3}, "tok-feed")[0], 200)
+        state = self.running.service.state
+        after = exposures.summary(state)
+        self.assertEqual((after["day"], after["exploited_open"], after["risk"]), (3, 1, 150 + 1500))
+
 
 if __name__ == "__main__":
     unittest.main()

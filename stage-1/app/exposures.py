@@ -74,6 +74,10 @@ def view(state, dep_id, adv_id):
 
 
 def summary(state):
+    """The figures of GET /summary; kept until the next op changes the state (every change is an op)."""
+    kept = state.summary_at
+    if kept is not None and kept[0] == state.changes:
+        return dict(kept[1])
     day = state.day
     count = overdue = exploited = risk = 0
     for dep_id, mine in state.open.items():
@@ -92,4 +96,6 @@ def summary(state):
                 overdue += 1
                 w *= 5
             risk += w
-    return {"day": day, "open_exposures": count, "overdue": overdue, "exploited_open": exploited, "risk": risk}
+    found = {"day": day, "open_exposures": count, "overdue": overdue, "exploited_open": exploited, "risk": risk}
+    state.summary_at = (state.changes, found)
+    return dict(found)
