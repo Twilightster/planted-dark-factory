@@ -1,6 +1,7 @@
 """The HTTP layer: reads a request, hands it to the service, writes the answer."""
 import json
 import os
+import socket
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlsplit
 
@@ -14,10 +15,24 @@ MAX_TEST_BODY = int(os.environ.get("MAX_TEST_BODY_BYTES", str(512 * 1024 * 1024)
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     timeout = 30  # a body that never arrives does not hold a thread for ever
+    wbufsize = 64 * 1024  # headers and body leave in one write, not two packets
+    disable_nagle_algorithm = True
     service = None
 
     def log_message(self, fmt, *args):
         pass
+
+    def _quick_ack(self):
+        """Acknowledge at once, so a client that sends headers and body apart is not held up."""
+        if hasattr(socket, "TCP_QUICKACK"):
+            try:
+                self.connection.setsockopt(socket.IPPROTO_TCP, socket.TCP_QUICKACK, 1)
+            except OSError:
+                pass
+
+    def setup(self):
+        super().setup()
+        self._quick_ack()
 
     def do_GET(self):
         self._serve("GET")
@@ -38,6 +53,7 @@ class Handler(BaseHTTPRequestHandler):
             if not declared.isdigit() or int(declared) > limit:
                 self.close_connection = True
                 return self._send(422, invalid("the body is too large or its length is invalid").body())
+            self._quick_ack()
             raw = self.rfile.read(int(declared)) if int(declared) else None
             if raw is not None and len(raw) != int(declared):
                 self.close_connection = True
