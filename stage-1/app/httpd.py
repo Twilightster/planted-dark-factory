@@ -58,7 +58,12 @@ class Handler(BaseHTTPRequestHandler):
         self._send(status, body)
 
     def _send(self, status, body):
-        data = b"" if body is None else json.dumps(body, separators=(",", ":")).encode("utf-8")
+        if body is None:
+            data = b""
+        elif type(body) is bytes:  # already serialised
+            data = body
+        else:
+            data = json.dumps(body, separators=(",", ":")).encode("utf-8")
         self.send_response(status)
         if body is not None:
             self.send_header("Content-Type", "application/json")

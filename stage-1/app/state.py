@@ -6,6 +6,8 @@ request is accepted and when the journal is replayed at start, so the two cannot
 import hashlib
 import json
 
+from . import exposures
+
 FORMAT = "exposure-state/1"
 
 
@@ -28,6 +30,9 @@ class State:
         self.advisories = {}     # advisory_id -> advisory record
         self.by_package = {}     # package -> [advisory_id], derived
         self.change_log = []     # every change: op dicts
+        self.open = {}           # deployment_id -> {advisory_id: [opened_day, fix_by]}
+        self.closed = []         # [deployment_id, advisory_id, opened_day, fix_by, closed_day]
+        self.plans = {}          # day -> plan
 
     # ---- reset -------------------------------------------------------------------
     @classmethod
@@ -76,14 +81,20 @@ class State:
         adv = dict(op["advisory"])
         self.advisories[adv["advisory_id"]] = adv
         self.by_package.setdefault(adv["package"], []).append(adv["advisory_id"])
+        exposures.after_advisory(self, adv["advisory_id"], op["day"])
 
     def _op_exploited(self, op):
         self.advisories[op["advisory_id"]]["exploited_day"] = op["day"]
 
     def _op_scan(self, op):
         d = self.deployments[op["deployment_id"]]
+        before = d["packages"]
         d["packages"] = dict(op["packages"])
         d["last_scan_day"] = op["day"]
+        exposures.after_scan(self, op["deployment_id"], before, op["day"])
+
+    def _op_plan(self, op):
+        self.plans[op["day"]] = {"day": op["day"], "slots": op["slots"], "upgrades": op["upgrades"]}
 
     def _op_change(self, op):
         d = self.deployments[op["deployment_id"]]
@@ -126,6 +137,9 @@ class State:
             "releases": self.releases,
             "advisories": self.advisories,
             "change_log": self.change_log,
+            "open": self.open,
+            "closed": self.closed,
+            "plans": [self.plans[d] for d in sorted(self.plans)],
         }
 
     @classmethod
@@ -151,4 +165,7 @@ class State:
         for adv_id, adv in s.advisories.items():
             s.by_package.setdefault(adv["package"], []).append(adv_id)
         s.change_log = list(doc["change_log"])
+        s.open = {dep: dict(mine) for dep, mine in doc["open"].items()}
+        s.closed = list(doc["closed"])
+        s.plans = {p["day"]: p for p in doc["plans"]}
         return s

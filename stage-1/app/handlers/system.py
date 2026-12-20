@@ -1,5 +1,7 @@
-"""Endpoints that need no token: health and the test reset."""
-from .. import validate
+"""Endpoints that need no token: health, the test reset, export and import."""
+import json
+
+from .. import transfer, validate
 from ..errors import invalid
 from ..state import State
 
@@ -46,4 +48,19 @@ class Reset:
     def run(service, req):
         doc = check_reset(validate.parse_json(req.raw))
         service.replace_state(State.from_reset(doc))
+        return 204, None
+
+
+class Export:
+    @staticmethod
+    def run(service, req):
+        # serialised here, under the service's lock, so no request changes the state meanwhile
+        return 200, json.dumps(transfer.export(service.state), separators=(",", ":")).encode("utf-8")
+
+
+class Import:
+    @staticmethod
+    def run(service, req):
+        state = transfer.restore(validate.parse_json(req.raw))
+        service.replace_state(state)
         return 204, None
