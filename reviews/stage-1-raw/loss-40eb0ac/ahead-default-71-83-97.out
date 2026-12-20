@@ -1,0 +1,6 @@
+started pid 29652 on port 18471, data C:\Users\HP\AppData\Local\Temp\loss-data-w7qtulpo
+seed 71 [default] loss 33932442  (calls 4976, slowest 0.042 s, wall 44.5 s)
+seed 83 [default] loss 35647245  (calls 4962, slowest 0.045 s, wall 41.7 s)
+seed 97 [default] loss 33625799  (calls 5028, slowest 0.035 s, wall 45.8 s)
+stopped pid 29652
+TOTAL loss 103205486 over 3 quarters; broken 0 []; slowest answer 0.045 s

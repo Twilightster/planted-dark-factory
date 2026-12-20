@@ -1,0 +1,4 @@
+started pid 30996 on port 18471, data C:\Users\HP\AppData\Local\Temp\loss-data-2thzv05v
+seed 1 [default] loss 71929400  (calls 5206, slowest 0.039 s, wall 48.7 s)
+stopped pid 30996
+TOTAL loss 71929400 over 1 quarters; broken 0 []; slowest answer 0.039 s

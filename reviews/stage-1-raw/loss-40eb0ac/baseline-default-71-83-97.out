@@ -1,0 +1,6 @@
+started pid 8088 on port 18472, data C:\Users\HP\AppData\Local\Temp\loss-data-ssl0449a
+seed 71 [default] loss 73930095  (calls 5258, slowest 0.047 s, wall 47.1 s)
+seed 83 [default] loss 82287990  (calls 5170, slowest 0.061 s, wall 40.8 s)
+seed 97 [default] loss 68081989  (calls 5237, slowest 0.031 s, wall 47.3 s)
+stopped pid 8088
+TOTAL loss 224300074 over 3 quarters; broken 0 []; slowest answer 0.061 s
