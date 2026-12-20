@@ -115,3 +115,58 @@ These are the same counts as on 78f6e2a and a8183c6.
 | S2-32 | Freezes: "A deployment is frozen on every day from `from` to `until` of each of its freezes. On a day it is frozen, a plan has no upgrade of it, whatever its windows" | F12 on days 10 (from = day), 12/13/15 (first, middle and last day, until inclusive), 16 (free on until+1), 20 (ops freeze), 21, and 30 (the raced freeze, after a restart). The exact plan checked on each day, in both policies. |
 
 **Slice 2 result:** 240 checks, 0 failed. Every high-risk row above is sound on the gated code. Next: S2-33, S2-45 and S2-48, the over-limit body, the restart of every kind of record, the dashboard at two widths, and the driver with my own seeds.
+
+## Slice 3: S2-33, S2-45 and S2-48, the over-limit body, the restart, the dashboard, and own probes
+
+All runs were from source on the frozen clone, on port 18471 (and 18472 for the stage-1 service), each with a fresh DATA_DIR, stopped by PID. The ports were free afterwards.
+
+| Run | Result | Raw |
+|---|---|---|
+| `audit-g3/import_probe.py` (stage-1 export into stage-2) | TOTAL 37 checks, 0 failed | `audit/import-rerun-bb5ff0d.out` |
+| `audit-g3/run_dash.py` → `tools/dash_check.py --setup`, 1280 and 390 px | TOTAL 70 checks, 0 failed | `audit/dash-bb5ff0d.out`, pictures in `audit/shots-bb5ff0d/` |
+| `audit/s2_audit_probe.py` (over-limit body, restart, own probes) | 11 checks, FAILED 0 | `audit/s2-audit-probe-bb5ff0d.out` |
+
+### HR rows
+- **S2-33** (Upgrades: "`POST /_test/import` also accepts a document exported by the stage-1 service. Every package in it is in `plain`, and the quarter continues from where the export left it. A response completed before the export is repeated exactly"): import probe 37/0. Every package is plain, the day and plans are kept, every stage-1 key repeats its stage-1 answer byte for byte with no `ecosystem` added, and a foreign document is 422 with no change.
+- **S2-45** (§2 "State survives a restart" and §12 "A repeat is recognised after a restart", for the stage-2 records): the gate's `restart_probe_s2.py`, pointed at the service from source.
+  - 20 keyed POSTs: releases in four ecosystems, a refused duplicate, two advisories, two scans, exploited, a change, a token, a freeze, a yank, a refused yank, and a plan. Plus 6 reads.
+  - Then a hard kill (TerminateProcess) and a start on the same folder.
+  - Result: **BAD 0**. Every key repeats its first answer, the refusals included. The reads are equal. The old token gives 401. The yank is still refused already_yanked. The stale day is refused. The day-5 plan leaves out the frozen d1 and the yanked 2.0.
+  - This is the "records kept only to recognise a repeated call" check: the two refused keys replay their refusals.
+- **S2-48** (§2 "Concurrent requests: up to 50 in flight", with "the same version" and the new POSTs):
+  - test_04 `test_two_writings_of_one_version_at_once`: ok in both policies (slice 1).
+  - g2 Y17: 20 yanks at once give one 200 and nineteen already_yanked (slice 2).
+  - Own probe C1 below.
+
+### Over-limit body (the check made every time)
+- DECISIONS.md, the Builder's ruling: "Oversized or length-less body? 422 validation_failed at once from Content-Length (2 MiB; 512 MiB for /_test/), connection closed". A27 adds: "keep answering other requests within 1 s while it is stalled".
+- **A1:** I sent a Content-Length of 3 MiB + 1 with headers only, and the body never came. Each of `/releases`, `/advisories`, `/yanks`, `/freezes`, `/deployments/d1/scans` and `/plans` answered **422 within 0.001 s**.
+- **A2:** I held 20 stalled 10 MiB `/yanks` declarations open. 20 `/health` calls took at most 0.029 s.
+- **A3:** exactly 2 MiB declared is not refused for its size. The service waits for the body, and my socket gave up after 5 s.
+
+### Own probes (3 of the 5 allowed)
+1. **C1: race of writings.** 20 wren releases of `librace` at once, written `1.0.0+b0` … `1.0.0+b18` and `1.0.0`. Build metadata is ignored, so all 20 are the same version. Result: one 201 and nineteen 409 already_released. PASS.
+2. **C2: one key, two bodies at once.** 10 freezes raced on one Idempotency-Key, with from 1 or from 2. Result: five identical 201s, and the rest 409 idempotency_key_reuse. Nothing else. PASS.
+3. **C3: interrupted call.** I sent half a release body, then the client hung up. Then the same key with the whole body gave 201, so nothing was recorded from the half. Another key for the same version then gave 409 already_released. PASS.
+
+### Dashboard (S2-34..S2-42), in a real browser at 1280 and 390 px
+- dash_check gave 70/0. Its checks:
+  - every state the text names (before open, wrong token, open, filter heron, after refresh);
+  - the five figures read against `/summary`;
+  - 50 rows in API order read against `/exposures`;
+  - the state ranked exploited > overdue > open;
+  - refresh keeps the filter and the token;
+  - no reload or navigation, and no other host asked.
+- **Measured:**
+  - no sideways scroll at either width (scrollWidth = clientWidth);
+  - the token input has a label;
+  - focus shows a solid 3 px outline;
+  - the worst text contrast is 5.59.
+  - Page height when open: 2587 px wide and 4094 px narrow, about 1.6×.
+- **Looked at:**
+  - `1280-4-filter-heron.png`: summary cards, then a table with named columns (Deployment, Advisory, Package, Version, Fix by day, State) and coloured state chips. The note under it says there are more rows in heron.
+  - `390-3-open.png`: the cards in a 2-column grid and the rows as compact two-line items. The state and days late stay visible.
+  - Both screens look finished and balanced. The page files are unchanged since ad7e5f9 (g3).
+- Pictures, all in `reviews/stage-2-raw/audit/shots-bb5ff0d/`: `1280-1-before-open.png`, `1280-2-wrong-token.png`, `1280-3-open.png`, `1280-4-filter-heron.png`, `1280-5-after-refresh.png`, `390-1-before-open.png`, `390-2-wrong-token.png`, `390-3-open.png`, `390-4-filter-heron.png`, `390-5-after-refresh.png`.
+
+**Slice 3 result:** 118 checks (37 + 70 + 11), 0 failed. Next: the Spec Tester's driver with my own seeds.

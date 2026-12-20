@@ -1,0 +1,78 @@
+started pid 33092
+reset 204
+PASS A1 /releases declares 3 MiB+1, sends nothing -> refused within 3 s HTTP/1.1 422 Unprocessable Content in 0.001s ':19 GMT\r\nContent-Type: application/json\r\nContent-Length: 97\r\n\r\n{"error":{"code":"validation_failed","message":"the body is too large or its length is invalid"}}'
+PASS A1 /advisories declares 3 MiB+1, sends nothing -> refused within 3 s HTTP/1.1 422 Unprocessable Content in 0.001s ':19 GMT\r\nContent-Type: application/json\r\nContent-Length: 97\r\n\r\n{"error":{"code":"validation_failed","message":"the body is too large or its length is invalid"}}'
+PASS A1 /yanks declares 3 MiB+1, sends nothing -> refused within 3 s HTTP/1.1 422 Unprocessable Content in 0.001s ':19 GMT\r\nContent-Type: application/json\r\nContent-Length: 97\r\n\r\n{"error":{"code":"validation_failed","message":"the body is too large or its length is invalid"}}'
+PASS A1 /freezes declares 3 MiB+1, sends nothing -> refused within 3 s HTTP/1.1 422 Unprocessable Content in 0.000s ':19 GMT\r\nContent-Type: application/json\r\nContent-Length: 97\r\n\r\n{"error":{"code":"validation_failed","message":"the body is too large or its length is invalid"}}'
+PASS A1 /deployments/d1/scans declares 3 MiB+1, sends nothing -> refused within 3 s HTTP/1.1 422 Unprocessable Content in 0.001s ':19 GMT\r\nContent-Type: application/json\r\nContent-Length: 97\r\n\r\n{"error":{"code":"validation_failed","message":"the body is too large or its length is invalid"}}'
+PASS A1 /plans declares 3 MiB+1, sends nothing -> refused within 3 s HTTP/1.1 422 Unprocessable Content in 0.001s ':19 GMT\r\nContent-Type: application/json\r\nContent-Length: 97\r\n\r\n{"error":{"code":"validation_failed","message":"the body is too large or its length is invalid"}}'
+PASS A2 20 stalled 10 MiB yanks held open: 20 /health calls each < 1 s max 0.029s
+PASS A3 exactly 2 MiB declared is not refused for its size at once (waits for the body) '' after 5.010s
+PASS C1 20 wren writings of 1.0.0 (+build) at once -> one 201, nineteen 409 already_released [201, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409]
+PASS C2 one key, two freeze bodies raced -> every 201 identical, the rest idempotency_key_reuse, nothing else [201, 409, 201, 409, 201, 409, 201, 409, 201, 409]
+PASS C3 half a body then hang-up records nothing: the same key whole -> 201; another key -> 409 already_released ((201, {'release': {'ecosystem': 'crane', 'package': 'libhalf', 'version': '1.0-1', 'day': 0}}), (409, {'error': {'code': 'already_released', 'message': 'this package and version are already released'}}))
+stopped pid 33092
+started pid 3576
+B before:
+reset 204
+rh1 201 {"release": {"ecosystem": "heron", "package": "libz", "version": "1.0", "day": 1}}
+rh2 201 {"release": {"ecosystem": "heron", "package": "libz", "version": "2.0", "day": 1}}
+rh3 201 {"release": {"ecosystem": "heron", "package": "libz", "version": "3.0", "day": 1}}
+rw1 201 {"release": {"ecosystem": "wren", "package": "libw", "version": "1.0.0", "day": 1}}
+rw2 201 {"release": {"ecosystem": "wren", "package": "libw", "version": "2.0.0", "day": 1}}
+rc1 201 {"release": {"ecosystem": "crane", "package": "libc", "version": "1.0-1", "day": 1}}
+rp1 201 {"release": {"ecosystem": "plain", "package": "libp", "version": "1.0.0", "day": 1}}
+rp2 201 {"release": {"ecosystem": "plain", "package": "libp", "version": "2.0.0", "day": 1}}
+dup 409 {"error": {"code": "already_released", "message": "this package and version are already released"}}
+ah 201 {"advisory": {"advisory_id": "H1", "ecosystem": "heron", "package": "libz", "ranges": [{"introduced": "1.0", "fixed": "2.0"}], "severity": 80, "likelihood": 10,
+ap 201 {"advisory": {"advisory_id": "P1", "ecosystem": "plain", "package": "libp", "ranges": [{"introduced": null, "fixed": "2.0.0"}], "severity": 60, "likelihood": 10
+s1 200 {"deployment": {"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": [0, 1, 2, 3, 4, 5, 6], "packages": [{"ecosystem": "heron", "package": "libz
+s2 200 {"deployment": {"deployment_id": "d2", "team_id": "t2", "criticality": 2, "windows": [0, 1, 2, 3, 4, 5, 6], "packages": [{"ecosystem": "heron", "package": "libz
+x1 200 {"advisory": {"advisory_id": "H1", "ecosystem": "heron", "package": "libz", "ranges": [{"introduced": "1.0", "fixed": "2.0"}], "severity": 80, "likelihood": 10,
+c1 200 {"deployment": {"deployment_id": "d2", "team_id": "t2", "criticality": 5, "windows": [0, 1, 2, 3, 4, 5, 6], "packages": [{"ecosystem": "heron", "package": "libz
+t1 200 {"token": {"team_id": "t1", "day": 3}}
+f1 201 {"freeze": {"deployment_id": "d1", "from": 4, "until": 9, "day": 3}}
+y1 200 {"yank": {"ecosystem": "heron", "package": "libz", "version": "2.0", "day": 3}}
+ydup 409 {"error": {"code": "already_yanked", "message": "this release is already yanked"}}
+p1 201 {"plan": {"day": 4, "slots": 3, "upgrades": [{"deployment_id": "d2", "ecosystem": "heron", "package": "libz", "version": "3.0"}]}}
+
+hard-killed pid 3576
+started pid 16728
+B after:
+rh1 replay-same
+rh2 replay-same
+rh3 replay-same
+rw1 replay-same
+rw2 replay-same
+rc1 replay-same
+rp1 replay-same
+rp2 replay-same
+dup replay-same
+ah replay-same
+ap replay-same
+s1 replay-same
+s2 replay-same
+x1 replay-same
+c1 replay-same
+t1 replay-same
+f1 replay-same
+y1 replay-same
+ydup replay-same
+p1 replay-same
+read /deployments/d1 same
+read /deployments/d2 same
+read /exposures same
+read /summary same
+read /advisories/H1 same
+read /advisories/P1 same
+state old team token 401 ok
+state new team token 200 ok
+state yank still refused already_yanked ok
+state stale day refused ok
+state plan day 5: 201, d1 frozen (no upgrade), no upgrade to yanked heron libz 2.0 ok
+plan day 5: [201, {"plan": {"day": 5, "slots": 3, "upgrades": [{"deployment_id": "d2", "ecosystem": "heron", "package": "libz", "version": "3.0"}]}}]
+BAD 0
+
+PASS B restart probe after a hard kill: BAD 0 BAD 0
+stopped pid 16728
+FAILED 0 []
