@@ -1,0 +1,57 @@
+$ C:\Users\HP\Desktop\df26\starfield-buildathon-2026\.venv\Scripts\python.exe -m pytest C:\Users\HP\Desktop\df26\starfield-buildathon-2026\challenges\exposure\test\stage_1 --base-url http://127.0.0.1:59483 -p harness.plugin --rootdir C:\Users\HP\Desktop\df26\starfield-buildathon-2026\challenges\exposure\test -q --control-dir C:\Users\HP\Desktop\df26\c10\checks-c10\rev-pb-PB1-1590\control --implementation-stage 1 --harness-summary C:\Users\HP\Desktop\df26\c10\checks-c10\rev-pb-PB1-1590\stage-1.counts.json
+
+.......F                                                                                                                                                                                         [100%]
+============================================================================================== FAILURES ===============================================================================================
+____________________________________________________________________________________ test_a_small_quarter_adds_up _____________________________________________________________________________________
+
+service = <world_1.Http object at 0x000001DAA206EE40>
+
+    def test_a_small_quarter_adds_up(service):
+        """Two weeks of a three-deployment fleet: the service's account matches the world's."""
+        releases = [{"package": p, "version": v, "day": 0} for p, v in
+                    (("libz", "1.0.0"), ("libz", "1.1.0"), ("libz", "1.2.0"),
+                     ("libq", "2.0.0"), ("libq", "2.1.0"))]
+        days = {
+            0: {"releases": releases},
+            2: {"advisories": [{**A1, "severity": 80, "likelihood": 200, "day": 2}]},
+            3: {"advisories": [{"advisory_id": "A2", "package": "libq",
+                                "ranges": [{"introduced": None, "fixed": "2.1.0"}],
+                                "severity": 95, "likelihood": 50, "day": 3}]},
+            5: {"exploited": ["A1"]},
+            6: {"deploys": [{"deployment_id": "d3", "packages": {"libq": "2.1.0"}}]},
+        }
+        initial = {"d1": {"libz": "1.0.0"}, "d2": {"libz": "1.1.0", "libq": "2.0.0"},
+                   "d3": {"libq": "2.0.0"}}
+        played = sim.World(fx.quarter(days, initial, length=14), service)
+>       played.play()
+
+challenges\exposure\test\stage_1\test_sample.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+challenges\exposure\test\world_1.py:656: in play
+    self.step()
+challenges\exposure\test\world_1.py:619: in step
+    self.compare()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <world_1.World object at 0x000001DAA206E900>
+
+    def compare(self) -> None:
+        """The fabrication rule: the service's open exposures are what it has been told."""
+        got = self.pages("/exposures", "exposures",
+                         lambda row: f"{row['deployment_id']}/{row['advisory_id']}")
+        want = self.shown()
+        fields = list(want[0]) if want else []
+        got = [{name: row.get(name, "(missing)") for name in fields} for row in got]
+        if got != want:
+            extra = [r for r in got if r not in want][:3]
+            missing = [r for r in want if r not in got][:3]
+>           raise WorldError(f"day {self.day}: exposures differ ({len(got)} listed, "
+                             f"{len(want)} open); listed but not open {extra}; open but not "
+                             f"listed {missing}")
+E           world_1.WorldError: day 3: exposures differ (4 listed, 4 open); listed but not open [{'deployment_id': 'd2', 'advisory_id': 'A2', 'package': 'libq', 'version': '2.0.0', 'opened_day': 3, 'fix_by': 33, 'exploited': False, 'overdue': False}, {'deployment_id': 'd3', 'advisory_id': 'A2', 'package': 'libq', 'version': '2.0.0', 'opened_day': 3, 'fix_by': 33, 'exploited': False, 'overdue': False}]; open but not listed [{'deployment_id': 'd2', 'advisory_id': 'A2', 'package': 'libq', 'version': '2.0.0', 'opened_day': 3, 'fix_by': 10, 'exploited': False, 'overdue': False}, {'deployment_id': 'd3', 'advisory_id': 'A2', 'package': 'libq', 'version': '2.0.0', 'opened_day': 3, 'fix_by': 10, 'exploited': False, 'overdue': False}]
+
+challenges\exposure\test\world_1.py:788: WorldError
+======================================================================================= short test summary info =======================================================================================
+FAILED challenges\exposure\test\stage_1\test_sample.py::test_a_small_quarter_adds_up - world_1.WorldError: day 3: exposures differ (4 listed, 4 open); listed but not open [{'deployment_id': 'd2', '...
+1 failed, 7 passed in 21.92s
+
