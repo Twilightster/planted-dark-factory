@@ -1,0 +1,9 @@
+FAIL: test_any_policy_leaves_the_yanked_and_the_frozen_out (test_03_plans_yanks_freezes.BaselineVersion.test_any_policy_leaves_the_yanked_and_the_frozen_out)
+FAIL: test_a_plan_before_the_yank_may_upgrade_to_it (test_03_plans_yanks_freezes.Yanks.test_a_plan_before_the_yank_may_upgrade_to_it)
+FAIL: test_no_plan_upgrades_to_a_yanked_release (test_03_plans_yanks_freezes.Yanks.test_no_plan_upgrades_to_a_yanked_release)
+FAIL: test_50_yanks_freezes_releases_and_reads_at_once (test_04_restart_transfer_parallel.Parallel.test_50_yanks_freezes_releases_and_reads_at_once)
+----------------------------------------------------------------------
+Ran 127 tests in 70.881s
+
+FAILED (failures=4, skipped=4)
+exit 1; full output: C:\Users\HP\Desktop\df26\c10\result-c10\reviews\stage-2-pb\final-4462423\raw\S2-27-team-default-full.txt

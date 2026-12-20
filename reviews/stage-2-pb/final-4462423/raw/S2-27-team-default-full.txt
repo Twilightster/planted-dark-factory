@@ -1,0 +1,104 @@
+...................................................................Fss.................ss.......F.....F...........F............
+======================================================================
+FAIL: test_any_policy_leaves_the_yanked_and_the_frozen_out (test_03_plans_yanks_freezes.BaselineVersion.test_any_policy_leaves_the_yanked_and_the_frozen_out)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_03_plans_yanks_freezes.py", line 196, in test_any_policy_leaves_the_yanked_and_the_frozen_out
+    self.assertEqual(self.upgrades(plan(0, 2)), [up("d1", "heron", "libz", "2.0")])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'deployment_id': 'd2', 'ecosystem': 'heron', 'package': 'lib[101 chars].1'}] != [{'deployment_id': 'd1', 'ecosystem': 'heron', 'package': 'lib[17 chars].0'}]
+
+First differing element 0:
+{'deployment_id': 'd2', 'ecosystem': 'heron', 'package': 'lib[16 chars]2.1'}
+{'deployment_id': 'd1', 'ecosystem': 'heron', 'package': 'lib[16 chars]2.0'}
+
+First list contains 1 additional elements.
+First extra element 1:
+{'deployment_id': 'd1', 'ecosystem': 'heron', 'package': 'libz', 'version': '2.1'}
+
+- [{'deployment_id': 'd2',
+?                      ^
+
++ [{'deployment_id': 'd1',
+?                      ^
+
+    'ecosystem': 'heron',
+    'package': 'libz',
+-   'version': '2.1'},
+-  {'deployment_id': 'd1',
+-   'ecosystem': 'heron',
+-   'package': 'libz',
+-   'version': '2.1'}]
+?                 ^
+
++   'version': '2.0'}]
+?                 ^
+
+
+======================================================================
+FAIL: test_a_plan_before_the_yank_may_upgrade_to_it (test_03_plans_yanks_freezes.Yanks.test_a_plan_before_the_yank_may_upgrade_to_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_03_plans_yanks_freezes.py", line 350, in test_a_plan_before_the_yank_may_upgrade_to_it
+    self.assertEqual(self.upgrades(plan(1, 1)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'deployment_id': 'd1', 'ecosystem': 'her[37 chars].0'}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd1', 'ecosystem': 'heron', 'package': 'libz', 'version': '2.0'}
+
++ []
+- [{'deployment_id': 'd1',
+-   'ecosystem': 'heron',
+-   'package': 'libz',
+-   'version': '2.0'}]
+
+======================================================================
+FAIL: test_no_plan_upgrades_to_a_yanked_release (test_03_plans_yanks_freezes.Yanks.test_no_plan_upgrades_to_a_yanked_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_03_plans_yanks_freezes.py", line 342, in test_no_plan_upgrades_to_a_yanked_release
+    self.assertEqual(self.upgrades(plan(2, 1)), [], "every newer release is yanked")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'deployment_id': 'd1', 'ecosystem': 'her[37 chars].1'}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd1', 'ecosystem': 'heron', 'package': 'libz', 'version': '2.1'}
+
++ []
+- [{'deployment_id': 'd1',
+-   'ecosystem': 'heron',
+-   'package': 'libz',
+-   'version': '2.1'}] : every newer release is yanked
+
+======================================================================
+FAIL: test_50_yanks_freezes_releases_and_reads_at_once (test_04_restart_transfer_parallel.Parallel.test_50_yanks_freezes_releases_and_reads_at_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 768, in test_50_yanks_freezes_releases_and_reads_at_once
+    self.assertEqual(self.status(plan(10, 5), 201).json["plan"]["upgrades"],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [up("d1", "heron", "libz", "2.0")])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[16 chars]1', 'ecosystem': 'heron', 'package': 'libz', 'version': '3.9'}] != [{'de[16 chars]1', 'ecosystem': 'heron', 'package': 'libz', 'version': '2.0'}]
+
+First differing element 0:
+{'dep[14 chars]d1', 'ecosystem': 'heron', 'package': 'libz', 'version': '3.9'}
+{'dep[14 chars]d1', 'ecosystem': 'heron', 'package': 'libz', 'version': '2.0'}
+
+  [{'deployment_id': 'd1',
+    'ecosystem': 'heron',
+    'package': 'libz',
+-   'version': '3.9'}]
+?               ^ ^
+
++   'version': '2.0'}]
+?               ^ ^
+
+
+----------------------------------------------------------------------
+Ran 127 tests in 70.881s
+
+FAILED (failures=4, skipped=4)
