@@ -121,6 +121,12 @@ class Slots(G):
         self.assertEqual(len(got), 1, "one upgrade per deployment and package, slots left over")
         self.assertIn(got[0], (up("d1", "heron", "libz", "2.0"), up("d1", "heron", "libz", "2.1")))
 
+    def test_an_upgrade_names_the_release_as_it_was_released(self):           # S2-43 (ruling R2-b)
+        # every policy: the only newer release was written `2.0.0`; the range ends at `2.0`,
+        # the same version, so `2.0.0` is outside it and closes the exposure
+        self.heron({"d1": "1.0"}, versions=("1.0", "2.0.0"))
+        self.assertEqual(self.upgrades(plan(0, 3)), [up("d1", "heron", "libz", "2.0.0")])
+
     @baseline_only
     def test_baseline_shares_the_slot_and_passes_over_what_does_not_fit(self):   # S2-22, S2-43
         self.both()
