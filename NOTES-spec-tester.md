@@ -200,3 +200,10 @@ Owed to me: the Reviewer's recheck of the PB6 test.
 - Open: rerun all of tests/stage-3 (default and PLAN_POLICY=baseline) once as_of and the import are committed;
   S3-42 (tests/stage-1 and tests/stage-2 unchanged against stage-3, one DECISIONS line per changed case);
   the model and driver when the Lead asks.
+
+## Stage 3 — tests handed over (21 Dec)
+- Report sent to Lead and Builder (message f444fdca): commits c39eaa4, 71c492b, 533eae6, 3db8b78, 4233bd1, 5723a0b, df28623, 9f43c39.
+- Product 30af77d, default policy: 111 run, 81 pass, 30 fail, all on `as_of` or the import floor (22 in test_04, 8 in test_05). Not built yet, so no verdict.
+- S3-42 done (9f43c39): stage-2 127 run / 13 fail, stage-1 177 run / 48 fail (25 on the stage-2 field alone, 22 also on via or requires, 1 restart test with its own service); 37 DECISIONS lines.
+- Open: re-run tests/stage-3 under default and PLAN_POLICY=baseline once as_of and the import floor are committed; the baseline_only stage-2 tests (4 skipped) not yet run against stage-3 under PLAN_POLICY=baseline; model and driver when the Lead asks.
+- Snapshots and outputs: ../st-work/src3-d61d1a9, on-s3-t2-b, on-s3-t1-eco, s3-all-d61d1a9.txt.
