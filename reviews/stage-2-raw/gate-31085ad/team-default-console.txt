@@ -1,0 +1,6 @@
+
+----------------------------------------------------------------------
+Ran 125 tests in 65.255s
+
+OK (skipped=4)
+exit 0; full output: C:\Users\HP\Desktop\df26\c10\result-c10\reviews\stage-2-raw\gate-31085ad\team-default.txt
