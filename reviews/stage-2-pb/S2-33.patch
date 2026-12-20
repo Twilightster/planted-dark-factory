@@ -1,0 +1,12 @@
+diff --git a/stage-2/app/transfer.py b/stage-2/app/transfer.py
+index 83b46cf..c265963 100644
+--- a/stage-2/app/transfer.py
++++ b/stage-2/app/transfer.py
+@@ -46,6 +46,7 @@ def from_stage_1(doc):
+                     for plan in doc["plans"]]
+     new["yanks"] = []
+     new["freezes"] = []
++    new["idem"] = []   # PB S2-33: the stage-1 key records dropped on import
+     return new
+ 
+ 

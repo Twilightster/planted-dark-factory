@@ -67,3 +67,32 @@ Then `GET /_test/export`.
 | I12 after a restart | all 13 stage-1 keys still repeat exactly | 13 of 13 |
 | I13 stage-2 export of the imported state, imported into another fresh stage-2 | 204, and all 13 keys repeat exactly | as expected |
 | I14 a tampered stage-1 document: not an object / an unknown top-level field / a top-level field removed | 422 validation_failed, and the export before equals the export after | 422 ×3, nothing changed |
+
+## (c) Dry run of S2-33 and S2-27b (planted on ad7e5f9, suite frozen at bae31f7)
+**Result: 2 of 2 caught, under both PLAN_POLICY unset and baseline.**
+
+**How it was run:**
+- Suite: `git archive bae31f7 tests` into `%TEMP%\rev-c10-tests-bae31f7`. It holds test_01 to test_05, 124 tests.
+- Bugged copy: a scratch clone at ad7e5f9 (`%TEMP%\rev-c10-s2-pbdry-ad7e5f9`). Each patch was applied there, then `python tests/stage-2/local.py --src <clone>/stage-2` was run, then the folder was restored with `git checkout -- stage-2`. 0 files were dirty after each restore.
+- STAGE1_SRC was set to the clone's `stage-1/`, which is unchanged from fc05056 (`git diff fc05056 ad7e5f9 -- stage-1` is empty).
+- Patches: `reviews/stage-2-pb/S2-33.patch` and `S2-27b.patch`, built by `make_patches_g3.py`.
+- Raw output: `reviews/stage-2-pb/raw-g3/`.
+- Nothing was committed to `stage-2/`.
+
+**Control runs:**
+- unset: Ran 124, OK (skipped=4).
+- baseline: Ran 124, OK.
+- An earlier unset control without STAGE1_SRC failed the 3 FromStage1 tests. That was a fault in how I set up the run: the archive has no `stage-1/` folder beside the tests. Its output is kept as `control-unset-run1-no-stage1-src.txt`.
+
+| Bug | Planted slip (one line) | unset | baseline | Caught by (test_04_restart_transfer_parallel) |
+|---|---|---|---|---|
+| S2-33 stage-1 key records dropped | `transfer.py` `from_stage_1`: `new["idem"] = []` | FAILED (failures=2) | FAILED (failures=2) | FromStage1.test_a_stage_1_export_is_accepted, FromStage1.test_a_stage_1_export_twice_and_on |
+| S2-27b a yank lost on restart | `state.py` `replay`: a journalled op is applied only if it is not a yank. The key record is still replayed | FAILED (failures=2) | FAILED (failures=2) | Restart.test_every_stage_2_record_survives_a_hard_kill (S2-45), Restart.test_yanks_and_freezes_answered_before_a_kill_in_the_middle |
+
+This closes the S2-27 gap noted in stage-2-audit-g2.md. The Spec Tester named the same two tests for it (3b42ab5).
+
+## Summary
+- (a) Dashboard: 70 checks, 0 failed.
+- (b) Stage-1 import: 37 checks, 0 failed.
+- (c) Planted bugs: 2 of 2 caught, under both policies.
+- No failures for the Builder and no gaps for the Spec Tester.

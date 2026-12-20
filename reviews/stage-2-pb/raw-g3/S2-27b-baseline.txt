@@ -1,0 +1,7 @@
+FAIL: test_every_stage_2_record_survives_a_hard_kill (test_04_restart_transfer_parallel.Restart.test_every_stage_2_record_survives_a_hard_kill)
+FAIL: test_yanks_and_freezes_answered_before_a_kill_in_the_middle (test_04_restart_transfer_parallel.Restart.test_yanks_and_freezes_answered_before_a_kill_in_the_middle)
+----------------------------------------------------------------------
+Ran 124 tests in 72.097s
+
+FAILED (failures=2)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st2-1rf3f10z\tests.txt
