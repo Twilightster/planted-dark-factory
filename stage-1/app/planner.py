@@ -9,7 +9,7 @@ import os
 
 from . import policy_ahead, policy_fade, policy_gain, policy_odds, policy_spare, versions
 
-DEFAULT = "odds"
+DEFAULT = "ahead"
 
 
 def policy_name():
