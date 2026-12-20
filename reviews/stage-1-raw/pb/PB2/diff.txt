@@ -1,0 +1,14 @@
+diff --git a/stage-1/app/versions.py b/stage-1/app/versions.py
+index ef26407..a8e5098 100644
+--- a/stage-1/app/versions.py
++++ b/stage-1/app/versions.py
+@@ -10,8 +10,7 @@ VERSION_RE = re.compile(_PART + r"\." + _PART + r"\." + _PART)
+ 
+ def key(text):
+     """The comparable form of a valid version: a tuple of three ints."""
+-    a, b, c = text.split(".")
+-    return (int(a), int(b), int(c))
++    return text  # PB2: compare as text
+ 
+ 
+ def version(value, what="version"):

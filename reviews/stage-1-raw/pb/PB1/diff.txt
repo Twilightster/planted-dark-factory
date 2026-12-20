@@ -1,0 +1,13 @@
+diff --git a/stage-1/app/exposures.py b/stage-1/app/exposures.py
+index 3db4a16..c30d675 100644
+--- a/stage-1/app/exposures.py
++++ b/stage-1/app/exposures.py
+@@ -8,7 +8,7 @@ from . import versions
+ 
+ def fix_by(opened_day, severity):
+     if severity >= 90:
+-        return opened_day + 7
++        return opened_day + 30  # PB1
+     if severity >= 70:
+         return opened_day + 30
+     if severity >= 40:

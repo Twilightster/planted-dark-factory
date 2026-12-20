@@ -1,0 +1,14 @@
+FAIL: test_fix_by_bands (test_04_exposures.Opening.test_fix_by_bands)
+FAIL: test_fix_by_bands_when_the_publication_opens (test_04_exposures.Opening.test_fix_by_bands_when_the_publication_opens)
+FAIL: test_overdue_is_later_than_fix_by (test_04_exposures.Opening.test_overdue_is_later_than_fix_by)
+FAIL: test_weight_steps (test_05_plans_summary.Summary.test_weight_steps)
+FAIL: test_every_record_survives_a_hard_kill (test_07_restart_transfer.Restart.test_every_record_survives_a_hard_kill)
+FAIL: test_a_document_the_service_did_not_produce (test_07_restart_transfer.Transfer.test_a_document_the_service_did_not_produce)
+FAIL: test_an_export_changes_nothing (test_07_restart_transfer.Transfer.test_an_export_changes_nothing)
+FAIL: test_an_import_restores_the_exporting_service (test_07_restart_transfer.Transfer.test_an_import_restores_the_exporting_service)
+FAIL: test_2_the_full_volume_is_all_there (test_08_volume.Volume.test_2_the_full_volume_is_all_there)
+----------------------------------------------------------------------
+Ran 174 tests in 65.546s
+
+FAILED (failures=9)
+exit 1; full output: C:/Users/HP/AppData/Local/Temp/rev-c10-work/pb/PB1/team-full.txt

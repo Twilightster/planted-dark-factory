@@ -1,0 +1,243 @@
+DIFFERENCE seed=7302 step=97: GET /exposures as ops token='ops-0'
+    model   200 {"exposures": [{"deployment_id": "d2", "advisory_id": "A6", "package": "ssl", "version": "1.0.1", "opened_day": 42, "fix_by": 132, "exploited": false, "overdue": false}, {"deployment_id": "d2", "advisory_id": "A7", "package": "ssl", "version": "1.0.1", "opened_day": 42, "fix_by": 49, "exploited": fa ...
+    service 200 {"exposures":[{"deployment_id":"d2","advisory_id":"A6","package":"ssl","version":"1.0.1","opened_day":42,"fix_by":132,"exploited":false,"overdue":false},{"deployment_id":"d2","advisory_id":"A7","package":"ssl","version":"1.0.1","opened_day":42,"fix_by":72,"exploited":false,"overdue":false}],"has_mor ...
+  shortest sequence found (83 calls):
+    1. POST /_test/reset as nobody token=None {"teams": [{"team_id": "t1", "token": "tok-t1"}, {"team_id": "t2", "token": "tok-t2"}, {"team_id": "t3", "token": "tok-t3"}, {"team_id": "t4", "token": "tok-t4"}], "deployments": [{"deployment_id": "d1", "team_id": "t1", "criticality": 5, "windows": [6, 4, 5, 1]}, {"deployment_id": "d2", "team_id": "t3", "criticality": 2, "windows": [5, 4]}, {"deployment_id": "d3", "team_id": "t2", "criticality":  ...
+    2. 12 in parallel: POST /releases as feed token='feed-0' key=k1 {"package": "ssl", "version": "1.10.0", "day": 0} ...
+    3. POST /advisories as feed token='feed-0' key=k13 {"advisory_id": "A2", "package": "libz", "ranges": [{"introduced": null, "fixed": "2.0.0"}], "severity": 90, "likelihood": 120, "day": 0}
+    4. POST /advisories as feed token='feed-0' key=k14 {"advisory_id": "A5", "package": "a9", "ranges": [{"introduced": null, "fixed": "3.0.0"}], "severity": 70, "likelihood": 120, "day": 0}
+    5. POST /advisories as feed token='feed-0' key=k15 {"advisory_id": "A5", "package": "ssl", "ranges": [{"introduced": null, "fixed": "1.9.0"}], "severity": 70, "likelihood": 120, "day": 0}
+    6. POST /advisories as feed token='feed-0' key=k16 {"advisory_id": "A9", "package": "a9", "ranges": [{"introduced": null, "fixed": "1.10.0"}], "severity": 70, "likelihood": 120, "day": 0}
+    7. 3 in parallel: POST /deployments/d1/scans as scanner token='scan-0' key=k17 {"day": 0, "packages": []} ...
+    8. GET /exposures?after=d1%2FA1 as t3 (with another token) token=None
+    9. POST /plans as ops token='ops-0' key=k21 {"day": 3, "slots": 2}
+    10. GET /exposures?after=d3%2FA4 as t4 token='tok-t4'
+    11. POST /plans as ops token='ops-0' key=k23 {"day": 3, "slots": 1}
+    12. POST /deployments/d1/scans as scanner token='scan-0' key=k24 {"day": 3, "packages": []}
+    13. POST /advisories as feed token='feed-0' key=k25 {"advisory_id": "A4", "package": "a9", "ranges": [{"introduced": null, "fixed": "10.0.0"}], "severity": 40, "likelihood": 120, "day": 3}
+    14. POST /releases as feed token='feed-0' key=k6 {"package": "ssl", "version": "1.2.10", "day": 0}
+    15. GET /summary as ops token='ops-0'
+    16. POST /advisories/A5/exploited as feed (with another token) token='tok-t4' key=k27 {"day": 2}
+    17. POST /releases as feed token='feed-0' key=k1 {"package": "ssl", "version": "1.10.0", "day": 0}
+    18. POST /advisories as feed token='feed-0' key=k28 {"advisory_id": "A3", "package": "kern-el", "ranges": [{"introduced": "1.2.0", "fixed": "3.0.0"}], "severity": 70, "likelihood": 120, "day": 6}
+    19. POST /advisories as feed token='feed-0' key=k29 {"advisory_id": "A7", "package": "ssl", "ranges": [{"introduced": null, "fixed": "2.0.0"}], "severity": 90, "likelihood": 120, "day": 6}
+    20. POST /advisories as feed (with another token) token='feed-0' key=k30 {"advisory_id": "A4", "package": "libz", "ranges": [{"introduced": "3.0.0", "fixed": "1.2.10"}], "severity": 70, "likelihood": 0, "day": 3}
+    21. POST /tokens as ops token='ops-0' key=k31 {"token": "new-31", "day": 6, "role": "feed", "team_id": "t1"}
+    22. POST /plans as ops token='ops-0' key= {"day": 9, "slots": 1001}
+    23. POST /advisories as feed token='feed-0' key=k33 {"advisory_id": "A1", "package": "a9", "ranges": [{"introduced": "0.9.9", "fixed": "1.2.0"}], "severity": 100, "likelihood": 1000, "day": 9}
+    24. POST /releases as feed token='feed-0' key=k34 {"package": "ssl", "version": "1.2.0", "day": 9}
+    25. GET /exposures?limit=-1 as t1 token='tok-t1'
+    26. POST /deployments/d2/changes as ops (with another token) token='tok-t1' key=k36 {"day": 9}
+    27. POST /plans as ops token='ops-0' key=k37 {"day": 9, "slots": 2}
+    28. POST /plans as ops (with another token) token='nope' key=k38 {"day": 9, "slots": 3}
+    29. POST /advisories as feed token='feed-0' key=k39 {"advisory_id": "A2", "package": "kern-el", "ranges": [{"introduced": null, "fixed": "2.0.0"}], "severity": 70, "likelihood": 120, "day": 9}
+    30. POST /releases as feed token='feed-0' key=k40 {"package": "a9", "version": "1.0.1", "day": 12}
+    31. POST /deployments/nope/scans as scanner token='scan-0' key=k41 {"day": 12, "packages": [{"package": "kern-el", "version": "1.2.10"}, {"package": "a9", "version": "1.2.10"}]}
+    32. POST /_test/reset as nobody token=None {"teams": [{"team_id": "t1", "token": "tok-t1"}, {"team_id": "t2", "token": "tok-t2"}, {"team_id": "t3", "token": "tok-t3"}], "deployments": [{"deployment_id": "d1", "team_id": "t2", "criticality": 4, "windows": [1, 6, 4, 3]}, {"deployment_id": "d2", "team_id": "t2", "criticality": 1, "windows": [3, 1, 5, 2]}, {"deployment_id": "d3", "team_id": "t2", "criticality": 3, "windows": [2, 3]}, {"deploym ...
+    33. POST /_test/reset as nobody token=None {"teams": [{"team_id": "t1", "token": "tok-t1"}, {"team_id": "t2", "token": "tok-t2"}], "deployments": [{"deployment_id": "d1", "team_id": "t1", "criticality": 5, "windows": "0"}, {"deployment_id": "d2", "team_id": "t2", "criticality": 5, "windows": [6, 3, 4]}, {"deployment_id": "d3", "team_id": "t1", "criticality": 3, "windows": [4, 2, 5]}, {"deployment_id": "d4", "team_id": "t1", "criticality":  ...
+    34. GET /deployments/d3 as ops (with another token) token='tok-t1'
+    35. POST /advisories as feed token='feed-0' key=k29 {
+ "day": 6,
+ "likelihood": 120,
+ "severity": 90,
+ "ranges": [
+  {
+   "introduced": null,
+   "fixed": "2.0.0"
+  }
+ ],
+ "package": "ssl",
+ "advisory_id": "A7"
+}
+    36. POST /advisories as feed token='feed-0' key=k43 {"advisory_id": "A3", "package": "libz", "ranges": [{"introduced": null, "fixed": "2.0.0", "last_affected": "1.0.0"}], "severity": 90, "likelihood": 0, "day": 3}
+    37. POST /plans as ops token='ops-0' key=k44 {"day": 6, "slots": 1}
+    38. GET /deployments/d3 as t2 token='tok-t2'
+    39. POST /plans as ops token='ops-0' key=k46 {"day": 3.0, "slots": 1}
+    40. GET /summary as ops token='ops-0'
+    41. POST /deployments/d3/scans as scanner token='scan-0' key=k48 {"day": 6, "packages": [{"package": "kern-el", "version": "0.9.9"}, {"package": "a9", "version": "1.0.0"}, {"package": "ssl", "version": "1.9.0"}]}
+    42. POST /deployments/d2/changes as ops token='ops-0' key=k49 {"day": 6, "criticality": 1, "windows": [2, 1, 4]}
+    43. POST /releases as feed token='feed-0' key=k8 {"package": "ssl", "version": "1.0.1", "day": 0}
+    44. POST /releases as feed token='feed-0' {"package": "libz", "version": "3.0.0", "day": 7}
+    45. GET /summary as ops token='ops-0'
+    46. GET /exposures?deployment_id=d4 as ops token='ops-0'
+    47. POST /advisories as feed token='feed-0' key=k53 {"advisory_id": "A1", "package": "ssl", "ranges": [{"introduced": null}], "severity": 40, "likelihood": 120, "day": 6}
+    48. POST /advisories as feed token='feed-0' key=k54 {"advisory_id": "A5", "package": "a9", "ranges": [{"introduced": null, "fixed": "2.0.0"}], "severity": 70, "likelihood": 120, "day": 6}
+    49. POST /plans as ops token='ops-0' key=k55 {"day": 4, "slots": 3}
+    50. POST /deployments/d2/scans as scanner token='scan-0' key=k18 {"day": 0, "packages": []}
+    51. POST /deployments/d3/scans as scanner token='scan-0' key=k56 {"day": 6, "packages": []}
+    52. POST /tokens as ops (with another token) token='ops-0' key=k57 {"token": "new-57", "day": 8, "team_id": "t1"}
+    53. GET /health as ops (with another token) token='tok-t2'
+    54. POST /advisories as feed token='feed-0' key=k59 {"advisory_id": "A5", "package": "libz", "ranges": [{"introduced": null, "fixed": "3.0.0"}], "severity": 70, "likelihood": 120, "day": 8}
+    55. POST /releases as feed token='feed-0' key=k60 {"package": "a9", "version": "2.0.0", "day": 39}
+    56. POST /releases as feed token='feed-0' key=k61zzzzzzzzzzzzzzzzzzzzz ... {"package": "libz", "version": "1.10.0", "day": 39}
+    57. POST /deployments/d3/scans as scanner token='scan-0' key=k62 {"day": 39, "packages": []}
+    58. 12 in parallel: POST /plans as ops token='ops-0' key=k63 {"day": 39, "slots": 5} ...
+    59. POST /plans as ops token='ops-0' key= {"day": 9, "slots": 1001}
+    60. POST /plans as ops token='ops-0' key=k75 {"day": 41, "slots": 1000}
+    61. POST /releases as feed token='feed-0' key=k53 {"package": "a9", "version": "1.2.0", "day": []}
+    62. POST /advisories as feed token='feed-0' key=k77 {"advisory_id": "A1", "package": "libz", "ranges": [{"introduced": "1.0.1", "fixed": "1.2.10"}], "severity": 40, "likelihood": 1000, "day": 40}
+    63. POST /plans as ops token='ops-0' key=k78 {"day": 42, "slots": 0}
+    64. POST /deployments/d2/scans as scanner token='scan-0' key=k79 {"day": 42, "packages": [{"package": "libz", "version": "1.10.0"}, {"package": "ssl", "version": "1.9.0"}, {"package": "libz", "version": "1.10.0"}]}
+    65. GET /nothing as ops token='ops-0'
+    66. POST /advisories as feed token='feed-0' key=k81 {"advisory_id": "A4", "package": "kern-el", "ranges": [{"introduced": "2.0.0", "fixed": "10.0.0"}, {"introduced": null, "fixed": "10.0.0"}], "severity": 70, "likelihood": 120, "day": 42}
+    67. POST /advisories/ZZ/exploited as feed token='feed-0' key=k82 {"day": 45}
+    68. 19 in parallel: POST /releases as feed token='feed-0' key=k83 {"package": "libz", "version": "1.2.10", "day": 42} ...
+    69. export
+    70. POST /releases as feed token='feed-0' key=k94 {"package": "kern-el", "version": "1.2.0", "day": 42}
+    71. POST /plans as ops token='ops-0' key=k55 {"day": 5, "slots": 3}
+    72. POST /deployments/d5/changes as ops token='ops-0' key=xxxxxxxxxxxxxxxxxxxxxxxx ... {"day": 45}
+    73. POST /advisories as feed (with another token) token='nope' key=k103 {"advisory_id": "A8", "package": "kern-el", "ranges": [{"introduced": null, "fixed": "2.0.0"}, {"introduced": "1.2.0", "fixed": "10.0.0"}], "severity": 100, "likelihood": 120, "day": 42}
+    74. GET /exposures?after=d4%2FA4 as t2 token='tok-t2'
+    75. POST /releases as feed token='feed-0' key=k105 {"package": "lib_z", "version": "1.2.10", "day": 42}
+    76. GET /exposures as t2 token='tok-t2'
+    77. POST /advisories as feed token='feed-0' key=k107 {"advisory_id": "A7", "package": "ssl", "ranges": [{"introduced": null, "fixed": "10.0.0"}], "severity": 40, "likelihood": 120, "day": 42}
+    78. export
+    79. POST /releases as feed token='feed-0' key=k108 {"package": "a9", "version": "10.0.0", "day": 42}
+    80. POST /deployments/nope/scans as scanner (with another token) token='tok-t3' key=k109 {"day": 41, "packages": [{"package": "libz", "version": "1.10.0"}, {"package": "a9", "version": "10.0.0"}]}
+    81. POST /advisories/A7/exploited as feed token='feed-0' key=xxxxxxxxxxxxxxxxxxxxxxxx ... {"day": 45}
+    82. POST /deployments/d2/scans as scanner token='scan-0' key=k121 {"day": 42, "packages": [{"package": "ssl", "version": "1.0.1"}, {"package": "libz", "version": "3.0.0"}]}
+    83. GET /exposures as ops token='ops-0'
+DIFFERENCE seed=7304 step=105: GET /exposures?limit=3&after=d1%2FA9 as ops (with another token) token='new-85'
+    model   200 {"exposures": [{"deployment_id": "d5", "advisory_id": "A8", "package": "ssl", "version": "1.0.0", "opened_day": 144, "fix_by": 151, "exploited": false, "overdue": true}], "has_more": false}
+    service 200 {"exposures":[{"deployment_id":"d5","advisory_id":"A8","package":"ssl","version":"1.0.0","opened_day":144,"fix_by":174,"exploited":false,"overdue":false}],"has_more":false}
+  shortest sequence found (93 calls):
+    1. POST /_test/reset as nobody token=None {"teams": [{"team_id": "t1", "token": "tok-t1"}, {"team_id": "t2", "token": "tok-t2"}, {"team_id": "t3", "token": "tok-t3"}, {"team_id": "t4", "token": "tok-t4"}], "deployments": [{"deployment_id": "d1", "team_id": "t2", "criticality": 4, "windows": [3, 6]}, {"deployment_id": "d2", "team_id": "t1", "criticality": 4, "windows": [3]}, {"deployment_id": "d3", "team_id": "t3", "criticality": 3, "windo ...
+    2. 18 in parallel: POST /releases as feed token='feed-0' key=k1 {"package": "libz", "version": "1.2.10", "day": 0} ...
+    3. POST /advisories as feed token='feed-0' key=k19 {"advisory_id": "A6", "package": "a9", "ranges": [{"introduced": null, "fixed": "1.10.0"}], "severity": 70, "likelihood": 120, "day": 0}
+    4. POST /advisories as feed token='feed-0' key=k20 {"advisory_id": "A1", "package": "libz", "ranges": [{"introduced": null, "fixed": "10.0.0"}], "severity": 40, "likelihood": 120, "day": 0}
+    5. POST /advisories as feed token='feed-0' key=k21 {"advisory_id": "A8", "package": "ssl", "ranges": [{"introduced": null, "fixed": "1.9.0"}], "severity": 90, "likelihood": 120, "day": 0}
+    6. POST /advisories as feed token='feed-0' key=k22 {"advisory_id": "A8", "package": "kern-el", "ranges": [{"introduced": null, "fixed": "1.9.0"}], "severity": 70, "likelihood": 120, "day": 0}
+    7. 5 in parallel: POST /deployments/d1/scans as scanner token='scan-0' key=k23 {"day": 0, "packages": [{"package": "ssl", "version": "1.10.0"}, {"package": "kern-el", "version": "1.9.0"}]} ...
+    8. POST /advisories/A6/exploited as feed token='feed-0' key=k28 {"day": 1}
+    9. POST /plans as ops token='ops-0' key=k29 {"day": 3, "slots": true}
+    10. GET /exposures?limit=1&after=d2%2FA4&deployment_id=d5 as t2 token='tok-t2'
+    11. POST /deployments/d5/scans as scanner token='scan-0' key=xxxxxxxxxxxxxxxxxxxxxxxx ... {"day": 1, "packages": [{"package": "a9", "version": "0.9.9"}, {"package": "ssl", "version": "1.2.0"}]}
+    12. POST /_test/reset as nobody token=None {"teams": [{"team_id": "t1", "token": "tok-t1"}, {"team_id": "t2", "token": "tok-t2"}], "deployments": [{"deployment_id": "d1", "team_id": "t2", "criticality": 1, "windows": [6, 0, 2, 4, 3]}, {"deployment_id": "d2", "team_id": "t1", "criticality": 4, "windows": [5, 1, 6]}, {"deployment_id": "d3", "team_id": "t1", "criticality": 2, "windows": [5, 2]}, {"deployment_id": "d4", "team_id": "t2", "criti ...
+    13. POST /advisories as feed token='feed-0' key=k32 {"advisory_id": null, "package": "kern-el", "ranges": [{"introduced": "1.0.1", "fixed": "2.0.0"}], "severity": 0, "likelihood": 120, "day": 1}
+    14. POST /releases as feed token='feed-0' key=k10 {
+ "day": 0,
+ "version": "0.9.9",
+ "package": "a9"
+}
+    15. POST /advisories as feed token='feed-0' key=k33 {"advisory_id": "A1", "package": "a9", "ranges": [{"introduced": null, "fixed": "1.10.0"}], "severity": 40, "likelihood": 120, "day": 1}
+    16. POST /advisories as feed token='feed-0' key=k34 {"advisory_id": "A3", "package": "libz", "ranges": [{"introduced": null, "fixed": "1.10.0"}], "severity": 100, "likelihood": 0, "day": 1}
+    17. POST /advisories as feed token='feed-0' key=k35 {"advisory_id": "A9", "package": "a9", "ranges": [{"introduced": "0.9.9", "fixed": "3.0.0"}], "severity": 40, "likelihood": 1000, "day": 9}
+    18. POST /tokens as ops token='ops-0' key=k36 {"token": "ops-0", "day": 10, "role": "feed"}
+    19. GET /deployments/d3 as ops token='ops-0'
+    20. POST /deployments/d2/changes as ops token='ops-0' key=k38 {"day": 9, "windows": [3]}
+    21. POST /releases as feed token='feed-0' key=k11 {"package": "kern-el", "version": "1.2.0", "day": 8}
+    22. POST /deployments/d3/scans as scanner token='scan-0' key=k40 {"day": 90, "packages": [{"package": "ssl", "version": "1.0.0"}, {"package": "a9", "version": "1.0.0"}, {"package": "libz", "version": "1.10.0"}, {"package": "kern-el", "version": "10.0.0"}]}
+    23. POST /deployments/d3/changes as ops token='ops-0' key=k41 {"day": 90, "criticality": 1}
+    24. POST /deployments/d2/changes as ops token='ops-0' key=k42 {"day": 100, "criticality": 2, "windows": [1]}
+    25. POST /deployments/d3/scans as scanner token='scan-0' key=xxxxxxxxxxxxxxxxxxxxxxxx ... {"day": 101, "packages": []}
+    26. POST /releases as feed token='feed-0' key=k44 {"package": "kern-el", "version": "0.9.9", "day": 100}
+    27. POST /advisories as feed token='feed-0' key=k45 {"advisory_id": "A2", "package": "kern-el", "ranges": [{"introduced": "1.2.10", "fixed": "1.9.0"}, {"introduced": "1.0.0", "fixed": "1.2.0"}, {"introduced": "1.0.1", "fixed": "1.9.0"}], "severity": 0, "likelihood": 0, "day": 100}
+    28. POST /releases as feed token='feed-0' key=k46 {"package": "kern-el", "version": "2.0.0", "day": 100}
+    29. POST /plans as ops token='ops-0' key=k47 {"day": 99, "slots": 2}
+    30. POST /releases as feed token='feed-0' key=k48 {"package": "libz", "day": 100}
+    31. POST /releases as feed token='feed-0' key=k49 {"package": "ssl", "version": "1.2.10", "day": 101}
+    32. POST /tokens as ops (with another token) token='ops-0' key=k50 {"token": "new-50", "day": 101, "role": "feed"}
+    33. POST /advisories as feed token='new-50' key=k51 {"advisory_id": "A1", "package": "a9", "ranges": [{"introduced": null, "fixed": "1.2.0"}, {"introduced": "0.9.9", "fixed": "1.10.0"}], "severity": 39, "likelihood": 1000, "day": 109}
+    34. GET /exposures?limit=1&after=d4%2FA3&deployment_id=d2 as t2 token='tok-t2'
+    35. POST /deployments/d3/scans as scanner (with another token) token='new-50' key=k53 {"day": 103, "packages": [{"package": "kern-el", "version": "1.9.0"}, {"package": "a9", "version": "1.2.10"}, {"package": "ssl", "version": "1.10.0"}, {"package": "libz", "version": "1.10.0"}]}
+    36. POST /plans as ops token='ops-0' key=k54 {"day": 101, "slots": 1}
+    37. GET /deployments/d5 as t1 token='tok-t1'
+    38. POST /deployments/d3/changes as ops token='ops-0' key=k41 {"day": 90, "criticality": 1}
+    39. import
+    40. GET /exposures?limit=100 as t2 token='tok-t2'
+    41. POST /deployments/d2/changes as ops token='ops-0' key=k57 {"day": 103, "windows": [5, 2]}
+    42. POST /releases as feed token='new-50' key=k58 {"package": "kern-el", "version": "1.10.0", "day": 105}
+    43. POST /advisories as feed token='new-50' key=k59 {"advisory_id": "A8", "package": "libz", "ranges": [{"introduced": "1.0.0", "fixed": "10.0.0"}], "severity": 70, "likelihood": 0, "day": 106}
+    44. POST /advisories as feed token='new-50' key=k60 {"advisory_id": "A3", "package": "a9", "ranges": [{"introduced": null, "fixed": "1.9.0"}], "severity": 40, "likelihood": 0, "day": 105}
+    45. POST /deployments/d1/changes as ops token='ops-0' key=k61 {"day": 103, "criticality": 1, "windows": [0, 1, 2, 3, 4, 5, 6]}
+    46. POST /tokens as ops token='ops-0' key=k62 {"token": "new-62", "day": 106, "role": "feed"}
+    47. POST /plans as ops token='ops-0' key=k63 {"day": 106, "slots": 2}
+    48. GET /deployments/d4 as t2 token='tok-t2'
+    49. GET /deployments/d5 as ops token='ops-0'
+    50. GET /health as ops token='ops-0'
+    51. POST /releases as feed token='new-62' key=k67zzzzzzzzzzzzzzzzzzzzz ... {"package": "libz", "version": "3.0.0", "day": 106, "note": 1}
+    52. POST /advisories as feed token='new-62' key= {"advisory_id": "A9", "package": "ssl", "ranges": [{"introduced": "1.2.10", "fixed": null}, {"introduced": null, "fixed": "1.0.0"}], "severity": 69, "likelihood": 0, "day": 106}
+    53. POST /plans as ops token='ops-0' key=k69 {"day": 2.5, "slots": 2}
+    54. 5 in parallel: POST /plans as ops token='ops-0' key=k70 {"day": 106, "slots": 5} ...
+    55. POST /tokens as ops token='ops-0' key=k75 {"token": "new-75", "day": 106, "team_id": "t1"}
+    56. GET /summary as ops token='ops-0'
+    57. POST /advisories as feed token='new-62' key=xxxxxxxxxxxxxxxxxxxxxxxx ... {"advisory_id": "A3", "package": "ssl", "ranges": [{"introduced": "1.9.0", "fixed": "3.0.0"}], "severity": 89, "likelihood": 1000, "day": 3.0}
+    58. GET /deployments/d5 as ops token='ops-0'
+    59. POST /tokens as ops token='ops-0' key=k79 {"token": "new-79", "day": 103, "team_id": "t1"}
+    60. GET /advisories/ZZ as ops token='ops-0'
+    61. POST /tokens as ops token='ops-0' key=k81 {"token": "new-81", "day": 106, "team_id": "t1"}
+    62. POST /advisories as feed token='new-62' key=k82 {"advisory_id": "A9", "package": "libz", "ranges": [{"introduced": null, "fixed": "10.0.0"}], "severity": 40, "likelihood": 120, "day": 106}
+    63. POST /releases as feed token='new-62' key=k83 {"package": "libz", "version": "0.9.9", "day": "3"}
+    64. POST /releases as feed token='new-62' key=k84 {"package": "ssl", "version": null, "day": 105}
+    65. POST /tokens as ops token='ops-0' key=k85 {"token": "new-85", "day": 109, "team_id": "t4"}
+    66. POST /advisories/A3/exploited as feed token='new-62' key=k86 {"day": 108}
+    67. POST /advisories as feed token='new-62' key=k87 {"advisory_id": "A4", "package": "a9", "ranges": [{"introduced": null, "fixed": "2.0.0"}], "severity": 70, "likelihood": 120, "day": 109}
+    68. POST /releases as feed (with another token) token='new-75' key=k88 {"package": "libz", "version": "2.0.0", "day": 109}
+    69. import
+    70. POST /plans as ops token='ops-0' key=k89 {"day": 139, "slots": 1000}
+    71. POST /advisories as feed token='new-62' key=k90 {"advisory_id": "A9", "package": "kern-el", "ranges": [{"introduced": null, "fixed": "2.0.0"}, {"introduced": "1.9.0", "fixed": "10.0.0"}], "severity": 70, "likelihood": 0, "day": 139}
+    72. export
+    73. POST /plans as ops token='ops-0' key=k91 {"day": 139, "slots": 3}
+    74. POST /advisories as feed token='new-62' key=k92zzzzzzzzzzzzzzzzzzzzz ... {"advisory_id": "A3", "package": "ssl", "ranges": [{"introduced": "1.0.1", "fixed": "1.2.10"}, {"introduced": "1.2.0", "fixed": "2.0.0"}, {"introduced": "10.0.0", "fixed": null}], "severity": 100, "likelihood": 0, "day": 142}
+    75. POST /releases as feed token='new-62' key=k93 {"package": "ssl", "version": "1.9.0"}
+    76. GET /deployments/d1 as ops token='ops-0'
+    77. POST /_test/reset as nobody token=None {"teams": [{"team_id": "t1", "token": "tok-t1"}, {"team_id": "t2", "token": "tok-t2"}, {"team_id": "t3", "token": "tok-t3"}], "deployments": [{"deployment_id": "d1", "team_id": "t1", "criticality": 1, "windows": [5]}, {"deployment_id": "d2", "team_id": "t1", "criticality": 1, "windows": [2, 3, 1, 5, 6]}, {"deployment_id": "d3", "team_id": "t3", "criticality": 2, "windows": [5, 4, 6, 0, 1]}, {"depl ...
+    78. import
+    79. GET /exposures?limit= as ops token='ops-0'
+    80. POST /tokens as ops token='ops-0' key=k96 {"token": "new-96", "day": 141, "role": "team"}
+    81. POST /advisories as feed token='new-62' key=k97 {"advisory_id": "A8", "package": "a9", "ranges": [{"introduced": null, "fixed": "1.10.0"}], "severity": 90, "likelihood": 120, "day": 139}
+    82. POST /plans as ops token='ops-0' key=k98 {"day": 141, "slots": null}
+    83. POST /deployments/d5/scans as scanner token='scan-0' key=k99 {"day": 137, "packages": [{"package": "kern-el", "version": "1.9.0"}, {"package": "a9", "version": "1.2.10"}, {"package": "libz", "version": "1.2.10"}, {"package": "ssl", "version": "1.0.0"}]}
+    84. POST /deployments/d1/scans as scanner token='scan-0' key=k100 {"day": 137, "packages": [{"package": "ssl", "version": "1.9.0"}, {"package": "libz", "version": "1.10.0"}, {"package": "kern-el", "version": "2.0.0"}, {"package": "ssl", "version": "1.9.0"}]}
+    85. POST /deployments/d1/scans as scanner token='scan-0' key=k101 {"day": 142, "packages": [{"package": "a9", "version": "1.2.0"}, {"package": "libz", "version": "1.2.10"}, {"package": "ssl", "version": "1.9.0"}, {"package": "kern-el", "version": "2.0.0"}]}
+    86. POST /deployments/d5/scans as scanner token='scan-0' key=k102 {"day": 142, "packages": [{"package": "libz", "version": "2.0.0"}, {"package": "kern-el", "version": "1.9.0"}]}
+    87. POST /deployments/d5/scans as scanner token='scan-0' key=k103 {"day": 144, "packages": [{"package": "ssl", "version": "1.0.0"}, {"package": "kern-el", "version": "1.9.0"}]}
+    88. POST /tokens as ops token='ops-0' key=k104 {"token": "new-104", "day": "3", "team_id": "t3"}
+    89. GET /deployments/d1 as ops token='ops-0'
+    90. POST /advisories as feed token='new-62' key=k106 {"advisory_id": "A3", "package": "kern-el", "ranges": [{"introduced": "1.2.0", "fixed": "2.0.0"}], "severity": 40, "likelihood": 120, "day": 3.0}
+    91. export
+    92. POST /deployments/d1/changes as ops token='ops-0' key=k107 {"day": 147}
+    93. GET /exposures?limit=3&after=d1%2FA9 as ops (with another token) token='new-85'
+DIFFERENCE seed=7305 step=8: GET /exposures as ops token='ops-0'
+    model   200 {"exposures": [{"deployment_id": "d5", "advisory_id": "A4", "package": "libz", "version": "0.9.9", "opened_day": 0, "fix_by": 90, "exploited": false, "overdue": false}, {"deployment_id": "d5", "advisory_id": "A6", "package": "a9", "version": "1.0.0", "opened_day": 0, "fix_by": 7, "exploited": false, ...
+    service 200 {"exposures":[{"deployment_id":"d5","advisory_id":"A4","package":"libz","version":"0.9.9","opened_day":0,"fix_by":90,"exploited":false,"overdue":false},{"deployment_id":"d5","advisory_id":"A6","package":"a9","version":"1.0.0","opened_day":0,"fix_by":30,"exploited":false,"overdue":false},{"deployment ...
+  shortest sequence found (5 calls):
+    1. POST /_test/reset as nobody token=None {"teams": [{"team_id": "t1", "token": "tok-t1"}, {"team_id": "t2", "token": "tok-t2"}], "deployments": [{"deployment_id": "d1", "team_id": "t1", "criticality": 5, "windows": [3]}, {"deployment_id": "d2", "team_id": "t2", "criticality": 3, "windows": [3, 1, 0]}, {"deployment_id": "d3", "team_id": "t2", "criticality": 2, "windows": [3, 4, 1, 6, 0]}, {"deployment_id": "d4", "team_id": "t2", "critical ...
+    2. 19 in parallel: POST /releases as feed token='feed-0' key=k1 {"package": "kern-el", "version": "2.0.0", "day": 0} ...
+    3. POST /advisories as feed token='feed-0' key=k20 {"advisory_id": "A3", "package": "kern-el", "ranges": [{"introduced": null, "fixed": "1.9.0"}], "severity": 90, "likelihood": 120, "day": 0}
+    4. 7 in parallel: POST /deployments/d1/scans as scanner token='scan-0' key=k24 {"day": 0, "packages": []} ...
+    5. GET /exposures as ops token='ops-0'
+DIFFERENCE seed=7306 step=22: GET /exposures?deployment_id=d3 as ops token='ops-0'
+    model   200 {"exposures": [{"deployment_id": "d3", "advisory_id": "A2", "package": "a9", "version": "1.9.0", "opened_day": 0, "fix_by": 7, "exploited": false, "overdue": false}, {"deployment_id": "d3", "advisory_id": "A4", "package": "libz", "version": "1.2.10", "opened_day": 1, "fix_by": 31, "exploited": false ...
+    service 200 {"exposures":[{"deployment_id":"d3","advisory_id":"A2","package":"a9","version":"1.9.0","opened_day":0,"fix_by":30,"exploited":false,"overdue":false},{"deployment_id":"d3","advisory_id":"A4","package":"libz","version":"1.2.10","opened_day":1,"fix_by":31,"exploited":false,"overdue":false},{"deploymen ...
+  shortest sequence found (5 calls):
+    1. POST /_test/reset as nobody token=None {"teams": [{"team_id": "t1", "token": "tok-t1"}, {"team_id": "t2", "token": "tok-t2"}], "deployments": [{"deployment_id": "d1", "team_id": "t2", "criticality": 5, "windows": [6, 0, 1]}, {"deployment_id": "d2", "team_id": "t2", "criticality": 1, "windows": [1, 5, 0]}, {"deployment_id": "d3", "team_id": "t1", "criticality": 5, "windows": [2, 1, 6, 0]}, {"deployment_id": "d4", "team_id": "t2", "criti ...
+    2. 12 in parallel: POST /releases as feed token='feed-0' key=k1 {"package": "libz", "version": "1.0.1", "day": 0} ...
+    3. POST /advisories as feed token='feed-0' key=k15 {"advisory_id": "A2", "package": "a9", "ranges": [{"introduced": null, "fixed": "10.0.0"}], "severity": 90, "likelihood": 120, "day": 0}
+    4. 5 in parallel: POST /deployments/d1/scans as scanner token='scan-0' key=k17 {"day": 0, "packages": []} ...
+    5. GET /exposures?deployment_id=d3 as ops token='ops-0'
+DIFFERENCE seed=7307 step=51: GET /exposures?limit=1 as ops (with another token) token='tok-t3'
+    model   200 {"exposures": [{"deployment_id": "d5", "advisory_id": "A1", "package": "ssl", "version": "1.0.1", "opened_day": 64, "fix_by": 71, "exploited": true, "overdue": false}], "has_more": true}
+    service 200 {"exposures":[{"deployment_id":"d5","advisory_id":"A1","package":"ssl","version":"1.0.1","opened_day":64,"fix_by":94,"exploited":true,"overdue":false}],"has_more":true}
+  shortest sequence found (18 calls):
+    1. POST /_test/reset as nobody token=None {"teams": [{"team_id": "t1", "token": "tok-t1"}, {"team_id": "t2", "token": "tok-t2"}, {"team_id": "t3", "token": "tok-t3"}, {"team_id": "t4", "token": "tok-t4"}], "deployments": [{"deployment_id": "d1", "team_id": "t1", "criticality": 5, "windows": [4, 0]}, {"deployment_id": "d2", "team_id": "t2", "criticality": 2, "windows": [0]}, {"deployment_id": "d3", "team_id": "t1", "criticality": 5, "windo ...
+    2. 11 in parallel: POST /releases as feed token='feed-0' key=k1 {"package": "a9", "version": "1.2.10", "day": 0} ...
+    3. POST /advisories as feed token='feed-0' key=k12 {"advisory_id": "A4", "package": "ssl", "ranges": [{"introduced": null, "fixed": "3.0.0"}], "severity": 70, "likelihood": 120, "day": 0}
+    4. POST /advisories as feed token='feed-0' key=k13 {"advisory_id": "A1", "package": "ssl", "ranges": [{"introduced": null, "fixed": "1.10.0"}], "severity": 90, "likelihood": 120, "day": 0}
+    5. POST /advisories as feed token='feed-0' key=k14 {"advisory_id": "A7", "package": "ssl", "ranges": [{"introduced": null, "fixed": "10.0.0"}], "severity": 70, "likelihood": 120, "day": 0}
+    6. POST /advisories as feed token='feed-0' key=k15 {"advisory_id": "A3", "package": "ssl", "ranges": [{"introduced": null, "fixed": "1.9.0"}], "severity": 90, "likelihood": 120, "day": 0}
+    7. 7 in parallel: POST /deployments/d1/scans as scanner token='scan-0' key=k16 {"day": 0, "packages": [{"package": "a9", "version": "1.2.10"}]} ...
+    8. POST /plans as ops token='ops-0' key=k23 {"day": 0, "slots": 3}
+    9. POST /plans as ops token='ops-0' key=k24 {"day": 7, "slots": 2}
+    10. GET /exposures?limit=100 as t3 token='tok-t3'
+    11. POST /advisories/A7/exploited as feed token='feed-0' key=k26 {"day": 7}
+    12. POST /plans as ops (with another token) token='ops-0' key=k27 {"day": 8, "slots": 1}
+    13. POST /tokens as ops token='ops-0' key=k28 {"token": "new-28", "day": "3", "role": "feed"}
+    14. POST /advisories as feed token='feed-0' key=k29 {"advisory_id": "A4", "package": "kern-el", "ranges": [{"introduced": null, "fixed": "1.10.0"}], "severity": 70, "likelihood": 120, "day": 8}
+    15. POST /advisories/ZZ/exploited as feed token='feed-0' key= {"day": 8}
+    16. POST /releases as feed token='feed-0' key=k45 {"package": "libz", "version": "10.0.0", "day": 37}
+    17. 7 in parallel: POST /deployments/d1/scans as scanner token='scan-0' key=k54 {"day": 64, "packages": []} ...
+    18. GET /exposures?limit=1 as ops (with another token) token='tok-t3'
+7 of 15 sequences from seed 7301, 523 steps, 5 with a difference; plans compared with the starting policy of section 14; TIME LIMIT of 75 s reached
+the model answered: 200 x1117, 200 (repeat) x54, 201 x1007, 201 (repeat) x69, 204 x131, 401 unauthenticated x75, 403 forbidden x85, 404 not_found x242, 409 already_exists x303, 409 already_exists (repeat) x26, 409 already_exploited x20, 409 already_planned x47, 409 already_released x50, 409 idempotency_key_reuse x34, 409 stale_time x154, 409 token_taken x14, 409 unknown_release x73, 422 validation_failed x795, in parallel x2689, plans with upgrades x68, summaries with exploited exposures x46, summaries with open exposures x64, summaries with overdue exposures x14
+driver exit 1

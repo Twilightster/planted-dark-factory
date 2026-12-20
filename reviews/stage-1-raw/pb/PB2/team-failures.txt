@@ -1,0 +1,8 @@
+FAIL: test_ranges_that_are_not_ranges (test_02_feed.Advisories.test_ranges_that_are_not_ranges) [newer as numbers, older as text]
+FAIL: test_ranges_that_are_not_ranges (test_02_feed.Advisories.test_ranges_that_are_not_ranges) [10.0.0 is newer than 9.0.0]
+FAIL: test_ranges_that_are_not_ranges (test_02_feed.Advisories.test_ranges_that_are_not_ranges)
+FAIL: test_ranges_that_are_ranges (test_02_feed.Advisories.test_ranges_that_are_ranges) [[{'introduced': '1.9.0', 'fixed': '1.10.0'}]]
+FAIL: test_ranges_that_are_ranges (test_02_feed.Advisories.test_ranges_that_are_ranges) [[{'introduced': '9.0.0', 'fixed': '10.0.0'}]]
+FAIL: test_ranges_that_are_ranges (test_02_feed.Advisories.test_ranges_that_are_ranges) [[{'introduced': '1.2.9', 'fixed': '1.2.10'}]]
+FAIL: test_versions_compare_as_numbers (test_04_exposures.Opening.test_versions_compare_as_numbers)
+FAIL: test_3_fifty_in_flight_each_within_1_s (test_08_volume.Volume.test_3_fifty_in_flight_each_within_1_s)
