@@ -1,0 +1,89 @@
+# Exposure — stage 3
+
+Backend that tracks what each deployment runs, which advisories it is exposed to, and
+which upgrades to make each day. HTTP API only; Python standard library, no dependencies.
+
+## Layout
+
+| File | Job |
+|---|---|
+| `app/__main__.py` | start: reads `PORT`, `HOST`, `DATA_DIR` |
+| `app/httpd.py` | HTTP: reads a request (size limit from the declared length), writes the answer |
+| `app/routes.py` | route table: path, handler, who may call |
+| `app/service.py` | the request pipeline in the order of spec §4, one lock |
+| `app/validate.py` | input validation (422) |
+| `app/errors.py` | the error type and shape |
+| `app/state.py` | in-memory records; changes only through ops |
+| `app/store.py` | durable storage: snapshot + synced journal |
+| `app/handlers/` | one file per group of endpoints |
+| `app/versions.py` | ecosystems, the package key (ecosystem plus name), versions and ranges as input (§3, stage 2) |
+| `app/orders.py` | the version texts and orders of `plain`, `wren`, `heron` and `crane` |
+| `app/exposures.py` | open, close, fix-by, weight, summary (§9, §11) |
+| `app/slots.py` | counting a plan's slots: one per `plain` upgrade, one per package and version otherwise |
+| `app/handlers/freezes.py` | `POST /freezes` |
+| `app/planner.py` | the plan policies by name; unset `PLAN_POLICY` runs the kept one, `PLAN_POLICY=baseline` the §14 starting policy |
+| `app/policy_common.py` | what the improved policies share: pairs, versions worth looking at, the planning clock |
+| `app/policy_gain.py`, `policy_ahead.py`, `policy_odds.py`, `policy_spare.py`, `policy_fade.py` | one measured way each (see `NOTES-builder.md`) |
+| `app/policy_group.py`, `policy_ride.py`, `policy_guard.py` | the stage 2 ways: upgrades that share a slot chosen together, free rides on slots taken (the kept policy), exposures kept from opening |
+| `app/policy_trace.py`, `policy_boot.py` | a diagnostic line per plan (`PLAN_TRACE`), not used in normal running |
+| `app/transfer.py` | export and import with a checksum (§13); reads a stage-1 export as well |
+| `app/dashboard/` | `GET /dashboard`: `page.html` (markup), `page.css` (design system and layout), `page.js` (behaviour), put into one document |
+| `tests/` | unit tests |
+
+## Ecosystems and versions (stage 2)
+
+A package is its ecosystem and its name together; a request without `ecosystem` means `plain`.
+Inside the service the pair is one key, `<ecosystem>/<name>`; every record shows `ecosystem`
+beside `package`. `app/orders.py` turns a version text into a key that compares as its
+ecosystem's order says; two texts with equal keys are the same version, so `2.0` and `2.0.0`
+of a `heron` package are one release. Records keep the text as the request wrote it: a release
+as released, ranges as published, a deployment's packages and an exposure's version as the
+latest scan wrote them, an upgrade as the release was released.
+
+## Slots, yanks and freezes (stage 2)
+
+A plan's size is counted in slots (`app/slots.py`): every upgrade of a `plain` package takes one,
+and all upgrades of one `wren`, `heron` or `crane` package to the same version take one together.
+`POST /yanks` (feed) marks a release that plans no longer move to; it stays released, so it cannot
+be released again and a scan may still report it. `POST /freezes` (the deployment's team, or ops)
+keeps a deployment out of every plan from `from` to `until`, both days included. Yanks and freezes
+are journal entries like every other change and are read back at start.
+
+## Dashboard and upgrades (stage 2)
+
+`GET /dashboard` needs no token and serves one HTML document with its style and script inside it,
+so the browser loads nothing else. The page asks for the ops token, reads `GET /summary` and then
+`GET /exposures?limit=50` (with `&ecosystem=` only when an ecosystem is chosen) and shows the five
+figures and the first 50 open exposures. Any other token shows a message and nothing of the fleet.
+Refresh reads again with the token the fleet was opened with and the chosen ecosystem. The
+elements the text names carry its `data-testid`s and hold the exact value only; a reading such as
+"9 days late" sits beside them.
+
+`POST /_test/import` also takes an export of the stage-1 service (`exposure-export/1`): every
+package becomes a `plain` one, the day, the plans and the kept answers stay, so a stage-1 answer
+is repeated as stage 1 gave it. The next export is a stage-2 one.
+
+## Plans
+
+`POST /plans` keeps rules 3 and 4 of §1 with every policy. Started with no settings the service
+plans with `ride`. An upgrade is scored by all the weight it closes minus what it opens over the
+days ahead (the x5 after fix_by on the days it applies; the span is longer for a deployment
+whose next window is far off or falls on a day with few slots) and goes to the newest version
+among those that leave the same advisories. A slot goes to whichever removes most: one `plain`
+upgrade, or one version of a `wren`, `heron` or `crane` package for every deployment that gains
+from it, since those share the slot. Then every other deployment in its windows and not frozen
+that runs such a package at an older version is moved to a version that already has a slot,
+when that opens nothing for it: the upgrade is allowed by rule 3 and takes no slot of its own.
+This is done only in a plan that has taken every slot; with slots to spare a plan holds only
+upgrades that close an exposure (`PLAN_RIDE=always` rides in every plan).
+`PLAN_POLICY=baseline` is the starting policy of the text as written; `PLAN_POLICY=ahead` is the
+default of before the stage 2 improvement step. A plan works against a clock: the scoring stops once half of the one second
+an answer may take has passed since the call came in (`PLAN_CLOCK_SHARE`, default 0.5) and the
+rest is filled the quick way, so such an answer still keeps every rule but can differ from one
+run to the next.
+
+## Durability
+
+Every accepted request is one journal line, written and synced before its response is
+sent. At start the snapshot is read and the journal replayed, so a kill at any moment
+loses nothing that was answered. See `RUN.md` for commands.

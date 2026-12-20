@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet exposure</title>
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Fleet exposure</h1>
+    <p class="muted">What is open across the fleet today, for the operations team.</p>
+  </header>
+
+  <form class="card sign-in" id="sign-in" autocomplete="off">
+    <div class="field">
+      <label for="token">Ops token</label>
+      <input id="token" data-testid="dashboard-token" type="text" spellcheck="false" autocapitalize="off" autocomplete="off">
+    </div>
+    <button class="main" type="submit" data-testid="dashboard-open">Open</button>
+    <button class="plain" type="button" data-testid="dashboard-refresh">Refresh</button>
+    <p class="muted small note" id="note" role="status">Enter the ops token and choose Open to read the fleet.</p>
+  </form>
+
+  <p class="alert" id="error" data-testid="dashboard-error" role="alert" hidden></p>
+  <p class="alert" id="problem" role="alert" hidden></p>
+
+  <section id="fleet" aria-labelledby="figures-title" hidden>
+      <h2 id="figures-title">Summary</h2>
+      <p class="muted">The state of the whole fleet on the latest day the service has heard of.</p>
+      <dl class="figures">
+        <div class="figure"><dt>Day</dt><dd><div class="value" data-testid="summary-day"></div><div class="muted small">latest day reported</div></dd></div>
+        <div class="figure"><dt>Open exposures</dt><dd><div class="value" data-testid="summary-open-exposures"></div><div class="muted small">not yet fixed</div></dd></div>
+        <div class="figure"><dt>Overdue</dt><dd><div class="value" data-testid="summary-overdue"></div><div class="muted small">past their fix-by day</div></dd></div>
+        <div class="figure"><dt>Exploited and open</dt><dd><div class="value" data-testid="summary-exploited-open"></div><div class="muted small">being attacked now</div></dd></div>
+        <div class="figure"><dt>Risk</dt><dd><div class="value" data-testid="summary-risk"></div><div class="muted small" id="risk-read">total weight today</div></dd></div>
+      </dl>
+  </section>
+
+  <section class="card" aria-labelledby="list-title">
+      <div class="list-head">
+        <div>
+          <h2 id="list-title">Open exposures</h2>
+          <p class="muted">The first 50 open exposures, in order of deployment and then advisory. Choose an ecosystem to see only its packages.</p>
+        </div>
+        <div>
+          <label for="ecosystem">Ecosystem</label>
+          <select id="ecosystem" data-testid="exposures-ecosystem">
+            <option value="">All ecosystems</option>
+            <option value="plain">plain</option>
+            <option value="wren">wren</option>
+            <option value="heron">heron</option>
+            <option value="crane">crane</option>
+          </select>
+        </div>
+      </div>
+      <table id="table" hidden>
+        <thead>
+          <tr><th scope="col">Deployment</th><th scope="col">Advisory</th><th scope="col">Package</th><th scope="col">Version</th><th scope="col">Fix by day</th><th scope="col">State</th></tr>
+        </thead>
+        <tbody data-testid="exposures"></tbody>
+      </table>
+      <p class="muted blank" id="none">The open exposures appear here once the dashboard is opened.</p>
+      <p class="muted small more" id="more" hidden></p>
+  </section>
+</main>
+<script>
+/*JS*/
+</script>
+</body>
+</html>
