@@ -147,3 +147,14 @@ Owed to me: the Reviewer's recheck of the PB6 test.
 ## Stage 2 — rerun and two gap tests (after 42b22dd)
 - Driver on a snapshot of 31085ad (../st-work/drv2-31085ad): baseline seeds 600-607 and default seeds 700-707, 960 steps each, --limit 240: no difference (../st-work/drv2-run5-*.txt).
 - test_04 `Parallel.test_two_writings_of_one_version_at_once` (S2-48, S2-08, S2-43) and test_01 `ExposureFilter.test_a_bad_value_beside_another_bad_parameter_is_422` (S2-05). No new rule. tests/stage-2: 127 tests, OK on 31085ad under both policies.
+
+## Stage 2 — test_02 plan checks loosened to the text (after dabe00d)
+
+- Lead 11fa2255: seven test_02 tests pinned the whole plan under the default policy; the text allows an
+  extra upgrade that closes nothing (rule 3, rule 4, "the service's decision"). Fixed in a1b10e0:
+  `Planned.plan_closes(slots, closing, others)` — exact under PLAN_POLICY=baseline, rules 3 and 4 otherwise.
+  `others` (every other upgrade rule 3 allows) worked out twice by hand per case from the version order.
+- Runs on a snapshot of 4ee3e91 (`../st-work/src2-4ee3e91`): default 127 OK (4 skipped), baseline 127 OK,
+  PLAN_RIDE=always 127 OK (4 skipped). A first baseline run beside two others had one browser error
+  (net::ERR_ADDRESS_IN_USE on the tests' own machine); alone it passes. Do not run three suites at once.
+- Not audited: the exact-plan checks of test_01, 03, 04, 05 against policies other than the three run here.
