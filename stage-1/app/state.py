@@ -24,6 +24,10 @@ class State:
         self.day = 0             # highest accepted day
         self.idem = {}           # (caller, key) -> [path, body hash, status, response body]
         self.token_log = []      # every new token given: op dicts
+        self.releases = {}       # package -> {version: release day}
+        self.advisories = {}     # advisory_id -> advisory record
+        self.by_package = {}     # package -> [advisory_id], derived
+        self.change_log = []     # every change: op dicts
 
     # ---- reset -------------------------------------------------------------------
     @classmethod
@@ -39,7 +43,9 @@ class State:
         for d in doc["deployments"]:
             s.deployments[d["deployment_id"]] = {
                 "team_id": d["team_id"], "criticality": d["criticality"],
-                "windows": list(d["windows"]), "packages": {}, "last_scan_day": None}
+                "windows": list(d["windows"]), "packages": {}, "last_scan_day": None,
+                # each value with the day it holds from: [day, criticality, windows]
+                "history": [[0, d["criticality"], list(d["windows"])]]}
         return s
 
     # ---- callers -----------------------------------------------------------------
@@ -63,6 +69,39 @@ class State:
         self.held.add(op["token"])
         self.token_log.append(op)
 
+    def _op_release(self, op):
+        self.releases.setdefault(op["package"], {})[op["version"]] = op["day"]
+
+    def _op_advisory(self, op):
+        adv = dict(op["advisory"])
+        self.advisories[adv["advisory_id"]] = adv
+        self.by_package.setdefault(adv["package"], []).append(adv["advisory_id"])
+
+    def _op_exploited(self, op):
+        self.advisories[op["advisory_id"]]["exploited_day"] = op["day"]
+
+    def _op_scan(self, op):
+        d = self.deployments[op["deployment_id"]]
+        d["packages"] = dict(op["packages"])
+        d["last_scan_day"] = op["day"]
+
+    def _op_change(self, op):
+        d = self.deployments[op["deployment_id"]]
+        if "criticality" in op:
+            d["criticality"] = op["criticality"]
+        if "windows" in op:
+            d["windows"] = list(op["windows"])
+        d["history"].append([op["day"], d["criticality"], list(d["windows"])])
+        self.change_log.append(op)
+
+    def values_on(self, dep_id, day):
+        """(criticality, windows) the deployment has on a day: the last change at or before it."""
+        best = self.deployments[dep_id]["history"][0]
+        for entry in self.deployments[dep_id]["history"]:
+            if entry[0] <= day:
+                best = entry
+        return best[1], best[2]
+
     def remember(self, caller, key, path, bhash, status, resp):
         self.idem[(caller, key)] = [path, bhash, status, resp]
 
@@ -84,6 +123,9 @@ class State:
             "day": self.day,
             "idem": [[c, k] + rec for (c, k), rec in self.idem.items()],
             "token_log": self.token_log,
+            "releases": self.releases,
+            "advisories": self.advisories,
+            "change_log": self.change_log,
         }
 
     @classmethod
@@ -104,4 +146,9 @@ class State:
         for c, k, path, bhash, status, resp in doc["idem"]:
             s.idem[(c, k)] = [path, bhash, status, resp]
         s.token_log = list(doc["token_log"])
+        s.releases = dict(doc["releases"])
+        s.advisories = dict(doc["advisories"])
+        for adv_id, adv in s.advisories.items():
+            s.by_package.setdefault(adv["package"], []).append(adv_id)
+        s.change_log = list(doc["change_log"])
         return s

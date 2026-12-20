@@ -1,5 +1,5 @@
 """The route table: which path goes to which handler, and who may call it."""
-from .handlers import system, tokens
+from .handlers import deployments, feed, system, tokens
 
 
 class Route:
@@ -26,6 +26,13 @@ ROUTES = [
     Route("GET", "/health", system.Health, "open"),
     Route("POST", "/_test/reset", system.Reset, "open"),
     Route("POST", "/tokens", tokens, "write"),
+    Route("POST", "/releases", feed.Releases, "write"),
+    Route("POST", "/advisories", feed.Advisories, "write"),
+    Route("POST", "/advisories/{advisory_id}/exploited", feed.Exploited, "write"),
+    Route("GET", "/advisories/{advisory_id}", feed.GetAdvisory, "read"),
+    Route("POST", "/deployments/{deployment_id}/scans", deployments.Scans, "write"),
+    Route("POST", "/deployments/{deployment_id}/changes", deployments.Changes, "write"),
+    Route("GET", "/deployments/{deployment_id}", deployments.GetDeployment, "read"),
 ]
 
 
