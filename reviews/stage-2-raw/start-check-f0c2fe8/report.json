@@ -1,0 +1,70 @@
+{
+  "revision": "f0c2fe87556999c8656f1500c336531fdda54a46",
+  "track": "exposure",
+  "stages": {
+    "1": "pass",
+    "2": "fail"
+  },
+  "highest_contiguous": 1,
+  "started_at": "2026-12-20T20:20:49.109013+00:00",
+  "finished_at": "2026-12-20T20:22:19.700253+00:00",
+  "schema_version": 2,
+  "run_id": "811bc15d2da9443c80d4fe26c76ab757",
+  "mode": "host",
+  "provenance": "working-tree",
+  "state": "completed",
+  "pytest_args": [],
+  "suite_digest": "4ba832988b168e711eac60d93ea8429c3a40a0712d572ecbb3bf67de9d1e6ccb",
+  "suite_digests": {
+    "1": "21c6cb8f01208e35efdc7c33ca7d00b3e118113655f9b5b7c962590964ec60cb",
+    "2": "7685f3d0c2e530323dd47da0c77c47a1c99bd19e1e33e80b899ecba5ae01f0c6"
+  },
+  "checks": {
+    "1": {
+      "collected": 8,
+      "passed": 8,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "deselected": 0,
+      "xfailed": 0,
+      "leaks": 0,
+      "fabrications": 0,
+      "economy": null,
+      "files": {
+        "stage_1/test_sample.py": {
+          "passed": 8,
+          "total": 8
+        }
+      }
+    },
+    "2": {
+      "collected": 12,
+      "passed": 1,
+      "failed": 11,
+      "errors": 0,
+      "skipped": 0,
+      "deselected": 0,
+      "xfailed": 0,
+      "leaks": 0,
+      "fabrications": 0,
+      "economy": null,
+      "files": {
+        "stage_2/test_sample.py": {
+          "passed": 1,
+          "total": 12
+        }
+      }
+    }
+  },
+  "implementation_stage": "2",
+  "overshoot": null,
+  "claimed_stage": null,
+  "share": 0.0,
+  "upgrade_sources": {
+    "2": {
+      "folder": "C:\\Users\\HP\\AppData\\Local\\Temp\\rev-c10-s2-start-f0c2fe8\\stage-1",
+      "revision": "f0c2fe87556999c8656f1500c336531fdda54a46"
+    }
+  }
+}
