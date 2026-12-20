@@ -12,3 +12,4 @@
 ## Stage 3
 - Prep committed 2cc1956: reviews/stage-3-prep.md (audit C1-C28, PB1-8 planned, to map onto RULES S3 PB rows), tools/loss.py --world 3 --profile. Next: gate when the Lead hands over the build commit.
 - 227ab26: PB rows mapped (S3-02 PB1, 12 PB3, 19 PB7-alt, 23 PB7, 30 PB4, 32 PB5, 37 PB6, 39 PB8); prep updated. Start check on d006b6b PASS 9b97e98.
+- Group 1 early audit on f3fadbb: PASS (38/38 probe, tests/stage-3 49 OK at 71c492b); missing test: requires order on a two-entry list (reading 2) -> Spec Tester.

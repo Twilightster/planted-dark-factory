@@ -1,0 +1,7 @@
+
+----------------------------------------------------------------------
+Ran 35 tests in 3.367s
+
+OK
+exit 0; full output: C:\Users\HP\AppData\Local\Temp\c10-st3-qq6v41is\tests.txt
+exit 0
