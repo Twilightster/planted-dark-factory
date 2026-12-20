@@ -58,3 +58,53 @@ Default size, seeds 1-3, total of the three quarters; every run reported `broken
 | 2c 14 days + window gap | | | 106,411,435 |
 | 3c `odds`, 14 days, newest | | | 107,266,702 |
 | 2d 7 days + window gap, newest | | | 104,590,735 |
+| 2d 4 days + window gap, newest | | | 104,883,182 |
+| 3d `odds`, 7 days + window gap, newest | | | 103,946,390 |
+| 3d `odds`, 10 / 5 days + window gap, newest | | | 104,522,004 / 103,905,949 |
+| 5 `fade`, newest (`PLAN_FADE=any` / `self`) | holds a day ahead for less when the exposure is likely gone by then: closing rate from own records | §8 teams also deploy on their own; §11 "the sum, over its days" | 109,975,773 / 109,842,536 |
+| 2e `ahead`, 7 days + slot-aware wait (`PLAN_AHEAD_GAP=2`), newest | counts what a scarce slot is worth later: a window on a day of the week with few slots counts for less, slots per weekday from the service's own plans | §1 rule 3 "at most `slots` upgrades", windows | 103,329,452 (36,548,651 / 32,782,905 / 33,997,896) |
+| 3e `odds`, 7 days + slot-aware wait, newest | | | 102,908,084 (36,629,482 / 33,122,439 / 33,156,163) |
+
+Largest size, seed 1: baseline 237,703,958; way 1 `gain` 133,682,216; kept way 2e 120,617,724.
+
+### The two best on inputs not used before (seeds 4-6, both sizes)
+
+| | default s4 / s5 / s6 | largest s4 / s5 / s6 | total |
+|---|---|---|---|
+| 2e `ahead` | 33,369,170 / 27,326,911 / 24,593,655 = 85,289,736 | 90,584,401 / 93,984,981 / 112,593,657 = 297,163,039 | **382,452,775** |
+| 3e `odds` | 33,860,841 / 27,458,584 / 24,353,926 = 85,673,351 | 91,211,825 / 93,866,659 / 114,865,633 = 299,944,117 | 385,617,468 |
+| baseline | 65,829,032 / 69,922,675 / 60,184,221 = 195,935,928 | s4 242,927,172 (s5, s6 not run) | |
+
+Kept: 2e `ahead` (7 days + slot-aware wait, newest version). It is what the service runs when
+`PLAN_POLICY` is unset; every setting of it is the built-in default (`PLAN_AHEAD_DAYS=7`,
+`PLAN_AHEAD_GAP=2`, `PLAN_VERSION=newest`). Against the starting version: seeds 1-3 at the default
+size 103,329,452 against 222,951,335 (-53.7 %), unseen seeds 4-6 85,289,736 against 195,935,928
+(-56.5 %), largest seed 1 120,617,724 against 237,703,958 (-49.3 %).
+The 7-day span is a setting chosen by measurement, not a figure from the tool; the slots per day
+of the week and (in `odds`, `fade`) the rates come from the service's own records while it runs.
+
+### Answer times of the kept version (image as built, one run at a time, nothing else of mine running)
+
+| run | loss | slowest answer | broken |
+|---|---|---|---|
+| default size, seed 1 | 36,548,651 | 0.068 s | 0 |
+| default size, seed 2 | 32,782,905 | 0.088 s | 0 |
+| largest size, seed 1 | 120,617,724 | 0.055 s | 0 |
+| default size, seed 1, `PLAN_CLOCK_SHARE=0` (improving work stopped at once) | 45,370,212 | 0.050 s | 0 |
+
+Slowest answer in any run of the step, also with four runs side by side: 0.232 s. Limit 1 s, a
+fifth spare is 0.8 s. The Reviewer's probe at full volume saw 0.643 s for a plan (3b9a48f).
+
+### What the trace shows for the kept way, and what was left untried
+
+With the kept way the weight left still sits outside the window (69-75 %) or behind a full plan
+(23-27 %): the slots, not the choice, are the limit now.
+Left untried when the box ended (21:17):
+- upgrades of pairs with no open exposure when a plan is full (§7: later advisories reach old versions);
+- an estimate of the advisories still to come per version, from own records;
+- the teams' own deploy rate per deployment (§8), to skip a pair its team is likely to move itself;
+- a plan over several days at once with a price per slot for each day of the week;
+- taking the newest release even when it leaves one more light advisory.
+Holding slots back and filling spare slots had nothing to work with: the plan is full nearly every day.
+One unexplained event: `test_policies` once printed "errors=2" right after file edits while
+containers were being removed; it passed in every run since (8 runs) and could not be reproduced.
