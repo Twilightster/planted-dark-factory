@@ -10,10 +10,14 @@ only to a version that opens no exposure today.
 The upgrades that close something come from the "look ahead" way.
 """
 from . import policy_ahead, policy_common as common, versions
+from .slots import Slots
 
 
 def fill(state, day, slots, upgrades):
-    if len(upgrades) >= slots:
+    plan = Slots(slots)
+    for up in upgrades:
+        plan.take(up["package"], versions.key(up["package"], up["version"]))
+    if plan.full():
         return upgrades
     taken = {(u["deployment_id"], u["package"]) for u in upgrades}
     clock = common.Clock()
@@ -22,7 +26,7 @@ def fill(state, day, slots, upgrades):
         if clock.expired():
             break
         crit, windows = state.values_on(dep_id, day)
-        if day % 7 not in windows:
+        if day % 7 not in windows or state.frozen_on(dep_id, day):
             continue
         for package, running in dep["packages"].items():
             if (dep_id, package) in taken:
@@ -45,8 +49,11 @@ def fill(state, day, slots, upgrades):
                 found.append((-crit, -behind, dep_id, package, target))
     found.sort()
     out = list(upgrades)
-    for _, _, dep_id, package, target in found[:slots - len(out)]:
-        out.append({"deployment_id": dep_id, "package": package, "version": target})
+    for _, _, dep_id, package, target in found:
+        vkey = versions.key(package, target)
+        if plan.fits(package, vkey):
+            plan.take(package, vkey)
+            out.append({"deployment_id": dep_id, "package": package, "version": target})
     return out
 
 

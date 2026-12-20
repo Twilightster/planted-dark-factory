@@ -34,6 +34,31 @@ class Releases:
         return 201, {"release": shown}, op
 
 
+class Yanks:
+    ROLES = ("feed",)
+
+    @staticmethod
+    def parse(body):
+        validate.obj(body, ("package", "version", "day"), ("ecosystem",))
+        eco = versions.ecosystem(body)
+        versions.package(body["package"])
+        versions.version(body["version"], eco)
+        validate.day(body["day"])
+        return body
+
+    @staticmethod
+    def run(state, caller, params, clean):
+        package = versions.pkey(versions.ecosystem(clean), clean["package"])
+        released = state.released_as(package, clean["version"])   # the same version, however written
+        if released is None:
+            raise conflict("unknown_release", "this package and version have not been released")
+        if state.is_yanked(package, released):
+            raise conflict("already_yanked", "this release is already yanked")
+        op = {"t": "yank", "package": package, "version": released, "day": clean["day"]}
+        state.apply(op)
+        return 200, {"yank": dict(versions.shown(package), version=released, day=op["day"])}, op
+
+
 class Advisories:
     ROLES = ("feed",)
 

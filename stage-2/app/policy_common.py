@@ -10,6 +10,7 @@ import threading
 import time
 
 from . import exposures, versions
+from .slots import Slots
 
 _CACHE = {"state": None, "cover": {}, "options": {}}
 
@@ -23,16 +24,17 @@ def _tables(state):
 
 
 def cover(state, package):
-    """[(version key, version, advisories whose ranges contain it)] for every release, oldest first."""
+    """[(version key, version, advisories whose ranges contain it)] for every release not yanked, oldest first."""
     tables = _tables(state)
-    released = state.sorted_rel.get(package, [])
+    released = state.live_rel.get(package, [])
     advs = state.by_package.get(package, ())
+    mark = (len(released), len(advs), len(state.yanked.get(package, ())))
     hit = tables["cover"].get(package)
-    if hit is not None and hit[0] == (len(released), len(advs)):
+    if hit is not None and hit[0] == mark:
         return hit[1]
     rows = [(vkey, ver, frozenset(a for a in advs if versions.inside_keys(vkey, state.range_keys[a])))
             for vkey, ver in released]
-    tables["cover"][package] = ((len(released), len(advs)), rows)
+    tables["cover"][package] = (mark, rows)
     tables["options"].pop(package, None)
     return rows
 
@@ -92,13 +94,13 @@ class Pair:
 
 
 def pairs(state, day, every_deployment=False):
-    """The pairs with open exposures on deployments whose windows include the day."""
+    """The pairs with open exposures on deployments whose windows include the day and that are not frozen on it."""
     found = []
     for dep_id, mine in state.open.items():
         if not mine:
             continue
         crit, windows = state.values_on(dep_id, day)
-        if day % 7 not in windows and not every_deployment:
+        if (day % 7 not in windows or state.frozen_on(dep_id, day)) and not every_deployment:
             continue
         gap = next_window(windows, day)
         running = state.deployments[dep_id]["packages"]
@@ -192,12 +194,60 @@ def newest_wanted():
     return os.environ.get("PLAN_VERSION", "newest") != "oldest"
 
 
+def joining(state, plan, pair, value):
+    """For a pair whose own best version has no slot left: the best version that already has one.
+
+    Stage 2 "Plans": upgrades of one wren, heron or crane package to the same version share a
+    slot, so such a pair can still ride on a slot the plan has taken, if that closes something.
+    """
+    held = plan.shared.get(pair.package)
+    if not held:
+        return None
+    here = versions.key(pair.package, pair.running)
+    left_of = {vkey: (ver, left) for vkey, ver, left in cover(state, pair.package)}
+    best = None
+    for vkey in held:
+        if vkey <= here or vkey not in left_of:
+            continue
+        ver, left = left_of[vkey]
+        if all(adv_id in left for adv_id in pair.open):
+            continue   # closes nothing
+        worth = value(pair, left)
+        if best is None or worth > best[0]:
+            best = (worth, ver)
+    return None if best is None else best[1]
+
+
+def fit(state, slots, ordered, join=None):
+    """Take upgrades in order while they fit the slots (stage 2 "Plans"); rules 3 and 4 hold.
+
+    ordered holds (deployment_id, package, version, pair). An upgrade fits while a slot is free
+    or its package and version already have one. With every slot taken, join(pair) may name
+    another version that has one. A plan that ends with a slot free has passed nothing over.
+    """
+    plan = Slots(slots)
+    upgrades = []
+    for dep_id, package, version, pair in ordered:
+        vkey = versions.key(package, version)
+        if not plan.fits(package, vkey):
+            if not plan.shared:
+                break   # every slot holds a plain upgrade: nothing can join one
+            version = join(plan, pair) if join is not None and pair is not None else None
+            if version is None:
+                continue
+            vkey = versions.key(package, version)
+        plan.take(package, vkey)
+        upgrades.append({"deployment_id": dep_id, "package": package, "version": version})
+    return upgrades
+
+
 def choose(state, day, slots, value):
     """Greedy plan: score each pair's best upgrade with value(pair, advisories left), best first.
 
     value returns what the upgrade is worth; the pair's best version is the one worth most (see
-    newest_wanted for versions worth the same). Every pair that can close something is a candidate, so the plan stops short
-    of `slots` only when nothing closable is left (rule 4). When the clock runs out the remaining
+    newest_wanted for versions worth the same). Every pair that can close something is a
+    candidate and slots are counted by fit(), so the plan stops short of `slots` slots only
+    when nothing closable is left (rule 4). When the clock runs out the remaining
     pairs are scored the quick way, which keeps rules 3 and 4 as well.
     """
     clock = Clock()
@@ -208,14 +258,13 @@ def choose(state, day, slots, value):
             continue
         if clock.expired():   # read for every pair that is scored, however the pairs fall
             fast = quick(state, pair, day)
-            scored.append((fast[0], pair.dep_id, pair.package, fast[1]))
+            scored.append((fast[0], pair.dep_id, pair.package, fast[1], pair))
             continue
         best = None
         for first, last, left in pair.choices:
             worth = value(pair, left)
             if best is None or worth > best[0]:
                 best = (worth, last if newest else first)
-        scored.append((best[0], pair.dep_id, pair.package, best[1]))
+        scored.append((best[0], pair.dep_id, pair.package, best[1], pair))
     scored.sort(key=lambda s: (-s[0], s[1], s[2]))
-    return [{"deployment_id": dep_id, "package": package, "version": version}
-            for _, dep_id, package, version in scored[:slots]]
+    return fit(state, slots, [s[1:] for s in scored], lambda plan, pair: joining(state, plan, pair, value))

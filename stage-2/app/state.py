@@ -34,6 +34,11 @@ class State:
         self.sorted_rel = {}     # package -> [(version key, version)] oldest first, derived
         self.range_keys = {}     # advisory_id -> ranges in comparable form, derived
         self.close_cache = {}    # package -> {(advisory_id, running): closing version}, derived
+        self.live_rel = {}       # package -> [(version key, version)] oldest first, yanked ones left out, derived
+        self.yanks = []          # [package key, version as released, day], in the order they came
+        self.yanked = {}         # package key -> {version key of a yanked release}, derived
+        self.freezes = []        # [deployment_id, from, until, day], in the order they came
+        self.frozen = {}         # deployment_id -> [(from, until)], derived
         self.change_log = []     # every change: op dicts
         self.open = {}           # deployment_id -> {advisory_id: [opened_day, fix_by]}
         self.closed = []         # [deployment_id, advisory_id, opened_day, fix_by, closed_day]
@@ -86,6 +91,7 @@ class State:
         vkey = versions.key(op["package"], op["version"])
         self.rel_text.setdefault(op["package"], {})[vkey] = op["version"]
         bisect.insort(self.sorted_rel.setdefault(op["package"], []), (vkey, op["version"]))
+        bisect.insort(self.live_rel.setdefault(op["package"], []), (vkey, op["version"]))
         self.close_cache.pop(op["package"], None)  # a new release can change which version closes
 
     def _op_advisory(self, op):
@@ -101,6 +107,28 @@ class State:
     def released_as(self, package, version):
         """The text this version of the package was released under, or None: the same version, however written."""
         return self.rel_text.get(package, {}).get(versions.key(package, version))
+
+    def _op_yank(self, op):
+        self.yanks.append([op["package"], op["version"], op["day"]])
+        self._index_yank(op["package"], op["version"])
+
+    def _index_yank(self, package, version):
+        """A yanked release stays released; plans stop seeing it."""
+        vkey = versions.key(package, version)
+        self.yanked.setdefault(package, set()).add(vkey)
+        self.live_rel[package] = [r for r in self.live_rel.get(package, []) if r[0] != vkey]
+        self.close_cache.pop(package, None)
+
+    def is_yanked(self, package, version):
+        return versions.key(package, version) in self.yanked.get(package, ())
+
+    def _op_freeze(self, op):
+        self.freezes.append([op["deployment_id"], op["from"], op["until"], op["day"]])
+        self.frozen.setdefault(op["deployment_id"], []).append((op["from"], op["until"]))
+
+    def frozen_on(self, dep_id, day):
+        """Frozen on every day from `from` to `until` of each of its freezes, both ends included."""
+        return any(first <= day <= last for first, last in self.frozen.get(dep_id, ()))
 
     def _op_exploited(self, op):
         self.advisories[op["advisory_id"]]["exploited_day"] = op["day"]
@@ -161,6 +189,8 @@ class State:
             "open": self.open,
             "closed": self.closed,
             "plans": [self.plans[d] for d in sorted(self.plans)],
+            "yanks": self.yanks,
+            "freezes": self.freezes,
         }
 
     @classmethod
@@ -188,6 +218,13 @@ class State:
         for package, released in s.releases.items():
             s.sorted_rel[package] = sorted((versions.key(package, v), v) for v in released)
             s.rel_text[package] = {vkey: v for vkey, v in s.sorted_rel[package]}
+            s.live_rel[package] = list(s.sorted_rel[package])
+        for package, version, day in doc.get("yanks", []):
+            s.yanks.append([package, version, day])
+            s._index_yank(package, version)
+        for dep_id, first, last, day in doc.get("freezes", []):
+            s.freezes.append([dep_id, first, last, day])
+            s.frozen.setdefault(dep_id, []).append((first, last))
         s.change_log = list(doc["change_log"])
         s.open = {dep: dict(mine) for dep, mine in doc["open"].items()}
         s.closed = list(doc["closed"])
