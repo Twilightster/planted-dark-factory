@@ -29,7 +29,9 @@ which upgrades to make each day. HTTP API only; Python standard library, no depe
 | `app/policy_start.py` | stage 3: the starting policy (walks, then sets) and `settle`, which makes every other way keep rules 3 and 4 |
 | `app/policy_group.py`, `policy_ride.py`, `policy_guard.py` | the stage 2 ways: upgrades that share a slot chosen together, free rides on slots taken (the kept policy), exposures kept from opening |
 | `app/policy_trace.py`, `policy_boot.py` | a diagnostic line per plan (`PLAN_TRACE`), not used in normal running |
-| `app/transfer.py` | export and import with a checksum (§13); reads a stage-1 export as well |
+| `app/transfer.py` | export and import with a checksum (§13); reads a stage-1 and a stage-2 export as well |
+| `app/upgrade.py` | stage 2 and 3 "Upgrades": a state document of an earlier service brought to this one's form |
+| `app/past.py` | stage 3: `as_of`, the fleet as it stood at the end of an earlier day |
 | `app/dashboard/` | `GET /dashboard`: `page.html` (markup), `page.css` (design system and layout), `page.js` (behaviour), put into one document |
 | `tests/` | unit tests |
 
@@ -64,7 +66,26 @@ elements the text names carry its `data-testid`s and hold the exact value only; 
 
 `POST /_test/import` also takes an export of the stage-1 service (`exposure-export/1`): every
 package becomes a `plain` one, the day, the plans and the kept answers stay, so a stage-1 answer
-is repeated as stage 1 gave it. The next export is a stage-2 one.
+is repeated as stage 1 gave it.
+
+## Reading the past and upgrades (stage 3)
+
+`GET /exposures`, `GET /summary` and `GET /deployments/{deployment_id}` take `as_of`, a day from 0
+to the highest accepted day, and answer for the end of that day: the exposures open then with the
+version and `via` of the scan of then, `exploited` and `overdue` as on that day, the summary with
+that day's criticality, the deployment with its criticality, windows and latest scan of then.
+Anything else in `as_of` is `422 validation_failed`, checked after `limit` and `after`. The
+highest accepted day itself is the present.
+
+Nothing is kept twice for this: each deployment keeps its scans with what each one changed, its
+changes of criticality and windows with their day, and every exposure keeps the day it opened and
+the day it closed. These are part of the state, so the past is there after a restart and travels
+in an export.
+
+`POST /_test/import` also takes an export of the stage-2 service (`exposure-export/2`): no release
+requires anything, every package keeps its ecosystem, the day, plans, yanks, freezes and kept
+answers stay. An older document (stage 1 or 2) holds no past: after such an import `as_of` below
+the document's day is `422 validation_failed`. This service's own export is `exposure-export/3`.
 
 ## Plans
 

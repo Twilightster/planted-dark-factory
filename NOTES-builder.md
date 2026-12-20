@@ -462,7 +462,7 @@ allows each; one that is refused waits for the others and is tried again. If any
 finished the starting policy's way (walks, then sets), so it ends with a slot free only when rule 4 lets it.
 With no requirement on record the stage-2 answer is returned as it is.
 
-### Stage 3 group 2 — plan answer times at full volume (measured 21 Dec, 00:27 to 00:41 machine clock)
+### Stage 3 group 2 — plan answer times at full volume (measured 21 Dec, 00:22 to 00:38 machine clock)
 
 How: one largest world_3 quarter per profile played with the Reviewer's `tools/loss.py` from source (default
 policy, 300 deployments, 180 days), then the service started again on a copy of that quarter's data folder and
@@ -495,6 +495,76 @@ What 30af77d changed, with every plan unchanged (36 plans — four ways, nine sl
   that took a new shared slot. It is still one pass in list order; a row that falls due behind the place the
   pass has reached waits for the next walk.
 
-`python tests/stage-2/local.py --src stage-3` (once, 00:42): 127 run, 16 failed, 4 skipped. All 16 are whole-record
+`python tests/stage-2/local.py --src stage-3` (once, about 00:39): 127 run, 16 failed, 4 skipped. All 16 are whole-record
 comparisons that now meet `requires` on a release or `via` on an exposure (checked in the full output: every
 failure block names one of the two); the same 16 as at 23:57.
+
+## Stage 3 — group 3, "Reading the past" and "Upgrades" (handed over with group 2, begun 21 Dec 00:41)
+
+My own examples, from the stage 3 text alone (unit tests: `stage-3/tests/test_s3_group3.py`, the story below is
+its `story`). Code: `stage-3/app/past.py` (a `Day` read from the records the state keeps anyway),
+`stage-3/app/upgrade.py` (older state documents), `scans` per deployment, `state.floor`.
+
+The story, fleet d1 (criticality 5), d3 (3), d4 (2), every day a window; wren `libz 1.0.0`, `1.1.0`;
+`api 1.0.0` and `worker 1.0.0` each list libz; A1 covers libz below 1.1.0, severity 50.
+day 1 d1 scans libz 1.0.0 + api · day 2 d4 scans libz 1.0.0 · day 3 d1's criticality becomes 1, A1 is flagged
+exploited · day 4 d1 scans libz + api + worker · day 5 d4 scans libz 1.1.0 · day 6 d3 scans libz 1.0.0 and, the
+same day, libz 1.1.0 · day 7 a release.
+
+**"a day, an integer from 0 to the highest accepted `day`. Anything else is `422 validation_failed`, checked
+after `limit` and `after`"**
+- `as_of=0` .. `as_of=7` answer 200; `as_of=8`, `-1`, `x`, `1.0`, empty, `1e0`, ` 1`, and `as_of` given twice
+  are 422. `limit=0&as_of=99` names `limit`, `after=x&as_of=99` names `after`; `as_of=99&ecosystem=nope` and
+  `as_of=99&deployment_id=nope` name `as_of` (422 before 404, the Lead's ruling); `as_of=1&deployment_id=nope`
+  is 404 as without `as_of`.
+- `as_of=7`, the highest accepted day, is the present: the answer is the one without `as_of`.
+
+**"the fleet as it stood at the end of that day, after every request whose `day` was at most `as_of`, and
+nothing later" / "those open at the end of that day, with the `version` and `via` they had then"**
+- `as_of=0`: none. `as_of=1`: d1/A1, version 1.0.0, via `["api"]`. `as_of=2`: d1/A1 and d4/A1 (via `["libz"]`).
+- `as_of=4`: d1/A1 has via `["api", "worker"]`, the scan of day 4; at `as_of=3` it is still `["api"]`.
+- `as_of=5` and `6`: d1/A1 alone. d4 closed on day 5. d3's exposure opened and closed on day 6: it was open
+  at the end of no day, so no `as_of` shows it.
+
+**"`exploited` is whether the advisory's `exploited_day` is at most `as_of`, and `overdue` whether `as_of` is
+greater than `fix_by`"**
+- `as_of=2`: exploited false on both; `as_of=3`: true on both (flagged on day 3).
+- d1/A1 has `fix_by` F. With a later request on day F+2: `as_of=F` overdue false, `as_of=F+1` overdue true.
+
+**"The summary's `day` is `as_of`, and its counts and `risk` are worked out from those exposures with weights
+on that day (§11)"**
+- `as_of=1`: 1 open, risk 5·50 = 250. `as_of=2`: 2 open, 5·50 + 2·50 = 350. `as_of=3`: d1's criticality is 1
+  from that day and A1 is exploited: (1·50 + 2·50)·10 = 1500, exploited_open 2. `as_of=5`: 1 open, 500.
+- `as_of=F+1`: 1 open, overdue 1, risk 1·50·10·5 = 2500.
+
+**"Every other query parameter of `GET /exposures` applies as without `as_of`"**
+- `as_of=2&deployment_id=d4`: d4 alone. Team t2's token with `as_of=2`: d4 alone; with `deployment_id=d1`: 404.
+  `as_of=2&ecosystem=heron`: none. `as_of=2&limit=1`: d1, `has_more` true; `&after=d1/A1`: d4, `has_more` false.
+
+**"the criticality and windows it had then, what its latest scan up to that day reported, and that scan's `day`
+as `last_scan_day` (`null` when there was none)"**
+- d1 `as_of=0`: criticality 5, no packages, `last_scan_day` null. `as_of=2`: 5, api + libz, 1. `as_of=3`: 1, the
+  same packages, 1. `as_of=4`: 1, api + libz + worker, 4. d4 `as_of=4`: libz 1.0.0, 2; `as_of=5`: libz 1.1.0, 5.
+  d3 `as_of=6`: libz 1.1.0, 6 (the later of the two scans of the day).
+
+**The past survives a restart and an export** (§6, §13 with the Lead's ruling): every read above gives the same
+answer after a restart, and after export, reset and import.
+
+**"`POST /_test/import` also accepts a document exported by the stage-2 service. Its releases require nothing,
+every package keeps its ecosystem, and the quarter continues from where the export left it. A response
+completed before the export is repeated exactly as it was."** (fixture: a quarter up to day 4 played on the
+stage-2 service, `stage-3/tests/fixtures/stage2-export.json`)
+- After the import the three reads give what the stage-2 service gave, with `via` added: each exposure's `via`
+  is its own package, since nothing requires anything. `heron libz 2.1.0` is `already_released` (released as
+  `2.1`), `heron libz 2` is `already_yanked`.
+- A request on day 3 is `stale_time`; a plan for day 4 is `already_planned`; the plan of day 5 moves d1 to
+  `heron libz 2.1` (2.0 is yanked, d2 is frozen). A release with `requires` is accepted from then on.
+- Each of the 16 recorded requests, sent again with its key, gets the stage-2 answer byte for byte: the release
+  record without `requires`, the exposure in a scan answer without `via`. Also after a restart.
+
+**"After such an import, `as_of` must also be at least the highest `day` the document records; earlier is
+`422 validation_failed`"**
+- The document's day is 4. `as_of=0` and `as_of=3`: 422 on all three reads; `as_of=4`: the present.
+  After a scan on day 6, `as_of=4` and `as_of=5` show the fleet as the export left it, `as_of=3` is still 422.
+- The floor travels: after this service's own export and import, `as_of=3` is still 422.
+- A stage-1 export of day 2 (the Lead's ruling): `as_of=1` is 422, `as_of=2` the present.
