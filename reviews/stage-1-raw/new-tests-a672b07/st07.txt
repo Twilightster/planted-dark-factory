@@ -1,0 +1,6 @@
+
+----------------------------------------------------------------------
+Ran 8 tests in 14.603s
+
+OK
+exit 0; full output: C:/Users/HP/AppData/Local/Temp/rev-c10-work/st07-full.txt

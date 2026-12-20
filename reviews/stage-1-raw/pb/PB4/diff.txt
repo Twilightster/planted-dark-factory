@@ -1,0 +1,13 @@
+diff --git a/stage-1/app/service.py b/stage-1/app/service.py
+index 8b728ff..260a135 100644
+--- a/stage-1/app/service.py
++++ b/stage-1/app/service.py
+@@ -69,6 +69,8 @@ class Service:
+             status, resp, op = mod.run(state, caller, params, clean)
+         except ApiError as e:
+             status, resp = e.status, e.body()
++            if e.status in (409, 422) and resp['error']['code'] != 'stale_time':
++                state.day = max(state.day, clean['day'])  # PB4
+         idem = [caller, key, req.path, bhash, status, resp]
+         self.store.append({"op": op, "idem": idem})
+         state.remember(*idem)

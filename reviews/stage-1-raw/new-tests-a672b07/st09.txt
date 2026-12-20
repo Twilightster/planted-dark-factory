@@ -1,0 +1,6 @@
+
+----------------------------------------------------------------------
+Ran 1 test in 7.022s
+
+OK
+exit 0; full output: C:\Users\HP\AppData\Local\Temp\c10-st-5f_122r2\tests.txt

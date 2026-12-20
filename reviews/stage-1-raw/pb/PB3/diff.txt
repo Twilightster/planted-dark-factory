@@ -1,0 +1,21 @@
+diff --git a/stage-1/app/versions.py b/stage-1/app/versions.py
+index ef26407..e48ce02 100644
+--- a/stage-1/app/versions.py
++++ b/stage-1/app/versions.py
+@@ -45,7 +45,7 @@ def inside(vkey, rng):
+     """Is the version (as a key) inside one range?"""
+     if rng["introduced"] is not None and vkey < key(rng["introduced"]):
+         return False
+-    if rng["fixed"] is not None and not vkey < key(rng["fixed"]):
++    if rng["fixed"] is not None and not vkey <= key(rng["fixed"]):
+         return False
+     return True
+ 
+@@ -62,6 +62,6 @@ def range_keys(rngs):
+ 
+ def inside_keys(vkey, rkeys):
+     for low, high in rkeys:
+-        if (low is None or vkey >= low) and (high is None or vkey < high):
++        if (low is None or vkey >= low) and (high is None or vkey <= high):
+             return True
+     return False
