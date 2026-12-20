@@ -11,6 +11,7 @@ sequence of calls that shows it.
 
   --policy baseline   (default) plans must equal the model's §14 plan (upgrades as a set)
   --policy <other>    plans are only checked against rules 3 and 4 of §1
+  --policy unset      the same, and the service is started without PLAN_POLICY (its default)
   --steps N           calls per sequence (default 120);  --limit S  stop after S seconds (240)
 
 Sequence k uses seed + k. The calls: resets, releases, advisories, exploited, scans, changes,
@@ -106,6 +107,8 @@ class Owned:
     def start(self):
         env = dict(os.environ, PORT=str(self.port), HOST="127.0.0.1", PLAN_POLICY=self.policy,
                    DATA_DIR=os.path.join(self.work, "data"))
+        if self.policy == "unset":
+            del env["PLAN_POLICY"]          # the service's own default policy
         log = open(os.path.join(self.work, "service.log"), "ab")
         self.process = subprocess.Popen([sys.executable, "-m", self.module], cwd=self.src, env=env,
                                         stdout=log, stderr=subprocess.STDOUT)

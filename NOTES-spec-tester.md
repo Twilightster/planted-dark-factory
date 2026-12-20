@@ -46,6 +46,17 @@ the service's choice; first answers kept across a reset.
 This machine runs out of client ports when all seats test at once (14,700 of 16,384 in
 use): a connect then fails with WinError 10048 before anything is sent. Not a product fault.
 
+Since Builder 206d71e `python -m app` wires every policy in (planner.POLICIES: baseline,
+gain, ahead, odds, spare, fade; unset = DEFAULT = ahead); SERVICE_MODULE is no longer needed.
+Against Builder 7b57831 through `python -m app`: 176 of 176 under unset, baseline, gain,
+ahead, odds, spare and fade, each run alone or two side by side. Three suites side by side
+made test_08 "fifty in flight" take 1.01 s once under unset; alone it passes.
+`python tools/time_plans_s1.py --src stage-1` (ff25908): six rounds of 50 in flight at the
+full volume under unset: slowest POST /plans 0.677 s, slowest of all 0.787 s.
+Driver on 7b57831: `--policy unset` (service started without PLAN_POLICY, rules 3 and 4)
+seeds 400-415, 1,920 steps, 0 differences; baseline seeds 500-515, 1,920 steps, 0. Unset
+really is another policy: 3 of 6 sequences differ from the section 14 plan.
+
 ## How to run
 
 - Against a running service:
