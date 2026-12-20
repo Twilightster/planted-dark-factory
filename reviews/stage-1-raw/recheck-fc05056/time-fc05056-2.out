@@ -1,0 +1,9 @@
+policy (unset); built: {'day': 1, 'open_exposures': 54000, 'overdue': 0, 'exploited_open': 0, 'risk': 8100000}; reset took 0.04 s
+round 0 day 2: plan made in 0.230 s with [1000] upgrades; slowest POST /plans 0.386 s; slowest of 50 0.396 s
+round 1 day 3: plan made in 0.199 s with [1000] upgrades; slowest POST /plans 0.300 s; slowest of 50 0.338 s
+round 2 day 4: plan made in 0.226 s with [1000] upgrades; slowest POST /plans 0.327 s; slowest of 50 0.372 s
+round 3 day 5: plan made in 0.285 s with [1000] upgrades; slowest POST /plans 0.361 s; slowest of 50 0.431 s
+round 4 day 6: plan made in 0.275 s with [1000] upgrades; slowest POST /plans 0.397 s; slowest of 50 0.500 s
+round 5 day 7: plan made in 0.234 s with [1000] upgrades; slowest POST /plans 0.329 s; slowest of 50 0.356 s
+afterwards: {'day': 7, 'open_exposures': 54000, 'overdue': 0, 'exploited_open': 18000, 'risk': 51840000}
+slowest POST /plans over 6 rounds: 0.397 s; slowest of all requests: 0.500 s; limit 1 s

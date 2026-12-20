@@ -1,0 +1,5 @@
+started pid 11028 on port 18471, data C:\Users\HP\AppData\Local\Temp\loss-data-46_t0cwt
+seed 71 [default] loss 33932442  (calls 4976, slowest 0.038 s, wall 44.0 s)
+seed 109 [default] loss 40156461  (calls 5052, slowest 0.04 s, wall 33.5 s)
+stopped pid 11028
+TOTAL loss 74088903 over 2 quarters; broken 0 []; slowest answer 0.04 s
