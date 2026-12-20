@@ -38,6 +38,7 @@ class Model(model_s2.Model):
         self.past = []             # [(day, (deployments, exposures, advisories) at the end of that day)]
         self.floor = 0             # "Upgrades": the lowest `as_of` after a stage-2 or stage-1 import
         self.sure = True           # the last plan was fixed by the starting policy's text
+        self.sets = 0              # sets of upgrades the last plan added after a walk that added nothing
 
     @classmethod
     def from_stage_2(cls, old):
@@ -45,7 +46,7 @@ class Model(model_s2.Model):
         answers stay as they were, and `as_of` starts at the highest day of the document."""
         new = cls()
         new.__dict__.update(old.export())
-        new.requires, new.past, new.floor, new.sure = {}, [], new.day, True
+        new.requires, new.past, new.floor, new.sure, new.sets = {}, [], new.day, True, 0
         return new
 
     @classmethod
@@ -208,7 +209,7 @@ class Model(model_s2.Model):
         """Stage 1 §14 as stage 2 and then stage 3 "A starting policy" rewrite it."""
         listed = [pair for pair in self.exposures if self.open_to_plan(pair, day)]
         listed.sort(key=lambda pair: (-self.weight(pair, day), pair[0], pair[1]))
-        upgrades, self.sure = [], True
+        upgrades, self.sure, self.sets = [], True, 0
         while True:
             added = False
             for pair in listed:                          # a walk
@@ -230,6 +231,7 @@ class Model(model_s2.Model):
                     if len(found) > 1:
                         self.sure = False                # the text names no order among the fewest
                     upgrades += found[0]
+                    self.sets += 1
                     break
             else:
                 return upgrades                          # "Stop when there is none."
