@@ -1,0 +1,6 @@
+
+----------------------------------------------------------------------
+Ran 7 tests in 20.690s
+
+OK
+exit 0; full output: C:\Users\HP\AppData\Local\Temp\c10-st2-fwgyf00c\tests.txt

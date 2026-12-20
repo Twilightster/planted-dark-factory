@@ -1,0 +1,7 @@
+FAIL: test_refresh_reads_again_and_keeps_token_and_filter (test_05_dashboard.Dashboard.test_refresh_reads_again_and_keeps_token_and_filter) (width=390)
+FAIL: test_refresh_reads_again_and_keeps_token_and_filter (test_05_dashboard.Dashboard.test_refresh_reads_again_and_keeps_token_and_filter) (width=1280)
+----------------------------------------------------------------------
+Ran 7 tests in 20.829s
+
+FAILED (failures=2)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st2-hkndfos4\tests.txt

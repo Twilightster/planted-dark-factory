@@ -1,0 +1,13 @@
+diff --git a/stage-2/app/dashboard/page.js b/stage-2/app/dashboard/page.js
+index 4e98c59..9a61d9c 100644
+--- a/stage-2/app/dashboard/page.js
++++ b/stage-2/app/dashboard/page.js
+@@ -102,7 +102,7 @@
+       if (r.status !== 200 || !r.body) { throw { message: "The service could not give the summary (status " + r.status + "). Try Refresh." }; }
+       summary = r.body;
+       // the empty choice sends no ecosystem parameter at all
+-      return read("/exposures?limit=" + ROWS + (chosen ? "&ecosystem=" + encodeURIComponent(chosen) : ""), token);
++      return read("/exposures?limit=" + ROWS + "&ecosystem=" + encodeURIComponent(chosen)   /* PB D1 */, token);
+     }).then(function (r) {
+       if (r.status === 401 || r.status === 403) { throw { token: true, message: "This token is no longer the ops token. Enter the ops token." }; }
+       if (r.status !== 200 || !r.body) { throw { message: "The service could not give the exposures (status " + r.status + "). Try Refresh." }; }

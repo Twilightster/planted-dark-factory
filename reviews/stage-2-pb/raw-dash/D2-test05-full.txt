@@ -1,0 +1,55 @@
+...FF...
+======================================================================
+FAIL: test_refresh_reads_again_and_keeps_token_and_filter (test_05_dashboard.Dashboard.test_refresh_reads_again_and_keeps_token_and_filter) (width=390)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 56, in run
+    test(self, width)
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 377, in test_refresh_reads_again_and_keeps_token_and_filter
+    self.assertEqual([self.text(page, f"exposure-{d}/H1-state") for d in ("d1", "d3")],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ["exploited", "exploited"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['overdue', 'exploited'] != ['exploited', 'exploited']
+
+First differing element 0:
+'overdue'
+'exploited'
+
+- ['overdue', 'exploited']
+?    ^ - --
+
++ ['exploited', 'exploited']
+?   ++++ ^^
+
+
+======================================================================
+FAIL: test_refresh_reads_again_and_keeps_token_and_filter (test_05_dashboard.Dashboard.test_refresh_reads_again_and_keeps_token_and_filter) (width=1280)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 56, in run
+    test(self, width)
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 377, in test_refresh_reads_again_and_keeps_token_and_filter
+    self.assertEqual([self.text(page, f"exposure-{d}/H1-state") for d in ("d1", "d3")],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ["exploited", "exploited"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['overdue', 'exploited'] != ['exploited', 'exploited']
+
+First differing element 0:
+'overdue'
+'exploited'
+
+- ['overdue', 'exploited']
+?    ^ - --
+
++ ['exploited', 'exploited']
+?   ++++ ^^
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 20.829s
+
+FAILED (failures=2)

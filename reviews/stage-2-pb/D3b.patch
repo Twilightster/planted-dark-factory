@@ -1,0 +1,22 @@
+diff --git a/stage-2/app/dashboard/page.js b/stage-2/app/dashboard/page.js
+index 4e98c59..14f8d43 100644
+--- a/stage-2/app/dashboard/page.js
++++ b/stage-2/app/dashboard/page.js
+@@ -62,7 +62,7 @@
+   function show(summary, list) {
+     FIGURES.forEach(function (f) { document.querySelector('[data-testid="' + f[0] + '"]').textContent = String(summary[f[1]]); });
+     el.riskRead.textContent = summary.risk >= 10000 ? summary.risk.toLocaleString("en-US") + " total weight today" : "total weight today";
+-    var rows = list.exposures.slice(0, ROWS).map(function (e) {
++    var rows = list.exposures.slice(0, ROWS + 1)   /* PB D3b */.map(function (e) {
+       var id = "exposure-" + e.deployment_id + "/" + e.advisory_id;
+       var state = e.exploited ? "exploited" : e.overdue ? "overdue" : "open";
+       var tr = document.createElement("tr");
+@@ -102,7 +102,7 @@
+       if (r.status !== 200 || !r.body) { throw { message: "The service could not give the summary (status " + r.status + "). Try Refresh." }; }
+       summary = r.body;
+       // the empty choice sends no ecosystem parameter at all
+-      return read("/exposures?limit=" + ROWS + (chosen ? "&ecosystem=" + encodeURIComponent(chosen) : ""), token);
++      return read("/exposures?limit=" + (ROWS + 1) + (chosen ? "&ecosystem=" + encodeURIComponent(chosen) : ""), token);
+     }).then(function (r) {
+       if (r.status === 401 || r.status === 403) { throw { token: true, message: "This token is no longer the ops token. Enter the ops token." }; }
+       if (r.status !== 200 || !r.body) { throw { message: "The service could not give the exposures (status " + r.status + "). Try Refresh." }; }

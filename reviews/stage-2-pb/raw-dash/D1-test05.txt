@@ -1,0 +1,17 @@
+FAIL: test_another_token_shows_the_error_and_nothing_of_the_fleet (test_05_dashboard.Dashboard.test_another_token_shows_the_error_and_nothing_of_the_fleet) (width=390)
+FAIL: test_another_token_shows_the_error_and_nothing_of_the_fleet (test_05_dashboard.Dashboard.test_another_token_shows_the_error_and_nothing_of_the_fleet) (width=1280)
+FAIL: test_choosing_an_ecosystem_shows_its_exposures (test_05_dashboard.Dashboard.test_choosing_an_ecosystem_shows_its_exposures) (width=390)
+FAIL: test_choosing_an_ecosystem_shows_its_exposures (test_05_dashboard.Dashboard.test_choosing_an_ecosystem_shows_its_exposures) (width=1280)
+FAIL: test_open_with_the_ops_token_shows_the_fleet (test_05_dashboard.Dashboard.test_open_with_the_ops_token_shows_the_fleet) (width=390)
+FAIL: test_open_with_the_ops_token_shows_the_fleet (test_05_dashboard.Dashboard.test_open_with_the_ops_token_shows_the_fleet) (width=1280)
+FAIL: test_refresh_reads_again_and_keeps_token_and_filter (test_05_dashboard.Dashboard.test_refresh_reads_again_and_keeps_token_and_filter) (width=390)
+FAIL: test_refresh_reads_again_and_keeps_token_and_filter (test_05_dashboard.Dashboard.test_refresh_reads_again_and_keeps_token_and_filter) (width=1280)
+FAIL: test_the_controls_are_there_and_nothing_of_the_fleet_before_open (test_05_dashboard.Dashboard.test_the_controls_are_there_and_nothing_of_the_fleet_before_open) (width=390)
+FAIL: test_the_controls_are_there_and_nothing_of_the_fleet_before_open (test_05_dashboard.Dashboard.test_the_controls_are_there_and_nothing_of_the_fleet_before_open) (width=1280)
+FAIL: test_the_first_50_exposures_of_the_chosen_ecosystem_in_order (test_05_dashboard.Dashboard.test_the_first_50_exposures_of_the_chosen_ecosystem_in_order) (width=390)
+FAIL: test_the_first_50_exposures_of_the_chosen_ecosystem_in_order (test_05_dashboard.Dashboard.test_the_first_50_exposures_of_the_chosen_ecosystem_in_order) (width=1280)
+----------------------------------------------------------------------
+Ran 7 tests in 74.389s
+
+FAILED (failures=12)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st2-wo8ao3f9\tests.txt

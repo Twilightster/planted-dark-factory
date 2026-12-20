@@ -1,0 +1,15 @@
+diff --git a/stage-2/app/dashboard/page.js b/stage-2/app/dashboard/page.js
+index 4e98c59..24cc62d 100644
+--- a/stage-2/app/dashboard/page.js
++++ b/stage-2/app/dashboard/page.js
+@@ -25,9 +25,8 @@
+   function close(message, isToken) {
+     // No part of the fleet stays on the page beside a message.
+     kept = null;
+-    el.fleet.hidden = true;
++    // PB D4: the summary is left on the page
+     el.rows.replaceChildren();
+-    FIGURES.forEach(function (f) { document.querySelector('[data-testid="' + f[0] + '"]').textContent = ""; });
+     el.table.hidden = true;
+     el.more.hidden = true;
+     el.none.hidden = false;

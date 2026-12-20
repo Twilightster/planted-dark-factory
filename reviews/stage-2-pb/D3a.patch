@@ -1,0 +1,13 @@
+diff --git a/stage-2/app/dashboard/page.js b/stage-2/app/dashboard/page.js
+index 4e98c59..47da4f7 100644
+--- a/stage-2/app/dashboard/page.js
++++ b/stage-2/app/dashboard/page.js
+@@ -62,7 +62,7 @@
+   function show(summary, list) {
+     FIGURES.forEach(function (f) { document.querySelector('[data-testid="' + f[0] + '"]').textContent = String(summary[f[1]]); });
+     el.riskRead.textContent = summary.risk >= 10000 ? summary.risk.toLocaleString("en-US") + " total weight today" : "total weight today";
+-    var rows = list.exposures.slice(0, ROWS).map(function (e) {
++    var rows = list.exposures.slice(0, ROWS - 1)   /* PB D3a */.map(function (e) {
+       var id = "exposure-" + e.deployment_id + "/" + e.advisory_id;
+       var state = e.exploited ? "exploited" : e.overdue ? "overdue" : "open";
+       var tr = document.createElement("tr");

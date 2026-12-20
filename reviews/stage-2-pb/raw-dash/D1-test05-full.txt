@@ -1,0 +1,215 @@
+FFFFFFFFFFFF.
+======================================================================
+FAIL: test_another_token_shows_the_error_and_nothing_of_the_fleet (test_05_dashboard.Dashboard.test_another_token_shows_the_error_and_nothing_of_the_fleet) (width=390)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 56, in run
+    test(self, width)
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 274, in test_another_token_shows_the_error_and_nothing_of_the_fleet
+    self.fleet_shown(page, [("d1", "H1")], "a good open after the refused ones")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 145, in fleet_shown
+    self.until(page, there, f"{why}: the summary {want} and the rows {ids[:60]} should show")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 97, in until
+    self.fail(f"{what}; the page shows: {self.attempt(lambda: self.picture(page))}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: a good open after the refused ones: the summary {'summary-day': '0', 'summary-open-exposures': '1', 'summary-overdue': '0', 'summary-exploited-open': '0', 'summary-risk': '225'} and the rows ['exposure-d1/H1'] should show; the page shows: {'error': None, 'summary': [], 'rows': [], 'visible exposure-*': 0}
+
+======================================================================
+FAIL: test_another_token_shows_the_error_and_nothing_of_the_fleet (test_05_dashboard.Dashboard.test_another_token_shows_the_error_and_nothing_of_the_fleet) (width=1280)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 56, in run
+    test(self, width)
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 274, in test_another_token_shows_the_error_and_nothing_of_the_fleet
+    self.fleet_shown(page, [("d1", "H1")], "a good open after the refused ones")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 145, in fleet_shown
+    self.until(page, there, f"{why}: the summary {want} and the rows {ids[:60]} should show")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 97, in until
+    self.fail(f"{what}; the page shows: {self.attempt(lambda: self.picture(page))}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: a good open after the refused ones: the summary {'summary-day': '0', 'summary-open-exposures': '1', 'summary-overdue': '0', 'summary-exploited-open': '0', 'summary-risk': '225'} and the rows ['exposure-d1/H1'] should show; the page shows: {'error': None, 'summary': [], 'rows': [], 'visible exposure-*': 0}
+
+======================================================================
+FAIL: test_choosing_an_ecosystem_shows_its_exposures (test_05_dashboard.Dashboard.test_choosing_an_ecosystem_shows_its_exposures) (width=390)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 56, in run
+    test(self, width)
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 287, in test_choosing_an_ecosystem_shows_its_exposures
+    shown = self.fleet_shown(page, every, "open, every ecosystem")
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 145, in fleet_shown
+    self.until(page, there, f"{why}: the summary {want} and the rows {ids[:60]} should show")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 97, in until
+    self.fail(f"{what}; the page shows: {self.attempt(lambda: self.picture(page))}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: open, every ecosystem: the summary {'summary-day': '0', 'summary-open-exposures': '3', 'summary-overdue': '0', 'summary-exploited-open': '0', 'summary-risk': '700'} and the rows ['exposure-d1/H1', 'exposure-d1/P1', 'exposure-d2/W1'] should show; the page shows: {'error': None, 'summary': [], 'rows': [], 'visible exposure-*': 0}
+
+======================================================================
+FAIL: test_choosing_an_ecosystem_shows_its_exposures (test_05_dashboard.Dashboard.test_choosing_an_ecosystem_shows_its_exposures) (width=1280)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 56, in run
+    test(self, width)
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 287, in test_choosing_an_ecosystem_shows_its_exposures
+    shown = self.fleet_shown(page, every, "open, every ecosystem")
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 145, in fleet_shown
+    self.until(page, there, f"{why}: the summary {want} and the rows {ids[:60]} should show")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 97, in until
+    self.fail(f"{what}; the page shows: {self.attempt(lambda: self.picture(page))}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: open, every ecosystem: the summary {'summary-day': '0', 'summary-open-exposures': '3', 'summary-overdue': '0', 'summary-exploited-open': '0', 'summary-risk': '700'} and the rows ['exposure-d1/H1', 'exposure-d1/P1', 'exposure-d2/W1'] should show; the page shows: {'error': None, 'summary': [], 'rows': [], 'visible exposure-*': 0}
+
+======================================================================
+FAIL: test_open_with_the_ops_token_shows_the_fleet (test_05_dashboard.Dashboard.test_open_with_the_ops_token_shows_the_fleet) (width=390)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 56, in run
+    test(self, width)
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 253, in test_open_with_the_ops_token_shows_the_fleet
+    shown = self.fleet_shown(page, [("d1", "H1")], "after open with ops-tok")
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 145, in fleet_shown
+    self.until(page, there, f"{why}: the summary {want} and the rows {ids[:60]} should show")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 97, in until
+    self.fail(f"{what}; the page shows: {self.attempt(lambda: self.picture(page))}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: after open with ops-tok: the summary {'summary-day': '0', 'summary-open-exposures': '1', 'summary-overdue': '0', 'summary-exploited-open': '0', 'summary-risk': '225'} and the rows ['exposure-d1/H1'] should show; the page shows: {'error': None, 'summary': [], 'rows': [], 'visible exposure-*': 0}
+
+======================================================================
+FAIL: test_open_with_the_ops_token_shows_the_fleet (test_05_dashboard.Dashboard.test_open_with_the_ops_token_shows_the_fleet) (width=1280)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 56, in run
+    test(self, width)
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 253, in test_open_with_the_ops_token_shows_the_fleet
+    shown = self.fleet_shown(page, [("d1", "H1")], "after open with ops-tok")
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 145, in fleet_shown
+    self.until(page, there, f"{why}: the summary {want} and the rows {ids[:60]} should show")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 97, in until
+    self.fail(f"{what}; the page shows: {self.attempt(lambda: self.picture(page))}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: after open with ops-tok: the summary {'summary-day': '0', 'summary-open-exposures': '1', 'summary-overdue': '0', 'summary-exploited-open': '0', 'summary-risk': '225'} and the rows ['exposure-d1/H1'] should show; the page shows: {'error': None, 'summary': [], 'rows': [], 'visible exposure-*': 0}
+
+======================================================================
+FAIL: test_refresh_reads_again_and_keeps_token_and_filter (test_05_dashboard.Dashboard.test_refresh_reads_again_and_keeps_token_and_filter) (width=390)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 56, in run
+    test(self, width)
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 347, in test_refresh_reads_again_and_keeps_token_and_filter
+    self.fleet_shown(page, [("d1", "H1"), ("d1", "P1"), ("d2", "W1")], "open")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 145, in fleet_shown
+    self.until(page, there, f"{why}: the summary {want} and the rows {ids[:60]} should show")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 97, in until
+    self.fail(f"{what}; the page shows: {self.attempt(lambda: self.picture(page))}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: open: the summary {'summary-day': '0', 'summary-open-exposures': '3', 'summary-overdue': '0', 'summary-exploited-open': '0', 'summary-risk': '700'} and the rows ['exposure-d1/H1', 'exposure-d1/P1', 'exposure-d2/W1'] should show; the page shows: {'error': None, 'summary': [], 'rows': [], 'visible exposure-*': 0}
+
+======================================================================
+FAIL: test_refresh_reads_again_and_keeps_token_and_filter (test_05_dashboard.Dashboard.test_refresh_reads_again_and_keeps_token_and_filter) (width=1280)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 56, in run
+    test(self, width)
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 347, in test_refresh_reads_again_and_keeps_token_and_filter
+    self.fleet_shown(page, [("d1", "H1"), ("d1", "P1"), ("d2", "W1")], "open")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 145, in fleet_shown
+    self.until(page, there, f"{why}: the summary {want} and the rows {ids[:60]} should show")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 97, in until
+    self.fail(f"{what}; the page shows: {self.attempt(lambda: self.picture(page))}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: open: the summary {'summary-day': '0', 'summary-open-exposures': '3', 'summary-overdue': '0', 'summary-exploited-open': '0', 'summary-risk': '700'} and the rows ['exposure-d1/H1', 'exposure-d1/P1', 'exposure-d2/W1'] should show; the page shows: {'error': None, 'summary': [], 'rows': [], 'visible exposure-*': 0}
+
+======================================================================
+FAIL: test_the_controls_are_there_and_nothing_of_the_fleet_before_open (test_05_dashboard.Dashboard.test_the_controls_are_there_and_nothing_of_the_fleet_before_open) (width=390)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 56, in run
+    test(self, width)
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 236, in test_the_controls_are_there_and_nothing_of_the_fleet_before_open
+    self.fleet_shown(page, [("d1", "H1"), ("d1", "P1"), ("d2", "W1")], "after open")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 145, in fleet_shown
+    self.until(page, there, f"{why}: the summary {want} and the rows {ids[:60]} should show")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 97, in until
+    self.fail(f"{what}; the page shows: {self.attempt(lambda: self.picture(page))}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: after open: the summary {'summary-day': '0', 'summary-open-exposures': '3', 'summary-overdue': '0', 'summary-exploited-open': '0', 'summary-risk': '700'} and the rows ['exposure-d1/H1', 'exposure-d1/P1', 'exposure-d2/W1'] should show; the page shows: {'error': None, 'summary': [], 'rows': [], 'visible exposure-*': 0}
+
+======================================================================
+FAIL: test_the_controls_are_there_and_nothing_of_the_fleet_before_open (test_05_dashboard.Dashboard.test_the_controls_are_there_and_nothing_of_the_fleet_before_open) (width=1280)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 56, in run
+    test(self, width)
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 236, in test_the_controls_are_there_and_nothing_of_the_fleet_before_open
+    self.fleet_shown(page, [("d1", "H1"), ("d1", "P1"), ("d2", "W1")], "after open")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 145, in fleet_shown
+    self.until(page, there, f"{why}: the summary {want} and the rows {ids[:60]} should show")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 97, in until
+    self.fail(f"{what}; the page shows: {self.attempt(lambda: self.picture(page))}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: after open: the summary {'summary-day': '0', 'summary-open-exposures': '3', 'summary-overdue': '0', 'summary-exploited-open': '0', 'summary-risk': '700'} and the rows ['exposure-d1/H1', 'exposure-d1/P1', 'exposure-d2/W1'] should show; the page shows: {'error': None, 'summary': [], 'rows': [], 'visible exposure-*': 0}
+
+======================================================================
+FAIL: test_the_first_50_exposures_of_the_chosen_ecosystem_in_order (test_05_dashboard.Dashboard.test_the_first_50_exposures_of_the_chosen_ecosystem_in_order) (width=390)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 56, in run
+    test(self, width)
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 331, in test_the_first_50_exposures_of_the_chosen_ecosystem_in_order
+    shown = self.fleet_shown(page, first, "63 open exposures, every ecosystem")
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 145, in fleet_shown
+    self.until(page, there, f"{why}: the summary {want} and the rows {ids[:60]} should show")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 97, in until
+    self.fail(f"{what}; the page shows: {self.attempt(lambda: self.picture(page))}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 63 open exposures, every ecosystem: the summary {'summary-day': '0', 'summary-open-exposures': '63', 'summary-overdue': '0', 'summary-exploited-open': '0', 'summary-risk': '9450'} and the rows ['exposure-p00/H1', 'exposure-p00/P1', 'exposure-p01/H1', 'exposure-p01/P1', 'exposure-p02/H1', 'exposure-p02/P1', 'exposure-p03/H1', 'exposure-p04/H1', 'exposure-p05/H1', 'exposure-p06/H1', 'exposure-p07/H1', 'exposure-p08/H1', 'exposure-p09/H1', 'exposure-p10/H1', 'exposure-p11/H1', 'exposure-p12/H1', 'exposure-p13/H1', 'exposure-p14/H1', 'exposure-p15/H1', 'exposure-p16/H1', 'exposure-p17/H1', 'exposure-p18/H1', 'exposure-p19/H1', 'exposure-p20/H1', 'exposure-p21/H1', 'exposure-p22/H1', 'exposure-p23/H1', 'exposure-p24/H1', 'exposure-p25/H1', 'exposure-p26/H1', 'exposure-p27/H1', 'exposure-p28/H1', 'exposure-p29/H1', 'exposure-p30/H1', 'exposure-p31/H1', 'exposure-p32/H1', 'exposure-p33/H1', 'exposure-p34/H1', 'exposure-p35/H1', 'exposure-p36/H1', 'exposure-p37/H1', 'exposure-p38/H1', 'exposure-p39/H1', 'exposure-p40/H1', 'exposure-p41/H1', 'exposure-p42/H1', 'exposure-p43/H1', 'exposure-p44/H1', 'exposure-p45/H1', 'exposure-p46/H1'] should show; the page shows: {'error': None, 'summary': [], 'rows': [], 'visible exposure-*': 0}
+
+======================================================================
+FAIL: test_the_first_50_exposures_of_the_chosen_ecosystem_in_order (test_05_dashboard.Dashboard.test_the_first_50_exposures_of_the_chosen_ecosystem_in_order) (width=1280)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 56, in run
+    test(self, width)
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 331, in test_the_first_50_exposures_of_the_chosen_ecosystem_in_order
+    shown = self.fleet_shown(page, first, "63 open exposures, every ecosystem")
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 145, in fleet_shown
+    self.until(page, there, f"{why}: the summary {want} and the rows {ids[:60]} should show")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-bae31f7\tests\stage-2\test_05_dashboard.py", line 97, in until
+    self.fail(f"{what}; the page shows: {self.attempt(lambda: self.picture(page))}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 63 open exposures, every ecosystem: the summary {'summary-day': '0', 'summary-open-exposures': '63', 'summary-overdue': '0', 'summary-exploited-open': '0', 'summary-risk': '9450'} and the rows ['exposure-p00/H1', 'exposure-p00/P1', 'exposure-p01/H1', 'exposure-p01/P1', 'exposure-p02/H1', 'exposure-p02/P1', 'exposure-p03/H1', 'exposure-p04/H1', 'exposure-p05/H1', 'exposure-p06/H1', 'exposure-p07/H1', 'exposure-p08/H1', 'exposure-p09/H1', 'exposure-p10/H1', 'exposure-p11/H1', 'exposure-p12/H1', 'exposure-p13/H1', 'exposure-p14/H1', 'exposure-p15/H1', 'exposure-p16/H1', 'exposure-p17/H1', 'exposure-p18/H1', 'exposure-p19/H1', 'exposure-p20/H1', 'exposure-p21/H1', 'exposure-p22/H1', 'exposure-p23/H1', 'exposure-p24/H1', 'exposure-p25/H1', 'exposure-p26/H1', 'exposure-p27/H1', 'exposure-p28/H1', 'exposure-p29/H1', 'exposure-p30/H1', 'exposure-p31/H1', 'exposure-p32/H1', 'exposure-p33/H1', 'exposure-p34/H1', 'exposure-p35/H1', 'exposure-p36/H1', 'exposure-p37/H1', 'exposure-p38/H1', 'exposure-p39/H1', 'exposure-p40/H1', 'exposure-p41/H1', 'exposure-p42/H1', 'exposure-p43/H1', 'exposure-p44/H1', 'exposure-p45/H1', 'exposure-p46/H1'] should show; the page shows: {'error': None, 'summary': [], 'rows': [], 'visible exposure-*': 0}
+
+----------------------------------------------------------------------
+Ran 7 tests in 74.389s
+
+FAILED (failures=12)
