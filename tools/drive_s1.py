@@ -322,6 +322,10 @@ class Maker:
         return ("team", self.pick(sorted(model.teams))) if model.teams else "ops"
 
     def day(self, model):
+        if model.exposures and self.chance(0.12):     # onto a deadline, or the day after it
+            target = model.exposures[self.pick(sorted(model.exposures))]["fix_by"]                 + self.pick([0, 0, 1])
+            if target >= model.day:
+                return target
         roll = self.rng.random()
         if roll < 0.55:
             return model.day
@@ -398,6 +402,13 @@ class Maker:
                 body["likelihood"] = 1001
         return self.call(model, "POST", "/advisories", "feed", body)
 
+    def plain_advisory(self, model):
+        """An advisory many scans will meet: every version below a late fix, few severities."""
+        body = {"advisory_id": self.pick(ADVISORIES), "package": self.pick(PACKAGES),
+                "ranges": [{"introduced": None, "fixed": self.pick(VERSIONS[5:])}],
+                "severity": self.pick([40, 70, 70, 90]), "likelihood": 120, "day": model.day}
+        return self.call(model, "POST", "/advisories", "feed", body, plain=True)
+
     def exploited(self, model):
         known = sorted(model.advisories) or ["A1"]
         advisory_id = "ZZ" if self.chance(0.1) else self.pick(known)
@@ -453,7 +464,7 @@ class Maker:
 
     def plan(self, model):
         slots = self.pick([-1, 1001, "2", 2.0, None]) if self.chance(0.06) \
-            else self.pick([0, 1, 1, 2, 3, 5, 1000])
+            else self.pick([0, 1, 1, 1, 2, 2, 3, 5, 1000])
         return self.call(model, "POST", "/plans", "ops", {"day": self.day(model), "slots": slots})
 
     def read(self, model):
@@ -545,8 +556,8 @@ class Maker:
         return {"kind": "batch", "calls": calls}
 
     def step(self, model):
-        kinds = [(self.release, 14), (self.advisory, 10), (self.exploited, 5), (self.scan, 16),
-                 (self.change, 5), (self.tokens, 5), (self.plan, 8), (self.read, 20),
+        kinds = [(self.release, 14), (self.advisory, 10), (self.plain_advisory, 5), (self.exploited, 5), (self.scan, 16),
+                 (self.change, 5), (self.tokens, 5), (self.plan, 13), (self.read, 20),
                  (self.retry, 9), (self.batch, 3),
                  (lambda m: {"kind": "export"}, 1.5), (lambda m: {"kind": "import"}, 1.5),
                  (lambda m: {"kind": "foreign", "raw": self.pick([
@@ -585,9 +596,13 @@ def sequence(service, exact, owned, seed, steps, deadline):
     maker, run = Maker(seed, exact, owned), Run(service, exact, owned)
     played = [maker.reset()]
     out = run.play(played[0])
-    if not out:        # some releases to begin with, in flight together
-        played.append(maker.batch(run.model, "releases"))
-        out = run.play(played[-1])
+    # to begin with: releases in flight together, a few advisories, a scan of each deployment
+    for start in ([lambda: maker.batch(run.model, "releases")]
+                  + [lambda: maker.plain_advisory(run.model)] * 4
+                  + [lambda: maker.batch(run.model, "scans")]):
+        if not out:
+            played.append(start())
+            out = run.play(played[-1])
     while not out and len(played) < steps and time.monotonic() < deadline:
         played.append(maker.step(run.model))
         out = run.play(played[-1])
