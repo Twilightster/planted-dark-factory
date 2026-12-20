@@ -32,6 +32,7 @@ class State:
         self.requires = {}       # package key -> {version as released: its requirements as published}, none left out
         self.req_keys = {}       # package key -> {version key: [(required package key, low, high)]}, derived
         self.reach_at = {}       # deployment_id -> requires.Reach of what it runs now, derived
+        self.req_by = {}         # package key -> the packages with a release that requires it, derived
         self.advisories = {}     # advisory_id -> advisory record
         self.by_package = {}     # package -> [advisory_id], derived
         self.sorted_rel = {}     # package -> [(version key, version)] oldest first, derived
@@ -99,6 +100,7 @@ class State:
         if op.get("requires"):
             self.requires.setdefault(op["package"], {})[op["version"]] = op["requires"]
             self.req_keys.setdefault(op["package"], {})[vkey] = requires.keys(op["package"], op["requires"])
+            self._required_by(op["package"], self.req_keys[op["package"]][vkey])
 
     def _op_advisory(self, op):
         adv = dict(op["advisory"])
@@ -180,6 +182,10 @@ class State:
             self.remember(*i)
 
     # ---- document (snapshot and export) --------------------------------------------
+    def _required_by(self, package, listed):
+        for required, _, _ in listed:
+            self.req_by.setdefault(required, set()).add(package)
+
     def to_doc(self):
         return {
             "format": FORMAT,
@@ -230,6 +236,8 @@ class State:
         s.requires = {package: dict(mine) for package, mine in doc.get("requires", {}).items()}
         for package, mine in s.requires.items():
             s.req_keys[package] = {versions.key(package, v): requires.keys(package, listed) for v, listed in mine.items()}
+            for listed in s.req_keys[package].values():
+                s._required_by(package, listed)
         for package, version, day in doc.get("yanks", []):
             s.yanks.append([package, version, day])
             s._index_yank(package, version)

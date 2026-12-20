@@ -2,17 +2,19 @@
 
 The policy is a setting, PLAN_POLICY. Unset, the service plans with the policy named in
 DEFAULT, the one that measured the lowest loss (§11). PLAN_POLICY=baseline is the starting
-policy of §14 as stage 2 words it ("A starting policy"): slots counted as in "Plans", no
-deployment frozen on the plan's day, no yanked release. The other names are the ways that
+policy of §14 as stage 3 words it ("A starting policy"): slots counted as in stage 2's "Plans",
+no deployment frozen on the plan's day, no yanked release, and every upgrade one that rule 3
+allows with the requirements of stage 3 (policy_start). The other names are the ways that
 were measured against it: "ahead" was the default up to the stage 2 gate, "ride" (choose
 together the upgrades that share a slot, then let every other deployment ride on the slots
-taken) measured the lowest loss in the stage 2 improvement step.
+taken) measured the lowest loss in the stage 2 improvement step. Each of them is made to keep
+the stage 3 rules by policy_start.settle.
 """
 import bisect
 import os
 
-from . import policy_ahead, policy_fade, policy_gain, policy_group, policy_odds, policy_ride, policy_spare, versions
-from .slots import Slots
+from . import (policy_ahead, policy_fade, policy_gain, policy_group, policy_odds, policy_ride, policy_spare,
+               policy_start, versions)
 
 DEFAULT = "ride"
 
@@ -69,55 +71,34 @@ def candidates(state, day):
     return found
 
 
-def shared_closing(state, plan, adv_id, package, running):
-    """The oldest version with a slot in the plan that is newer than the running one and closes the exposure."""
-    here = versions.key(package, running)
-    rkeys = state.range_keys[adv_id]
-    for vkey in plan.shared.get(package, ()):
-        if vkey > here and not versions.inside_keys(vkey, rkeys):
-            return state.rel_text[package][vkey]
-    return None
+def ranked(state, day):
+    """The list of §14: weight, highest first, then deployment_id, then advisory_id."""
+    return sorted(candidates(state, day), key=lambda c: (-c[0], c[1], c[2]))
 
 
 def baseline(state, day, slots):
-    """§14 with stage 2's slots: rank by weight, highest first, then deployment_id, then advisory_id.
+    """The starting policy of §14 as stage 3 words it (see policy_start): stage 2's slots, rule 3's requirements."""
+    return policy_start.plan(state, slots, ranked(state, day))
 
-    An upgrade goes to the oldest version that closes the exposure and keeps the plan within
-    `slots` slots. Once the slots are taken that can only be a version another upgrade of the
-    same wren, heron or crane package already moves to; an exposure no such version closes is
-    passed over, and the walk goes on to the end of the list.
-    """
-    ranked = sorted(candidates(state, day), key=lambda c: (-c[0], c[1], c[2]))
-    plan = Slots(slots)
-    upgrades = []
-    taken = set()
-    for _, dep_id, adv_id, target in ranked:
-        package = state.advisories[adv_id]["package"]
-        if (dep_id, package) in taken:
-            continue
-        if plan.full():
-            if not plan.shared:
-                break   # every slot holds a plain upgrade: nothing can join one
-            target = shared_closing(state, plan, adv_id, package, state.deployments[dep_id]["packages"][package])
-            if target is None:
-                continue
-        taken.add((dep_id, package))
-        plan.take(package, versions.key(package, target))
-        upgrades.append({"deployment_id": dep_id, "package": package, "version": target})
-    return upgrades
+
+def settled(policy):
+    """A way of an earlier stage, made to keep the rules 3 and 4 of stage 3 (see policy_start.settle)."""
+    def plan(state, day, slots):
+        return policy_start.settle(state, slots, policy(state, day, slots), lambda: ranked(state, day))
+    return plan
 
 
 POLICIES = {
     "baseline": baseline,
-    "gain": policy_gain.plan,
-    "ahead": policy_ahead.plan,
-    "odds": policy_odds.plan,
-    "spare": policy_spare.plan,
-    "fade": policy_fade.plan,
-    "group": policy_group.plan,
-    "ride": policy_ride.plan,
-    "wager": policy_ride.plan_odds,
-    "guard": policy_ride.plan_guard,
+    "gain": settled(policy_gain.plan),
+    "ahead": settled(policy_ahead.plan),
+    "odds": settled(policy_odds.plan),
+    "spare": settled(policy_spare.plan),
+    "fade": settled(policy_fade.plan),
+    "group": settled(policy_group.plan),
+    "ride": settled(policy_ride.plan),
+    "wager": settled(policy_ride.plan_odds),
+    "guard": settled(policy_ride.plan_guard),
 }
 
 
