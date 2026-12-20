@@ -1,0 +1,3 @@
+staggered seed 1 {"seed": 1, "size": "default", "profile": "staggered", "loss": null, "broke": "WorldError: as of day 0: exposures differ (6729 listed, 130 open); listed but not open [{'deployment_id': 'd001', 'advisory_id': 'ADV-0062', 'ecosystem': 'plain', 'package': 'lib009', 'version': '1.5.0', 'opened_day': 14, 'fix_by': 104, 'exploited': False, 'overdue': False, 'via': ['lib004']}, {'deployment_id': 'd001', 'advisory_id': 'ADV-0085', 'ecosystem': 'plain', 'package': 'lib009', 'version'", "day": 90, "calls": 6695, "slowest_s": 0.121, "wall_s": 115.7}
+stopped service pid 28196
+staggered seed 1 PLANS {"plans": 90, "lawful": 90, "broken": 0, "upgrades": 4468}

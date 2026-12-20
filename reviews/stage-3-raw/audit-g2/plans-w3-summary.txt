@@ -1,0 +1,3 @@
+standard plans 90 lawful 90 fewer-than-slots (rule 4 searched) 2 deployment-days with 2+ upgrades together 1164 upgrades 4851
+shared plans 90 lawful 90 fewer-than-slots (rule 4 searched) 9 deployment-days with 2+ upgrades together 1190 upgrades 4747
+staggered plans 90 lawful 90 fewer-than-slots (rule 4 searched) 3 deployment-days with 2+ upgrades together 1108 upgrades 4468

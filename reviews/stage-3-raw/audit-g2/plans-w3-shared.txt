@@ -1,0 +1,3 @@
+shared seed 1 {"seed": 1, "size": "default", "profile": "shared", "loss": null, "broke": "WorldError: as of day 0: exposures differ (6749 listed, 130 open); listed but not open [{'deployment_id': 'd001', 'advisory_id': 'ADV-0195', 'ecosystem': 'wren', 'package': 'lib034', 'version': '1.2.0', 'opened_day': 43, 'fix_by': 73, 'exploited': False, 'overdue': True, 'via': ['lib001']}, {'deployment_id': 'd001', 'advisory_id': 'ADV-0218', 'ecosystem': 'wren', 'package': 'lib001', 'version': '1", "day": 90, "calls": 6799, "slowest_s": 0.142, "wall_s": 116.5}
+stopped service pid 12096
+shared seed 1 PLANS {"plans": 90, "lawful": 90, "broken": 0, "upgrades": 4747}
