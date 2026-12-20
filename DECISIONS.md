@@ -24,3 +24,6 @@
 - (Lead ruling) "Same body" in §12? | equal as parsed JSON (Builder's reading accepted) | key order and whitespace carry no meaning in JSON; a byte-level reading would refuse honest retries.
 - (Lead ruling) POST /tokens unknown team vs stale_time vs token_taken? | stale_time first, then 404 unknown team, then 409 token_taken | §4 order: stale_time before state; the team must exist before its token can be judged.
 - (Lead ruling) Where does the Builder's example go? | Builder fills the "Builder example" column of RULES.md for each rule in the group it hands in | PLAN: a rule is done when it has an agreed example and a test.
+- (Builder) How are a deployment's changed values kept? | each deployment holds `history` = [day, criticality, windows] entries, first one day 0 from the reset; `values_on(deployment, day)` gives the values in force | §8 "From the change's `day` on, the deployment has the new values".
+- (Builder) `windows` order in the record? | as given in the reset or the change, not sorted | the text shows them as sent.
+- (Builder) Is a list of every scan kept? | no: the record keeps what runs and `last_scan_day`; each scan's answer is kept with its key | behaviour needs only the latest scan (§1 rule 1).
