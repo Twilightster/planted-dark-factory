@@ -14,3 +14,8 @@
 - (Builder) Storage? | in-memory state + snapshot.json + journal-<gen>.log, journal line fsynced before the response is sent; snapshot rewritten on reset/import and at start | every sent response survives a kill.
 - (Builder) Unknown path / wrong method? | 404 not_found / 405 method_not_allowed, in the error shape | not settled by the text.
 - (Builder) Duplicate member names inside one JSON object? | last one wins (standard parser) | not settled by the text.
+- (Spec Tester) Plan tests exact or by property? | Exact plan only where one plan is possible; elsewhere the rules of §1.3/§1.4 are checked as properties | §1.3 allows any upgrade "to a released version newer than the one it runs", so more than one plan can satisfy the text.
+- (Spec Tester) Shape of `POST /tokens` for feed/scanner? | `{"role":"feed"|"scanner","token":...,"day":...}` or `{"team_id":...,"token":...,"day":...}`; exactly one of `role` and `team_id` | §5 "The body names exactly one of `role`, `feed` or `scanner`, and `team_id`".
+- (Spec Tester) Range object with a missing `introduced` or `fixed` key? | 422 (conservative) | §3 gives both keys, §4 "a missing field ... is `422 validation_failed`".
+- (Spec Tester) Unknown route or method? | Test accepts 404 (or 405 for a wrong method) with the §4 error shape, never 200 or 5xx | the text names no status for them.
+- (Spec Tester) Left untested, the text does not settle them | `day` as `3.0`; a missing Idempotency-Key against a 404; "same body" as bytes or as JSON; unknown team in `POST /tokens` against stale_time and token_taken | Lead may rule.
