@@ -1,0 +1,25 @@
+PASS A24 diff path valid body 409 got 409 idempotency_key_reuse want 409 idempotency_key_reuse
+PASS P1 racing plans round 0: exactly one 201 [201, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409]
+PASS P1 racing plans round 1: exactly one 201 [201, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409]
+PASS P1 racing plans round 2: exactly one 201 [201, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409]
+PASS P2 racing same key round 0: all same 201 response [201]
+PASS P2 racing same key plan round 0: all identical 201 [201]
+PASS P2 racing same key round 1: all same 201 response [201]
+PASS P2 racing same key plan round 1: all identical 201 [201]
+PASS P2 racing same key round 2: all same 201 response [201]
+PASS P2 racing same key plan round 2: all identical 201 [201]
+PASS P3 old scanner token 401 even with known key got 401 unauthenticated want 401 
+PASS P3 replay with new token returns first (200, {'deployment': {'deployment_id': 'd1', 'team_id': 't1', 'criticality': 3, 'windows': [0, 3], 'packages': [], 'last_scan_day': 1}})
+PASS P3 new token same key diff body 409 got 409 idempotency_key_reuse want 409 idempotency_key_reuse
+PASS P3 ops replay of token call after the feed rotated again (200, {'token': {'role': 'feed', 'day': 2}})
+PASS P3 F2 (held) is now unknown got 401 unauthenticated want 401 
+PASS P4 open+close same day -> none open {'exposures': [], 'has_more': False}
+PASS P4 reopen same day opened_day 3 [{'deployment_id': 'd1', 'advisory_id': 'Q', 'package': 'p', 'version': '1.0.0', 'opened_day': 3, 'fix_by': 10, 'exploited': False, 'overdue': False}]
+PASS P4 summary consistent {'day': 3, 'open_exposures': 1, 'overdue': 0, 'exploited_open': 0, 'risk': 285}
+PASS P5 racing token claims round 0: one 200 rest 409 [200, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409]
+PASS P5 racing token claims round 1: one 200 rest 409 [200, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409]
+PASS P5 racing token claims round 2: one 200 rest 409 [200, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409]
+PASS A27 other requests answered while 31 bodies stall 0.005s
+PASS A27 20 health calls under stall < 1 s max 0.027
+PASS A27 stalled request dropped or 4xx (info) after 0.0s: b'HTTP/1.1 422 Unprocessable Content\r\nServ'
+TOTAL 24 FAIL 0

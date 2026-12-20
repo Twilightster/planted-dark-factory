@@ -1,0 +1,193 @@
+PASS A3 reset-422 crit0 got 422 validation_failed want 422 validation_failed
+PASS A3 reset-422 crit6 got 422 validation_failed want 422 validation_failed
+PASS A3 reset-422 critbool got 422 validation_failed want 422 validation_failed
+PASS A3 reset-422 crit3.0 got 422 validation_failed want 422 validation_failed
+PASS A3 reset-422 winempty got 422 validation_failed want 422 validation_failed
+PASS A3 reset-422 windup got 422 validation_failed want 422 validation_failed
+PASS A3 reset-422 win7 got 422 validation_failed want 422 validation_failed
+PASS A3 reset-422 unknownteam got 422 validation_failed want 422 validation_failed
+PASS A3 reset-422 duptoken got 422 validation_failed want 422 validation_failed
+PASS A3 reset-422 duptokteam got 422 validation_failed want 422 validation_failed
+PASS A3 reset-422 dupteam got 422 validation_failed want 422 validation_failed
+PASS A3 reset-422 emptytoken got 422 validation_failed want 422 validation_failed
+PASS A3 reset-422 extra_top got 422 validation_failed want 422 validation_failed
+PASS A3 reset-422 extra_dep got 422 validation_failed want 422 validation_failed
+PASS A3 reset-422 extra_team got 422 validation_failed want 422 validation_failed
+PASS A3 reset-422 badid got 422 validation_failed want 422 validation_failed
+PASS A3 reset-422 missing_ops got 422 validation_failed want 422 validation_failed
+PASS A3 reset-422 dupdep got 422 validation_failed want 422 validation_failed
+PASS A3 reset-invalid-unchanged (release still there) got 409 already_released want 409 already_released
+PASS A3 reset malformed json got 422 validation_failed want 422 validation_failed
+PASS A7 no token got 401 unauthenticated want 401 unauthenticated
+PASS A7 unknown token got 401 unauthenticated want 401 unauthenticated
+PASS A7 team summary 403 got 403 forbidden want 403 forbidden
+PASS A7 feed scan 403 got 403 forbidden want 403 forbidden
+PASS A7 scanner release 403 got 403 forbidden want 403 forbidden
+PASS A7 ops release 403 got 403 forbidden want 403 forbidden
+PASS A7 team other deployment 404 got 404 not_found want 404 not_found
+PASS A7 team own deployment 200 got 200 {"deployment": {"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": [0, 3], "packages": [], "last_scan_ want 200 
+PASS A7 team advisory GET 403 got 403 forbidden want 403 forbidden
+PASS A7 feed GET deployment 403 got 403 forbidden want 403 forbidden
+PASS A7 team exposures other dep 404 got 404 not_found want 404 not_found
+PASS A7 ops plans by team 403 got 403 forbidden want 403 forbidden
+PASS A7 changes by scanner 403 got 403 forbidden want 403 forbidden
+PASS A8 both role+team 422 got 422 validation_failed want 422 
+PASS A8 none 422 got 422 validation_failed want 422 
+PASS A8 role ops 422 got 422 validation_failed want 422 
+PASS A8 role team 422 got 422 validation_failed want 422 
+PASS A8 unknown team 404 got 404 not_found want 404 not_found
+PASS A8 taken (current other caller) 409 got 409 token_taken want 409 token_taken
+PASS A8 taken (own current) 409 got 409 token_taken want 409 token_taken
+PASS A8 taken (ops token) 409 got 409 token_taken want 409 token_taken
+PASS A8 feed rotate 200 no token echoed (200, {'token': {'role': 'feed', 'day': 0}})
+PASS A8 old feed token 401 got 401 unauthenticated want 401 unauthenticated
+PASS A8 new feed works got 201 {"release": {"package": "x", "version": "1.0.0", "day": 0}} want 201 
+PASS A8 held-before token 409 got 409 token_taken want 409 token_taken
+PASS A8 empty token 422 got 422 validation_failed want 422 
+FAIL A8 'feed' field shape got 422 validation_failed want 200 
+PASS A9 day 5 ok got 201 {"release": {"package": "a", "version": "1.0.0", "day": 5}} want 201 
+PASS A9 equal day ok got 201 {"release": {"package": "a", "version": "1.0.1", "day": 5}} want 201 
+PASS A9 day 4 stale got 409 stale_time want 409 stale_time
+PASS A9 refused-409 at day 9 (already_released) got 409 already_released want 409 already_released
+PASS A9 422 at day 9 got 422 validation_failed want 422 
+PASS A9 day 6 still ok after refusals at 9 got 201 {"release": {"package": "a", "version": "1.0.3", "day": 6}} want 201 
+PASS A9 summary day 6 (200, {'day': 6, 'open_exposures': 0, 'overdue': 0, 'exploited_open': 0, 'risk': 0})
+PASS A9 day -1 422 got 422 validation_failed want 422 
+PASS A9 day '7' 422 got 422 validation_failed want 422 
+PASS A9 day 7.0 422 got 422 validation_failed want 422 
+PASS A9 stale vs 404-state order: stale advisory exploited unknown -> 404 path first got 404 not_found want 404 
+PASS A10 bad version '01.0.0' got 422 validation_failed want 422 
+PASS A10 bad version '1.2' got 422 validation_failed want 422 
+PASS A10 bad version '1.2.3.4' got 422 validation_failed want 422 
+PASS A10 bad version 'v1.2.3' got 422 validation_failed want 422 
+PASS A10 bad version ' 1.2.3' got 422 validation_failed want 422 
+PASS A10 bad version '1.2.3 ' got 422 validation_failed want 422 
+PASS A10 bad version '1234567890.0.0' got 422 validation_failed want 422 
+PASS A10 bad version '1.-1.0' got 422 validation_failed want 422 
+PASS A10 bad version '1.2.x' got 422 validation_failed want 422 
+PASS A10 bad version '' got 422 validation_failed want 422 
+PASS A10 bad version '1..3' got 422 validation_failed want 422 
+PASS A10 bad version '+1.2.3' got 422 validation_failed want 422 
+PASS A10 bad version '1.2.3\n' got 422 validation_failed want 422 
+PASS A10 version as number 422 got 422 validation_failed want 422 
+PASS A10 0.0.0 ok got 201 {"release": {"package": "a", "version": "0.0.0", "day": 0}} want 201 
+PASS A10 999999999.0.0 ok got 201 {"release": {"package": "a", "version": "999999999.0.0", "day": 0}} want 201 
+PASS A10 non-ascii digit 422 got 422 validation_failed want 422 
+PASS A10 1.9.0 < 1.10.0 exposed [{'deployment_id': 'd1', 'advisory_id': 'N1', 'package': 'lib', 'version': '1.9.0', 'opened_day': 0, 'fix_by': 30, 'exploited': False, 'overdue': False}]
+PASS A10 plan upgrades to 1.10.0 {'plan': {'day': 0, 'slots': 5, 'upgrades': [{'deployment_id': 'd1', 'package': 'lib', 'version': '1.10.0'}]}}
+PASS A11 intro==fixed 422 got 422 validation_failed want 422 
+PASS A11 intro>fixed 422 got 422 validation_failed want 422 
+PASS A11 intro>fixed numeric 422 got 422 validation_failed want 422 
+PASS A11 missing fixed key 422 got 422 validation_failed want 422 
+PASS A11 extra key in range 422 got 422 validation_failed want 422 
+PASS A11 0 ranges 422 got 422 validation_failed want 422 
+PASS A11 11 ranges 422 got 422 validation_failed want 422 
+PASS A11 10 ranges ok got 201 {"advisory": {"advisory_id": "R1", "package": "p", "ranges": [{"introduced": null, "fixed": null}, {"introduced": null,  want 201 
+PASS A11 v==introduced inside, v==fixed outside [('d1', 'R2')]
+PASS A12 pkg 64 ok got 201 {"release": {"package": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "version": "1.0.0", "day": 0 want 201 
+PASS A12 pkg 65 422 got 422 validation_failed want 422 
+PASS A12 pkg leading - 422 got 422 validation_failed want 422 
+PASS A12 pkg upper 422 got 422 validation_failed want 422 
+PASS A12 pkg trailing newline 422 got 422 validation_failed want 422 
+PASS A12 adv id 64 ok got 201 {"advisory": {"advisory_id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "package": "p", "ranges want 201 
+PASS A12 adv id 65 422 got 422 validation_failed want 422 
+PASS A12 adv id slash 422 got 422 validation_failed want 422 
+PASS A12 adv id newline 422 got 422 validation_failed want 422 
+PASS A13 release 201 got 201 {"release": {"package": "p", "version": "1.0.0", "day": 0}} want 201 
+PASS A13 dup 409 got 409 already_released want 409 already_released
+PASS A14 advisory body {'advisory': {'advisory_id': 'A1', 'package': 'p', 'ranges': [{'introduced': '1.0.0', 'fixed': '1.2.0'}], 'severity': 75, 'likelihood': 120, 'published_day': 3, 'exploited_day': None}}
+PASS A14 dup advisory 409 got 409 already_exists want 409 already_exists
+PASS A14 sev 101 got 422 validation_failed want 422 
+PASS A14 sev -1 got 422 validation_failed want 422 
+PASS A14 sev true got 422 validation_failed want 422 
+PASS A14 lik 1001 got 422 validation_failed want 422 
+PASS A14 lik 1000 ok got 201 {"advisory": {"advisory_id": "A2", "package": "p", "ranges": [{"introduced": null, "fixed": null}], "severity": 0, "like want 201 
+PASS A14 no-release package ok got 201 {"advisory": {"advisory_id": "A3", "package": "norel", "ranges": [{"introduced": null, "fixed": null}], "severity": 75,  want 201 
+PASS A15 exploited 200 got 200 {"advisory": {"advisory_id": "A1", "package": "p", "ranges": [{"introduced": "1.0.0", "fixed": "1.2.0"}], "severity": 75 want 200 
+PASS A15 again 409 got 409 already_exploited want 409 already_exploited
+PASS A15 extra field 422 got 422 validation_failed want 422 
+PASS A15 GET advisory ops got 200 {"advisory": {"advisory_id": "A1", "package": "p", "ranges": [{"introduced": "1.0.0", "fixed": "1.2.0"}], "severity": 75 want 200 
+PASS A15 GET unknown advisory 404 got 404 not_found want 404 not_found
+PASS A16 last_scan_day null before scan {'deployment': {'deployment_id': 'd1', 'team_id': 't1', 'criticality': 3, 'windows': [0, 3], 'packages': [], 'last_scan_day': None}}
+PASS A17 package string order ['a', 'a-x', 'a0', 'b']
+PASS A16 dup package 422 got 422 validation_failed want 422 
+PASS A16 unknown release 409 got 409 unknown_release want 409 unknown_release
+PASS A16 unknown package 409 got 409 unknown_release want 409 unknown_release
+PASS A16 unknown deployment 404 got 404 not_found want 404 not_found
+PASS A16 empty list runs nothing {'deployment': {'deployment_id': 'd1', 'team_id': 't1', 'criticality': 3, 'windows': [0, 3], 'packages': [], 'last_scan_day': 2}}
+PASS A16 extra field in package 422 got 422 validation_failed want 422 
+PASS A18 change without fields 422 got 422 validation_failed want 422 
+PASS A18 change windows bad 422 got 422 validation_failed want 422 
+PASS A18 change unknown dep 404 got 404 not_found want 404 
+PASS A18 change applied {'deployment': {'deployment_id': 'd1', 'team_id': 't1', 'criticality': 5, 'windows': [1], 'packages': [{'package': 'p', 'version': '1.0.0'}], 'last_scan_day': 0}}
+PASS A18 fix_by unchanged by change {'deployment_id': 'd1', 'advisory_id': 'C1', 'package': 'p', 'version': '1.0.0', 'opened_day': 0, 'fix_by': 30, 'exploited': False, 'overdue': False}
+PASS A18 risk uses new criticality {'day': 1, 'open_exposures': 1, 'overdue': 0, 'exploited_open': 0, 'risk': 375}
+PASS A18 plan uses new windows (day1 in [1]) {'plan': {'day': 1, 'slots': 5, 'upgrades': [{'deployment_id': 'd1', 'package': 'p', 'version': '2.0.0'}]}}
+PASS A20 fix_by sev 90 {'deployment_id': 'd1', 'advisory_id': 'S090', 'package': 'p', 'version': '1.0.0', 'opened_day': 2, 'fix_by': 9, 'exploited': False, 'overdue': False}
+PASS A20 fix_by sev 89 {'deployment_id': 'd1', 'advisory_id': 'S089', 'package': 'p', 'version': '1.0.0', 'opened_day': 2, 'fix_by': 32, 'exploited': False, 'overdue': False}
+PASS A20 fix_by sev 70 {'deployment_id': 'd1', 'advisory_id': 'S070', 'package': 'p', 'version': '1.0.0', 'opened_day': 2, 'fix_by': 32, 'exploited': False, 'overdue': False}
+PASS A20 fix_by sev 69 {'deployment_id': 'd1', 'advisory_id': 'S069', 'package': 'p', 'version': '1.0.0', 'opened_day': 2, 'fix_by': 92, 'exploited': False, 'overdue': False}
+PASS A20 fix_by sev 40 {'deployment_id': 'd1', 'advisory_id': 'S040', 'package': 'p', 'version': '1.0.0', 'opened_day': 2, 'fix_by': 92, 'exploited': False, 'overdue': False}
+PASS A20 fix_by sev 39 {'deployment_id': 'd1', 'advisory_id': 'S039', 'package': 'p', 'version': '1.0.0', 'opened_day': 2, 'fix_by': 182, 'exploited': False, 'overdue': False}
+PASS A20 fix_by sev 0 {'deployment_id': 'd1', 'advisory_id': 'S000', 'package': 'p', 'version': '1.0.0', 'opened_day': 2, 'fix_by': 182, 'exploited': False, 'overdue': False}
+PASS A20 fix_by sev 100 {'deployment_id': 'd1', 'advisory_id': 'S100', 'package': 'p', 'version': '1.0.0', 'opened_day': 2, 'fix_by': 9, 'exploited': False, 'overdue': False}
+PASS A20 overdue false at day==fix_by (9) {'deployment_id': 'd1', 'advisory_id': 'S090', 'package': 'p', 'version': '1.0.0', 'opened_day': 2, 'fix_by': 9, 'exploited': False, 'overdue': False}
+PASS A20 overdue true at day fix_by+1 {'deployment_id': 'd1', 'advisory_id': 'S090', 'package': 'p', 'version': '1.0.0', 'opened_day': 2, 'fix_by': 9, 'exploited': False, 'overdue': True}
+PASS A23 summary risk / overdue ({'day': 10, 'open_exposures': 8, 'overdue': 2, 'exploited_open': 0, 'risk': 3771}, 3771)
+PASS A23 exploited x10 {'day': 10, 'open_exposures': 8, 'overdue': 2, 'exploited_open': 1, 'risk': 15921}
+PASS A19 closes on scan to fixed (200, {'exposures': [], 'has_more': False})
+PASS A19 reopen new opened_day/fix_by {'deployment_id': 'd1', 'advisory_id': 'S090', 'package': 'p', 'version': '1.1.0', 'opened_day': 12, 'fix_by': 19, 'exploited': True, 'overdue': False}
+PASS A19 opens via publication day [{'deployment_id': 'd1', 'advisory_id': 'P1', 'package': 'p', 'version': '1.0.0', 'opened_day': 4, 'fix_by': 94, 'exploited': False, 'overdue': False}]
+PASS A21 order string [('D3', 'A1'), ('D3', 'a10'), ('D3', 'a2'), ('d1', 'A1'), ('d1', 'a10'), ('d1', 'a2')]
+PASS A21 limit 5 has_more True
+PASS A21 after exclusive continues d1/a10
+PASS A21 after non-existing pair {'exposures': [], 'has_more': False}
+PASS A21 exactly limit -> has_more false False
+PASS A21 limit=0 422 got 422 validation_failed want 422 
+PASS A21 limit=501 422 got 422 validation_failed want 422 
+PASS A21 limit=abc 422 got 422 validation_failed want 422 
+PASS A21 limit=1.5 422 got 422 validation_failed want 422 
+PASS A21 after=nope 422 got 422 validation_failed want 422 
+PASS A21 after=a/b/c 422 got 422 validation_failed want 422 
+PASS A21 after=/a 422 got 422 validation_failed want 422 
+PASS A21 after=a/ 422 got 422 validation_failed want 422 
+PASS A21 limit 500 ok got 200 {"exposures": [{"deployment_id": "D3", "advisory_id": "A1", "package": "p", "version": "1.0.0", "opened_day": 0, "fix_by want 200 
+PASS A21 unknown dep 404 got 404 not_found want 404 
+FAIL A21 unknown query param got 200 {"exposures": [{"deployment_id": "D3", "advisory_id": "A1", "package": "p", "version": "1.0.0", "opened_day": 0, "fix_by want 422 
+PASS A22 slots 1001 422 got 422 validation_failed want 422 
+PASS A22 slots -1 422 got 422 validation_failed want 422 
+PASS A22 slots 0 empty {'plan': {'day': 1, 'slots': 0, 'upgrades': []}}
+PASS A22 already_planned got 409 already_planned want 409 already_planned
+PASS A22 day3: d1 window[0,3] in, d2 all; one per dep/pkg; no X3 upgrade [{'deployment_id': 'd1', 'package': 'p', 'version': '1.5.0'}, {'deployment_id': 'd2', 'package': 'p', 'version': '1.5.0'}]
+PASS A22 plan changes no runs {'deployment': {'deployment_id': 'd1', 'team_id': 't1', 'criticality': 3, 'windows': [0, 3], 'packages': [{'package': 'p', 'version': '1.0.0'}, {'package': 'r', 'version': '1.0.0'}], 'last_scan_day': 0}}
+PASS A22 day4 d1 out of window {'plan': {'day': 4, 'slots': 10, 'upgrades': [{'deployment_id': 'd2', 'package': 'p', 'version': '1.5.0'}]}}
+PASS A24 missing key 422 got 422 validation_failed want 422 
+PASS A24 empty key 422 got 422 validation_failed want 422 
+PASS A24 201-char key 422 got 422 validation_failed want 422 
+PASS A24 200-char key ok got 201 {"release": {"package": "p", "version": "1.0.0", "day": 0}} want 201 
+PASS A24 replay same ((201, {'release': {'package': 'p', 'version': '1.0.1', 'day': 2}}), (201, {'release': {'package': 'p', 'version': '1.0.1', 'day': 2}}))
+PASS A24 diff body 409 got 409 idempotency_key_reuse want 409 idempotency_key_reuse
+FAIL A24 diff path 409 got 422 validation_failed want 409 idempotency_key_reuse
+PASS A24 refusal replayed ((409, {'error': {'code': 'already_released', 'message': 'this package and version are already released'}}), (409, {'error': {'code': 'already_released', 'message': 'this package and version are already released'}}))
+PASS A24 replay before stale 
+PASS A24 other caller same key independent got 200 {"deployment": {"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": [0, 3], "packages": [], "last_scan_ want 200 
+PASS A24 key with body whitespace difference same JSON 
+PASS A24 422 body replay consistent ((422, {'error': {'code': 'validation_failed', 'message': 'body is missing the field day'}}), (422, {'error': {'code': 'validation_failed', 'message': 'body is missing the field day'}}))
+PASS A25 foreign doc 422 got 422 validation_failed want 422 
+PASS A25 foreign doc no change got 404 not_found want 404 
+PASS A25 import 204 got 204  want 204 
+PASS A25 same reads 
+PASS A25 key replay after import 
+PASS A25 stale after import got 409 stale_time want 409 stale_time
+PASS A25 tampered own doc 422 got 422 validation_failed want 422 
+PASS A25 tampered no change got 200 {"advisory": {"advisory_id": "E1", "package": "p", "ranges": [{"introduced": null, "fixed": null}], "severity": 95, "lik want 200 
+PASS A6 bad token + bad body -> 401 got 401 unauthenticated want 401 
+PASS A6 team on ops path + bad body -> 403 got 403 forbidden want 403 
+PASS A6 unknown path id + bad body -> 404 got 404 not_found want 404 
+PASS A6 bad body + no key -> 422 got 422 validation_failed want 422 
+PASS A6 stale + state conflict -> stale got 409 stale_time want 409 stale_time
+PASS A6 team other dep on ops-only changes -> 403 got 403 forbidden want 403 
+PASS A6 403 before 404 unknown dep for team POST scans got 403 forbidden want 403 
+PASS A4 error shape got 401 unauthenticated want 401 unauthenticated
+PASS A4 unknown route 404 got 404 not_found want 404 
+TOTAL 192 FAIL 3
