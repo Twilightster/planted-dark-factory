@@ -21,3 +21,5 @@ Stages in job: 4. Finished: 1 (verdict 9363742). Current: stage 2.
 - 21:05 Measured both (db9fb76, at 40eb0ac): ahead 187,262,529 vs baseline 419,396,677 (seeds 71,83,97 default + 109 largest; -55.3 %), 0 broken, slowest 0.061 s. Reviewer withdrew its PB6 race probes and the 0.643 s probe (stray old servers on its port). Builder timing repair fc05056: slowest plan 0.328/0.404 s. Open: Spec Tester check_s1 on fc05056; Reviewer recheck fc05056; then verdict.
 - 21:12 Recheck fc05056 PASS (67bf010). Spec Tester check_s1 on fc05056 PASS (6e59d75, plan 0.414 s). Verdict step sent to Reviewer on HEAD 90a0d3c (stage-1 = fc05056, 37 tracked files). On PASS: open stage-2.md + world_2.py, stage-2 copy, handoff.
 - 21:17 STAGE 1 PASS (9363742 on 90a0d3c). Opened spec/stage-2.md. Stage 2 done-when in PLAN.md. Handoff: spec in 2 parts to Builder/Spec Tester/Reviewer.
+
+- 21:17 stage 2 text sent in 2 parts (6e7d2041 + reply on 64f06572); pieces: Builder copy (done eb5f667) + group 1 ecosystems/versions; Spec Tester done-when lines (05c5367b) -> RULES S2 + tests; Reviewer prep + world_2 loss tool.
