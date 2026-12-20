@@ -12,17 +12,15 @@ frozen that runs such a package at an older version rides along, when the versio
 move to lies in no advisory that the running version is outside of (nothing opens). Among
 several versions with a slot it takes the newest.
 """
-from . import policy_common as common, policy_group, policy_odds, versions
+from . import policy_common as common, policy_group, policy_guard, policy_odds, versions
 
 
-def inside_of(state, package, vkey):
-    """The advisories of the package whose ranges contain this version."""
-    return frozenset(a for a in state.by_package.get(package, ())
-                     if versions.inside_keys(vkey, state.range_keys[a]))
+def riders(state, day, upgrades, clock, outlook=None):
+    """The upgrades that ride on slots the plan has taken: [{deployment_id, package, version}].
 
-
-def riders(state, day, upgrades, clock):
-    """The upgrades that ride on slots the plan has taken: [{deployment_id, package, version}]."""
+    With an outlook (way "guard") a deployment does not ride to a version the records show to be
+    reached more often than its own.
+    """
     held = {}
     for up in upgrades:
         if not up["package"].startswith("plain/"):
@@ -36,7 +34,7 @@ def riders(state, day, upgrades, clock):
     for dep_id in sorted(state.deployments):
         if clock.expired():
             break
-        windows = state.values_on(dep_id, day)[1]
+        crit, windows = state.values_on(dep_id, day)
         if day % 7 not in windows or state.frozen_on(dep_id, day):
             continue
         for package, running in state.deployments[dep_id]["packages"].items():
@@ -45,23 +43,28 @@ def riders(state, day, upgrades, clock):
             here = versions.key(package, running)
             mine = lies.get((package, here))
             if mine is None:
-                mine = lies[(package, here)] = inside_of(state, package, here)
+                mine = lies[(package, here)] = common.lies_in(state, package, here)
             for vkey in order[package]:
                 if vkey <= here:
                     break
                 theirs = lies.get((package, vkey))
                 if theirs is None:
-                    theirs = lies[(package, vkey)] = inside_of(state, package, vkey)
-                if theirs <= mine:
+                    theirs = lies[(package, vkey)] = common.lies_in(state, package, vkey)
+                if theirs <= mine and (outlook is None or outlook.spared(package, crit, here, vkey) >= 0):
                     found.append({"deployment_id": dep_id, "package": package, "version": held[package][vkey]})
                     break
     return found
 
 
-def plan(state, day, slots, chance_of=None):
+def plan(state, day, slots, chance_of=None, outlook=None):
     clock = common.Clock()
-    upgrades = policy_group.plan(state, day, slots, chance_of)
-    return upgrades + riders(state, day, upgrades, clock)
+    upgrades = policy_group.plan(state, day, slots, chance_of, outlook)
+    return upgrades + riders(state, day, upgrades, clock, outlook)
+
+
+def plan_guard(state, day, slots):
+    """The same, with the exposures an upgrade is expected to keep from opening counted in (see policy_guard)."""
+    return plan(state, day, slots, None, policy_guard.Outlook(state))
 
 
 def plan_odds(state, day, slots):

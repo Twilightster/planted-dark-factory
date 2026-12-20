@@ -67,6 +67,12 @@ def options(state, package, running):
     return found
 
 
+def lies_in(state, package, vkey):
+    """The advisories of the package whose ranges contain this version (§7), released or not."""
+    return frozenset(a for a in state.by_package.get(package, ())
+                     if versions.inside_keys(vkey, state.range_keys[a]))
+
+
 def next_window(windows, day):
     """Days until the deployment's next window after this day (1 to 7)."""
     for step in range(1, 8):

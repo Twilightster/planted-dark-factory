@@ -32,9 +32,13 @@ def own_best(pair, value, newest):
 class Package:
     """The pairs of one wren, heron or crane package and what each version is worth to each of them."""
 
-    def __init__(self, state, package, pairs, value, newest, clock):
+    def __init__(self, state, package, pairs, value, newest, clock, others=(), outlook=None):
         self.package = package
         self.pairs = pairs
+        self.others = others                 # way "guard": [(deployment, criticality, version key, advisories it lies in)]
+        self.spared_now = [0] * len(others)  # with nothing open to close; what a version spares them
+        self.spared_to = [None] * len(others)
+        self.spared = {}                     # version key -> what it spares each of the others, None where not allowed
         self.current = [0] * len(pairs)      # what the best version with a slot is worth to each pair
         self.version = [None] * len(pairs)   # that version
         self.round = 0                       # goes up each time a version of this package takes a slot
@@ -42,6 +46,8 @@ class Package:
         here = [versions.key(package, pair.running) for pair in pairs]
         wanted = {versions.key(package, last if newest else first)
                   for pair in pairs for first, last, _ in pair.choices}
+        if others and rows:
+            wanted.add(max(rows))            # the newest release: the one a slot would be taken for ahead of need
         self.text = {}
         self.worth = {}                      # version key -> worth to each pair, None where not allowed
         for vkey in wanted:
@@ -52,10 +58,15 @@ class Package:
             self.worth[vkey] = [
                 value(pair, left) if vkey > here[at] and any(a not in left for a in pair.open) else None
                 for at, pair in enumerate(pairs)]
+            # nothing may open for a deployment that rides along: the version lies in no advisory its own is outside of
+            self.spared[vkey] = [
+                outlook.spared(package, crit, here_now, vkey) if vkey > here_now and left <= lies else None
+                for _, crit, here_now, lies in others]
 
     def gain(self, vkey):
         """What a slot for this version adds to what the versions already taken give."""
-        return sum(w - cur for w, cur in zip(self.worth[vkey], self.current) if w is not None and w > cur)
+        return (sum(w - cur for w, cur in zip(self.worth[vkey], self.current) if w is not None and w > cur)
+                + sum(w - cur for w, cur in zip(self.spared[vkey], self.spared_now) if w is not None and w > cur))
 
     def take(self, vkey):
         ver = self.text[vkey]
@@ -63,10 +74,31 @@ class Package:
             if w is not None and w > self.current[at]:
                 self.current[at] = w
                 self.version[at] = ver
+        for at, w in enumerate(self.spared[vkey]):
+            if w is not None and w > self.spared_now[at]:
+                self.spared_now[at] = w
+                self.spared_to[at] = ver
         self.round += 1
 
 
-def plan(state, day, slots, chance_of=None):
+def bystanders(state, day, busy):
+    """Way "guard": per wren, heron or crane package, the deployments a plan may move that are not in `busy`."""
+    found, lies = {}, {}
+    for dep_id in sorted(state.deployments):
+        crit, windows = state.values_on(dep_id, day)
+        if day % 7 not in windows or state.frozen_on(dep_id, day):
+            continue
+        for package, running in state.deployments[dep_id]["packages"].items():
+            if package.startswith("plain/") or (dep_id, package) in busy:
+                continue
+            here = versions.key(package, running)
+            if (package, here) not in lies:
+                lies[(package, here)] = common.lies_in(state, package, here)
+            found.setdefault(package, []).append((dep_id, crit, here, lies[(package, here)]))
+    return found
+
+
+def plan(state, day, slots, chance_of=None, outlook=None):
     clock = common.Clock()
     value = ahead.kept_value(state, day, ahead.horizon_of(state, day, slots), chance_of)
     newest = common.newest_wanted()
@@ -80,7 +112,11 @@ def plan(state, day, slots, chance_of=None):
             plain.append((own_best(pair, value, newest), pair))
         else:
             shared.setdefault(pair.package, []).append(pair)
-    packages = [Package(state, package, pairs, value, newest, clock) for package, pairs in sorted(shared.items())]
+    others = {}
+    if outlook is not None and not clock.expired():
+        others = bystanders(state, day, {(pair.dep_id, package) for package, pairs in shared.items() for pair in pairs})
+    packages = [Package(state, package, shared.get(package, []), value, newest, clock, others.get(package, ()), outlook)
+                for package in sorted(set(shared) | set(others))]
     if clock.expired():
         return common.choose(state, day, slots, value)   # its clock has run out too: the quick finish
 
@@ -116,6 +152,9 @@ def plan(state, day, slots, chance_of=None):
             if group.version[at] is not None:
                 chosen.append((pair.dep_id, pair.package, group.version[at], pair))
                 taken.add(id(pair))
+        for at, other in enumerate(group.others):
+            if group.spared_to[at] is not None:
+                chosen.append((other[0], group.package, group.spared_to[at], None))
 
     # rule 4: with slots left, every pair that can still close something is offered, best first
     rest = [(best, pair) for best, pair in plain if id(pair) not in taken]

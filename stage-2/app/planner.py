@@ -115,6 +115,7 @@ POLICIES = {
     "group": policy_group.plan,
     "ride": policy_ride.plan,
     "wager": policy_ride.plan_odds,
+    "guard": policy_ride.plan_guard,
 }
 
 
