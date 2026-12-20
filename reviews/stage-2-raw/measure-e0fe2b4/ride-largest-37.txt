@@ -1,0 +1,5 @@
+started pid 35900 on port 18478, data C:\Users\HP\AppData\Local\Temp\loss-data-dxg1i619
+world 2 seed 37 [largest] loss 60549413  (calls 13447, slowest 0.068 s, wall 144.8 s)
+stopped pid 35900
+TOTAL loss 60549413 over 1 quarters; broken 0 []; slowest answer 0.068 s
+exit 0

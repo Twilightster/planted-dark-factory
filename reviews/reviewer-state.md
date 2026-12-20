@@ -6,3 +6,4 @@
 - 2026-12-20 stage 2 rule audit on bb5ff0d (frozen clone, stage-2 = 31085ad): PASS, slices dab14ad, c26c261, 8cd2ffb, d99b5bc; next is planted bugs when the Lead sends them
 - 2026-12-20 stage 2 planted bugs 1-4 on 4462423 (clone %TEMP%\rev-c10-pb-s2-4462423): shipped 2/4, team 4/4, commits 2a814fa + this; bugs 5-8 next
 - Stage 2 planted bugs 5–8 on frozen clone 4462423: done. Shipped 1/4 (S2-22); team 4/4 under both policies. Over all 8: shipped 3/8, team 8/8. Report: reviews/stage-2-pb.md. Next: measuring both versions when the Lead sends it.
+- Stage 2 measure on e0fe2b4 (stage-2 = 4ee3e91): PASS. Default 8 seeds: ride 164,699,560 < ahead 187,812,177 < baseline 445,917,089; largest seeds 1,2,11,37: ride 226,971,495 < ahead 260,706,420 < baseline 663,769,392; 0 broken. Driver default 70319/15527: 0 differences. 50 in flight: plan 0.488 s, other 0.535 s. Report reviews/stage-2-measure.md. Next: the verdict, with the full gate on the final commit.

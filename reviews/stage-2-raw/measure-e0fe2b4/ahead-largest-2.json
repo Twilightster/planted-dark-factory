@@ -1,0 +1,10 @@
+[
+ {
+  "seed": 2,
+  "size": "largest",
+  "loss": 67970601,
+  "calls": 11965,
+  "slowest_s": 0.039,
+  "wall_s": 129.1
+ }
+]

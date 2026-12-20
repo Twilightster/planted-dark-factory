@@ -1,0 +1,19 @@
+built: summary {'day': 1, 'open_exposures': 54000, 'overdue': 0, 'exploited_open': 0, 'risk': 8853300} slowest while building 0.013
+alone   day 2 slots 1000: 0.336 s,  7675 upgrades in 1000 slots,  630319 bytes, {'plain': 925, 'crane': 2250, 'heron': 2250, 'wren': 2250}
+alone   day 3 slots 1000: 0.350 s,  7675 upgrades in 1000 slots,  630319 bytes, {'plain': 925, 'crane': 2250, 'heron': 2250, 'wren': 2250}
+alone   day 4 slots   40: 0.286 s,  3600 upgrades in   40 slots,  295422 bytes, {'crane': 1260, 'heron': 1080, 'wren': 1260}
+alone   day 5 slots  300: 0.359 s,  6975 upgrades in  300 slots,  572218 bytes, {'plain': 225, 'crane': 2250, 'heron': 2250, 'wren': 2250}
+alone   day 6 slots 1000: 0.312 s,  7675 upgrades in 1000 slots,  630319 bytes, {'plain': 925, 'crane': 2250, 'heron': 2250, 'wren': 2250}
+plan started at 0.554
+in load day 7 slots 1000: 0.397 s (connect 0.001),  7675 upgrades in 1000 slots; slowest others so far ['0.138', '0.141', '0.146']
+plan started at 1.270
+in load day 8 slots 1000: 0.409 s (connect 0.002),  7675 upgrades in 1000 slots; slowest others so far ['0.435', '0.437', '0.442']
+plan started at 2.009
+in load day 9 slots 1000: 0.488 s (connect 0.001),  7675 upgrades in 1000 slots; slowest others so far ['0.455', '0.455', '0.458']
+plan started at 2.823
+in load day 10 slots  500: 0.379 s (connect 0.001),  7175 upgrades in  500 slots; slowest others so far ['0.534', '0.534', '0.535']
+plan started at 3.529
+in load day 11 slots 1000: 0.430 s (connect 0.001),  7675 upgrades in 1000 slots; slowest others so far ['0.534', '0.534', '0.535']
+slowest others (seconds, request number of its connection, kind, started at): [(0.532, 14, 3, 2.052), (0.533, 14, 0, 2.101), (0.533, 14, 1, 2.107), (0.533, 14, 3, 2.11), (0.534, 13, 3, 2.017), (0.534, 14, 1, 2.062), (0.534, 14, 1, 2.1), (0.535, 14, 3, 2.112)]
+slowest plan alone 0.359, in load 0.488; others: 1135 requests, slowest 0.535, not 200: 0
+service stopped, pid 32004

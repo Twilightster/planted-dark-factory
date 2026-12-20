@@ -1,0 +1,5 @@
+started pid 32760 on port 18480, data C:\Users\HP\AppData\Local\Temp\loss-data-i8_857yk
+world 2 seed 37 [largest] loss 70487886  (calls 11849, slowest 0.065 s, wall 131.8 s)
+stopped pid 32760
+TOTAL loss 70487886 over 1 quarters; broken 0 []; slowest answer 0.065 s
+exit 0
