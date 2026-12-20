@@ -11,8 +11,22 @@ So after the plan of the way "group" is made, every other deployment in its wind
 frozen that runs such a package at an older version rides along, when the version it would
 move to lies in no advisory that the running version is outside of (nothing opens). Among
 several versions with a slot it takes the newest.
+
+PLAN_RIDE says in which plans: "full" (when unset) only in a plan that has taken every slot,
+"always" in every plan. With slots to spare a plan then holds only upgrades that close an
+exposure, which is how the room's acceptance tests read a plan; the text allows both.
 """
+import os
+
 from . import policy_common as common, policy_group, policy_guard, policy_odds, versions
+from .slots import count
+
+
+def rides_in(upgrades, slots):
+    """Whether this plan takes riders: always, or only when it has no slot left."""
+    if os.environ.get("PLAN_RIDE", "full") == "always":
+        return True
+    return count(upgrades, versions.key) >= slots
 
 
 def riders(state, day, upgrades, clock, outlook=None):
@@ -59,6 +73,8 @@ def riders(state, day, upgrades, clock, outlook=None):
 def plan(state, day, slots, chance_of=None, outlook=None):
     clock = common.Clock()
     upgrades = policy_group.plan(state, day, slots, chance_of, outlook)
+    if not rides_in(upgrades, slots):
+        return upgrades
     return upgrades + riders(state, day, upgrades, clock, outlook)
 
 

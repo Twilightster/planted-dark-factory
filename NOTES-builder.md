@@ -280,3 +280,54 @@ The Lead's piece: keep each advisory's weight, and find the cause of the 3.66 s 
    86,292,676, broken 0, slowest answer 0.032 s and 0.025 s. Both as before.
 5. Not done: a read still waits while a plan is made (one lock). Making the plan outside the lock would end
    that; it changes the request pipeline and was not asked for.
+
+## Stage 2, improvement step on the plan policy (20 Dec, started 22:31:13, box 90 min, ends 00:01)
+
+Starting version: the starting policy of the stage 2 text ("A starting policy"), in the code since commit
+aa6e037 (group 2) and unchanged at the gate commit 6fdcaa3; it is `PLAN_POLICY=baseline` and can be rebuilt
+from those commits. The default at the gate was `ahead` (stage 1's kept way with slots counted as stage 2 says).
+How every number was measured: `tools/loss.py --world 2` (the job's `world_2.py`) against the service started
+from `stage-2/` on a port of its own with a fresh data folder; the script is outside the repo
+(`scratch-builder/s2.sh <name> <policy> <seeds> <default|largest> <port> [ENV=..]`). Every run: broken 0.
+
+### Where the loss comes from (one run of every kind the tool makes; shares of the open weight at plan time)
+
+| situation | starting policy, default size, seeds 1 / 2 / 3 | starting policy, largest, seed 1 | `ahead`, seeds 1 / 2 / 3 |
+|---|---|---|---|
+| deployment outside its windows that day | 68.0 / 68.8 / 69.5 % (a fix was out for 64.9 / 61.9 / 65.8) | 66.4 % | 64.5 / 63.7 / 66.1 % |
+| in a window, closable, no slot left | 20.3 / 15.4 / 17.2 % | 24.7 % | 19.7 / 16.6 / 16.4 % |
+| no release that closes it yet | 1.9 / 3.7 / 2.0 % | 1.2 % | 3.4 / 6.2 / 4.7 % |
+| left open by the version chosen | 0.7 / 0.8 / 1.1 % | | |
+| deployment frozen | 0.2 / 0.3 / 0.2 % | 0.1 % | 0.2 to 0.4 % |
+| closed by the plan of the day | 8.9 / 11.1 / 9.9 % | 6.5 % | 12.1 / 13.0 / 12.5 % |
+
+Of the open weight 41.4 / 28.6 / 36.6 % was past its fix-by day and 33.0 / 21.1 / 20.3 % exploited. 88 to 90
+of 90 plans were full; about 1,000 of 1,300 slots went to `plain` upgrades. So the loss is slots: an exposure
+that misses a slot in its window waits for the next window and shows up as "outside its windows". Freezes and
+missing fixes are small. A finished quarter of the way `ride` (seed 1; 41,305,642 weight-days) splits into:
+`plain` after the first window 55.5 %, `plain` before it 9.2 %, wren/heron/crane after 25.5 %, before 9.7 %.
+The ways therefore aim at getting more out of each slot first (shared slots), then at what comes later.
+
+### The ways, each with the sentence it rests on and its measured loss (default size, seeds 1 / 2 / 3 / 4 / 5)
+
+| way | kind | rests on | seed 1 | seed 2 | seed 3 | seed 4 | seed 5 | total | mean |
+|---|---|---|---|---|---|---|---|---|---|
+| `baseline` | starting version | stage 2 "A starting policy" | 86,292,676 | 33,545,621 | 54,541,659 | 59,667,185 | 59,748,301 | 293,795,442 | 58,759,088 |
+| `ahead` | default before the step | stage 1 §11, rule 3 | 39,858,334 | 16,080,914 | 22,423,741 | 18,487,816 | 25,466,579 | 122,317,384 | 24,463,477 |
+| 1 `group` | chooses together what only works together: a slot goes to one `plain` upgrade or to one version of a wren, heron or crane package for all the pairs that gain | "the upgrades of one `wren`, `heron` or `crane` package to the same version take one slot together, on however many deployments" | 36,589,064 | 14,832,504 | 19,440,298 | 16,550,556 | 22,045,855 | 109,458,277 | 21,891,655 |
+| 2 `ride` = group + free rides | puts to use what the starting version leaves unused: deployments with nothing open move to a version that already has a slot, when that opens nothing | the same sentence, and rule 3 "to a released version newer than the one it runs"; §7 `introduced <= version < fixed` (a newer release is outside an advisory fixed by an older one) | 35,845,357 | 14,681,486 | 19,344,695 | 16,522,385 | 21,877,949 | **108,271,872** | 21,654,374 |
+| 3 `wager` = ride + chance of exploit | counts what is likely to come: each exposure weighed with the chance its advisory becomes exploited, from `likelihood` and the service's own count of exploited advisories | §11 "10 if the advisory is exploited" | 35,835,072 | 14,556,346 | 19,325,766 | 16,645,192 | 22,364,198 | 108,726,574 | 21,745,315 |
+| 4 `guard` = ride + exposures kept from opening | counts what a scarce thing is worth later: a slot may go to a version for deployments with nothing open yet, worth what the service's own records say it spares | §7 ranges; "take one slot together" | 36,100,240 | 14,745,819 | 19,357,963 | 16,635,552 | 21,974,863 | 108,814,437 | 21,762,887 |
+| 4b `guard`, `PLAN_GUARD=0.25` | the same, counted for a quarter | | 35,929,579 | 14,654,945 | not run | 16,522,651 | 21,904,885 | (four seeds 89,012,060; ride on the same four 88,927,177) | |
+| 5 `ride`, `PLAN_AHEAD_GAP=3` | looks ahead at freezes: a window on a frozen day is no window | "On a day it is frozen, a plan has no upgrade of it, whatever its windows" | 35,845,357 | 14,689,250 | 19,314,564 | 16,522,385 | 21,911,657 | 108,283,213 | 21,656,643 |
+
+One change at a time from `ride` (seeds 1 / 2 / 3; `ride` itself 69,871,538):
+
+| change | seed 1 | seed 2 | seed 3 | total |
+|---|---|---|---|---|
+| span of 14 days (`PLAN_AHEAD_DAYS=14`) | 36,177,517 | 15,008,579 | 19,513,957 | 70,700,053 |
+| span of 4 days (`PLAN_AHEAD_DAYS=4`) | 36,631,581 | 14,589,738 | 19,250,965 | 70,472,284 |
+| wait = days to the next window only (`PLAN_AHEAD_GAP=1`) | 36,806,766 | 14,726,842 | not read | worse on both |
+| a shared slot counted 0.7 times (trial setting, not kept in the code) | 36,210,389 | 14,742,644 | 19,606,108 | 70,559,141 |
+| a shared slot counted 1.4 times (trial setting, not kept in the code) | 36,515,403 | 14,801,872 | 19,345,087 | 70,662,362 |
+@@MORE@@

@@ -60,7 +60,7 @@ class Ways(Base):
         self.advisory("A2", "heron", "libz", [("2.0", None)], severity=10)                  # 2.0 lies in A2, 1.5 does not
         self.scan("d1", 0, ("heron", "libz", "1.0"))
         self.scan("d2", 0, ("heron", "libz", "1.5"))
-        got = self.plan(1, 3, "ride")
+        got = self.plan(1, 1, "ride")
         self.assertEqual([u[0] for u in got], ["d1"])                                      # d2 would open A2 by riding
         self.assertEqual(self.s.reset(fleet)[0], 204)
         self.release("heron", "libz", "1.0", "1.5", "2.0")
@@ -70,9 +70,21 @@ class Ways(Base):
         body = {"deployment_id": "d2", "from": 3, "until": 3, "day": 1}
         self.assertEqual(self.s.post("/freezes", body, token=T1)[0], 201)
         for way in ("ride", "guard"):
-            got = self.plan(3, 3, way)                                                     # d2 frozen, d4 outside its windows
+            got = self.plan(3, 1, way)                                                     # d2 frozen, d4 outside its windows
             self.assertEqual(sorted(u[0] for u in got), ["d1", "d3"], way)
-        self.assertEqual(sorted(u[0] for u in self.plan(2, 3, "ride")), ["d1", "d2", "d3", "d4"])
+        self.assertEqual(sorted(u[0] for u in self.plan(2, 1, "ride")), ["d1", "d2", "d3", "d4"])
+
+    def test_with_slots_to_spare_a_plan_holds_only_upgrades_that_close_something(self):
+        self.addCleanup(os.environ.pop, "PLAN_RIDE", None)
+        self.release("heron", "libz", "1.0", "1.5", "2.0")
+        self.advisory("A1", "heron", "libz", [(None, "1.5")], severity=40)
+        self.scan("d1", 0, ("heron", "libz", "1.0"))
+        self.scan("d2", 0, ("heron", "libz", "1.5"))                                       # nothing open
+        both = [("d1", "heron", "libz", "2.0"), ("d2", "heron", "libz", "2.0")]
+        self.assertEqual(self.plan(1, 1, "ride"), both)                                    # every slot taken: d2 rides
+        self.assertEqual(self.plan(1, 3, "ride"), both[:1])                                # slots to spare: it does not
+        os.environ["PLAN_RIDE"] = "always"
+        self.assertEqual(self.plan(1, 3, "ride"), both)
 
     def test_no_ride_to_a_yanked_release(self):
         self.release("heron", "libz", "1.0", "1.5", "2.0", "3.0")
@@ -82,7 +94,9 @@ class Ways(Base):
         self.assertEqual(self.s.post("/yanks", {"ecosystem": "heron", "package": "libz", "version": "3.0", "day": 1},
                                      token="tok-feed")[0], 200)
         for way in WAYS:
-            for dep, _, _, version in self.plan(1, 2, way):
+            got = self.plan(1, 1, way)
+            self.assertTrue(got, way)
+            for dep, _, _, version in got:
                 self.assertNotEqual(version, "3.0", way)
 
     def test_every_way_keeps_the_rules_when_its_clock_stops_at_once(self):
