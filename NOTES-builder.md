@@ -117,3 +117,27 @@ time went, each kind of request timed alone: plan 0.13-0.26 s, summary 0.035 s x
 scan about 0.01 s each. Changes: clock read for every scored pair; span sum closed-form (0.723 s);
 summary kept until its figures change (0.328 s and 0.404 s, slowest of all 0.391 s and 0.437 s).
 Plans unchanged: seed 1 default loss 36,548,651 before and after.
+
+## Stage 2 group 1 — my own examples, from the stage-2 text alone (20 Dec)
+
+Ecosystems
+- No `ecosystem` in a release of `libz` `1.0.0` -> the record says `"ecosystem": "plain"`.
+- `"ecosystem": "npm"`, `""`, `null`, `"Heron"` on a release, an advisory or a scan entry -> 422.
+- `libz` released as `2.0` in heron and as `2.0` in crane: two packages, both 201; a deployment may run both.
+- A scan of wren/abc, crane/zed, plain/mid, heron/abc, crane/abc is shown as crane/abc, crane/zed, heron/abc, plain/mid, wren/abc.
+- `GET /exposures?ecosystem=heron` lists only exposures of heron packages; `?ecosystem=npm`, `?ecosystem=` -> 422.
+Versions
+- plain: `1.9.0` < `1.10.0`; `1.0`, `1.0.0-rc.1` are not plain versions.
+- wren: `1.3.9` < `1.4.0-alpha` < `1.4.0-alpha.beta` < `1.4.0-alpha.1` (numeric newer than alphanumeric) < `1.4.0-rc` <
+  `1.4.0-rc.2` < `1.4.0-rc.10` < `1.4.0-rc.10.0` (prefix is older) < `1.4.0-7` < `1.4.0` = `1.4.0+exp.7`.
+  Not versions: `1.4`, `1.4.0-01`, `1.4.0-a..b`, `1.4.0+`, `1.4.0-1234567890`.
+- heron: `1.4.2` < `1.10` < `2.0.dev1` < `2.0a1` < `2.0b1` < `2.0rc1` < `2.0` = `2` = `2.0.0.0.0` = `0!2.0` < `2.0.post3` < `2.0.1` < `1!0.3`.
+  Not versions: six release numbers, `2.0c1`, `2.0rc`, `2.0post1`, `2.0rc1.post1`, `01.2`.
+- crane: `1.2~~` < `1.2~` < `1.2~rc1` < `1.2` = `1.2-0` = `1.02` = `0:1.2` < `1.2-1` < `1.2a` < `1.2.` = `1.2.0` < `1.2+` < `1.10` < `1:0.1`.
+  Not versions: `a1`, `1.2-`, `1.2-3-4`, a run of 10 digits, `1.2_3`.
+- 64 characters: wren `1.0.0-` + 58 letters is accepted, with one more letter it is 422 (release, range bound, scan).
+- The same version: heron `2.0` released, then `2.0.0` -> 409 already_released; a scan may report it as `0!2.0.0`
+  and the deployment and the exposure show `0!2.0.0`; a scan of `2.0.1` -> 409 unknown_release.
+- A range `introduced 1.4.0-rc.1, fixed 1.4.0+build.9` of a wren advisory holds `1.4.0-rc.2+exp.7` and not `1.4.0+exp.7`;
+  the advisory record shows the bounds as published.
+- An upgrade names the release as released: running `1.0.0.0`, fixed `2.0.0`, released `2.0` -> the plan says `2.0`.

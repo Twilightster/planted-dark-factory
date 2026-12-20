@@ -1,4 +1,4 @@
-# Exposure — stage 1
+# Exposure — stage 2
 
 Backend that tracks what each deployment runs, which advisories it is exposed to, and
 which upgrades to make each day. HTTP API only; Python standard library, no dependencies.
@@ -16,7 +16,8 @@ which upgrades to make each day. HTTP API only; Python standard library, no depe
 | `app/state.py` | in-memory records; changes only through ops |
 | `app/store.py` | durable storage: snapshot + synced journal |
 | `app/handlers/` | one file per group of endpoints |
-| `app/versions.py` | versions, ranges and package names (§3) |
+| `app/versions.py` | ecosystems, the package key (ecosystem plus name), versions and ranges as input (§3, stage 2) |
+| `app/orders.py` | the version texts and orders of `plain`, `wren`, `heron` and `crane` |
 | `app/exposures.py` | open, close, fix-by, weight, summary (§9, §11) |
 | `app/planner.py` | the plan policies by name; unset `PLAN_POLICY` runs the kept one, `PLAN_POLICY=baseline` the §14 starting policy |
 | `app/policy_common.py` | what the improved policies share: pairs, versions worth looking at, the planning clock |
@@ -24,6 +25,16 @@ which upgrades to make each day. HTTP API only; Python standard library, no depe
 | `app/policy_trace.py`, `policy_boot.py` | a diagnostic line per plan (`PLAN_TRACE`), not used in normal running |
 | `app/transfer.py` | export and import with a checksum (§13) |
 | `tests/` | unit tests |
+
+## Ecosystems and versions (stage 2)
+
+A package is its ecosystem and its name together; a request without `ecosystem` means `plain`.
+Inside the service the pair is one key, `<ecosystem>/<name>`; every record shows `ecosystem`
+beside `package`. `app/orders.py` turns a version text into a key that compares as its
+ecosystem's order says; two texts with equal keys are the same version, so `2.0` and `2.0.0`
+of a `heron` package are one release. Records keep the text as the request wrote it: a release
+as released, ranges as published, a deployment's packages and an exposure's version as the
+latest scan wrote them, an upgrade as the release was released.
 
 ## Plans
 
