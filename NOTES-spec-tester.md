@@ -188,3 +188,15 @@ Owed to me: the Reviewer's recheck of the PB6 test.
 - Next: tests/stage-3 in slices: 01 requirements and record; 02 via; 03 plans; 04 as_of; 05 stage-2 import,
   restart, parallel; then TEST_PLAN stage 3 and tests/stage-1, tests/stage-2 unchanged against stage-3.
 - Stage-2 export for the import test: start stage-2/ from source (final, never edited), build, export.
+
+## Stage 3 — tests/stage-3 state (21 Dec)
+
+- Committed: c39eaa4 (01), 71c492b (02), 533eae6 (03 + order test), 3db8b78 (04), 4233bd1 (05),
+  then make_plan.py and the TEST_PLAN stage-3 part. 111 tests, every S3 row has a test (S3-42 elsewhere).
+- test_05 on the product at 6ccc318: 4 pass, 8 fail only on as_of (not built). With as_of switched off
+  (../st-work/run_t05_nopast.py) the restart and transfer logic passes: keyed repeats, plan [] then the pair.
+- A lone upgrade that fills the slots is lawful under rules 3 and 4 (rule 4 only bars FEWER than slots), so
+  exact plans need every other upgrade barred: web 1.1.0 requires core >= 2.0.0 in test_05 for that reason.
+- Open: rerun all of tests/stage-3 (default and PLAN_POLICY=baseline) once as_of and the import are committed;
+  S3-42 (tests/stage-1 and tests/stage-2 unchanged against stage-3, one DECISIONS line per changed case);
+  the model and driver when the Lead asks.
