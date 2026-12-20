@@ -81,16 +81,15 @@ class Case(s2.Case):
         entries = [item if len(item) == 3 else (ecosystem,) + tuple(item) for item in items]
         self.ok(scan(deployment_id, day, entries), 200, f"scan {deployment_id} day {day} {entries}")
 
-    def row(self, deployment_id, advisory_id, token=OPS, **params) -> dict:
-        """The one open exposure of this deployment and advisory."""
+    def row(self, dep, adv, token=OPS, **params) -> dict:
+        """The one open exposure of deployment `dep` and advisory `adv`; `params` is the query."""
         rows = [one for one in self.open_exposures(token, **params)
-                if (one["deployment_id"], one["advisory_id"]) == (deployment_id, advisory_id)]
-        self.assertEqual(len(rows), 1, f"one open exposure ({deployment_id},{advisory_id}) "
-                                       f"with {params} -> {rows}")
+                if (one["deployment_id"], one["advisory_id"]) == (dep, adv)]
+        self.assertEqual(len(rows), 1, f"one open exposure ({dep},{adv}) with {params} -> {rows}")
         return rows[0]
 
-    def via(self, deployment_id, advisory_id, **params) -> list:
-        row = self.row(deployment_id, advisory_id, **params)
+    def via(self, dep, adv, **params) -> list:
+        row = self.row(dep, adv, **params)
         self.assertIn("via", row, f"every exposure carries `via` -> {row}")
         return row["via"]
 
