@@ -1,0 +1,4 @@
+PB1@30af77d exit=0 planted PB1@30af77d
+PB3@30af77d exit=0 planted PB3@30af77d
+PB7-alt@30af77d exit=0 planted PB7-alt@30af77d
+PB7@30af77d exit=0 planted PB7@30af77d

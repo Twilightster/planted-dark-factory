@@ -1,0 +1,71 @@
+........................................FFF..F.................................
+======================================================================
+FAIL: test_a_chain_and_two_paths_name_the_top_once (test_02_via.Via.test_a_chain_and_two_paths_name_the_top_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-3df2458\tests\stage-3\test_02_via.py", line 54, in test_a_chain_and_two_paths_name_the_top_once
+    self.assertEqual(self.via("d1", "L1"), ["app"],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "app reaches libz twice and is named once; mid is not top-level")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['app', 'mid'] != ['app']
+
+First list contains 1 additional elements.
+First extra element 1:
+'mid'
+
+- ['app', 'mid']
++ ['app'] : app reaches libz twice and is named once; mid is not top-level
+
+======================================================================
+FAIL: test_a_cycle_has_no_top_level_package (test_02_via.Via.test_a_cycle_has_no_top_level_package)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-3df2458\tests\stage-3\test_02_via.py", line 85, in test_a_cycle_has_no_top_level_package
+    self.assertEqual(self.via("d1", "C1"), [], "aa and bb require each other")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['bb'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'bb'
+
+- ['bb']
++ [] : aa and bb require each other
+
+======================================================================
+FAIL: test_a_long_chain (test_02_via.Via.test_a_long_chain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-3df2458\tests\stage-3\test_02_via.py", line 66, in test_a_long_chain
+    self.assertEqual(self.via("d1", "L1"), ["p1"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['p1', 'p2', 'p3', 'p4'] != ['p1']
+
+First list contains 3 additional elements.
+First extra element 1:
+'p2'
+
+- ['p1', 'p2', 'p3', 'p4']
++ ['p1']
+
+======================================================================
+FAIL: test_only_packages_the_deployment_runs_carry_a_path (test_02_via.Via.test_only_packages_the_deployment_runs_carry_a_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-3df2458\tests\stage-3\test_02_via.py", line 76, in test_only_packages_the_deployment_runs_carry_a_path
+    self.assertEqual(self.via("d2", "L1"), ["app"], "d2 runs mid as well")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['app', 'mid'] != ['app']
+
+First list contains 1 additional elements.
+First extra element 1:
+'mid'
+
+- ['app', 'mid']
++ ['app'] : d2 runs mid as well
+
+----------------------------------------------------------------------
+Ran 79 tests in 11.666s
+
+FAILED (failures=4)

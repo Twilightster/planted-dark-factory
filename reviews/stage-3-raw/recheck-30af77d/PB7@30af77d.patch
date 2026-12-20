@@ -1,0 +1,27 @@
+diff --git a/stage-3/app/policy_start.py b/stage-3/app/policy_start.py
+index 781f3ac..7c35af1 100644
+--- a/stage-3/app/policy_start.py
++++ b/stage-3/app/policy_start.py
+@@ -136,7 +136,8 @@ class Build:
+                 self.none[at] = (self.board.count, limited)
+                 continue
+             for name, version in found.items():
+-                self.add(dep_id, name, version)
++                if self.board.slots.fits(name, versions.key(name, version)):
++                    self.add(dep_id, name, version)
+             return True
+         return False
+ 
+diff --git a/stage-3/app/rule3.py b/stage-3/app/rule3.py
+index 3785a56..725300a 100644
+--- a/stage-3/app/rule3.py
++++ b/stage-3/app/rule3.py
+@@ -166,7 +166,7 @@ class Board:
+ 
+         def step(moves, free, name, vkey):
+             left = free - self.cost(name, vkey)
+-            if left < 0:
++            if False:
+                 found["cut"] = True
+             else:
+                 mend({**moves, name: vkey}, left)

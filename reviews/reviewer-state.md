@@ -16,3 +16,4 @@
 - Plan checker tools/plan_check_s3.py (Lead daa2bc96): written from stage-3 Plans; proof on the example 10/10 PASS (reviews/stage-3-raw/plan-check/proof.txt). For the group 2 audit and world_3 runs.
 - Group 2 early audit on 0ef0039: PASS (tests 75/75 each policy, world_3 270/270 plans lawful, probes 18/18 each); missing test: baseline walk again after a set (sent to Spec Tester).
 - 2026-12-21 stage 3 neutral-g2 + PB dry runs on 0ef0039: wild 25/25 test_03, 75/75, 30/30 lawful; PB1/PB3/PB7/PB7-alt caught by tests/stage-3@5723a0b both policies; patches in reviews/stage-3-raw/neutral-g2/pb-dry (plant.py). Next: gate when handed.
+- 2026-12-21 stage 3 recheck 30af77d: plans 270/270 identical to 0ef0039 + lawful; 50 in flight largest slowest 0.858 s (standard, slots 1000; warning > 0.8 s sent to Builder); PB anchors @30af77d in plant.py, all caught at 3df2458; STOP plant caught by AfterASet.

@@ -1,0 +1,196 @@
+.....................................................F..F...FFF.FF.F........F.F
+======================================================================
+FAIL: test_two_slots_hold_neither (test_03_plans.AfterASet.test_two_slots_hold_neither)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-3df2458\tests\stage-3\test_03_plans.py", line 302, in test_two_slots_hold_neither
+    self.assertEqual(self.upgrades(plan(1, 2)), [],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "the set needs three slots, and tool 2.0.0 alone would leave its "
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "requirement on libz not holding")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'deployment_id': 'd1', 'ecosystem': 'wre[122 chars].0'}] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+{'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.1.0'}
+
++ []
+- [{'deployment_id': 'd1',
+-   'ecosystem': 'wren',
+-   'package': 'libz',
+-   'version': '1.1.0'},
+-  {'deployment_id': 'd1',
+-   'ecosystem': 'wren',
+-   'package': 'api',
+-   'version': '2.0.0'}] : the set needs three slots, and tool 2.0.0 alone would leave its requirement on libz not holding
+
+======================================================================
+FAIL: test_one_slot_and_no_slot (test_03_plans.Example.test_one_slot_and_no_slot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-3df2458\tests\stage-3\test_03_plans.py", line 61, in test_one_slot_and_no_slot
+    self.assertEqual(self.upgrades(plan(0, 1)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'deployment_id': 'd1', 'ecosystem': 'wre[38 chars].0'}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.1.0'}
+
++ []
+- [{'deployment_id': 'd1',
+-   'ecosystem': 'wren',
+-   'package': 'libz',
+-   'version': '1.1.0'}]
+
+======================================================================
+FAIL: test_two_slots_in_plain (test_03_plans.Example.test_two_slots_in_plain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-3df2458\tests\stage-3\test_03_plans.py", line 66, in test_two_slots_in_plain
+    self.assertEqual(self.upgrades(plan(0, 2)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'deployment_id': 'd1', 'ecosystem': 'pla[124 chars].0'}] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+{'deployment_id': 'd1', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.1.0'}
+
++ []
+- [{'deployment_id': 'd1',
+-   'ecosystem': 'plain',
+-   'package': 'libz',
+-   'version': '1.1.0'},
+-  {'deployment_id': 'd1',
+-   'ecosystem': 'plain',
+-   'package': 'api',
+-   'version': '2.0.0'}]
+
+======================================================================
+FAIL: test_two_slots_leave_the_exposure_open (test_03_plans.Example.test_two_slots_leave_the_exposure_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-3df2458\tests\stage-3\test_03_plans.py", line 55, in test_two_slots_leave_the_exposure_open
+    self.assertEqual(self.upgrades(plan(0, 2)), [],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "no one or two of the three upgrades leave every requirement holding")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'deployment_id': 'd1', 'ecosystem': 'wre[122 chars].0'}] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+{'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.1.0'}
+
++ []
+- [{'deployment_id': 'd1',
+-   'ecosystem': 'wren',
+-   'package': 'libz',
+-   'version': '1.1.0'},
+-  {'deployment_id': 'd1',
+-   'ecosystem': 'wren',
+-   'package': 'api',
+-   'version': '2.0.0'}] : no one or two of the three upgrades leave every requirement holding
+
+======================================================================
+FAIL: test_two_slots_then_three_on_the_next_day (test_03_plans.Example.test_two_slots_then_three_on_the_next_day)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-3df2458\tests\stage-3\test_03_plans.py", line 70, in test_two_slots_then_three_on_the_next_day
+    self.assertEqual(self.upgrades(plan(0, 2)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'deployment_id': 'd1', 'ecosystem': 'wre[122 chars].0'}] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+{'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.1.0'}
+
++ []
+- [{'deployment_id': 'd1',
+-   'ecosystem': 'wren',
+-   'package': 'libz',
+-   'version': '1.1.0'},
+-  {'deployment_id': 'd1',
+-   'ecosystem': 'wren',
+-   'package': 'api',
+-   'version': '2.0.0'}]
+
+======================================================================
+FAIL: test_a_deployment_without_clients_shares_the_slot (test_03_plans.PerDeployment.test_a_deployment_without_clients_shares_the_slot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-3df2458\tests\stage-3\test_03_plans.py", line 183, in test_a_deployment_without_clients_shares_the_slot
+    self.assertIn(got, (self.triple(), self.triple() + alone,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        ups(("d2", "libz", "2.0.0"))),
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  "three slots: the set of d1, with or without libz 1.1.0 on d2; or "
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  "libz 2.0.0 on d2 alone, which leaves no room for the set of d1")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [{'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'api', 'version': '2.0.0'}, {'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.1.0'}, {'deployment_id': 'd2', 'ecosystem': 'wren', 'package': 'libz', 'version': '2.0.0'}] not found in ([{'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'api', 'version': '2.0.0'}, {'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.1.0'}, {'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'worker', 'version': '2.0.0'}], [{'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'api', 'version': '2.0.0'}, {'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.1.0'}, {'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'worker', 'version': '2.0.0'}, {'deployment_id': 'd2', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.1.0'}], [{'deployment_id': 'd2', 'ecosystem': 'wren', 'package': 'libz', 'version': '2.0.0'}]) : three slots: the set of d1, with or without libz 1.1.0 on d2; or libz 2.0.0 on d2 alone, which leaves no room for the set of d1
+
+======================================================================
+FAIL: test_two_slots_reach_only_the_deployment_without_clients (test_03_plans.PerDeployment.test_two_slots_reach_only_the_deployment_without_clients)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-3df2458\tests\stage-3\test_03_plans.py", line 195, in test_two_slots_reach_only_the_deployment_without_clients
+    self.assertIn(got, (ups(("d2", "libz", "1.1.0")), ups(("d2", "libz", "2.0.0"))),
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  "two slots: an upgrade of libz on d2 and nothing of d1")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [{'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.1.0'}, {'deployment_id': 'd2', 'ecosystem': 'wren', 'package': 'libz', 'version': '2.0.0'}] not found in ([{'deployment_id': 'd2', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.1.0'}], [{'deployment_id': 'd2', 'ecosystem': 'wren', 'package': 'libz', 'version': '2.0.0'}]) : two slots: an upgrade of libz on d2 and nothing of d1
+
+======================================================================
+FAIL: test_a_requirement_of_the_upgraded_package_must_hold (test_03_plans.RuleThree.test_a_requirement_of_the_upgraded_package_must_hold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-3df2458\tests\stage-3\test_03_plans.py", line 130, in test_a_requirement_of_the_upgraded_package_must_hold
+    self.assertIn(got, ([], ups(("d1", "libz", "2.0.0"))),
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  "one slot: app 2.0.0 alone is not allowed")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [{'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'app', 'version': '2.0.0'}] not found in ([], [{'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'libz', 'version': '2.0.0'}]) : one slot: app 2.0.0 alone is not allowed
+
+======================================================================
+FAIL: test_one_slot_is_not_enough_for_the_set (test_03_plans.Sets.test_one_slot_is_not_enough_for_the_set)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-3df2458\tests\stage-3\test_03_plans.py", line 221, in test_one_slot_is_not_enough_for_the_set
+    self.assertEqual(got, ups(("d1", "libz", "1.1.0")),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "one slot: libz 1.1.0 on d1; on d2 it would break api's requirement")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[74 chars]1.0'}, {'deployment_id': 'd2', 'ecosystem': 'w[40 chars].0'}] != [{'de[74 chars]1.0'}]
+
+First list contains 1 additional elements.
+First extra element 1:
+{'deployment_id': 'd2', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.1.0'}
+
+  [{'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'package': 'libz',
+-   'version': '1.1.0'},
+-  {'deployment_id': 'd2',
+-   'ecosystem': 'wren',
+-   'package': 'libz',
+    'version': '1.1.0'}] : one slot: libz 1.1.0 on d1; on d2 it would break api's requirement
+
+======================================================================
+FAIL: test_two_slots_in_plain (test_03_plans.Sets.test_two_slots_in_plain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-3df2458\tests\stage-3\test_03_plans.py", line 232, in test_two_slots_in_plain
+    self.assertIn(got, (of_d1, ups(("d2", "api", "2.0.0"), ("d2", "libz", "1.1.0"),
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   ecosystem="plain")),
+                                   ^^^^^^^^^^^^^^^^^^^^
+                  "two slots in plain: the upgrade of d1, or the set of d2")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [{'deployment_id': 'd1', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.1.0'}, {'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.1.0'}] not found in ([{'deployment_id': 'd1', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.1.0'}], [{'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'api', 'version': '2.0.0'}, {'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.1.0'}]) : two slots in plain: the upgrade of d1, or the set of d2
+
+----------------------------------------------------------------------
+Ran 79 tests in 10.646s
+
+FAILED (failures=10)

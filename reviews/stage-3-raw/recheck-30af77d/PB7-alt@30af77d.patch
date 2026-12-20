@@ -1,0 +1,13 @@
+diff --git a/stage-3/app/rule3.py b/stage-3/app/rule3.py
+index 3785a56..3b8d147 100644
+--- a/stage-3/app/rule3.py
++++ b/stage-3/app/rule3.py
+@@ -64,7 +64,7 @@ class Board:
+             above = self.above.get(package)
+             if above is None:
+                 above = self.above[package] = sorted(self.state.req_by.get(package, ()))
+-            for other in above:
++            for other in ():
+                 at = running.get(other)
+                 if at is None:
+                     continue

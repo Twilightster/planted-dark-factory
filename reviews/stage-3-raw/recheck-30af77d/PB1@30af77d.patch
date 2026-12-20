@@ -1,0 +1,13 @@
+diff --git a/stage-3/app/requires.py b/stage-3/app/requires.py
+index 6e12ec2..5dfb9f9 100644
+--- a/stage-3/app/requires.py
++++ b/stage-3/app/requires.py
+@@ -13,7 +13,7 @@ MOST = 10
+ def parse(value, eco, own):
+     """Check the `requires` of a release of the package `own` in the ecosystem `eco`."""
+     validate.array(value, "requires")
+-    if len(value) > MOST:
++    if len(value) > MOST + 1:
+         raise invalid("requires holds at most %d requirements" % MOST)
+     seen = set()
+     for req in value:

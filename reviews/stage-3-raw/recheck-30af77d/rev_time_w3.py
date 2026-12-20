@@ -88,6 +88,13 @@ procs = []
 for port in (pa, pb):
     procs.append(subprocess.Popen([sys.executable, "-m", "app"], cwd=src, env={**os.environ, "PORT": str(port),
                  "DATA_DIR": tempfile.mkdtemp(prefix="rev-t3-")}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
+def _deadline():
+    print("DEADLINE reached: services stopped, the play ends here", flush=True)
+    for p in procs:
+        p.kill()
+
+
+watch = threading.Timer(float(os.environ.get("REV_DEADLINE", "265")), _deadline); watch.daemon = True; watch.start()
 try:
     loss.wait_healthy(f"http://127.0.0.1:{pa}", 60); loss.wait_healthy(f"http://127.0.0.1:{pb}", 60)
     entry = loss.play(sim, f"http://127.0.0.1:{pa}", seed, "largest", 3, profile)

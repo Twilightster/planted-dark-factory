@@ -16,6 +16,9 @@ EDITS["PB1@30af77d"] = EDITS["PB1"]
 EDITS["PB3@30af77d"] = EDITS["PB3"]
 EDITS["PB7-alt@30af77d"] = [("rule3.py", "            for other in above:\n", "            for other in ():\n")]
 EDITS["PB7@30af77d"] = [("rule3.py", "            if left < 0:\n", "            if False:\n"), EDITS["PB7"][1]]
+# Not a PB row: the Spec Tester's AfterASet case (3df2458): the starting policy stops after adding a set
+EDITS["STOP@30af77d"] = [("policy_start.py", "            if not self.add_set():\n                return self.upgrades\n",
+                          "            self.add_set()\n            return self.upgrades\n")]
 for name, old, new in EDITS[pb]:
     f = app / name; s = f.read_text(encoding="utf-8")
     assert s.count(old) == 1, (pb, name)

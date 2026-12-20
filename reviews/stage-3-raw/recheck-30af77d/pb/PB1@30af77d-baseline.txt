@@ -1,0 +1,20 @@
+.................................F.............................................
+======================================================================
+FAIL: test_eleven_requirements_are_refused_and_nothing_is_released (test_01_requirements.UpToTen.test_eleven_requirements_are_refused_and_nothing_is_released)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-3df2458\tests\stage-3\test_01_requirements.py", line 86, in test_eleven_requirements_are_refused_and_nothing_is_released
+    self.refused(release("wren", "app", "1.0.1", 7, self.many(11)), "11 entries")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-3df2458\tests\stage-2\api.py", line 113, in refused
+    return self.error(got, 422, "validation_failed", why)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-3df2458\tests\stage-1\api.py", line 221, in error
+    self.assertEqual(got.status, status, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 201 != 422 : 11 entries -> <201 {"release":{"ecosystem":"wren","package":"app","version":"1.0.1","day":7,"requires":[{"package":"p01","range":{"introduced":null,"fixed":null}},{"package":"p02","range":{"introduced":null,"fixed":null}},{"package":"p03","range":{"introduced":null,"fixed":null}},{"package":"p04","range":{"introduced">
+
+----------------------------------------------------------------------
+Ran 79 tests in 11.118s
+
+FAILED (failures=1)

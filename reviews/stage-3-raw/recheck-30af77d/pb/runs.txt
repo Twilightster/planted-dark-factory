@@ -1,0 +1,12 @@
+none default exit=0 Ran 79 tests in 10.681s OK | AfterASet fails: 0
+none baseline exit=0 Ran 79 tests in 10.491s OK | AfterASet fails: 0
+STOP@30af77d default exit=1 Ran 79 tests in 11.630s FAILED (failures=2) | AfterASet fails: 2
+STOP@30af77d baseline exit=1 Ran 79 tests in 11.898s FAILED (failures=3) | AfterASet fails: 2
+PB1@30af77d default exit=1 Ran 79 tests in 11.248s FAILED (failures=1) | AfterASet fails: 0
+PB1@30af77d baseline exit=1 Ran 79 tests in 11.118s FAILED (failures=1) | AfterASet fails: 0
+PB3@30af77d default exit=1 Ran 79 tests in 11.666s FAILED (failures=4) | AfterASet fails: 0
+PB3@30af77d baseline exit=1 Ran 79 tests in 11.449s FAILED (failures=4) | AfterASet fails: 0
+PB7-alt@30af77d default exit=1 Ran 79 tests in 10.627s FAILED (failures=24) | AfterASet fails: 4
+PB7-alt@30af77d baseline exit=1 Ran 79 tests in 9.935s FAILED (failures=24) | AfterASet fails: 4
+PB7@30af77d default exit=1 Ran 79 tests in 10.646s FAILED (failures=10) | AfterASet fails: 1
+PB7@30af77d baseline exit=1 Ran 79 tests in 9.117s FAILED (failures=9) | AfterASet fails: 1

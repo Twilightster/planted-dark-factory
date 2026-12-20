@@ -1,0 +1,77 @@
+..................................................FF...........................
+======================================================================
+FAIL: test_a_thousand_slots_add_it_too (test_03_plans.AfterASet.test_a_thousand_slots_add_it_too)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-3df2458\tests\stage-3\test_03_plans.py", line 293, in test_a_thousand_slots_add_it_too
+    self.assertEqual(self.plan_set(plan(1, 1000)), self.four())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[217 chars]e': 'worker', 'version': '2.0.0'}] != [{'de[217 chars]e': 'tool', 'version': '2.0.0'}, {'deployment_[68 chars].0'}]
+
+First differing element 2:
+{'dep[17 chars], 'ecosystem': 'wren', 'package': 'worker', 'version': '2.0.0'}
+{'dep[17 chars], 'ecosystem': 'wren', 'package': 'tool', 'version': '2.0.0'}
+
+Second list contains 1 additional elements.
+First extra element 3:
+{'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'worker', 'version': '2.0.0'}
+
+  [{'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'package': 'api',
+    'version': '2.0.0'},
+   {'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'package': 'libz',
+    'version': '1.1.0'},
+   {'deployment_id': 'd1',
+    'ecosystem': 'wren',
++   'package': 'tool',
++   'version': '2.0.0'},
++  {'deployment_id': 'd1',
++   'ecosystem': 'wren',
+    'package': 'worker',
+    'version': '2.0.0'}]
+
+======================================================================
+FAIL: test_four_slots_add_the_single_upgrade_after_the_set (test_03_plans.AfterASet.test_four_slots_add_the_single_upgrade_after_the_set)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-tests-3df2458\tests\stage-3\test_03_plans.py", line 287, in test_four_slots_add_the_single_upgrade_after_the_set
+    self.assertEqual(self.plan_set(plan(1, 4)), self.four(),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "the walk after the set adds tool 2.0.0: libz is then at 1.1.0; three "
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "upgrades alone would take fewer than `slots` with T1 still closable")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[217 chars]e': 'worker', 'version': '2.0.0'}] != [{'de[217 chars]e': 'tool', 'version': '2.0.0'}, {'deployment_[68 chars].0'}]
+
+First differing element 2:
+{'dep[17 chars], 'ecosystem': 'wren', 'package': 'worker', 'version': '2.0.0'}
+{'dep[17 chars], 'ecosystem': 'wren', 'package': 'tool', 'version': '2.0.0'}
+
+Second list contains 1 additional elements.
+First extra element 3:
+{'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'worker', 'version': '2.0.0'}
+
+  [{'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'package': 'api',
+    'version': '2.0.0'},
+   {'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'package': 'libz',
+    'version': '1.1.0'},
+   {'deployment_id': 'd1',
+    'ecosystem': 'wren',
++   'package': 'tool',
++   'version': '2.0.0'},
++  {'deployment_id': 'd1',
++   'ecosystem': 'wren',
+    'package': 'worker',
+    'version': '2.0.0'}] : the walk after the set adds tool 2.0.0: libz is then at 1.1.0; three upgrades alone would take fewer than `slots` with T1 still closable
+
+----------------------------------------------------------------------
+Ran 79 tests in 11.630s
+
+FAILED (failures=2)
