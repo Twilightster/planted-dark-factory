@@ -22,6 +22,7 @@ Exit status: 0 no difference, 1 differences, 3 time limit reached.
 from __future__ import annotations
 
 import argparse
+import collections
 import http.client
 import json
 import os
@@ -45,6 +46,7 @@ BAD_VERSIONS = ["1.0", "1.0.0.0", "01.0.0", "1.0.0-rc1", "v1.0.0", "1..0", "", "
                 1, None]
 BAD_NAMES = ["LibZ", "-a", "a" * 65, "", "lib_z", 7]
 ADVISORIES = [f"A{n}" for n in range(1, 10)]
+TALLY = collections.Counter()     # what the model answered, to show what a run exercised
 
 
 # ---- the service --------------------------------------------------------------------------
@@ -167,6 +169,14 @@ class Run:
         s_status, s_raw = self.service.send(step["method"], step["path"], step["token"],
                                             step["key"], step["raw"], 10.0 if slow else 5.0)
         s_body, out = parsed(s_raw), []
+        code = m_body["error"]["code"] if isinstance(m_body, dict) and "error" in m_body else ""
+        TALLY[f"{m_status} {code}".strip() + (" (repeat)" if model.repeated else "")] += 1
+        if m_status == 201 and step["path"] == "/plans" and m_body["plan"]["upgrades"]:
+            TALLY["plans with upgrades"] += 1
+        if m_status == 200 and step["path"] == "/summary":
+            TALLY["summaries with overdue exposures"] += m_body["overdue"] > 0
+            TALLY["summaries with exploited exposures"] += m_body["exploited_open"] > 0
+            TALLY["summaries with open exposures"] += m_body["open_exposures"] > 0
         if step["path"] == "/health":
             m_body = s_body
         is_plan = step["path"] == "/plans" and m_status == 201
@@ -211,6 +221,7 @@ class Run:
         for call, answer in zip(calls, got):
             status, body = self.model.handle(call["method"], call["path"], call["token"],
                                              call["key"], call["raw"])
+            TALLY["in parallel"] += 1
             want.append(json.dumps(canon(status, body, self.exact), sort_keys=True))
             answer = answer or (0, b"no answer")
             have.append(json.dumps(canon(answer[0], parsed(answer[1]), self.exact), sort_keys=True))
@@ -498,10 +509,11 @@ class Maker:
             step = dict(other, key=first["key"], token=token if other["token"] is not None else None)
         return step
 
-    def batch(self, model):
+    def batch(self, model, how=None):
         """Requests in flight whose answers do not depend on their order."""
-        how, day, calls = self.pick(["releases", "same key", "same release", "plans", "scans"]), model.day, []
-        many = self.rng.randint(4, 12)
+        how = how or self.pick(["releases", "same key", "same release", "plans", "scans"])
+        day, calls = model.day, []
+        many, before = self.rng.randint(4, 12) if how != "releases" else self.rng.randint(8, 20), len(self.keyed)
 
         def plain(method, path, caller, body, key=None):
             call = self.call(model, method, path, caller, body, plain=True)
@@ -525,6 +537,9 @@ class Maker:
         else:
             for deployment_id in sorted(model.deployments)[:many]:
                 calls.append(self.scan(model, deployment_id, day))
+        if how in ("same release", "plans"):
+            # which of these keys got the 201 is the service's choice: none of them is retried
+            del self.keyed[before:]
         if len(calls) < 2:
             return self.read(model)
         return {"kind": "batch", "calls": calls}
@@ -570,6 +585,9 @@ def sequence(service, exact, owned, seed, steps, deadline):
     maker, run = Maker(seed, exact, owned), Run(service, exact, owned)
     played = [maker.reset()]
     out = run.play(played[0])
+    if not out:        # some releases to begin with, in flight together
+        played.append(maker.batch(run.model, "releases"))
+        out = run.play(played[-1])
     while not out and len(played) < steps and time.monotonic() < deadline:
         played.append(maker.step(run.model))
         out = run.play(played[-1])
@@ -615,8 +633,9 @@ def main():
     late = done < args.sequences or time.monotonic() >= deadline
     print(f"{done} of {args.sequences} sequences from seed {args.seed}, {calls} steps, "
           f"{found} with a difference; plans compared "
-          f"{'with the §14 plan' if exact else 'with rules 3 and 4'}"
+          f"{'with the starting policy of section 14' if exact else 'with rules 3 and 4 of section 1'}"
           + (f"; TIME LIMIT of {args.limit:.0f} s reached" if late else ""))
+    print("the model answered: " + ", ".join(f"{name} x{count}" for name, count in sorted(TALLY.items())))
     return 1 if found else 3 if late else 0
 
 
