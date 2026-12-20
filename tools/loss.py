@@ -1,8 +1,12 @@
-"""Play world_1 or world_2 quarters against an Exposure service and print the loss per seed and in total.
+"""Play world_1, world_2 or world_3 quarters against an Exposure service and print the loss per seed and in total.
 
 Run with the kickoff package's Python (it has httpx):
   <kickoff>\\.venv\\Scripts\\python.exe tools/loss.py --url http://127.0.0.1:18431 --seeds 1-3
   ... --world 2                 play stage 2 quarters (world_2.py) instead of stage 1's
+  ... --world 3 --profile shared  play stage 3 quarters (world_3.py) of one profile:
+        standard, shared or staggered (world_3.PROFILES); --size largest then takes
+        world_3.largest(profile). --past all reads the past on every day at the audit
+        (default: the simulator's own choice of days).
   ... --size largest            the largest quarter inside spec §2's data volume
   ... --start "python stage-1/app.py" --port 18431
         starts the service from source with PORT=<port> and DATA_DIR=<fresh folder>
@@ -58,20 +62,28 @@ def wait_healthy(url: str, limit: float) -> None:
     raise SystemExit(f"service at {url} not healthy within {limit:g} s")
 
 
-def play(sim, url: str, seed: int, size: str, stage: int = 1) -> dict:
-    sizes = {} if size == "default" else sim.largest()
+def play(sim, url: str, seed: int, size: str, stage: int = 1,  # pylint: disable=too-many-arguments,too-many-positional-arguments
+         profile: str | None = None, past: str | None = None) -> dict:
+    sizes = {} if size == "default" else (sim.largest(profile) if profile else sim.largest())
     if sizes:
         sizes = {"deployments": sizes["deployments"], "teams": sizes["teams"],
                  "packages": sizes["packages"], "advisories": sizes["advisories"],
                  "days": sizes["days"]}
+    if profile:
+        sizes["profile"] = profile
     quarter = sim.make_quarter(seed, **sizes)
     service = sim.Http(url)
     entry: dict = {"seed": seed, "size": size}
+    if profile:
+        entry["profile"] = profile
     started = time.monotonic()
     try:
         world = sim.World(quarter, service, stage)
         world.play()
-        sim.audit(world)
+        if past:
+            sim.audit(world, days=past)
+        else:
+            sim.audit(world)
         entry["loss"] = world.result.loss
     except Exception as error:  # pylint: disable=broad-exception-caught
         entry["loss"] = None
@@ -91,14 +103,22 @@ def main() -> int:
     ap.add_argument("--size", choices=("default", "largest"), default="default")
     ap.add_argument("--start", help="command that starts the service from source")
     ap.add_argument("--cwd", help="folder to run --start in (e.g. stage-1)")
-    ap.add_argument("--world", type=int, choices=(1, 2), default=1,
-                    help="which stage's world to play: 1 (world_1.py) or 2 (world_2.py)")
+    ap.add_argument("--world", type=int, choices=(1, 2, 3), default=1,
+                    help="which stage's world to play: 1, 2 or 3 (world_<n>.py)")
+    ap.add_argument("--profile", help="world 3 only: standard, shared or staggered")
+    ap.add_argument("--past", choices=("all",), help="world 3 only: read the past on every day")
     ap.add_argument("--json", help="also write the per-seed results to this file")
     args = ap.parse_args()
 
     sys.path.insert(0, str(TEST_DIR))
     import importlib  # pylint: disable=import-outside-toplevel
     sim = importlib.import_module(f"world_{args.world}")
+    if args.world < 3 and (args.profile or args.past):
+        raise SystemExit("--profile and --past need --world 3")
+    if args.world == 3 and args.profile is None:
+        args.profile = "standard"
+    if args.profile and args.profile not in sim.PROFILES:
+        raise SystemExit(f"unknown profile {args.profile}; one of {sim.PROFILES}")
 
     url = args.url or f"http://127.0.0.1:{args.port}"
     proc = None
@@ -115,8 +135,10 @@ def main() -> int:
             wait_healthy(url, 60)
         results = []
         tag = "" if args.world == 1 else f"world {args.world} "
+        if args.profile:
+            tag += f"{args.profile} "
         for seed in seeds_of(args.seeds):
-            entry = play(sim, url, seed, args.size, args.world)
+            entry = play(sim, url, seed, args.size, args.world, args.profile, args.past)
             results.append(entry)
             if entry["loss"] is None:
                 print(f"{tag}seed {seed} [{args.size}] BROKE day {entry.get('day')}: "
