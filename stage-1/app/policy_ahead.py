@@ -25,13 +25,56 @@ def span_days():
         return DAYS
 
 
-def use_gap():
-    return os.environ.get("PLAN_AHEAD_GAP", "0") == "1"
+def gap_mode():
+    """0: no gap; 1: days to the next window; 2: days to the next window that is likely to have a slot."""
+    return os.environ.get("PLAN_AHEAD_GAP", "0")
 
 
-def horizon(pair):
-    """The days an upgrade of this pair is scored over."""
-    return max(1, span_days() + (pair.gap if use_gap() else 0))
+def slot_shares(state, slots):
+    """For each day of the week, the slots of its latest plan as a share of the most seen.
+
+    From the service's own plans; a day of the week not planned yet counts like today.
+    """
+    seen = {}
+    for plan_day in sorted(state.plans):
+        seen[plan_day % 7] = state.plans[plan_day]["slots"]
+    most = max([slots] + list(seen.values()))
+    if most <= 0:
+        return [1.0] * 7
+    return [seen.get(weekday, slots) / most for weekday in range(7)]
+
+
+def wait(windows, day, shares, far=28):
+    """Days a pair skipped today can expect to wait: a window on a day with few slots counts for less."""
+    left = 1.0
+    days = 0.0
+    for step in range(1, far + 1):
+        weekday = (day + step) % 7
+        if weekday in windows:
+            days += left * shares[weekday] * step
+            left *= 1.0 - shares[weekday]
+            if left <= 0.0:
+                break
+    return days + left * far
+
+
+def horizon_of(state, day, slots):
+    """horizon(pair): the days an upgrade of that pair is scored over."""
+    days = span_days()
+    mode = gap_mode()
+    if mode == "1":
+        return lambda pair: max(1, days + pair.gap)
+    if mode == "2":
+        shares = slot_shares(state, slots)
+        known = {}
+
+        def with_wait(pair):
+            windows = tuple(state.values_on(pair.dep_id, day)[1])
+            if windows not in known:
+                known[windows] = max(1, days + int(round(wait(windows, day, shares))))
+            return known[windows]
+        return with_wait
+    return lambda pair: max(1, days)
 
 
 def span(state, crit, adv_id, due, day, days, chance=0.0):
@@ -72,6 +115,8 @@ def value_over(state, pair, left, day, days, chance_of=None):
 
 
 def plan(state, day, slots):
+    horizon = horizon_of(state, day, slots)
+
     def value(pair, left):
         return value_over(state, pair, left, day, horizon(pair))
     return common.choose(state, day, slots, value)

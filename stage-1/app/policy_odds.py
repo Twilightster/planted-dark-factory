@@ -31,10 +31,11 @@ def daily_rate(state, day):
 
 def plan(state, day, slots):
     rate = daily_rate(state, day)
+    horizon = policy_ahead.horizon_of(state, day, slots)
 
     def chance_of(adv_id):
         return min(1.0, rate * state.advisories[adv_id]["likelihood"] / 1000.0)
 
     def value(pair, left):
-        return policy_ahead.value_over(state, pair, left, day, policy_ahead.horizon(pair), chance_of)
+        return policy_ahead.value_over(state, pair, left, day, horizon(pair), chance_of)
     return common.choose(state, day, slots, value)
