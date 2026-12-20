@@ -26,3 +26,4 @@ Stages in job: 4. Finished: 1 (verdict 9363742). Current: stage 2.
 - 21:20 Reviewer prep 5d04944 + loss --world 2 72627b7 accepted. Next for Reviewer: a starting harness check on eb5f667. DECISIONS: wren numeric > alphanumeric, read literally.
 - 21:22 Spec Tester RULES S2-01..49 (686205f) in; ruled R2-a..d.
 - 21:29 Builder group 1 done (435bb82, cdbd7d8, 78f6e2a); S2-01..21 examples agree. Group 2 sent to Builder. 48 stage-1 tests stop at the ecosystem field; Spec Tester asked for a tolerant rerun.
+- 21:41 Builder group 2 done (aa6e037, a8183c6, f1c81bd); examples agree, R2-e on summary day. world_2 seed 1 default 39,858,334 vs baseline 86,292,676 (Builder, before improvement). Group 3 sent.
