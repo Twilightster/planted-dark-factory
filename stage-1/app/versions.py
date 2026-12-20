@@ -52,3 +52,16 @@ def inside(vkey, rng):
 
 def inside_any(vkey, rngs):
     return any(inside(vkey, r) for r in rngs)
+
+
+def range_keys(rngs):
+    """Ranges in comparable form: [(introduced key or None, fixed key or None)]."""
+    return [(None if r["introduced"] is None else key(r["introduced"]),
+             None if r["fixed"] is None else key(r["fixed"])) for r in rngs]
+
+
+def inside_keys(vkey, rkeys):
+    for low, high in rkeys:
+        if (low is None or vkey >= low) and (high is None or vkey < high):
+            return True
+    return False

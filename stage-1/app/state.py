@@ -3,10 +3,11 @@
 A change reaches the state only as an op (a small dict) through apply(), both when a
 request is accepted and when the journal is replayed at start, so the two cannot differ.
 """
+import bisect
 import hashlib
 import json
 
-from . import exposures
+from . import exposures, versions
 
 FORMAT = "exposure-state/1"
 
@@ -29,6 +30,9 @@ class State:
         self.releases = {}       # package -> {version: release day}
         self.advisories = {}     # advisory_id -> advisory record
         self.by_package = {}     # package -> [advisory_id], derived
+        self.sorted_rel = {}     # package -> [(version key, version)] oldest first, derived
+        self.range_keys = {}     # advisory_id -> ranges in comparable form, derived
+        self.close_cache = {}    # package -> {(advisory_id, running): closing version}, derived
         self.change_log = []     # every change: op dicts
         self.open = {}           # deployment_id -> {advisory_id: [opened_day, fix_by]}
         self.closed = []         # [deployment_id, advisory_id, opened_day, fix_by, closed_day]
@@ -76,12 +80,18 @@ class State:
 
     def _op_release(self, op):
         self.releases.setdefault(op["package"], {})[op["version"]] = op["day"]
+        bisect.insort(self.sorted_rel.setdefault(op["package"], []), (versions.key(op["version"]), op["version"]))
+        self.close_cache.pop(op["package"], None)  # a new release can change which version closes
 
     def _op_advisory(self, op):
         adv = dict(op["advisory"])
         self.advisories[adv["advisory_id"]] = adv
-        self.by_package.setdefault(adv["package"], []).append(adv["advisory_id"])
+        self._index_advisory(adv)
         exposures.after_advisory(self, adv["advisory_id"], op["day"])
+
+    def _index_advisory(self, adv):
+        self.by_package.setdefault(adv["package"], []).append(adv["advisory_id"])
+        self.range_keys[adv["advisory_id"]] = versions.range_keys(adv["ranges"])
 
     def _op_exploited(self, op):
         self.advisories[op["advisory_id"]]["exploited_day"] = op["day"]
@@ -162,8 +172,10 @@ class State:
         s.token_log = list(doc["token_log"])
         s.releases = dict(doc["releases"])
         s.advisories = dict(doc["advisories"])
-        for adv_id, adv in s.advisories.items():
-            s.by_package.setdefault(adv["package"], []).append(adv_id)
+        for adv in s.advisories.values():
+            s._index_advisory(adv)
+        for package, released in s.releases.items():
+            s.sorted_rel[package] = sorted((versions.key(v), v) for v in released)
         s.change_log = list(doc["change_log"])
         s.open = {dep: dict(mine) for dep, mine in doc["open"].items()}
         s.closed = list(doc["closed"])

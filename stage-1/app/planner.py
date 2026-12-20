@@ -2,27 +2,31 @@
 
 The policy is a setting: PLAN_POLICY=baseline is the starting policy of §14, word for word.
 """
+import bisect
 import os
 
-from . import exposures, versions
+from . import versions
 
 
 def policy_name():
     return os.environ.get("PLAN_POLICY", "baseline")
 
 
-def newer_releases(state, package, running):
-    """Released versions of a package newer than the running one, oldest first: [(key, text)]."""
-    rkey = versions.key(running)
-    return sorted((versions.key(v), v) for v in state.releases.get(package, ()) if versions.key(v) > rkey)
-
-
-def closing_version(state, adv, running):
+def closing_version(state, adv_id, package, running):
     """The oldest released version newer than the running one outside every range of the advisory."""
-    for vkey, text in newer_releases(state, adv["package"], running):
-        if not versions.inside_any(vkey, adv["ranges"]):
-            return text
-    return None
+    cache = state.close_cache.setdefault(package, {})
+    hit = cache.get((adv_id, running), 0)
+    if hit != 0:
+        return hit
+    released = state.sorted_rel.get(package, [])
+    rkeys = state.range_keys[adv_id]
+    target = None
+    for i in range(bisect.bisect_right(released, (versions.key(running), running)), len(released)):
+        if not versions.inside_keys(released[i][0], rkeys):
+            target = released[i][1]
+            break
+    cache[(adv_id, running)] = target
+    return target
 
 
 def in_window(state, dep_id, day):
@@ -32,15 +36,26 @@ def in_window(state, dep_id, day):
 def candidates(state, day):
     """Every open exposure a plan for this day may close: [(weight, dep_id, adv_id, version)]."""
     found = []
+    advisories = state.advisories
     for dep_id, mine in state.open.items():
-        if not mine or not in_window(state, dep_id, day):
+        if not mine:
+            continue
+        crit, windows = state.values_on(dep_id, day)
+        if day % 7 not in windows:
             continue
         running = state.deployments[dep_id]["packages"]
-        for adv_id in mine:
-            adv = state.advisories[adv_id]
-            target = closing_version(state, adv, running[adv["package"]])
-            if target is not None:
-                found.append((exposures.weight(state, dep_id, adv_id, day), dep_id, adv_id, target))
+        for adv_id, (opened, due) in mine.items():
+            adv = advisories[adv_id]
+            package = adv["package"]
+            target = closing_version(state, adv_id, package, running[package])
+            if target is None:
+                continue
+            w = crit * adv["severity"]  # the weight on the plan's day (§11)
+            if adv["exploited_day"] is not None and adv["exploited_day"] <= day:
+                w *= 10
+            if day > due:
+                w *= 5
+            found.append((w, dep_id, adv_id, target))
     return found
 
 

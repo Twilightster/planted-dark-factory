@@ -19,7 +19,7 @@ def fix_by(opened_day, severity):
 def holds(state, dep, adv):
     """Rule 2: the deployment runs the advisory's package at a version inside a range."""
     running = dep["packages"].get(adv["package"])
-    return running is not None and versions.inside_any(versions.key(running), adv["ranges"])
+    return running is not None and versions.inside_keys(versions.key(running), state.range_keys[adv["advisory_id"]])
 
 
 def _settle(state, dep_id, adv_id, day):
