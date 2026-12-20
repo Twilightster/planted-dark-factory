@@ -114,3 +114,23 @@ Owed to me: the Reviewer's recheck of the PB6 test.
   folder (git archive) as --src.
 - First run, HEAD 58cdcf2 plus the Builder's uncommitted exposures.py and state.py: 5 of 5
   PASS in 178 s; 177 tests both ways; slowest POST /plans 0.641 s, slowest of all 0.735 s.
+
+## Stage 2 — state (updated at ff2506b)
+
+- Handoff: Lead message 05c5367b (RULES rows, tests/stage-2, tests/stage-1 on stage-2). Reported.
+- RULES.md "## Stage 2": S2-01..S2-49 (686205f). HR: S2-08, 14, 17, 18, 20, 21, 22, 27, 32, 33,
+  45, 48. PB proposed: S2-08, 14, 18, 21, 22, 27, 32, 33.
+- tests/stage-2 (124 tests): test_01 ecosystems (5df960b), test_02 versions (fab1bbd), test_03
+  plans, yanks, freezes (182f4f5), test_04 restart, transfer, stage-1 import, parallel (3b42ab5),
+  test_05 dashboard in Chromium at 390 and 1280 px (bae31f7). TEST_PLAN stage 2 from
+  `python tests/stage-2/make_plan.py` (ff2506b): 49 rules, none without a test.
+- Run: `python tests/stage-2/local.py --src stage-2 [--pattern "test_0N*.py"] [--limit 270]
+  [--out file]`, and with PLAN_POLICY=baseline. test_05 needs Playwright with Chromium.
+- On stage-2 at ad7e5f9 (snapshot ../st-work/src2-ad7e5f9): 124 OK (4 baseline-only skipped)
+  in 70 s; baseline 124 OK in 66 s.
+- tests/stage-1 on stage-2: `python tools/s1_on_later.py --src stage-2` (ff2506b). 177 run, 48
+  fail, all on the added `ecosystem` field (47 pass with the field filtered out, the 48th is the
+  restart test on its own service). 49 lines in DECISIONS.md.
+- Open: reference model and driver for stage 2 / world_2, only when the Lead sends it. The
+  dashboard tests were checked against a build without a dashboard, not against planted faults.
+- Files I may open: spec/stage-2.md, test/world_2.py and the stage 1 files. Not stage 3 or 4.
