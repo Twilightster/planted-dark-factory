@@ -4,7 +4,7 @@ Read this first in a fresh session, then the room and `git log`.
 
 ## Stage 1 — state
 
-Tests are complete for stage 1 and committed (176 tests, groups 1-9). Reference model and
+Tests are complete for stage 1 and committed (177 tests, groups 1-9). Reference model and
 driver are committed in `tools/` (the Lead asked for that place, not `stage-1/model`).
 
 | piece | commit | tests |
@@ -56,6 +56,13 @@ full volume under unset: slowest POST /plans 0.677 s, slowest of all 0.787 s.
 Driver on 7b57831: `--policy unset` (service started without PLAN_POLICY, rules 3 and 4)
 seeds 400-415, 1,920 steps, 0 differences; baseline seeds 500-515, 1,920 steps, 0. Unset
 really is another policy: 3 of 6 sequences differ from the section 14 plan.
+
+ac66e72: 177 tests now. Planted on c22343c (scratch copies `../st-work/pb-s24`, `pb-s47`,
+`pb-s59`, `pb-6`): S1-24 body before permission, S1-47 reopened keeps old dates, S1-59
+exploited < d, all caught by tests and driver; the Reviewer's PB6 (POST /plans without the
+lock) is caught by the new `test_08 ... test_4b_twenty_plans_a_day_at_once_give_one_plan`
+(3 runs of 3). Results: `reviews/stage-1-pb-hr.md`. 177 of 177 pass on 7b57831.
+Owed to me: the Reviewer's recheck of the PB6 test.
 
 ## How to run
 
