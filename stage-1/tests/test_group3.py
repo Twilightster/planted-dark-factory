@@ -1,5 +1,6 @@
 """Group 3: exposures, their listing, the summary, plans, export and import."""
 import json
+import os
 import unittest
 
 from helpers import Running, code
@@ -10,11 +11,17 @@ FEED, SCAN, OPS, T1, T2 = "tok-feed", "tok-scan", "tok-ops", "tok-t1", "tok-t2"
 class Group3(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        cls.policy = os.environ.get("PLAN_POLICY")
+        os.environ["PLAN_POLICY"] = "baseline"  # the plans below are the exact answers of §14
         cls.s = Running()
 
     @classmethod
     def tearDownClass(cls):
         cls.s.stop()
+        if cls.policy is None:
+            os.environ.pop("PLAN_POLICY", None)
+        else:
+            os.environ["PLAN_POLICY"] = cls.policy
 
     def setUp(self):
         self.assertEqual(self.s.reset()[0], 204)

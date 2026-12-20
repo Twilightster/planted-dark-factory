@@ -1,34 +1,37 @@
-"""Way 2, "look ahead": a slot goes where skipping it today costs the most until the next chance.
+"""Way 2, "look ahead": a slot goes where it removes the most weight over the days to come.
 
-Rests on §1 rule 3 "A plan upgrades only deployments whose windows include the plan's day" and
-§11 "A quarter's loss is the sum, over its days, of the weights of the exposures that hold":
-a pair skipped today keeps its exposures at least until the deployment's next window, so the
-upgrade is worth the weight it removes on every day up to that window, not on today alone.
-§11 also multiplies by 5 once the day is past fix_by, so a fix-by day that falls before the
-next window is counted on the days it applies.
+Rests on §11 "A quarter's loss is the sum, over its days, of the weights of the exposures that
+hold" and "5 if d > fix_by": an exposure that is not closed today goes on counting, and counts
+five times as much once its fix-by day has passed. So an upgrade is worth the weight it removes
+on every day of a span ahead, with the fix-by days that fall inside the span counted on the
+days they apply, not the weight it removes today alone.
 
-PLAN_AHEAD_EXTRA adds days to that span (0 when unset); PLAN_AHEAD_GAP=0 leaves the days to
-the next window out, so the span is the same for every pair.
+PLAN_AHEAD_DAYS is the length of that span (14 when unset: two weeks, so every deployment's
+windows come round twice). PLAN_AHEAD_GAP=1 adds the days until the deployment's next window
+(§1 rule 3 "only deployments whose windows include the plan's day"), the first form of this
+way: a pair skipped today keeps its exposures at least that long.
 """
 import os
 
 from . import policy_common as common
 
+DAYS = 14
 
-def extra_days():
+
+def span_days():
     try:
-        return max(0, int(os.environ.get("PLAN_AHEAD_EXTRA", "0")))
+        return max(0, int(os.environ.get("PLAN_AHEAD_DAYS", DAYS)))
     except ValueError:
-        return 0
+        return DAYS
 
 
 def use_gap():
-    return os.environ.get("PLAN_AHEAD_GAP", "1") != "0"
+    return os.environ.get("PLAN_AHEAD_GAP", "0") == "1"
 
 
 def horizon(pair):
     """The days an upgrade of this pair is scored over."""
-    return max(1, (pair.gap if use_gap() else 0) + extra_days())
+    return max(1, span_days() + (pair.gap if use_gap() else 0))
 
 
 def span(state, crit, adv_id, due, day, days, chance=0.0):

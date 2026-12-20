@@ -4,9 +4,7 @@ import random
 import unittest
 
 import helpers
-from app import planner, policy_boot, versions
-
-policy_boot.register()
+from app import planner, versions
 
 
 def build(running, seed):
@@ -110,6 +108,46 @@ class Policies(unittest.TestCase):
         for name in ("gain", "ahead", "odds", "spare"):
             self.assertEqual(planner.POLICIES[name](state, 0, 5),
                              [{"deployment_id": "d1", "package": "libz", "version": "1.3.0"}], name)
+
+
+    def test_default_is_the_kept_policy_and_baseline_stays_selectable(self):
+        saved = os.environ.pop("PLAN_POLICY", None)
+        try:
+            self.assertEqual(planner.policy_name(), planner.DEFAULT)
+            self.assertNotEqual(planner.DEFAULT, "baseline")
+            self.assertIn(planner.DEFAULT, planner.POLICIES)
+            os.environ["PLAN_POLICY"] = "baseline"
+            self.assertEqual(planner.policy_name(), "baseline")
+            self.assertIs(planner.POLICIES["baseline"], planner.baseline)
+        finally:
+            if saved is None:
+                os.environ.pop("PLAN_POLICY", None)
+            else:
+                os.environ["PLAN_POLICY"] = saved
+
+    def test_ahead_counts_the_fix_by_day_inside_its_span(self):
+        """Two pairs, one slot: the lighter exposure wins when it is about to pass its fix-by day."""
+        running = self.running
+        doc = dict(helpers.RESET, deployments=[
+            {"deployment_id": "d1", "team_id": "t1", "criticality": 2, "windows": [0, 1, 2, 3, 4, 5, 6]},
+            {"deployment_id": "d2", "team_id": "t1", "criticality": 5, "windows": [0, 1, 2, 3, 4, 5, 6]}])
+        self.assertEqual(running.reset(doc)[0], 204)
+        for package in ("liba", "libb"):
+            for version in ("1.0.0", "1.1.0"):
+                running.post("/releases", {"day": 0, "package": package, "version": version}, "tok-feed")
+        # A1 severity 95: fix_by is day 7 (§9). A2 severity 39: fix_by is day 180.
+        for adv_id, package, severity in (("A1", "liba", 95), ("A2", "libb", 39)):
+            running.post("/advisories", {"advisory_id": adv_id, "package": package, "severity": severity,
+                                         "likelihood": 0, "day": 0,
+                                         "ranges": [{"introduced": None, "fixed": "1.1.0"}]}, "tok-feed")
+        running.post("/deployments/d1/scans", {"day": 0, "packages": [{"package": "liba", "version": "1.0.0"}]},
+                     "tok-scan")
+        running.post("/deployments/d2/scans", {"day": 0, "packages": [{"package": "libb", "version": "1.0.0"}]},
+                     "tok-scan")
+        state = running.service.state  # d2/A2 weighs 195 a day; d1/A1 190 a day up to day 7, then 950
+        first = {"baseline": "d2", "gain": "d2", "ahead": "d1"}
+        for name, dep_id in first.items():
+            self.assertEqual(planner.POLICIES[name](state, 5, 1)[0]["deployment_id"], dep_id, name)
 
 
 if __name__ == "__main__":

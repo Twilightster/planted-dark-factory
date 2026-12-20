@@ -6,6 +6,7 @@ advisories each of them still lies inside, and what each exposure weighs (§11).
 """
 import bisect
 import os
+import threading
 import time
 
 from . import exposures, versions
@@ -130,11 +131,24 @@ def fresh_due(state, adv_id, day):
     return exposures.fix_by(day, state.advisories[adv_id]["severity"])
 
 
+_CALL = threading.local()
+
+
+def note_call():
+    """The request pipeline calls this when a call comes in; the planning clock counts from here."""
+    _CALL.at = time.monotonic()
+
+
 class Clock:
-    """The planning clock: improving work stops once a share of the answer time has passed."""
+    """The planning clock: improving work stops once a share of the answer time has passed.
+
+    PLAN_CLOCK_SHARE is that share (half when unset), PLAN_TIME_LIMIT the answer time in seconds.
+    """
 
     def __init__(self):
-        self.started = time.monotonic()
+        now = time.monotonic()
+        came_in = getattr(_CALL, "at", None)
+        self.started = came_in if came_in is not None and now - came_in < 60.0 else now
         try:
             share = float(os.environ.get("PLAN_CLOCK_SHARE", "0.5"))
         except ValueError:

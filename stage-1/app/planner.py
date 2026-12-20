@@ -1,15 +1,19 @@
 """Choosing a day's upgrades (spec §10, rules 3 and 4 of §1).
 
-The policy is a setting: PLAN_POLICY=baseline is the starting policy of §14, word for word.
+The policy is a setting, PLAN_POLICY. Unset, the service plans with the policy named in
+DEFAULT, the one that measured the lowest loss (§11). PLAN_POLICY=baseline is the starting
+policy of §14, word for word; the other names are the ways that were measured against it.
 """
 import bisect
 import os
 
-from . import versions
+from . import policy_ahead, policy_gain, policy_odds, policy_spare, versions
+
+DEFAULT = "ahead"
 
 
 def policy_name():
-    return os.environ.get("PLAN_POLICY", "baseline")
+    return os.environ.get("PLAN_POLICY", DEFAULT)
 
 
 def closing_version(state, adv_id, package, running):
@@ -75,8 +79,14 @@ def baseline(state, day, slots):
     return upgrades
 
 
-POLICIES = {"baseline": baseline}
+POLICIES = {
+    "baseline": baseline,
+    "gain": policy_gain.plan,
+    "ahead": policy_ahead.plan,
+    "odds": policy_odds.plan,
+    "spare": policy_spare.plan,
+}
 
 
 def make_plan(state, day, slots):
-    return POLICIES.get(policy_name(), baseline)(state, day, slots)
+    return POLICIES.get(policy_name(), POLICIES[DEFAULT])(state, day, slots)

@@ -1,27 +1,17 @@
-"""Start the service with the improved plan policies registered next to the starting one.
+"""Start the service with one diagnostic line written per plan.
 
-    python -m app.policy_boot
+    PLAN_TRACE=<file> python -m app.policy_boot
 
-PLAN_POLICY picks the policy (baseline when unset). PLAN_TRACE=<file> adds one diagnostic line
-per plan. This file exists so the policies can be measured without touching the files under
-review; once they are wired into the planner it is no longer needed.
+Every policy in the planner is wrapped so that each plan adds one line to the file: how much
+weight was open, closed, out of window or left without a slot. Without PLAN_TRACE this starts
+the service exactly as `python -m app` does.
 """
 import os
 
 from . import planner, policy_trace
-from . import policy_gain
 
 
 def register():
-    planner.POLICIES.update({
-        "gain": policy_gain.plan,
-    })
-    for name in ("ahead", "odds", "spare", "best"):
-        try:
-            module = __import__("app.policy_" + name, fromlist=["plan"])
-        except ImportError:
-            continue
-        planner.POLICIES[name] = module.plan
     path = os.environ.get("PLAN_TRACE")
     if path:
         for name, policy in list(planner.POLICIES.items()):

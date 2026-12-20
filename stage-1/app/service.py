@@ -5,7 +5,7 @@ a repeated key, stale_time, then the state the request needs.
 """
 import threading
 
-from . import routes, validate
+from . import policy_common, routes, validate
 from .errors import ApiError, conflict
 from .state import body_hash
 
@@ -28,6 +28,7 @@ class Service:
 
     def handle(self, req):
         """Return (status, body object or None)."""
+        policy_common.note_call()
         route, params = routes.find(req.method, req.path)
         if route is None:
             if params:
