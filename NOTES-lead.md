@@ -1,4 +1,4 @@
-Stages in job: 4. Finished: 1 (verdict 9363742). Current: stage 2.
+Stages in job: 4. Finished: 1 (verdict 9363742), 2 (verdict 6c5820c). Current: stage 3.
 
 # Lead notes
 - Run started 2026-12-20. Seats: builder-c10, spec-tester-c10, reviewer-c10, timekeeper (watch program).
@@ -36,3 +36,4 @@ Stages in job: 4. Finished: 1 (verdict 9363742). Current: stage 2.
 - 23:20 Builder improvement DONE 4ee3e91: kept "ride" (seeds 1-5: 108.47M vs old default 122.32M vs starting 293.80M; ways group/wager/guard/freeze look-ahead measured; unseen 6-8 ride 200.4M vs group 204.2M); 127/127 both policies, 77 own, container OK, slowest 0.549 s. PLAN_RIDE=full kept (DECISIONS). Spec Tester: 7 test_02 tests too strict for default policy -> baseline-only or rule-judged. Reviewer PB 7-8 running; then measure both versions.
 - 23:23 PB 5-8 done (0a9b875, 565fe2a): stage 2 PB total planted 8, shipped caught 3, team caught 8, unobservable 0. RULES filled. Measure step sent to Reviewer on 8e7cc76 (stage-2 = 4ee3e91).
 - 23:39 Measure PASS (ad708d3): default 8 seeds ride 164,699,560 / ahead 187,812,177 / baseline 445,917,089; largest 4 seeds ride 226,971,495 / ahead 260,706,420 / baseline 663,769,392; 0/36 broken; slowest 0.535 s. Verdict step sent.
+- 23:58 Stage 2 VERDICT PASS 6c5820c on 1e0bd11 (stage-2 = 4ee3e91): harness 1/2 pass claimed 2; 127 both; container 120 + restart BAD 0; PB planted 8, shipped 3, team 8, unobservable 0; loss ride 164.7M / ahead 187.8M / baseline 445.9M (8 seeds default). Stage 3 spec opened; text sent to all three seats.

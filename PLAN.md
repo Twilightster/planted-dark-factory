@@ -9,8 +9,8 @@
 | # | Folder | Spec | Status |
 |---|---|---|---|
 | 1 | stage-1/ | spec/stage-1.md | PASSED — verdict 9363742 on 90a0d3c (stage-1 = fc05056) |
-| 2 | stage-2/ | spec/stage-2.md (opened 21:17 after stage 1 pass) | in progress |
-| 3 | stage-3/ | spec/stage-3.md (not opened) | not started |
+| 2 | stage-2/ | spec/stage-2.md (opened 21:17 after stage 1 pass) | PASSED — verdict 6c5820c on 1e0bd11 (stage-2 = 4ee3e91) |
+| 3 | stage-3/ | spec/stage-3.md (opened 23:58 after stage 2 pass) | in progress |
 | 4 | stage-4/ | spec/stage-4.md (not opened) | not started |
 
 Each stage: tests + RULES rows (Spec Tester) | build in rule groups (Builder) | reference model + driver (Spec Tester) | gate -> rule audit + loss improvement (90 min, >=3 measured ways) -> planted bugs (8, 4 per message) -> measure both versions -> verdict (Reviewer).
@@ -49,3 +49,17 @@ Standing rules for every stage: the service builds and runs from a clean contain
 9. Starting policy per "A starting policy" (§14 in ecosystems, slots counted as in Plans, no frozen deployment, no yanked release, oldest version that closes and keeps slots within `slots`, else pass over and walk to the end, names the release as released) selectable as PLAN_POLICY=baseline.
 10. Every stage-1 rule still holds where stage 2 does not change it (restart, idempotency incl. the new POSTs, check order, 50 in flight within 1 s at full volume); tests/stage-1 run unchanged against stage-2 pass except where the stage-2 text changes a rule, each such case one line in DECISIONS.md quoting the sentence.
 11. Plan loss on world_2 quarters measured for the starting policy and for the improved policy; the improved one is lower and breaks no rule.
+
+## Stage 3 — done when (taken from spec/stage-3.md alone)
+
+1. `stage-3/` is a plain copy of stage-2 carried forward (Dockerfile, RUN.md, source, no .git/data/caches); stage-2/ is not edited again; harness default mode reports stages 1, 2 and 3 passed and `claimed stage: 3`.
+2. Requirements: a release may carry `requires`, a list of up to 10 requirements, each naming another package of the same ecosystem and a range of its versions (ranges as §3, in the ecosystem's order); a package other than the release's own, at most once per release; the package need not have a release yet; the release record always shows `requires`, `[]` when there is none; anything else is 422.
+3. "requires" / "holds" as defined; a package is top-level when no other package the deployment runs requires it; every exposure carries `via`: the top-level packages reaching the exposure's package by following requirements between packages the deployment runs (itself when top-level), by package name, in package order, no repeats, `[]` when none reaches it.
+4. Plans: rule 3 third sentence (after a deployment's upgrades are carried out together, every requirement of an upgraded package holds, and every requirement on an upgraded package); rule 4 replaced (fewer than `slots` slots only when no set of upgrades of one deployment that rule 3 allows to be added together would close an open exposure); a deployment's upgrades on one day are carried out at the same time; the libz/api/worker example holds with three slots and with two.
+5. `as_of` on `GET /exposures` and `GET /summary`: an integer from 0 to the highest accepted `day`, anything else 422 validation_failed checked after `limit` and `after`; the fleet at the end of that day (exposures open then with their `version` and `via` then; `exploited` iff exploited_day <= as_of; `overdue` iff as_of > fix_by; summary `day` = as_of, counts and `risk` from those exposures with weights on that day); every other query parameter applies as without `as_of`.
+6. `GET /deployments/{id}?as_of=`: same rule; criticality and windows it had then, what its latest scan up to that day reported, that scan's day as `last_scan_day` (`null` when none).
+7. `POST /_test/import` also accepts a stage-2 export: releases require nothing, ecosystems kept, the quarter continues, a response completed before the export is repeated exactly; after such an import `as_of` below the highest `day` the document records is 422.
+8. Starting policy per stage-3 "A starting policy" (rule-3-allowed upgrades only, oldest version that closes and rule 3 allows, pass over, walk again after an add; when a walk adds nothing, the first exposure a set of upgrades of its deployment closes, add such a set with the fewest upgrades, walk again; stop when none) selectable as PLAN_POLICY=baseline.
+9. Every stage-1 and stage-2 rule still holds where stage 3 does not change it (restart incl. the past, idempotency, check order, 50 in flight within 1 s at full volume, dashboard); tests/stage-1 and tests/stage-2 run unchanged against stage-3 pass except where the stage-3 text changes a rule, each such case one line in DECISIONS.md quoting the sentence.
+10. Plan loss on world_3 quarters (its profiles) measured for the starting policy and for the improved policy; the improved one is lower and breaks no rule.
+
