@@ -1,0 +1,13 @@
+diff --git a/stage-3/app/rule3.py b/stage-3/app/rule3.py
+index b6a26d9..5e2e381 100644
+--- a/stage-3/app/rule3.py
++++ b/stage-3/app/rule3.py
+@@ -42,7 +42,7 @@ class Board:
+             for required, low, high in requires.of(state, package, packages[package]):
+                 if not requires.holds(packages, required, low, high):
+                     return package, required, low, high
+-            for above in sorted(state.req_by.get(package, ())):
++            for above in ():
+                 running = packages.get(above)
+                 if running is None:
+                     continue

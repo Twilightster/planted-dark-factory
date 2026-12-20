@@ -1,0 +1,9 @@
+FAIL: test_a_chain_and_two_paths_name_the_top_once (test_02_via.Via.test_a_chain_and_two_paths_name_the_top_once)
+FAIL: test_a_cycle_has_no_top_level_package (test_02_via.Via.test_a_cycle_has_no_top_level_package)
+FAIL: test_a_long_chain (test_02_via.Via.test_a_long_chain)
+FAIL: test_only_packages_the_deployment_runs_carry_a_path (test_02_via.Via.test_only_packages_the_deployment_runs_carry_a_path)
+----------------------------------------------------------------------
+Ran 75 tests in 9.742s
+
+FAILED (failures=4)
+exit 1; full output: C:/Users/HP/Desktop/df26/c10/result-c10/reviews/stage-3-raw/neutral-g2/pb-dry/PB3-baseline.txt

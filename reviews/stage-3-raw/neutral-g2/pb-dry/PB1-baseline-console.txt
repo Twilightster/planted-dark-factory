@@ -1,0 +1,6 @@
+FAIL: test_eleven_requirements_are_refused_and_nothing_is_released (test_01_requirements.UpToTen.test_eleven_requirements_are_refused_and_nothing_is_released)
+----------------------------------------------------------------------
+Ran 75 tests in 10.120s
+
+FAILED (failures=1)
+exit 1; full output: C:/Users/HP/Desktop/df26/c10/result-c10/reviews/stage-3-raw/neutral-g2/pb-dry/PB1-baseline.txt

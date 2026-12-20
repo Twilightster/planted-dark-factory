@@ -1,0 +1,10 @@
+none default exit=0 Ran 75 tests in 9.127s OK
+none baseline exit=0 Ran 75 tests in 9.082s OK
+PB1 default exit=1 Ran 75 tests in 9.675s FAILED (failures=1)
+PB1 baseline exit=1 Ran 75 tests in 10.120s FAILED (failures=1)
+PB3 default exit=1 Ran 75 tests in 9.246s FAILED (failures=4)
+PB3 baseline exit=1 Ran 75 tests in 9.742s FAILED (failures=4)
+PB7-alt default exit=1 Ran 75 tests in 9.220s FAILED (failures=20)
+PB7-alt baseline exit=1 Ran 75 tests in 10.644s FAILED (failures=20)
+PB7 default exit=1 Ran 75 tests in 10.380s FAILED (failures=9)
+PB7 baseline exit=1 Ran 75 tests in 9.613s FAILED (failures=8)

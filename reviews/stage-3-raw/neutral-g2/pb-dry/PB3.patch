@@ -1,0 +1,13 @@
+diff --git a/stage-3/app/requires.py b/stage-3/app/requires.py
+index 6e12ec2..03540ae 100644
+--- a/stage-3/app/requires.py
++++ b/stage-3/app/requires.py
+@@ -85,7 +85,7 @@ class Reach:
+             seen, todo, tops = {package}, [package], []
+             while todo:
+                 at = todo.pop()
+-                if self.top_level(at):
++                if self.top_level(at) or (at != package and at in self.up):
+                     tops.append(versions.split(at)[1])
+                 for above in self.up.get(at, ()):
+                     if above not in seen:

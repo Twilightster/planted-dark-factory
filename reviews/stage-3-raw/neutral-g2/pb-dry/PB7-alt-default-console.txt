@@ -1,0 +1,25 @@
+FAIL: test_a_thousand_slots_give_the_same_three_upgrades (test_03_plans.Example.test_a_thousand_slots_give_the_same_three_upgrades)
+FAIL: test_four_slots_give_the_same_three_upgrades (test_03_plans.Example.test_four_slots_give_the_same_three_upgrades)
+FAIL: test_one_slot_and_no_slot (test_03_plans.Example.test_one_slot_and_no_slot)
+FAIL: test_three_slots_close_the_exposure_with_the_three_upgrades (test_03_plans.Example.test_three_slots_close_the_exposure_with_the_three_upgrades)
+FAIL: test_three_slots_in_plain (test_03_plans.Example.test_three_slots_in_plain)
+FAIL: test_two_deployments_share_the_three_slots (test_03_plans.Example.test_two_deployments_share_the_three_slots)
+FAIL: test_two_slots_in_plain (test_03_plans.Example.test_two_slots_in_plain)
+FAIL: test_two_slots_leave_the_exposure_open (test_03_plans.Example.test_two_slots_leave_the_exposure_open)
+FAIL: test_two_slots_then_three_on_the_next_day (test_03_plans.Example.test_two_slots_then_three_on_the_next_day)
+FAIL: test_without_libz_1_1_0_no_set_closes_it (test_03_plans.Example.test_without_libz_1_1_0_no_set_closes_it)
+FAIL: test_a_deployment_without_clients_shares_the_slot (test_03_plans.PerDeployment.test_a_deployment_without_clients_shares_the_slot)
+FAIL: test_two_slots_reach_only_the_deployment_without_clients (test_03_plans.PerDeployment.test_two_slots_reach_only_the_deployment_without_clients)
+FAIL: test_an_upgrade_may_not_break_a_requirement_on_its_package (test_03_plans.RuleThree.test_an_upgrade_may_not_break_a_requirement_on_its_package)
+FAIL: test_an_upgrade_of_a_client_makes_way_for_the_next (test_03_plans.RuleThree.test_an_upgrade_of_a_client_makes_way_for_the_next)
+FAIL: test_the_boundaries_of_the_requirement_on_the_upgraded_package (test_03_plans.RuleThree.test_the_boundaries_of_the_requirement_on_the_upgraded_package)
+FAIL: test_a_set_shares_a_slot_with_an_upgrade_on_another_deployment (test_03_plans.Sets.test_a_set_shares_a_slot_with_an_upgrade_on_another_deployment)
+FAIL: test_a_set_with_the_fewest_upgrades (test_03_plans.Sets.test_a_set_with_the_fewest_upgrades)
+FAIL: test_one_slot_is_not_enough_for_the_set (test_03_plans.Sets.test_one_slot_is_not_enough_for_the_set)
+FAIL: test_three_slots_in_plain (test_03_plans.Sets.test_three_slots_in_plain)
+FAIL: test_two_slots_in_plain (test_03_plans.Sets.test_two_slots_in_plain)
+----------------------------------------------------------------------
+Ran 75 tests in 9.220s
+
+FAILED (failures=20)
+exit 1; full output: C:/Users/HP/Desktop/df26/c10/result-c10/reviews/stage-3-raw/neutral-g2/pb-dry/PB7-alt-default.txt

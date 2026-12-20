@@ -1,0 +1,13 @@
+FAIL: test_one_slot_and_no_slot (test_03_plans.Example.test_one_slot_and_no_slot)
+FAIL: test_two_slots_in_plain (test_03_plans.Example.test_two_slots_in_plain)
+FAIL: test_two_slots_leave_the_exposure_open (test_03_plans.Example.test_two_slots_leave_the_exposure_open)
+FAIL: test_two_slots_then_three_on_the_next_day (test_03_plans.Example.test_two_slots_then_three_on_the_next_day)
+FAIL: test_two_slots_reach_only_the_deployment_without_clients (test_03_plans.PerDeployment.test_two_slots_reach_only_the_deployment_without_clients)
+FAIL: test_a_requirement_of_the_upgraded_package_must_hold (test_03_plans.RuleThree.test_a_requirement_of_the_upgraded_package_must_hold)
+FAIL: test_one_slot_is_not_enough_for_the_set (test_03_plans.Sets.test_one_slot_is_not_enough_for_the_set)
+FAIL: test_two_slots_in_plain (test_03_plans.Sets.test_two_slots_in_plain)
+----------------------------------------------------------------------
+Ran 75 tests in 9.613s
+
+FAILED (failures=8)
+exit 1; full output: C:/Users/HP/Desktop/df26/c10/result-c10/reviews/stage-3-raw/neutral-g2/pb-dry/PB7-baseline.txt

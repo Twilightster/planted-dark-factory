@@ -15,3 +15,4 @@
 - Group 1 early audit on f3fadbb: PASS (38/38 probe, tests/stage-3 49 OK at 71c492b); missing test: requires order on a two-entry list (reading 2) -> Spec Tester.
 - Plan checker tools/plan_check_s3.py (Lead daa2bc96): written from stage-3 Plans; proof on the example 10/10 PASS (reviews/stage-3-raw/plan-check/proof.txt). For the group 2 audit and world_3 runs.
 - Group 2 early audit on 0ef0039: PASS (tests 75/75 each policy, world_3 270/270 plans lawful, probes 18/18 each); missing test: baseline walk again after a set (sent to Spec Tester).
+- 2026-12-21 stage 3 neutral-g2 + PB dry runs on 0ef0039: wild 25/25 test_03, 75/75, 30/30 lawful; PB1/PB3/PB7/PB7-alt caught by tests/stage-3@5723a0b both policies; patches in reviews/stage-3-raw/neutral-g2/pb-dry (plant.py). Next: gate when handed.
