@@ -86,3 +86,32 @@ I ran them verbosely against `stage-2/` started from source on port 18471, with 
 | S2-49  | Stage 2 opening "The stage-1 requirements continue to apply, with the changes below." | make_plan (1) |
 
 **Slice 1 result:** no failure and no missing test. Next: the high-risk rows checked from source (slices 2 and 3), the over-limit body and restart checks, then the driver with my own seeds.
+
+## Slice 2: high-risk rows, from source on the frozen clone (versions, plans, yanks, freezes)
+
+**How it was run:** I reran my early probes unchanged against the frozen clone's `stage-2/`. The code under test is now the gated tree, with the answer-time changes in it.
+- Each probe starts `python -m app` itself on port 18471 with a fresh DATA_DIR (Popen), restarts it on the same folder where a check needs it, and stops it by PID.
+- Port 18471 was free after each run.
+
+| Probe | Result | Raw |
+|---|---|---|
+| `audit-g1/g1_probe.py` (Ecosystems, Versions) | TOTAL 67 checks, 0 failed (exit 0) | `audit/g1-rerun-bb5ff0d.out` |
+| `audit-g2/g2_probe.py` (Plans, Yanks, Freezes, starting policy; both policies) | TOTAL 173 checks, 0 failed (exit 0) | `audit/g2-rerun-bb5ff0d.out` |
+
+These are the same counts as on 78f6e2a and a8183c6.
+
+**Order is observed from outside the service.** A range `[a, b)` gives 201 when a is older than b, and 422 when the pair is reversed. "The same version" is observed through 409 already_released and a range `[a, b)` refused 422.
+
+| HR row | spec sentence tested | checks (all PASS) |
+|---|---|---|
+| S2-08 | "Two versions are the same version when neither is older than the other, even when they are written differently ... every rule about a released version means the same version, not the same text." | G3d, G10a–j: heron `1.0`=`1.0.0` and `0!2.0`=`2.0.0.0.0`; wren `+a`/`+b`; crane `1.2`=`1.2-0`, `0:1.2`=`1.2`, `1.010`=`1.10`, `1.0-00`=`1.0`. Each gives 409 already_released and a 422 range. unknown_release is judged by the same version. Y4 and Y7: a yank names the release as released and is refused already_yanked by another writing. P3: the upgrade names the release's text. S2-48 (same version at once) is in slice 3. |
+| S2-14 | wren order 3: "two numeric identifiers as numbers, two alphanumeric identifiers as strings, and a numeric identifier is newer than an alphanumeric one. A pre-release whose identifiers are all equal to the first identifiers of a longer one is older" | G8b, 8 chains: `alpha < alpha.beta`, `alpha.beta < alpha.1` (numeric newer than alphanumeric), `alpha.1 < beta`, `beta.2 < beta.11`, `Z < a`, `alpha < alpha.0`, `rc.1 < 1.0.0 < 1.0.1-0` |
+| S2-17 | heron order 1 and 2: "The epoch, as a number. The release, component by component as numbers, the shorter one taken as followed by zeros." | G8c `9.9 < 1!0.1`, `1.2 < 1.10`, `1.0.0.0.9 < 1.1`; G10a/b zeros and epoch 0 |
+| S2-18 | heron order 3 and 4: "`.dev` is older than `a`, which is older than `b`, then `rc`, then no suffix, then `.post`. Two suffixes of the same kind, by their number." | G8c `dev0 < a1 < a2`, `a9 < b1 < rc1 < (none) < post1 < post2`, `1.0.post9 < 1.0.1.dev0` |
+| S2-20 | crane order: "by the epoch, as a number, then the upstream parts, then the revisions"; "A version without a revision has revision 0"; "Two digit runs compare as numbers; an empty run is 0." | G8d `9.9 < 1:0.1`, `1.2 < 1.2-1`, `1.9 < 1.10`, `1.0~rc1-1 < 1.0-1`; G10e–h |
+| S2-21 | crane order: "`~` is older than the end of a run, which is older than any letter; letters are older than `.`, which is older than `+`. Letters compare as strings." | G8d `1.0~rc1 < 1.0 < 1.0a < 1.0.1 < 1.0+b`, `1.0~~ < 1.0~`, `1.0A < 1.0a`, `1.a < 1.+`, `1.0-1~ < 1.0-1` |
+| S2-22 | Plans: "the upgrades of one wren, heron or crane package to the same version take one slot together, on however many deployments. Each upgrade of a plain package takes a slot of its own." + rule 3 slots | P1 at slots 3/2/1/0 (4 upgrades to heron 2.1 in one slot at slots=1); P2: three plain upgrades to one version with slots=2 give exactly 2; P3. Every plan goes through `valid()` (rule 3 by slots and rule 4). Both policies. |
+| S2-27 | Yanks: "From the yank on, no plan upgrades to the yanked release ... A scan may still report a yanked release." | Y11 (the plan after the yank), Y16 (the yank's own day), Y12 (a scan of a yanked release gives 200), Y13/Y18 (after a restart, still no upgrade to 2.0, 2.1 or 3.0), Y17 (20 yanks at once: one 200 and nineteen already_yanked) |
+| S2-32 | Freezes: "A deployment is frozen on every day from `from` to `until` of each of its freezes. On a day it is frozen, a plan has no upgrade of it, whatever its windows" | F12 on days 10 (from = day), 12/13/15 (first, middle and last day, until inclusive), 16 (free on until+1), 20 (ops freeze), 21, and 30 (the raced freeze, after a restart). The exact plan checked on each day, in both policies. |
+
+**Slice 2 result:** 240 checks, 0 failed. Every high-risk row above is sound on the gated code. Next: S2-33, S2-45 and S2-48, the over-limit body, the restart of every kind of record, the dashboard at two widths, and the driver with my own seeds.
