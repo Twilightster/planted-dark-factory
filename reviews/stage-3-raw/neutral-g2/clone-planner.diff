@@ -1,0 +1,13 @@
+diff --git a/stage-3/app/planner.py b/stage-3/app/planner.py
+index 5e792e8..f65e098 100644
+--- a/stage-3/app/planner.py
++++ b/stage-3/app/planner.py
+@@ -100,6 +100,8 @@ POLICIES = {
+     "wager": settled(policy_ride.plan_odds),
+     "guard": settled(policy_ride.plan_guard),
+ }
++from . import policy_wild  # noqa: E402  Reviewer neutrality check, clone only
++POLICIES["wild"] = policy_wild.plan
+ 
+ 
+ def make_plan(state, day, slots):

@@ -1,0 +1,8 @@
+plans 30 checker lawful 30 differs from default 7
+ day 0 slots 3 default [('d2', 'libz', '1.1.0'), ('d2', 'api', '2.0.0'), ('d2', 'worker', '2.0.0'), ('d1', 'libz', '1.1.0'), ('d1', 'api', '2.0.0'), ('d1', 'worker', '2.0.0')] -> wild [('d2', 'api', '2.0.0'), ('d2', 'libz', '1.1.0'), ('d2', 'worker', '2.0.0')]
+ day 0 slots 3 default [('d2', 'libz', '2.0.0')] -> wild [('d2', 'libz', '1.1.0'), ('d1', 'api', '2.0.0'), ('d1', 'libz', '1.1.0'), ('d1', 'worker', '2.0.0')]
+ day 0 slots 2 default [('d2', 'libz', '2.0.0')] -> wild [('d2', 'libz', '1.1.0')]
+ day 1 slots 1 default [] -> wild [('d1', 'libz', '2.0.0')]
+ day 0 slots 2 default [('d1', 'libz', '1.1.0'), ('d2', 'libz', '1.1.0'), ('d2', 'api', '2.0.0')] -> wild [('d2', 'api', '2.0.0'), ('d2', 'libz', '1.1.0')]
+ day 0 slots 3 default [('d1', 'libz', '1.1.0'), ('d1', 'api', '2.0.0')] -> wild [('d1', 'worker', '2.0.0'), ('d1', 'api', '2.0.0'), ('d1', 'libz', '1.1.0')]
+ day 0 slots 2 default [('d1', 'libz', '1.1.0')] -> wild [('d2', 'api', '2.0.0'), ('d2', 'libz', '1.1.0')]

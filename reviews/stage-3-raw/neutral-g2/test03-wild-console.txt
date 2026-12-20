@@ -1,0 +1,6 @@
+
+----------------------------------------------------------------------
+Ran 25 tests in 9.696s
+
+OK
+exit 0; full output: C:/Users/HP/Desktop/df26/c10/result-c10/reviews/stage-3-raw/neutral-g2/test03-wild.txt
