@@ -1,7 +1,9 @@
 """The HTTP layer: reads a request, hands it to the service, writes the answer."""
 import json
 import os
+import queue
 import socket
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlsplit
 
@@ -10,6 +12,7 @@ from .service import Request
 
 MAX_BODY = int(os.environ.get("MAX_BODY_BYTES", str(2 * 1024 * 1024)))
 MAX_TEST_BODY = int(os.environ.get("MAX_TEST_BODY_BYTES", str(512 * 1024 * 1024)))
+WORKERS = int(os.environ.get("WORKERS", "64"))  # threads that wait for a connection from the start
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -89,8 +92,52 @@ class Handler(BaseHTTPRequestHandler):
 
 
 class Server(ThreadingHTTPServer):
+    """One thread per connection, taken from threads that already wait.
+
+    A new connection is handed to a waiting thread instead of a thread started for it: starting
+    one makes the accepting thread wait twice for its turn to run, and under 50 busy
+    connections that wait, not the request, was what a late answer was made of.
+    """
     daemon_threads = True
     request_queue_size = 256
+
+    def server_activate(self):
+        super().server_activate()
+        self._handed = queue.SimpleQueue()
+        self._count = threading.Lock()
+        self._waiting = 0
+        self._started = 0
+        for _ in range(WORKERS):
+            self._worker(waiting=True)
+
+    def _worker(self, waiting):
+        if waiting:
+            self._waiting += 1
+        self._started += 1
+        threading.Thread(target=self._work, daemon=True).start()
+
+    def _work(self):
+        while True:
+            handed = self._handed.get()
+            if handed is None:   # the server was closed
+                return
+            self.process_request_thread(*handed)
+            with self._count:
+                self._waiting += 1
+
+    def process_request(self, request, client_address):
+        with self._count:
+            free = self._waiting > 0
+            if free:
+                self._waiting -= 1
+        if not free:
+            self._worker(waiting=False)  # more connections than waiting threads: one more thread
+        self._handed.put((request, client_address))
+
+    def server_close(self):
+        super().server_close()
+        for _ in range(getattr(self, "_started", 0)):
+            self._handed.put(None)
 
 
 def make_server(service, host, port):
