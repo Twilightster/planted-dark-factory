@@ -190,5 +190,5 @@ I ran `tools/drive_s2.py` from the frozen clone against `stage-2/` from source. 
 - **Dashboard:** 70/0 at 1280 and 390 px. No sideways scroll, a label on the input, visible focus, and contrast at least 5.59. Ten pictures are kept.
 - **Driver:** 0 differences on seeds 48213 (baseline) and 90641 (default).
 - **File size:** no source file is over about 300 lines; the largest is 278.
-- **Totals:** 1,135 runs counted from the commands in this step: 127 + 127 suite, 2 + 2 named, 67, 173, 37, 70 and 11 checks, plus 5,400 driver steps. 0 failed.
+- **Totals:** 616 tests and checks (127 + 127 suite, 2 + 2 named, 67, 173, 37, 70, 11), plus 5,400 driver steps. 0 failed.
 - Nothing goes to the Builder and nothing to the Spec Tester. Planted bugs are next.
