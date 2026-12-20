@@ -74,6 +74,8 @@ upgrade, or one version of a `wren`, `heron` or `crane` package for every deploy
 from it, since those share the slot. Then every other deployment in its windows and not frozen
 that runs such a package at an older version is moved to a version that already has a slot,
 when that opens nothing for it: the upgrade is allowed by rule 3 and takes no slot of its own.
+This is done only in a plan that has taken every slot; with slots to spare a plan holds only
+upgrades that close an exposure (`PLAN_RIDE=always` rides in every plan).
 `PLAN_POLICY=baseline` is the starting policy of the text as written; `PLAN_POLICY=ahead` is the
 default of before the stage 2 improvement step. A plan works against a clock: the scoring stops once half of the one second
 an answer may take has passed since the call came in (`PLAN_CLOCK_SHARE`, default 0.5) and the

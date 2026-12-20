@@ -330,4 +330,53 @@ One change at a time from `ride` (seeds 1 / 2 / 3; `ride` itself 69,871,538):
 | wait = days to the next window only (`PLAN_AHEAD_GAP=1`) | 36,806,766 | 14,726,842 | not read | worse on both |
 | a shared slot counted 0.7 times (trial setting, not kept in the code) | 36,210,389 | 14,742,644 | 19,606,108 | 70,559,141 |
 | a shared slot counted 1.4 times (trial setting, not kept in the code) | 36,515,403 | 14,801,872 | 19,345,087 | 70,662,362 |
-@@MORE@@
+| a window with few slots counted for half (trial setting, not kept in the code) | 36,575,970 | 14,900,018 | 19,828,669 | 71,304,657 |
+| the same, for a quarter | 37,373,839 | 14,871,612 | 19,807,417 | 72,052,868 |
+| rides only in a plan that has no slot left (`PLAN_RIDE=full`, now the default; see below) | 35,981,825 | 14,700,815 | 19,344,695 | 70,027,335 (seeds 4 / 5: 16,522,385 / 21,921,157; seeds 1-5 108,470,877) |
+
+### The two best on inputs not used before (seeds 6 / 7 / 8, both sizes)
+
+| way | default size | total | largest size | total | both |
+|---|---|---|---|---|---|
+| `baseline` | 34,049,282 / 57,393,453 / 53,939,735 | 145,382,470 | not run | | |
+| `ahead` | 16,686,142 / 28,978,307 / 22,635,983 | 68,300,432 | not run | | |
+| `group` | 14,513,307 / 25,442,220 / 18,828,583 | 58,784,110 | 39,022,919 / 60,595,855 / 45,802,235 | 145,421,009 | 204,205,119 |
+| `ride`, rides in every plan (`PLAN_RIDE=always`) | 13,932,574 / 25,271,894 / 18,701,543 | 57,906,011 | 37,825,480 / 59,687,848 / 44,997,008 | 142,510,336 | 200,416,347 |
+| `ride`, rides in full plans only (the default) | 13,932,574 / 25,265,493 / 18,759,808 | 57,957,875 | 37,779,763 / 59,687,848 / 44,997,008 | 142,464,619 | 200,422,494 |
+
+Kept: `ride`. On the unseen seeds it is 1.9 % under `group` and, at default size, 15.1 % under the old default
+and 60.1 % under the starting policy; on seeds 1-5 it is 11.3 % under the old default (108,470,877 against
+122,317,384) and 63.1 % under the starting policy. Largest size, seed 1: baseline 192,218,680, `ahead`
+67,175,757, `group` 59,035,674, `ride` 58,013,434.
+
+Why rides are limited to full plans. With rides in every plan seven of the room's acceptance tests failed
+(`tests/stage-2`, `test_02_versions` EndToEnd x6 and SameVersion x1): each has one exposed deployment, slots to
+spare, and expects the plan to hold exactly the closing upgrade, while `ride` also moved a deployment with
+nothing open. The text allows that upgrade (rule 3; "Which upgrades go on the plan is the service's decision")
+and the tool reported broken 0, but the Lead's condition is that every test passes. 88 to 90 of 90 plans are
+full in the tool, so limiting rides to full plans costs nothing that can be measured (unseen seeds: 200,422,494
+against 200,416,347). `PLAN_RIDE=always` is the other reading.
+
+### Answer times of the kept version (from source, one run at a time, nothing else of mine running, 23:10 to 23:16)
+
+| run | loss | slowest answer | broken |
+|---|---|---|---|
+| default size, seed 1 | 35,981,825 | 0.04 s | 0 |
+| default size, seed 2 | 14,700,815 | 0.04 s | 0 |
+| largest size, seed 1 | 58,013,434 | 0.078 s | 0 |
+| default size, seed 1, `PLAN_CLOCK_SHARE=0` (improving work stopped at once) | 54,692,941 | 0.134 s | 0 |
+
+Text's full volume with shared slots (`time_shared.py`: 300 deployments, 54,000 open exposures, about 7,700
+upgrades a plan): plan alone at most 0.390 s, with 50 requests in flight at most 0.494 s, slowest other request
+0.549 s of 1,022, none not 200. Limit 1 s; a fifth spare is 0.8 s. Slowest answer in any loss run of the step,
+with up to six runs side by side: 0.252 s.
+
+### Left untried
+
+- Holding a `plain` upgrade back when another exposure of the pair has its fix announced but not released, so
+  one slot closes both ("no release that closes it yet" is 3 to 6 % of the open weight).
+- The chance that a skipped pair is served at its next window taken from the service's own plans per pair,
+  instead of the day's slots as a share of the most seen.
+- Yanks ahead: by the text a yank costs nothing ("A scan may still report a yanked release"), so nothing to gain.
+- A value for exposures kept from opening on `plain` pairs (it would cost a slot each; the same idea on shared
+  slots, way `guard`, measured worse).

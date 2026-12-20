@@ -55,3 +55,20 @@
   - From group 2, not rerun: `tools/loss.py --world 2 --seeds 1 --size default`: default policy 39,858,334,
     `PLAN_POLICY=baseline` 86,292,676, broken 0, slowest answer 0.035 s.
   - Not run: `tests/stage-2` (Spec Tester) and the harness.
+- Improvement step after the gate (20 Dec, 22:31 to about 23:25; commits 82a1e93, 126fc3b, 2874148, 0d96aad,
+  6471bcc, then this commit) — done.
+  - Default policy is now `ride` (`app/policy_group.py` + `app/policy_ride.py`): a slot goes to one `plain`
+    upgrade or to one version of a wren, heron or crane package for every pair that gains; in a plan with no
+    slot left, deployments with nothing open ride on the versions that have a slot. `PLAN_POLICY=baseline` is
+    the starting policy unchanged; `PLAN_POLICY=ahead` is the default of before the step.
+  - Ways measured: `group`, `ride`, `wager`, `guard` (two scales), freeze look-ahead (`PLAN_AHEAD_GAP=3`) and
+    seven single changes; every number per seed is in `NOTES-builder.md` ("Stage 2, improvement step").
+  - World 2, default size, seeds 1-5 total: starting policy 293,795,442; old default 122,317,384; `ride`
+    108,470,877. Seeds 6-8 (not used before), default + largest: `ride` 200,422,494, `group` 204,205,119.
+  - Last results, each run once (23:05 to 23:17): `python tests/stage-2/local.py --src stage-2` 127 run, 0 failed,
+    4 skipped (default) and 127 run, 0 failed (`PLAN_POLICY=baseline`); own unit tests
+    `cd stage-2 && python -m unittest discover -s tests` -> 77 passed, 0 failed; tool at default size seeds 1
+    and 2 slowest answer 0.04 s, largest size seed 1 0.078 s, `PLAN_CLOCK_SHARE=0` 0.134 s, broken 0 in all;
+    full volume with 50 in flight: slowest plan 0.494 s, slowest other request 0.549 s; container
+    `c10-builder-s2` built and probed with `--network none`: 16 and 15 checks, 0 failed.
+  - Next: the Lead's check of the step. Open choice for the Lead: `PLAN_RIDE` (DECISIONS.md).
