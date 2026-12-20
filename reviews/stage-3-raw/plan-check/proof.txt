@@ -1,0 +1,14 @@
+PASS 3 slots, the triple: expected LAWFUL; checker: LAWFUL
+PASS 3 slots, []: expected rule 4; checker: rule 4: 0 slots taken of 3, yet adding {wren api -> 2.0.0, wren libz -> 1.1.0, wren worker -> 2.0.0} to d1 together is allowed by rule 3 and closes A1
+PASS 2 slots, []: expected LAWFUL; checker: LAWFUL
+PASS 3 slots, the triple with libz 2.0.0 for 1.1.0: expected rule 3 s3; checker: rule 3 s3: after d1's upgrades together, wren worker 2.0.0 requires libz in {'introduced': '1.1.0', 'fixed': '2.0.0'}, but it would run 2.0.0
+PASS 4 slots, the triple plus libz 2.0.0: expected rule 3 s2; checker: rule 3 s2: a second upgrade of one deployment and package: {'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'libz', 'version': '2.0.0'}
+PASS 3 slots, libz 1.1.0 alone: expected rule 3 s3; checker: rule 3 s3: after d1's upgrades together, wren api 1.0.0 requires libz in {'introduced': None, 'fixed': '1.1.0'}, but it would run 1.1.0
+PASS 2 slots, api 2.0.0 + libz 1.1.0: expected rule 3 s3; checker: rule 3 s3: after d1's upgrades together, wren worker 1.0.0 requires libz in {'introduced': None, 'fixed': '1.1.0'}, but it would run 1.1.0
+PASS 2 slots, the triple: expected rule 3 s2; checker: rule 3 s2: the upgrades take 3 slots, more than 2
+PASS 4 slots, the triple: expected LAWFUL; checker: LAWFUL
+PASS 1 slot, []: expected LAWFUL; checker: LAWFUL
+INFO service plan at 3 slots (201): {"plan": {"day": 0, "slots": 3, "upgrades": [{"deployment_id": "d1", "ecosystem": "wren", "package": "libz", "version": "2.0.0"}]}} -> checker: rule 3 s3: after d1's upgrades together, wren api 1.0.0 requires libz in {'introduced': None, 'fixed': '1.1.0'}, but it would run 2.0.0
+INFO service plan at 2 slots (409): {"error": {"code": "already_planned", "message": "this day already has a plan"}} -> checker: form: the answer is not {plan: {day, slots, upgrades: [{deployment_id, ecosystem, package, version}]}}
+stopped service pid 22660
+FAILED 0
