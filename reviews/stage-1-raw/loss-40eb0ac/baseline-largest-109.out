@@ -1,0 +1,4 @@
+started pid 3356 on port 18472, data C:\Users\HP\AppData\Local\Temp\loss-data-ahn3sovx
+seed 109 [largest] loss 195096603  (calls 10855, slowest 0.04 s, wall 102.3 s)
+stopped pid 3356
+TOTAL loss 195096603 over 1 quarters; broken 0 []; slowest answer 0.04 s
