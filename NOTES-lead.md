@@ -24,3 +24,4 @@ Stages in job: 4. Finished: 1 (verdict 9363742). Current: stage 2.
 
 - 21:17 stage 2 text sent in 2 parts (6e7d2041 + reply on 64f06572); pieces: Builder copy (done eb5f667) + group 1 ecosystems/versions; Spec Tester done-when lines (05c5367b) -> RULES S2 + tests; Reviewer prep + world_2 loss tool.
 - 21:20 Reviewer prep 5d04944 + loss --world 2 72627b7 accepted. Next for Reviewer: a starting harness check on eb5f667. DECISIONS: wren numeric > alphanumeric, read literally.
+- 21:22 Spec Tester RULES S2-01..49 (686205f) in; ruled R2-a..d.

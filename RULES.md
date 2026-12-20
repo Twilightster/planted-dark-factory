@@ -165,3 +165,10 @@ PB (8, proposed to the Lead): S2-08 same version in already_released and unknown
 - An upgrade's version text: the property tests accept any text that is the same version as a released, not yanked release; the released text is asserted only under PLAN_POLICY=baseline ("The upgrade it adds names the release as it was released").
 - A yanked release is still a release: releasing the same version again is 409 already_released. Not tested: 404 of a freeze against 422, stale_time or a repeated key in one request; a duplicate package (same ecosystem and name) inside one scan beyond what stage 1 says.
 - Two freezes with the same body and different keys are two freezes, both 201.
+
+### Lead rulings on the readings above (also in DECISIONS.md)
+
+- R2-a: `"ecosystem": null` in a body and `?ecosystem=` (empty) are "any other value": 422. The dashboard's empty-string option is sent as no `ecosystem` parameter at all.
+- R2-b: under every policy, each upgrade names the release as it was released (its released text). Tests may assert that under both the default and baseline policies.
+- R2-c: a yanked release is still released. Releasing the same version again is 409 already_released, and yanking it again is 409 already_yanked.
+- R2-d: two freezes with the same body and different keys are two freezes, both 201.
