@@ -235,3 +235,48 @@ exposures after a row, one deployment), so 50 are in flight all the time.
   not what costs: the starting policy, which has no scoring, takes as long.
 - Not done: making the plan itself faster (the weight of an exposure over the days ahead is worked out 54,000
   times a plan and could be kept per advisory and fix-by day). It would take perhaps a fifth off.
+
+### Stage 2 before the gate — where a late answer came from (20 Dec, 22:01 to 22:20)
+
+The Lead's piece: keep each advisory's weight, and find the cause of the 3.66 s plan and the 0.96 s read.
+
+1. Kept weights (550f015). `policy_ahead.kept_value`: the sum for criticality 1 is kept per package, running
+   version, open exposures, span and advisories left. On a copy of the full-volume state the plans of 14 days
+   at 1,000, 300, 40 and 0 slots are the same lists as before, 56 of 56. In-process a plan takes 0.15 s at
+   best where the starting policy takes 0.16 s; the gain is small, since scoring was a third of a plan.
+2. The cause (61a49fd). I ran the service under a launcher of my own (`scratch-builder/trace_app.py`, not in
+   the product) that times, per request, the wait for the lock, the time under it, the journal line (making
+   it, writing it, syncing it), sending the answer, and every collection. One run reproduced it: the first
+   plan under load took 1.679 s for its caller and 0.355 s inside the service; the first request of each of
+   the 49 new connections took 1.57 to 1.81 s for its caller and none took over 0.49 s inside. So 1.3 s was
+   lost before the request was read.
+   - Lock: a plan holds it 0.22 to 0.34 s; a read that arrives then waits that long. That is the 0.35 to 0.49 s
+     a read still takes during a plan.
+   - Collector: the longest collection 0.038 s.
+   - Journal: the line of a 1,000-slot plan is 0.9 to 1.15 MB; making it 0.02 to 0.034 s, syncing it 0.005 to
+     0.014 s.
+   - Accepting: one thread accepts connections. For each it waits for the socket, accepts, starts a thread and
+     waits for that thread to run; after each of these it must get its turn to run back, and Python lets the
+     running thread keep its turn 5 ms. With 50 busy threads that is some 30 ms a connection, so the last of
+     49 connections opened together waits over a second, and a plan sent on a new connection waits behind
+     them. Other work on the machine makes each turn longer: the 3.66 s run was made while my tests ran.
+   - Fix: 64 threads wait for connections from the start (`WORKERS`), so nothing is started per connection,
+     and a thread keeps its turn 0.5 ms (`SWITCH_INTERVAL`).
+3. Three runs in a row for each policy, same load as above (five plans alone, then five with 49 clients
+   reading without a pause), nothing else of mine running, 22:07 to 22:10:
+
+| Run | Policy | Slowest plan alone | Slowest plan, 50 in flight | Slowest read, 50 in flight |
+|---|---|---|---|---|
+| 1 | default | 0.234 s | 0.350 s | 0.372 s |
+| 2 | default | 0.295 s | 0.388 s | 0.404 s |
+| 3 | default | 0.233 s | 0.335 s | 0.366 s |
+| 1 | `baseline` | 0.316 s | 0.363 s | 0.389 s |
+| 2 | `baseline` | 0.280 s | 0.616 s | 0.676 s |
+| 3 | `baseline` | 0.325 s | 0.348 s | 0.383 s |
+
+   The 0.616 s of the second `baseline` run is its first plan under load; the four after it took 0.34 to
+   0.38 s. Other seats' work on the machine is the likely reason, not shown.
+4. Loss, `tools/loss.py --world 2 --seeds 1 --size default`: default 39,858,334, `PLAN_POLICY=baseline`
+   86,292,676, broken 0, slowest answer 0.032 s and 0.025 s. Both as before.
+5. Not done: a read still waits while a plan is made (one lock). Making the plan outside the lock would end
+   that; it changes the request pipeline and was not asked for.

@@ -29,6 +29,10 @@ PORT=18080 DATA_DIR=./.data python -m app
 Settings (environment): `PORT` (default 8080), `HOST` (default 0.0.0.0), `DATA_DIR`
 (default /data).
 
+Answer time under many connections, both optional: `WORKERS` (default 64: the threads that wait
+for a connection from the start; more are started when more connections are open) and
+`SWITCH_INTERVAL` (default 0.0005: the seconds a thread runs before another may take its turn).
+
 Plan settings, all optional: `PLAN_POLICY` (default `ahead`, the kept policy; `baseline` is the
 §14 starting policy; `gain`, `odds`, `spare`, `fade` are the other measured ways),
 `PLAN_AHEAD_DAYS` (default 7), `PLAN_AHEAD_GAP` (default 2), `PLAN_VERSION` (default `newest`),

@@ -30,6 +30,13 @@
     `dashboard-error` and nothing of the fleet; Refresh keeps the token of the last open and the filter.
   - R2-e: a yank or a freeze moves the summary's day (test `tests/test_s2_group3_day.py`); no code change was
     needed, the kept summary is keyed by the day.
+- Before the gate, answer time (commits 550f015, 61a49fd, then this commit): the look-ahead policy keeps each
+  advisory's weight; connections go to threads that already wait and a thread's turn is 0.5 ms. The cause of
+  the late answers and the six timed runs are in `NOTES-builder.md` ("Stage 2 before the gate").
+  Results, each run once (20 Dec, 22:07 to 22:20): three runs per policy at full volume with 50 in flight,
+  slowest plan 0.39 s (default) and 0.62 s (`baseline`), slowest read 0.40 s and 0.68 s;
+  `tools/loss.py --world 2 --seeds 1 --size default` 39,858,334 and 86,292,676, broken 0;
+  `python tests/stage-2/local.py --src stage-2` 125 run, 0 failed, 4 skipped; own unit tests 69 of 69.
 - Next: the Lead's gate for stage 2, then the improvement step for the default policy (it has not been improved
   for stage 2 yet: shared slots are only used when they fall out of the stage-1 ranking).
 - Last test results (20 Dec, about 21:57), each run once:
