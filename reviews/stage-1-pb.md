@@ -86,4 +86,60 @@ These tests cover the audit gaps A27 and A25. They were run from source with the
 
 Raw output is in `stage-1-raw/new-tests-a672b07/`.
 
-PB5–PB8 follow in part 2.
+
+# Part 2 (PB5–PB8), same clone, same method
+
+Team tests were run from the repo at 7b57831, which is later than a672b07, against the clone's source with `local.py --src <clone>/stage-1`. As a control, the unchanged c22343c gives `Ran 176 tests — OK` (raw: `stage-1-raw/pb/control-7b57831-on-c22343c.txt`). The driver used `--src`, so it starts its own service and hard-kills it in the middle of sequences. The scripts are `stage-1-raw/pb/plant2.py` and `runbug2.sh`. Every restore left 0 dirty files.
+
+| PB | Rule (§) | Harness | Team | Driver |
+|---|---|---|---|---|
+| PB5 | S1-09/S1-62 a repeat is recognised after a restart (§2, §12) | **MISSED** (8 passed) | CAUGHT (4 failed) | CAUGHT (3 differences in 10 sequences) |
+| PB6 | S1-56 one plan per day, racing calls (§10) | **MISSED** (8 passed) | **MISSED** (176 OK) | **MISSED** (0 differences in 15 sequences) |
+| PB7 | S1-22 unknown field inside a range → 422 (§4) | **MISSED** (8 passed) | CAUGHT (3 failed) | CAUGHT (1 difference in 15 sequences) |
+| PB8 | S1-50 overdue only after fix_by (§9) | **MISSED** (8 passed) | CAUGHT (8 failed) | CAUGHT (4 differences in 9 sequences) |
+
+**PB5**, in service.py _write and store.py load:
+```
+-        self.store.append({"op": op, "idem": idem})
++        self.store.append({"op": op})  # PB5: key records not journalled
++            state.idem = {}  # PB5: key records not kept in the snapshot
+```
+- Team:
+  - test_07: test_answers_sent_before_a_kill_in_the_middle_of_writes, test_every_record_survives_a_hard_kill
+  - test_08: test_2_the_full_volume_is_all_there, test_3_fifty_in_flight_each_within_1_s
+
+**PB6**, in service.py handle: POST /plans runs without the service lock.
+```
+-            with self.lock:
++            with (contextlib.nullcontext() if req.path == "/plans" else self.lock):  # PB6
+```
+No set caught it. The team test test_06 `test_50_plans_for_one_day` (S1-10, S1-56) ran and passed.
+
+I ran three race probes of my own against the bugged build. Each made 10 races of 20 POST /plans for one day, each call with its own key:
+- small fleet: `pb6_race.py`
+- 1000 deployments, about 0.06 s per plan: `pb6_race_big.py`
+- 20 sockets holding their last body byte, released together: `pb6_race_sock.py`
+
+All 30 races gave exactly one 201 and 19 × 409 (raw: `stage-1-raw/pb/PB6/race-*.txt`). The check-then-insert has no lock, but in these runs no client could observe the race. The likely cause is CPython's GIL together with a planning step that is short compared with request handling. Since no team set caught it, PB6 went to the Spec Tester as a missing test: either a test that catches it, or a run that shows it cannot be observed.
+
+**PB7**, in versions.py ranges(): every key of a range object is accepted.
+```
+-        validate.obj(r, ("introduced", "fixed"), what="a range")
++        validate.obj(r, ("introduced", "fixed"), optional=tuple(r) if type(r) is dict else (), what="a range")  # PB7
+```
+- Team: test_02 test_missing_and_unknown_fields, with the subtests "extra in a range" and "extra in the second range".
+
+**PB8**, `day > due` becomes `day >= due` at all four places: the exposure flag, the summary count and weight, the exposure weight, and the planner weight.
+- Team:
+  - test_04: test_overdue_is_later_than_fix_by
+  - test_05: test_overdue_without_exploited, test_weight_steps
+  - test_07: test_every_record_survives_a_hard_kill, test_a_document_the_service_did_not_produce, test_an_export_changes_nothing, test_an_import_restores_the_exporting_service, test_its_own_export_with_one_part_altered
+
+## All eight bugs, counted two ways
+
+| | Caught |
+|---|---|
+| Tests that came with the job (harness, default mode) | **2 of 8**: PB1, PB3 |
+| Team tests, tests/stage-1 | **7 of 8**: all except PB6 |
+| Team driver, tools/drive_s1.py | **7 of 8**: all except PB6 |
+| Any team set | **7 of 8**. PB6 is open with the Spec Tester; no client run observed it. |

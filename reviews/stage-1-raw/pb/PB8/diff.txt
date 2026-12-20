@@ -1,0 +1,44 @@
+diff --git a/stage-1/app/exposures.py b/stage-1/app/exposures.py
+index 3db4a16..f6df375 100644
+--- a/stage-1/app/exposures.py
++++ b/stage-1/app/exposures.py
+@@ -59,7 +59,7 @@ def weight(state, dep_id, adv_id, day):
+     w = crit * adv["severity"]
+     if adv["exploited_day"] is not None and adv["exploited_day"] <= day:
+         w *= 10
+-    if day > due:
++    if day >= due:
+         w *= 5
+     return w
+ 
+@@ -70,7 +70,7 @@ def view(state, dep_id, adv_id):
+     return {"deployment_id": dep_id, "advisory_id": adv_id, "package": adv["package"],
+             "version": state.deployments[dep_id]["packages"][adv["package"]],
+             "opened_day": opened, "fix_by": due,
+-            "exploited": adv["exploited_day"] is not None, "overdue": state.day > due}
++            "exploited": adv["exploited_day"] is not None, "overdue": state.day >= due}
+ 
+ 
+ def summary(state):
+@@ -88,7 +88,7 @@ def summary(state):
+                 exploited += 1
+                 if adv["exploited_day"] <= day:
+                     w *= 10
+-            if day > due:
++            if day >= due:
+                 overdue += 1
+                 w *= 5
+             risk += w
+diff --git a/stage-1/app/planner.py b/stage-1/app/planner.py
+index c52ad92..588eb48 100644
+--- a/stage-1/app/planner.py
++++ b/stage-1/app/planner.py
+@@ -53,7 +53,7 @@ def candidates(state, day):
+             w = crit * adv["severity"]  # the weight on the plan's day (§11)
+             if adv["exploited_day"] is not None and adv["exploited_day"] <= day:
+                 w *= 10
+-            if day > due:
++            if day >= due:
+                 w *= 5
+             found.append((w, dep_id, adv_id, target))
+     return found

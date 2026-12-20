@@ -1,0 +1,3 @@
+FAIL: test_missing_and_unknown_fields (test_02_feed.Advisories.test_missing_and_unknown_fields) [extra in a range]
+FAIL: test_missing_and_unknown_fields (test_02_feed.Advisories.test_missing_and_unknown_fields) [extra in the second range]
+FAIL: test_missing_and_unknown_fields (test_02_feed.Advisories.test_missing_and_unknown_fields)

@@ -1,0 +1,9 @@
+DIFFERENCE seed=7312 step=36: POST /advisories as feed token='feed-0' key=k46 {"advisory_id": "A9", "package": "libz", "ranges": [{"introduced": "1.0.0", "fixed": "1.0.1", "last_affected": "1.0.0"}], "severity": 100, "likelihood": 1000, "day": 34}
+    model   422 {"error": {"code": "validation_failed", "message": "validation_failed"}}
+    service 409 {"error":{"code":"already_exists","message":"this advisory_id is already known"}}
+  shortest sequence found (2 calls):
+    1. POST /_test/reset as nobody token=None {"teams": [{"team_id": "t1", "token": "tok-t1"}, {"team_id": "t2", "token": "tok-t2"}], "deployments": [{"deployment_id": "d1", "team_id": "t1", "criticality": 4, "windows": [2]}, {"deployment_id": "d2", "team_id": "t2", "criticality": 4, "windows": [2, 3, 5, 4]}, {"deployment_id": "d3", "team_id": "t2", "criticality": 1, "windows": [1, 5, 4]}], "feed_token": "feed-0", "scanner_token": "scan-0", " ...
+    2. POST /advisories as feed token='feed-0' key=k46 {"advisory_id": "A9", "package": "libz", "ranges": [{"introduced": "1.0.0", "fixed": "1.0.1", "last_affected": "1.0.0"}], "severity": 100, "likelihood": 1000, "day": 34}
+15 of 15 sequences from seed 7301, 1716 steps, 1 with a difference; plans compared with the starting policy of section 14
+the model answered: 200 x568, 200 (repeat) x10, 201 x571, 201 (repeat) x36, 204 x55, 401 unauthenticated x35, 403 forbidden x48, 404 not_found x137, 409 already_exists x90, 409 already_exists (repeat) x3, 409 already_exploited x8, 409 already_planned x23, 409 already_released x123, 409 already_released (repeat) x6, 409 idempotency_key_reuse x39, 409 stale_time x62, 409 stale_time (repeat) x1, 409 token_taken x6, 409 unknown_release x19, 422 validation_failed x310, in parallel x1026, plans with upgrades x88, summaries with exploited exposures x20, summaries with open exposures x43, summaries with overdue exposures x25
+driver exit 1

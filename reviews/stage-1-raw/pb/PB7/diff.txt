@@ -1,0 +1,13 @@
+diff --git a/stage-1/app/versions.py b/stage-1/app/versions.py
+index ef26407..7c6340c 100644
+--- a/stage-1/app/versions.py
++++ b/stage-1/app/versions.py
+@@ -31,7 +31,7 @@ def ranges(value):
+     if not 1 <= len(value) <= 10:
+         raise invalid("ranges must hold 1 to 10 ranges")
+     for r in value:
+-        validate.obj(r, ("introduced", "fixed"), what="a range")
++        validate.obj(r, ("introduced", "fixed"), optional=tuple(r) if type(r) is dict else (), what="a range")  # PB7
+         for end in ("introduced", "fixed"):
+             if r[end] is not None:
+                 version(r[end], end)

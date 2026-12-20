@@ -1,0 +1,13 @@
+FAIL: test_overdue_is_later_than_fix_by (test_04_exposures.Opening.test_overdue_is_later_than_fix_by)
+FAIL: test_overdue_without_exploited (test_05_plans_summary.Summary.test_overdue_without_exploited)
+FAIL: test_weight_steps (test_05_plans_summary.Summary.test_weight_steps)
+FAIL: test_every_record_survives_a_hard_kill (test_07_restart_transfer.Restart.test_every_record_survives_a_hard_kill)
+FAIL: test_a_document_the_service_did_not_produce (test_07_restart_transfer.Transfer.test_a_document_the_service_did_not_produce)
+FAIL: test_an_export_changes_nothing (test_07_restart_transfer.Transfer.test_an_export_changes_nothing)
+FAIL: test_an_import_restores_the_exporting_service (test_07_restart_transfer.Transfer.test_an_import_restores_the_exporting_service)
+FAIL: test_its_own_export_with_one_part_altered (test_07_restart_transfer.Transfer.test_its_own_export_with_one_part_altered)
+----------------------------------------------------------------------
+Ran 176 tests in 73.846s
+
+FAILED (failures=8)
+exit 1; full output: C:/Users/HP/AppData/Local/Temp/rev-c10-work/pb/PB8/team-full.txt

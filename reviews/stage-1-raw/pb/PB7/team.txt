@@ -1,0 +1,8 @@
+FAIL: test_missing_and_unknown_fields (test_02_feed.Advisories.test_missing_and_unknown_fields) [extra in a range]
+FAIL: test_missing_and_unknown_fields (test_02_feed.Advisories.test_missing_and_unknown_fields) [extra in the second range]
+FAIL: test_missing_and_unknown_fields (test_02_feed.Advisories.test_missing_and_unknown_fields)
+----------------------------------------------------------------------
+Ran 176 tests in 79.135s
+
+FAILED (failures=3)
+exit 1; full output: C:/Users/HP/AppData/Local/Temp/rev-c10-work/pb/PB7/team-full.txt
