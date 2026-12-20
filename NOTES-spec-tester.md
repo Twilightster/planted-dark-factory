@@ -134,3 +134,12 @@ Owed to me: the Reviewer's recheck of the PB6 test.
 - Open: reference model and driver for stage 2 / world_2, only when the Lead sends it. The
   dashboard tests were checked against a build without a dashboard, not against planted faults.
 - Files I may open: spec/stage-2.md, test/world_2.py and the stage 1 files. Not stage 3 or 4.
+
+## Stage 2 — model and driver (updated at 295c6cf)
+- tools/model_s2.py (b82a518): subclass of the stage-1 model; `python tools/model_s2.py` runs the hand-worked self-check.
+- tools/drive_s2.py (f654a39, 295c6cf): `python tools/drive_s2.py --src stage-2 --src1 stage-1 --seed N --sequences K [--policy baseline|unset] [--limit 240]`.
+  Every fourth seed begins with a stage-1 takeover (needs --src1). Exit 0 none, 1 differences, 3 time limit.
+- Runs on a snapshot of 12967f6 (../st-work/drv2-12967f6): baseline seeds 1-8, 100-113, 400-415 and default seeds 200-213, 500-515: no difference (outputs ../st-work/drv2-run*.txt).
+- Two faults of the driver itself fixed before the first commit: GET /yanks expected 404 (a wrong method on a named path may be 404 or 405, DECISIONS line 37); a tally read `ecosystem` from a stage-1 plan.
+- Sanity check (../st-work/mutant_s2.py, outside the repo): a model that forgets yanks, counts each upgrade a slot, forgets freezes, or turns the wren numeric rule round each shows differences.
+- Not driven: the dashboard; a bad `ecosystem` together with another bad query parameter (the status is not set by the text); two writings of one version released in parallel (which text wins is the service's choice).
