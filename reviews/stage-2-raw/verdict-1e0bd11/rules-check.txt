@@ -1,0 +1,101 @@
+stage-2 rows: 49 ids S2-01 .. S2-49
+MISSING S2-01 ['builder_ex', 'ruling', 'caught', 'status']
+S2-01            | ruling:                                          | status:  | caught by: 
+MISSING S2-02 ['builder_ex', 'ruling', 'caught', 'status']
+S2-02            | ruling:                                          | status:  | caught by: 
+MISSING S2-03 ['builder_ex', 'ruling', 'caught', 'status']
+S2-03            | ruling:                                          | status:  | caught by: 
+MISSING S2-04 ['builder_ex', 'ruling', 'caught', 'status']
+S2-04            | ruling:                                          | status:  | caught by: 
+MISSING S2-05 ['builder_ex', 'ruling', 'caught', 'status']
+S2-05            | ruling:                                          | status:  | caught by: 
+MISSING S2-06 ['builder_ex', 'ruling', 'caught', 'status']
+S2-06            | ruling:                                          | status:  | caught by: 
+MISSING S2-07 ['builder_ex', 'ruling', 'caught', 'status']
+S2-07            | ruling:                                          | status:  | caught by: 
+S2-08 **HR PB**  | ruling: none needed                              | status: done (PB caught) | caught by: shipped 2/12 (stage 2) + team 28 both policies (e3886f4)
+MISSING S2-09 ['builder_ex', 'ruling', 'caught', 'status']
+S2-09            | ruling:                                          | status:  | caught by: 
+MISSING S2-10 ['builder_ex', 'ruling', 'caught', 'status']
+S2-10            | ruling:                                          | status:  | caught by: 
+MISSING S2-11 ['builder_ex', 'ruling', 'caught', 'status']
+S2-11            | ruling:                                          | status:  | caught by: 
+MISSING S2-12 ['builder_ex', 'ruling', 'caught', 'status']
+S2-12            | ruling:                                          | status:  | caught by: 
+MISSING S2-13 ['builder_ex', 'ruling', 'caught', 'status']
+S2-13            | ruling:                                          | status:  | caught by: 
+S2-14 **HR PB**  | ruling: none needed                              | status: done (PB caught) | caught by: team 28 both policies; shipped missed (e3886f4)
+MISSING S2-15 ['builder_ex', 'ruling', 'caught', 'status']
+S2-15            | ruling:                                          | status:  | caught by: 
+MISSING S2-16 ['builder_ex', 'ruling', 'caught', 'status']
+S2-16            | ruling:                                          | status:  | caught by: 
+MISSING S2-17 **HR** ['builder_ex', 'ruling', 'caught', 'status']
+S2-17 **HR**     | ruling:                                          | status:  | caught by: 
+S2-18 **HR PB**  | ruling: none needed                              | status: done (PB caught) | caught by: team 6 both policies; shipped missed (e3886f4)
+MISSING S2-19 ['builder_ex', 'ruling', 'caught', 'status']
+S2-19            | ruling:                                          | status:  | caught by: 
+MISSING S2-20 **HR** ['builder_ex', 'ruling', 'caught', 'status']
+S2-20 **HR**     | ruling:                                          | status:  | caught by: 
+S2-21 **HR PB**  | ruling: none needed                              | status: done (PB caught) | caught by: shipped 1/12 + team 13 both policies (e3886f4)
+S2-22 **HR PB**  | ruling: none needed                              | status: done (PB caught) | caught by: shipped 1/12 + team 4 default / 7 baseline (0a9b875)
+MISSING S2-23 ['builder_ex', 'ruling', 'caught', 'status']
+S2-23            | ruling:                                          | status:  | caught by: 
+MISSING S2-24 ['builder_ex', 'ruling', 'caught', 'status']
+S2-24            | ruling:                                          | status:  | caught by: 
+MISSING S2-25 ['builder_ex', 'ruling', 'caught', 'status']
+S2-25            | ruling:                                          | status:  | caught by: 
+MISSING S2-26 ['builder_ex', 'ruling', 'caught', 'status']
+S2-26            | ruling:                                          | status:  | caught by: 
+S2-27 **HR PB**  | ruling: none needed                              | status: done (PB caught) | caught by: team 4 default / 10 baseline; shipped missed (565fe2a)
+MISSING S2-28 ['builder_ex', 'ruling', 'caught', 'status']
+S2-28            | ruling:                                          | status:  | caught by: 
+MISSING S2-29 ['builder_ex', 'ruling', 'caught', 'status']
+S2-29            | ruling:                                          | status:  | caught by: 
+MISSING S2-30 ['builder_ex', 'ruling', 'caught', 'status']
+S2-30            | ruling:                                          | status:  | caught by: 
+MISSING S2-31 ['builder_ex', 'ruling', 'caught', 'status']
+S2-31            | ruling:                                          | status:  | caught by: 
+S2-32 **HR PB**  | ruling: none needed                              | status: done (PB caught) | caught by: team 11 default / 12 baseline; shipped missed (565fe2a)
+S2-33 **HR PB**  | ruling: none needed                              | status: done (PB caught) | caught by: team 2 each policy; shipped missed (565fe2a)
+MISSING S2-34 ['builder_ex', 'ruling', 'caught', 'status']
+S2-34            | ruling:                                          | status:  | caught by: 
+MISSING S2-35 ['builder_ex', 'ruling', 'caught', 'status']
+S2-35            | ruling:                                          | status:  | caught by: 
+MISSING S2-36 ['builder_ex', 'ruling', 'caught', 'status']
+S2-36            | ruling:                                          | status:  | caught by: 
+MISSING S2-37 ['builder_ex', 'ruling', 'caught', 'status']
+S2-37            | ruling:                                          | status:  | caught by: 
+MISSING S2-38 ['builder_ex', 'ruling', 'caught', 'status']
+S2-38            | ruling:                                          | status:  | caught by: 
+MISSING S2-39 ['builder_ex', 'ruling', 'caught', 'status']
+S2-39            | ruling:                                          | status:  | caught by: 
+MISSING S2-40 ['builder_ex', 'ruling', 'caught', 'status']
+S2-40            | ruling:                                          | status:  | caught by: 
+MISSING S2-41 ['builder_ex', 'ruling', 'caught', 'status']
+S2-41            | ruling:                                          | status:  | caught by: 
+MISSING S2-42 ['builder_ex', 'ruling', 'caught', 'status']
+S2-42            | ruling:                                          | status:  | caught by: 
+MISSING S2-43 ['builder_ex', 'ruling', 'caught', 'status']
+S2-43            | ruling:                                          | status:  | caught by: 
+MISSING S2-44 ['builder_ex', 'ruling', 'caught', 'status']
+S2-44            | ruling:                                          | status:  | caught by: 
+MISSING S2-45 **HR** ['builder_ex', 'ruling', 'caught', 'status']
+S2-45 **HR**     | ruling:                                          | status:  | caught by: 
+MISSING S2-46 ['builder_ex', 'ruling', 'caught', 'status']
+S2-46            | ruling:                                          | status:  | caught by: 
+MISSING S2-47 ['builder_ex', 'ruling', 'caught', 'status']
+S2-47            | ruling:                                          | status:  | caught by: 
+MISSING S2-48 **HR** ['builder_ex', 'ruling', 'caught', 'status']
+S2-48 **HR**     | ruling:                                          | status:  | caught by: 
+MISSING S2-49 ['builder_ex', 'ruling', 'caught', 'status']
+S2-49            | ruling:                                          | status:  | caught by: 
+rows with a missing cell or wrong column count: 41
+planted-bug rows: 8
+   ('S2-08 **HR PB**', 'release lookup matches version text exactly', 'shipped 2/12 (stage 2) + team 28 both policies (e3886f4)')
+   ('S2-14 **HR PB**', 'wren numeric taken older than alphanumeric', 'team 28 both policies; shipped missed (e3886f4)')
+   ('S2-18 **HR PB**', 'heron .post older than no suffix', 'team 6 both policies; shipped missed (e3886f4)')
+   ('S2-21 **HR PB**', 'crane ~ between end of run and letters', 'shipped 1/12 + team 13 both policies (e3886f4)')
+   ('S2-22 **HR PB**', 'every upgrade takes its own slot', 'shipped 1/12 + team 4 default / 7 baseline (0a9b875)')
+   ('S2-27 **HR PB**', 'yanked release stays among plan choices', 'team 4 default / 10 baseline; shipped missed (565fe2a)')
+   ('S2-32 **HR PB**', 'last day of a freeze not counted', 'team 11 default / 12 baseline; shipped missed (565fe2a)')
+   ('S2-33 **HR PB**', 'stage-1 import files packages as wren', 'team 2 each policy; shipped missed (565fe2a)')
