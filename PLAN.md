@@ -8,8 +8,8 @@
 
 | # | Folder | Spec | Status |
 |---|---|---|---|
-| 1 | stage-1/ | spec/stage-1.md | in progress |
-| 2 | stage-2/ | spec/stage-2.md (not opened) | not started |
+| 1 | stage-1/ | spec/stage-1.md | PASSED — verdict 9363742 on 90a0d3c (stage-1 = fc05056) |
+| 2 | stage-2/ | spec/stage-2.md (opened 21:17 after stage 1 pass) | in progress |
 | 3 | stage-3/ | spec/stage-3.md (not opened) | not started |
 | 4 | stage-4/ | spec/stage-4.md (not opened) | not started |
 
@@ -35,3 +35,17 @@ Standing rules for every stage: the service builds and runs from a clean contain
 14. Concurrency: up to 50 requests in flight, each answered within 1 s (10 s for reset/import) at full data volume (§2).
 15. Harness default-mode check of stage 1 reports stage 1 passed and `claimed stage: 1`.
 16. Plan loss on world_1 quarters measured for the starting policy (§14) and for the improved policy; the improved one is lower and breaks no rule.
+
+## Stage 2 — done when (taken from spec/stage-2.md alone)
+
+1. `stage-2/` is a plain copy of stage-1 carried forward (Dockerfile, RUN.md, source, no .git/data/caches); stage-1/ is not edited again; harness default mode reports stage 1 and stage 2 passed and `claimed stage: 2`.
+2. Ecosystems: `ecosystem` optional on a release, an advisory and each scan package entry, default `plain`, any value other than plain/wren/heron/crane is 422; a package is ecosystem + name; every record naming a package carries `ecosystem` beside it; deployment `packages` ordered by ecosystem name then package name (strings, §3); `GET /exposures?ecosystem=` filters, other value 422.
+3. Versions: the plain, wren, heron and crane grammars and orders exactly as written; text that is not a version of the package's ecosystem, or longer than 64 characters, is 422; range bounds are in the advisory's ecosystem; "the same version" means neither is older (all rules, incl. already_released, use it); records keep the version text as the request that gave it wrote it.
+4. Plans: upgrades of one wren/heron/crane package to the same version share one slot across deployments; each plain upgrade takes its own slot; rules 3 and 4 of §1 count slots.
+5. Yanks: `POST /yanks` (feed), optional ecosystem, 200 naming the release as released; 409 unknown_release, 409 already_yanked; Idempotency-Key as §12; from the yank on no plan upgrades to it; a scan may still report it.
+6. Freezes: `POST /freezes` (team own deployments, ops), 201; `from` >= `day`, `until` >= `from`; unknown or other team's deployment 404; Idempotency-Key as §12; no upgrade of a deployment on a day it is frozen, whatever its windows.
+7. `POST /_test/import` also accepts a stage-1 export: every package plain, the quarter continues, a response completed before the export is repeated exactly.
+8. `GET /dashboard`: no token, served by the service, loads nothing from another host; every data-testid in the table with its behaviour (open, refresh keeping token and filter, error with no fleet shown, five summary fields as decimal integers, ecosystem select with five options, first 50 exposures of the chosen ecosystem in order, row package/version/due/state); nothing summary-* or exposure-* visible before a successful open.
+9. Starting policy per "A starting policy" (§14 in ecosystems, slots counted as in Plans, no frozen deployment, no yanked release, oldest version that closes and keeps slots within `slots`, else pass over and walk to the end, names the release as released) selectable as PLAN_POLICY=baseline.
+10. Every stage-1 rule still holds where stage 2 does not change it (restart, idempotency incl. the new POSTs, check order, 50 in flight within 1 s at full volume); tests/stage-1 run unchanged against stage-2 pass except where the stage-2 text changes a rule, each such case one line in DECISIONS.md quoting the sentence.
+11. Plan loss on world_2 quarters measured for the starting policy and for the improved policy; the improved one is lower and breaks no rule.

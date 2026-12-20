@@ -1,4 +1,4 @@
-Stages in job: 4. Finished: none. Current: stage 1.
+Stages in job: 4. Finished: 1 (verdict 9363742). Current: stage 2.
 
 # Lead notes
 - Run started 2026-12-20. Seats: builder-c10, spec-tester-c10, reviewer-c10, timekeeper (watch program).
@@ -20,3 +20,4 @@ Stages in job: 4. Finished: none. Current: stage 1.
 - 20:51 All 69 RULES rows done (faabb4c). Builder hand-in 40eb0ac (default ahead): seeds 1-3 103,329,452 vs 222,951,335; unseen 4-6 default 85,289,736 vs 195,935,928. Sent: Reviewer step 4 measure both on fresh seeds; Builder clock repair + time_plans_s1; Spec Tester check_s1.py. Then verdict on final commit.
 - 21:05 Measured both (db9fb76, at 40eb0ac): ahead 187,262,529 vs baseline 419,396,677 (seeds 71,83,97 default + 109 largest; -55.3 %), 0 broken, slowest 0.061 s. Reviewer withdrew its PB6 race probes and the 0.643 s probe (stray old servers on its port). Builder timing repair fc05056: slowest plan 0.328/0.404 s. Open: Spec Tester check_s1 on fc05056; Reviewer recheck fc05056; then verdict.
 - 21:12 Recheck fc05056 PASS (67bf010). Spec Tester check_s1 on fc05056 PASS (6e59d75, plan 0.414 s). Verdict step sent to Reviewer on HEAD 90a0d3c (stage-1 = fc05056, 37 tracked files). On PASS: open stage-2.md + world_2.py, stage-2 copy, handoff.
+- 21:17 STAGE 1 PASS (9363742 on 90a0d3c). Opened spec/stage-2.md. Stage 2 done-when in PLAN.md. Handoff: spec in 2 parts to Builder/Spec Tester/Reviewer.
