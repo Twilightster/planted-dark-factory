@@ -4,7 +4,7 @@ Switched on by PLAN_TRACE=<file>; each plan appends one JSON line. It only reads
 """
 import json
 
-from . import policy_common as common
+from . import policy_common as common, slots as slot_count, versions
 
 
 def measure(state, day, slots, upgrades):
@@ -14,10 +14,14 @@ def measure(state, day, slots, upgrades):
            "pairs_closable": 0, "open": 0, "outside_window": 0, "outside_window_fixable": 0,
            "no_fix_released": 0, "closed_by_plan": 0, "left_by_version": 0, "no_slot": 0,
            "opened_by_plan": 0, "overdue": 0, "exploited": 0, "exposures": 0,
-           "gap_weight": 0, "idle_upgrades": 0}
+           "gap_weight": 0, "idle_upgrades": 0, "frozen": 0, "frozen_fixable": 0,
+           "slots_used": slot_count.count(upgrades, versions.key),
+           "plain_upgrades": sum(1 for u in upgrades if u["package"].startswith("plain/"))}
     for pair in common.pairs(state, day, every_deployment=True):
         windows = state.values_on(pair.dep_id, day)[1]
         inside = day % 7 in windows
+        frozen = inside and state.frozen_on(pair.dep_id, day)
+        inside = inside and not frozen
         closable = pair.closable()
         if inside:
             out["pairs_in_window"] += 1
@@ -44,7 +48,11 @@ def measure(state, day, slots, upgrades):
                 out["overdue"] += w
             if adv["exploited_day"] is not None and adv["exploited_day"] <= day:
                 out["exploited"] += w
-            if not inside:
+            if frozen:
+                out["frozen"] += w
+                if fixable:
+                    out["frozen_fixable"] += w
+            elif not inside:
                 out["outside_window"] += w
                 if fixable:
                     out["outside_window_fixable"] += w
