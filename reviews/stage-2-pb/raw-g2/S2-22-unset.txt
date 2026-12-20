@@ -1,0 +1,9 @@
+FAIL: test_rule_3_counts_slots (test_03_plans_yanks_freezes.Slots.test_rule_3_counts_slots) (slots=3)
+FAIL: test_upgrades_of_one_package_to_one_version_share_a_slot (test_03_plans_yanks_freezes.Slots.test_upgrades_of_one_package_to_one_version_share_a_slot) (ecosystem='heron')
+FAIL: test_upgrades_of_one_package_to_one_version_share_a_slot (test_03_plans_yanks_freezes.Slots.test_upgrades_of_one_package_to_one_version_share_a_slot) (ecosystem='wren')
+FAIL: test_upgrades_of_one_package_to_one_version_share_a_slot (test_03_plans_yanks_freezes.Slots.test_upgrades_of_one_package_to_one_version_share_a_slot) (ecosystem='crane')
+----------------------------------------------------------------------
+Ran 106 tests in 31.817s
+
+FAILED (failures=4, skipped=4)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st2-u8a3af1v\tests.txt

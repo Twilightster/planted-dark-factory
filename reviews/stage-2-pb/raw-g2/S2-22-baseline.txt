@@ -1,0 +1,12 @@
+FAIL: test_the_oldest_version_that_closes_and_fits (test_03_plans_yanks_freezes.BaselineVersion.test_the_oldest_version_that_closes_and_fits)
+FAIL: test_baseline_shares_the_slot_and_passes_over_what_does_not_fit (test_03_plans_yanks_freezes.Slots.test_baseline_shares_the_slot_and_passes_over_what_does_not_fit)
+FAIL: test_baseline_the_example_of_the_text (test_03_plans_yanks_freezes.Slots.test_baseline_the_example_of_the_text)
+FAIL: test_rule_3_counts_slots (test_03_plans_yanks_freezes.Slots.test_rule_3_counts_slots) (slots=3)
+FAIL: test_upgrades_of_one_package_to_one_version_share_a_slot (test_03_plans_yanks_freezes.Slots.test_upgrades_of_one_package_to_one_version_share_a_slot) (ecosystem='heron')
+FAIL: test_upgrades_of_one_package_to_one_version_share_a_slot (test_03_plans_yanks_freezes.Slots.test_upgrades_of_one_package_to_one_version_share_a_slot) (ecosystem='wren')
+FAIL: test_upgrades_of_one_package_to_one_version_share_a_slot (test_03_plans_yanks_freezes.Slots.test_upgrades_of_one_package_to_one_version_share_a_slot) (ecosystem='crane')
+----------------------------------------------------------------------
+Ran 106 tests in 31.484s
+
+FAILED (failures=7)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st2-xzo0yr5u\tests.txt

@@ -1,0 +1,11 @@
+FAIL: test_any_policy_leaves_the_yanked_and_the_frozen_out (test_03_plans_yanks_freezes.BaselineVersion.test_any_policy_leaves_the_yanked_and_the_frozen_out)
+FAIL: test_no_yanked_release_and_no_frozen_deployment (test_03_plans_yanks_freezes.BaselineVersion.test_no_yanked_release_and_no_frozen_deployment)
+FAIL: test_a_freeze_from_its_own_day (test_03_plans_yanks_freezes.Freezes.test_a_freeze_from_its_own_day)
+FAIL: test_freezes_that_overlap (test_03_plans_yanks_freezes.Freezes.test_freezes_that_overlap) (day=4)
+FAIL: test_no_upgrade_on_a_frozen_day (test_03_plans_yanks_freezes.Freezes.test_no_upgrade_on_a_frozen_day) (day=13)
+FAIL: test_no_upgrade_on_a_frozen_day (test_03_plans_yanks_freezes.Freezes.test_no_upgrade_on_a_frozen_day) (day=15)
+----------------------------------------------------------------------
+Ran 106 tests in 25.875s
+
+FAILED (failures=6)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st2-h0tguz02\tests.txt

@@ -1,0 +1,6 @@
+
+----------------------------------------------------------------------
+Ran 106 tests in 32.034s
+
+OK
+exit 0; full output: C:\Users\HP\AppData\Local\Temp\c10-st2-196w9usw\tests.txt

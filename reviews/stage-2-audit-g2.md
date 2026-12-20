@@ -71,5 +71,27 @@
 - The parts of "A starting policy" that compare against the driver's reference model, with my own seeds. That comes in the full audit after the gate.
 - Ecosystem ordering inside the baseline walk across mixed ecosystems beyond P1 and P3.
 
-## Dry run of S2-22, S2-27, S2-32
-(next slice)
+## Dry run of S2-22, S2-27, S2-32 (planted on a8183c6, suite frozen at 182f4f5)
+
+**Result: 3 of 3 caught, under both PLAN_POLICY unset and baseline.**
+
+**How it was run:**
+- Suite: `git archive 182f4f5 tests` into `%TEMP%ev-c10-tests-182f4f5`. It is frozen so that commits by other seats cannot change it mid-run.
+- Bugged copy: a scratch clone at a8183c6 (`%TEMP%ev-c10-s2-pbdry-a8183c6`). Each patch was applied there, then `python tests/stage-2/local.py --src <clone>/stage-2` was run, then the folder was restored with `git checkout -- stage-2`. 0 files were dirty after each restore.
+- Patches: `reviews/stage-2-pb/S2-22.patch`, `S2-27.patch` and `S2-32.patch`, built by `make_patches_g2.py`.
+- Raw output: `reviews/stage-2-pb/raw-g2/`.
+- Nothing was committed to `stage-2/`.
+
+**Control runs:**
+- unset: Ran 106, OK (skipped=4, the baseline-only tests).
+- baseline: Ran 106, OK.
+
+| Bug | Planted slip (one line) | unset | baseline | Caught by (test_03_plans_yanks_freezes) |
+|---|---|---|---|---|
+| S2-22 slots counted per upgrade | `slots.py` `Slots.take`: `if package.startswith("plain/")` → `if True` (every upgrade takes its own slot) | FAILED (failures=4) | FAILED (failures=7) | test_upgrades_of_one_package_to_one_version_share_a_slot (3 subtests), test_rule_3_counts_slots; baseline also: test_baseline_the_example_of_the_text, test_baseline_shares_the_slot_and_passes_over_what_does_not_fit, test_the_oldest_version_that_closes_and_fits |
+| S2-27 yanked target planned | `state.py` `_index_yank`: the line that drops the yanked release from `live_rel` is removed. `already_yanked` still works; plans can target the release | FAILED (failures=3) | FAILED (failures=4) | test_no_plan_upgrades_to_a_yanked_release, test_any_policy_leaves_the_yanked_and_the_frozen_out, test_a_plan_before_the_yank_may_upgrade_to_it; baseline also: test_no_yanked_release_and_no_frozen_deployment |
+| S2-32 freeze `until` exclusive | `state.py` `frozen_on`: `first <= day <= last` → `first <= day < last` | FAILED (failures=5) | FAILED (failures=6) | test_no_upgrade_on_a_frozen_day (2 subtests), test_a_freeze_from_its_own_day, test_freezes_that_overlap, test_any_policy_leaves_the_yanked_and_the_frozen_out; baseline also: test_no_yanked_release_and_no_frozen_deployment |
+
+**Notes:**
+- S2-27 was planted in its first form, a yanked target that a plan can still choose.
+- The second form is a yank lost on restart. My probe's Y13, Y14 and Y18 check it against the product. The frozen suite at 182f4f5 has no restart test for yanks; test_04 (restart, transfer, parallel) came after 182f4f5. So the second form is not yet tested by the team's suite at this commit.

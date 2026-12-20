@@ -1,0 +1,13 @@
+diff --git a/stage-2/app/state.py b/stage-2/app/state.py
+index 3f31249..874e9e7 100644
+--- a/stage-2/app/state.py
++++ b/stage-2/app/state.py
+@@ -128,7 +128,7 @@ class State:
+ 
+     def frozen_on(self, dep_id, day):
+         """Frozen on every day from `from` to `until` of each of its freezes, both ends included."""
+-        return any(first <= day <= last for first, last in self.frozen.get(dep_id, ()))
++        return any(first <= day < last for first, last in self.frozen.get(dep_id, ()))   # PB S2-32: until exclusive
+ 
+     def _op_exploited(self, op):
+         self.advisories[op["advisory_id"]]["exploited_day"] = op["day"]

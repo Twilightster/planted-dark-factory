@@ -1,0 +1,9 @@
+FAIL: test_any_policy_leaves_the_yanked_and_the_frozen_out (test_03_plans_yanks_freezes.BaselineVersion.test_any_policy_leaves_the_yanked_and_the_frozen_out)
+FAIL: test_no_yanked_release_and_no_frozen_deployment (test_03_plans_yanks_freezes.BaselineVersion.test_no_yanked_release_and_no_frozen_deployment)
+FAIL: test_a_plan_before_the_yank_may_upgrade_to_it (test_03_plans_yanks_freezes.Yanks.test_a_plan_before_the_yank_may_upgrade_to_it)
+FAIL: test_no_plan_upgrades_to_a_yanked_release (test_03_plans_yanks_freezes.Yanks.test_no_plan_upgrades_to_a_yanked_release)
+----------------------------------------------------------------------
+Ran 106 tests in 29.525s
+
+FAILED (failures=4)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st2-3toefmo9\tests.txt
