@@ -218,3 +218,16 @@ class ExposureFilter(Case):
             with self.subTest(ecosystem=bad):
                 self.refused(exposures(ecosystem=bad), f"?ecosystem={bad!r}")
                 self.refused(exposures(T1, ecosystem=bad), f"?ecosystem={bad!r} by a team")
+
+    def test_a_bad_value_beside_another_bad_parameter_is_422(self):           # S2-05, S1-53, S1-54
+        # each parameter alone is 422; together the answer is 422 whichever is looked at first
+        self.build()
+        for query in ({"ecosystem": "npm", "limit": "0"}, {"ecosystem": "", "limit": "501"},
+                      {"ecosystem": "Heron", "limit": "abc"}, {"ecosystem": "npm", "after": "d1"},
+                      {"ecosystem": "", "after": "d1/H1/x"},
+                      {"ecosystem": "npm", "limit": "0", "after": "/H1"},
+                      {"ecosystem": "heron", "limit": "0"}, {"ecosystem": "heron", "after": "d1"},
+                      {"ecosystem": "npm", "limit": "2"}, {"ecosystem": "npm", "after": "d1/H1"}):
+            with self.subTest(query=query):
+                self.refused(exposures(**query), f"{query}")
+                self.refused(exposures(T1, **query), f"{query} by a team")

@@ -683,6 +683,45 @@ class Parallel(Case):
         self.assertEqual(got.json, {"yank": libz("heron", kept) | {"day": 0}},
                          "the release kept is the one that was answered 201, as it was written")
 
+    def test_two_writings_of_one_version_at_once(self):                     # S2-48 HR, S2-08, S2-43
+        # three packages in each of wren, heron and crane; every pair is one version written
+        # two ways: wren ignores the build, heron `2.0` = `0!2.0.0`, crane no revision = `-0`
+        races = (("wren", "1.0.0", ("1.4.0", "1.4.0+exp.7")), ("heron", "1.0", ("2.0", "0!2.0.0")),
+                 ("crane", "1.0", ("1.2", "1.2-0")))
+        kept, running = {}, []
+        for ecosystem, old, texts in races:
+            for package in ("race0", "race1", "race2"):
+                self.status(release(ecosystem, package, old, 0), 201)
+                out = self.together([lambda text=text: release(ecosystem, package, text, 0)
+                                     for text in texts])
+                self.assertEqual(self.statuses(out), [201, 409], f"{ecosystem} {package} {texts}")
+                for (got, _), text in zip(out, texts):
+                    if got.status == 409:
+                        self.error(got, 409, "already_released")
+                    else:
+                        self.assertEqual(got.json, {"release": {
+                            "ecosystem": ecosystem, "package": package, "version": text, "day": 0}})
+                        kept[ecosystem, package] = text
+                self.in_time(out)
+                # every version below the pair is in the range; the pair itself is outside it
+                self.status(advise(f"R-{ecosystem}-{package}", ecosystem, package,
+                                   [rng(None, texts[0])], 0), 201)
+                running.append((ecosystem, package, old))
+        self.status(scan("d1", 0, running), 200)
+        # nine exposures on d1, nine slots: each package moves to its one newer release, named
+        # as the request that got the 201 wrote it
+        got = self.status(plan(0, 9), 201)
+        self.assertEqual(in_order(got.json["plan"]["upgrades"]),
+                         [up("d1", ecosystem, package, kept[ecosystem, package])
+                          for ecosystem, package in sorted(kept)])
+        for ecosystem, old, texts in races:
+            for package in ("race0", "race1", "race2"):
+                was = kept[ecosystem, package]
+                other = texts[1] if was == texts[0] else texts[0]
+                got = self.status(yank(ecosystem, package, other, 0), 200)
+                self.assertEqual(got.json, {"yank": {"ecosystem": ecosystem, "package": package,
+                                                     "version": was, "day": 0}})
+
     def test_20_yanks_of_one_release_at_once(self):                         # S2-48 HR, S2-25
         self.status(release("heron", "libz", "2.0", 0), 201)
         out = self.together([lambda text=text: yank("heron", "libz", text, 1)
