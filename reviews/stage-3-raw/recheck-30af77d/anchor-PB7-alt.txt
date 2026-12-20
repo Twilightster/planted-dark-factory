@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\HP\Desktop\df26\c10\result-c10\reviews\stage-3-raw\neutral-g2\pb-dry\plant.py", line 16, in <module>
+    assert s.count(old) == 1, (pb, name)
+           ^^^^^^^^^^^^^^^^^
+AssertionError: ('PB7-alt', 'rule3.py')

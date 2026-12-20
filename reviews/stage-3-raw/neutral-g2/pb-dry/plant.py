@@ -11,6 +11,11 @@ EDITS = {
          ("policy_start.py", "            for name, version in found.items():\n                self.add(dep_id, name, version)\n",
           "            for name, version in found.items():\n                if self.board.slots.fits(name, versions.key(name, version)):\n                    self.add(dep_id, name, version)\n")],
 }
+# Anchors for 30af77d (rule3.py rewritten: broken -> faults, room -> step's free count)
+EDITS["PB1@30af77d"] = EDITS["PB1"]
+EDITS["PB3@30af77d"] = EDITS["PB3"]
+EDITS["PB7-alt@30af77d"] = [("rule3.py", "            for other in above:\n", "            for other in ():\n")]
+EDITS["PB7@30af77d"] = [("rule3.py", "            if left < 0:\n", "            if False:\n"), EDITS["PB7"][1]]
 for name, old, new in EDITS[pb]:
     f = app / name; s = f.read_text(encoding="utf-8")
     assert s.count(old) == 1, (pb, name)

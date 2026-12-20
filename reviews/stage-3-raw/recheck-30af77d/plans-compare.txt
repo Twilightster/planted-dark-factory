@@ -1,0 +1,3 @@
+standard 0ef0039 plans 90 30af77d plans 90 identical 90 lawful(30af77d) 90 upgrades 4851 differing days []
+shared 0ef0039 plans 90 30af77d plans 90 identical 90 lawful(30af77d) 90 upgrades 4747 differing days []
+staggered 0ef0039 plans 90 30af77d plans 90 identical 90 lawful(30af77d) 90 upgrades 4468 differing days []

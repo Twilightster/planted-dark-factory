@@ -1,0 +1,3 @@
+standard seed 1 {"seed": 1, "size": "default", "profile": "standard", "loss": null, "broke": "WorldError: as of day 0: exposures differ (6604 listed, 130 open); listed but not open [{'deployment_id': 'd001', 'advisory_id': 'ADV-0062', 'ecosystem': 'plain', 'package': 'lib009', 'version': '1.5.0', 'opened_day': 14, 'fix_by': 104, 'exploited': False, 'overdue': False, 'via': ['lib004']}, {'deployment_id': 'd001', 'advisory_id': 'ADV-0085', 'ecosystem': 'plain', 'package': 'lib009', 'version'", "day": 90, "calls": 6635, "slowest_s": 0.111, "wall_s": 106.9}
+stopped service pid 35964
+standard seed 1 PLANS {"plans": 90, "lawful": 90, "broken": 0, "upgrades": 4851}

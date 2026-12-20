@@ -1,0 +1,3 @@
+standard exit=0
+staggered exit=0
+shared exit=0

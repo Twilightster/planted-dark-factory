@@ -1,0 +1,4 @@
+PB1 exit=0 planted PB1
+PB3 exit=0 planted PB3
+PB7-alt exit=1 AssertionError: ('PB7-alt', 'rule3.py')
+PB7 exit=1 AssertionError: ('PB7', 'rule3.py')
