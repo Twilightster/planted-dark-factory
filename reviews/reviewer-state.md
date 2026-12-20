@@ -8,3 +8,6 @@
 - Stage 2 planted bugs 5–8 on frozen clone 4462423: done. Shipped 1/4 (S2-22); team 4/4 under both policies. Over all 8: shipped 3/8, team 8/8. Report: reviews/stage-2-pb.md. Next: measuring both versions when the Lead sends it.
 - Stage 2 measure on e0fe2b4 (stage-2 = 4ee3e91): PASS. Default 8 seeds: ride 164,699,560 < ahead 187,812,177 < baseline 445,917,089; largest seeds 1,2,11,37: ride 226,971,495 < ahead 260,706,420 < baseline 663,769,392; 0 broken. Driver default 70319/15527: 0 differences. 50 in flight: plan 0.488 s, other 0.535 s. Report reviews/stage-2-measure.md. Next: the verdict, with the full gate on the final commit.
 - Stage 2 verdict on 1e0bd11: PASS. Harness s1 pass, s2 pass, claimed 2; team 127 OK both policies; container network none 120 OK, restart BAD 0; s1_on_later 48/1/0; RULES 49 rows agreed, 48 tested + S2-49 by s1_on_later; PB 8/8 team, 3/8 shipped. Report reviews/stage-2-verdict-1e0bd11.md.
+
+## Stage 3
+- Prep committed 2cc1956: reviews/stage-3-prep.md (audit C1-C28, PB1-8 planned, to map onto RULES S3 PB rows), tools/loss.py --world 3 --profile. Next: gate when the Lead hands over the build commit.
