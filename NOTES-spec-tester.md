@@ -4,7 +4,7 @@ Read this first in a fresh session, then the room and `git log`.
 
 ## Stage 1 — state
 
-Tests are complete for stage 1 and committed (174 tests, groups 1-8). Reference model and
+Tests are complete for stage 1 and committed (176 tests, groups 1-9). Reference model and
 driver are committed in `tools/` (the Lead asked for that place, not `stage-1/model`).
 
 | piece | commit | tests |
@@ -20,18 +20,31 @@ driver are committed in `tools/` (the Lead asked for that place, not `stage-1/mo
 | TEST_PLAN.md, `make_plan.py`, readings of groups 4-7, this file | 6e1a1f3 | |
 | group 8: full §2 volume, 50 in flight within 1 s, reset/import within 10 s; the Lead's PB set in RULES.md | a7c3ef1 | 5 |
 | reference model `tools/model_s1.py` (spec text only, §14 policy, rule 3/4 judge) | 97bd197 | |
-| driver `tools/drive_s1.py` | c16ed41, 8521d79, then see `git log` | |
+| driver `tools/drive_s1.py` | c16ed41, 8521d79, e100b1a | |
+| Reviewer's audit: stalled bodies (group 9, A27), own export altered (group 7) | a672b07 | 2 |
+| connect retried when client ports run out (WinError 10048), volume build on 8 kept connections | e5effe4 | |
+| driver: tie step, `--module`, first answers forgotten on reset; `SERVICE_MODULE` for runner and restart tests | f7d526d | |
 
-Last full run: 169 tests (groups 1-7), all pass, against Builder commit d37ac7a (snapshot,
-not the working tree); group 8 passes against d37ac7a. Not yet re-run against c22343c.
+Last full runs, all against Builder commit 57a2c59 (snapshot): 176 of 176 pass with
+`python -m app` (PLAN_POLICY unset = baseline, and PLAN_POLICY=baseline), and 176 of 176
+with the gain policy (`SERVICE_MODULE=app.policy_boot PLAN_POLICY=gain`). No exact-plan
+test fails under gain: the tests pin a plan only where rules 3 and 4 leave one plan.
 
-Driver, first runs against the snapshot of c22343c: baseline, seeds 1-20, 2,400 steps, no
-difference; `--policy gain` (rules 3 and 4 only), seeds 100-109, no difference. Two
-differences on the way were driver faults (a retry of a key from a parallel batch whose
-winner is the service's choice), fixed. With a fault planted in the model the driver finds:
-fix_by band at 90, text order of versions, overdue on the deadline day, newest instead of
-oldest closing version, day rising on a refusal. Not found within 10 sequences: the
-tie-break after the weight (deployment_id, then advisory_id); that rule rests on its test.
+Mind: `python -m app` knows only `baseline`; any other PLAN_POLICY name silently gives the
+baseline plan there. The improved policies load only through `python -m app.policy_boot`.
+My first "gain" driver runs (reported with e100b1a) were therefore baseline runs.
+
+Driver against 57a2c59: baseline seeds 1-16, 1,920 steps, 0 differences; real gain
+(`--policy gain --module app.policy_boot`) seeds 300-315, 1,920 steps, 0 breaches of
+rules 3 and 4. With a fault planted in the model (`../st-work/plant.py <name>`) the driver
+finds: fix_by band at 90, text order of versions, overdue on the deadline day, newest
+instead of oldest closing version, day rising on a refusal, and since f7d526d the
+tie-break after the weight (14 of 30 sequences, seeds 11-40).
+Driver faults found and fixed so far: retry of a key from a parallel batch whose winner is
+the service's choice; first answers kept across a reset.
+
+This machine runs out of client ports when all seats test at once (14,700 of 16,384 in
+use): a connect then fails with WinError 10048 before anything is sent. Not a product fault.
 
 ## How to run
 
@@ -50,6 +63,8 @@ tie-break after the weight (deployment_id, then advisory_id); that rule rests on
 - Driver starting the service itself (free port, fresh data folder, restarts in the middle):
   `python tools/drive_s1.py --src stage-1 --seed 1 --sequences 20 [--steps 120] [--limit 240]`
   Exit 0 no difference, 1 differences, 3 time limit. Sequence k uses seed + k.
+- Another policy than baseline: tests `SERVICE_MODULE=app.policy_boot PLAN_POLICY=gain python
+  tests/stage-1/local.py --src stage-1`; driver `--policy gain --module app.policy_boot`.
 
 ## How I work here
 
