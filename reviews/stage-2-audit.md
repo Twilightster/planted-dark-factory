@@ -1,0 +1,88 @@
+# Reviewer step 2: rule audit, stage 2, on commit bb5ff0d (stage-2/ as at 31085ad)
+
+**Frozen clone:** `%TEMP%\rev-c10-audit-s2-bb5ff0d`, HEAD bb5ff0d. Its `stage-2/` tree is 7c1893c, the same tree the gate passed (1171fe9). The Builder's improvement work in the shared folder does not touch this clone.
+Raw output: `reviews/stage-2-raw/audit/`.
+
+## Slice 1: what changed since the early audits, coverage of every row, the two new tests
+
+### 1.1 What changed since g1, g2 and g3
+- **g1** (Ecosystems, Versions) ran on 78f6e2a. **g2** (Plans, Yanks, Freezes, starting policy) ran on a8183c6. **g3** (Dashboard, stage-1 import) ran on ad7e5f9.
+- `git diff --stat ad7e5f9 31085ad -- stage-2`: only `httpd.py` (+47), `policy_ahead.py` (+29), `policy_common.py` (+3) and `__main__.py` (+3) changed in `app/`, plus docs and two unit tests. This is the answer-time work (61a49fd, 31085ad).
+  - `__main__.py` sets `sys.setswitchinterval` (SWITCH_INTERVAL, default 0.0005). `httpd.py` hands connections to waiting threads (WORKERS). Neither changes what an answer says.
+  - `policy_ahead.py` keeps each pair's value per (package, running version, open exposures, horizon, left), worked out at criticality 1 and multiplied by the pair's criticality. I read `value_over`: it uses only `pair.open`, `pair.crit`, `left` and the span, so the key holds everything the value depends on. The plan stays the same plan. This touches only how the `ahead` policy scores; plan rules 1–4 are checked by the tests and the driver below.
+- Tests changed since the gate only in dabe00d: `test_01_ecosystems.py` (+13) and `test_04_restart_transfer_parallel.py` (+39). Also `tools/drive_s2.py` (+14/-6) changed.
+- So the g1–g3 findings (0 failures) stand for everything except the answer-time code. That code is covered again by the full suite runs here and by the HR checks and the driver in the next slices.
+
+### 1.2 Team suite on the frozen clone, both policies
+| Policy | Result | Raw |
+|---|---|---|
+| default (PLAN_POLICY unset) | Ran 127 tests in 78.349s, OK (skipped=4, the baseline-only tests) | `team-default.txt` |
+| PLAN_POLICY=baseline | Ran 127 tests in 63.413s, OK | `team-baseline.txt` |
+
+127 = the gate's 125 plus the two dabe00d tests.
+
+### 1.3 The two new tests from dabe00d, run by name
+I ran them verbosely against `stage-2/` started from source on port 18471, with a fresh data folder, once per policy (`new-tests-default.txt`, `new-tests-baseline.txt`):
+- `test_01_ecosystems.ExposureFilter.test_a_bad_value_beside_another_bad_parameter_is_422` (S2-05, S1-53, S1-54): ok in both policies.
+- `test_04_restart_transfer_parallel.Parallel.test_two_writings_of_one_version_at_once` (S2-48 HR, S2-08, S2-43): ok in both policies.
+
+### 1.4 Coverage: every row S2-01..S2-49 against tests/stage-2
+- Method: count the times each row id appears in a test of the frozen `tests/stage-2/`.
+- **48 of 49 rows** are named by at least one test.
+- **S2-49** ("The stage-1 requirements continue to apply, with the changes below") has no unittest. `make_plan.py` lists it under ELSEWHERE as `tools/s1_on_later.py`. The gate ran that tool: of the 48 straight failures, 47 differ only by `ecosystem`, the remaining one is the own-service restart test with the same difference, and 0 fail for another reason. I count it as covered by that tool. No missing test.
+- Spec Tester example against Builder behaviour: every test that names a row encodes the Spec Tester's example for it. All 127 pass in both policies, so the Builder's service gives the example's answer on every row. The Lead's rulings in RULES.md (the group 1–3 comparisons) are what the tests check where the two examples differed.
+- **Source file size:** the largest file in `stage-2/app` is `policy_common.py` at 278 lines (`wc -l`). None is over about 300.
+
+| row | rule (spec sentence, cut) | tests naming it (count) |
+|---|---|---|
+| S2-01  | Ecosystems "A package is its ecosystem and its name together: `libz` in `wren` and `libz` in `crane` are two packages, each with its own releases a... | test_01_ecosystems (4) |
+| S2-02  | Ecosystems "A release, an advisory and each entry of a scan's `packages` may carry `\"ecosystem\"`. Without it, the package is in `plain`. Any othe... | test_01_ecosystems (6) |
+| S2-03  | Ecosystems "Every record that names a package carries its ecosystem beside it" (the five records shown) | test_01_ecosystems (2) |
+| S2-04  | Ecosystems "A deployment's `packages` are in order of ecosystem name, then package name, each compared as a string (§3)." | test_01_ecosystems (1) |
+| S2-05  | Ecosystems "`GET /exposures` takes one more optional query parameter, `ecosystem`: only the exposures of packages in that ecosystem. Any other valu... | test_01_ecosystems (4) |
+| S2-06  | Versions "Where a version is expected (a release, a range, a scan), text that is not a version of the package's ecosystem ... is `422 validation_fa... | test_02_versions (5) |
+| S2-07  | Versions "or is longer than 64 characters, is `422 validation_failed`" | test_02_versions (5) |
+| S2-08 **HR PB** | Versions "Two versions are **the same version** when neither is older than the other, even when they are written differently. ... every rule about ... | test_02_versions (5), test_04_restart_transfer_parallel (2) |
+| S2-09  | Versions "Records keep a version as the request that gave it wrote it: a release as released, ranges as published, a deployment's `packages` and an... | test_02_versions (4) |
+| S2-10  | Versions "a **number** is a non-negative integer written in decimal with at most 9 digits and no leading zero (`0` itself is allowed)" | test_02_versions (4) |
+| S2-11  | plain "As §3: `MAJOR.MINOR.PATCH`, three numbers separated by dots, compared component by component." | test_02_versions (3) |
+| S2-12  | wren grammar "`MAJOR.MINOR.PATCH`, optionally followed by `-` and a pre-release, optionally followed by `+` and build metadata"; identifiers "one o... | test_02_versions (1) |
+| S2-13  | wren order 1 and 2 "`MAJOR.MINOR.PATCH`, as in `plain`. A version without a pre-release is newer than one with a pre-release." | test_02_versions (2) |
+| S2-14 **HR PB** | wren order 3 "two numeric identifiers as numbers, two alphanumeric identifiers as strings, and a numeric identifier is newer than an alphanumeric o... | test_02_versions (7) |
+| S2-15  | wren order 4 "Build metadata is ignored." | test_02_versions (1) |
+| S2-16  | heron grammar "An optional epoch and `!`, then a release, then at most one suffix"; "The release is one to five numbers separated by dots"; suffix ... | test_02_versions (1) |
+| S2-17 **HR** | heron order 1 and 2 "The epoch, as a number. The release, component by component as numbers, the shorter one taken as followed by zeros." | test_02_versions (3) |
+| S2-18 **HR PB** | heron order 3 and 4 "`.dev` is older than `a`, which is older than `b`, then `rc`, then no suffix, then `.post`. Two suffixes of the same kind, by ... | test_02_versions (6) |
+| S2-19  | crane grammar "An optional epoch and `:`, then an upstream part, then optionally `-` and a revision"; "The upstream part starts with a digit. ... e... | test_02_versions (1) |
+| S2-20 **HR** | crane order "by the epoch, as a number, then the upstream parts, then the revisions"; "A version without a revision has revision `0`"; "Two digit r... | test_02_versions (3) |
+| S2-21 **HR PB** | crane order "Two non-digit runs compare character by character. In this order, `~` is older than the end of a run, which is older than any letter; ... | test_02_versions (5) |
+| S2-22 **HR PB** | Plans "the upgrades of one `wren`, `heron` or `crane` package to the same version take one slot together, on however many deployments. Each upgrade... | test_03_plans_yanks_freezes (6) |
+| S2-23  | Plans rule 4 "A plan's upgrades take fewer than `slots` slots only when no further upgrade allowed by 3 would close an open exposure." | test_03_plans_yanks_freezes (2) |
+| S2-24  | Yanks "`POST /yanks` feed" ... "`ecosystem` is optional, as for a release; `version` names a released version, and the answer names that release as... | test_03_plans_yanks_freezes (4) |
+| S2-25  | Yanks "A version that has not been released is `409 unknown_release`; a release already yanked is `409 already_yanked`." | test_03_plans_yanks_freezes (3), test_04_restart_transfer_parallel (1) |
+| S2-26  | Yanks "A yank takes an `Idempotency-Key` as in §12." | test_03_plans_yanks_freezes (3), test_04_restart_transfer_parallel (1) |
+| S2-27 **HR PB** | Yanks "From the yank on, no plan upgrades to the yanked release: rule 3 of §1 allows only released versions that are not yanked. A scan may still r... | test_03_plans_yanks_freezes (4) |
+| S2-28  | Freezes "`POST /freezes` team (own deployments), ops" → 201 | test_03_plans_yanks_freezes (3) |
+| S2-29  | Freezes "`from` is a day, at least `day`; `until` is a day, at least `from`." | test_03_plans_yanks_freezes (3) |
+| S2-30  | Freezes "An unknown deployment, or another team's to a team, is `404 not_found`." | test_03_plans_yanks_freezes (3) |
+| S2-31  | Freezes "A freeze takes an `Idempotency-Key` as in §12." | test_03_plans_yanks_freezes (4), test_04_restart_transfer_parallel (1) |
+| S2-32 **HR PB** | Freezes "A deployment is frozen on every day from `from` to `until` of each of its freezes. On a day it is frozen, a plan has no upgrade of it, wha... | test_03_plans_yanks_freezes (5) |
+| S2-33 **HR PB** | Upgrades "`POST /_test/import` also accepts a document exported by the stage-1 service. Every package in it is in `plain`, and the quarter continue... | test_04_restart_transfer_parallel (5) |
+| S2-34  | Dashboard "`GET /dashboard` serves a page for the operations team and needs no token. It is served by the service itself and loads nothing from any... | test_05_dashboard (2) |
+| S2-35  | Dashboard table: `dashboard-token` "Text input for the ops token"; `dashboard-open` "Button. Reads the fleet with the token in `dashboard-token` an... | test_05_dashboard (2) |
+| S2-36  | Dashboard `dashboard-error` "Visible, with a message, when the token is not the ops token. No part of the fleet is shown with it. Absent or hidden ... | test_05_dashboard (1) |
+| S2-37  | Dashboard "`summary-day`, `summary-open-exposures`, `summary-overdue`, `summary-exploited-open`, `summary-risk`: The five fields of `GET /summary`,... | test_05_dashboard (2) |
+| S2-38  | Dashboard `exposures-ecosystem` "`select` with five options, whose values are the empty string (every ecosystem) and the four ecosystems. Choosing ... | test_05_dashboard (2) |
+| S2-39  | Dashboard `exposures` "Container. Its children are the exposure rows: the first 50 exposures of `GET /exposures` in the chosen ecosystem, in that o... | test_05_dashboard (1) |
+| S2-40  | Dashboard row parts: `-package` "The ecosystem and the package, as `heron libz`"; `-version` "The exposure's `version`"; `-due` "The exposure's `fi... | test_05_dashboard (3) |
+| S2-41  | Dashboard "Before `dashboard-open` succeeds, no `summary-*` or `exposure-*` element is visible." | test_05_dashboard (2) |
+| S2-42  | Dashboard `dashboard-refresh` "Button. Reads the fleet again, keeping the token and the ecosystem filter" | test_05_dashboard (2) |
+| S2-43  | A starting policy "The version an upgrade moves to is the oldest that closes the exposure and leaves the plan's upgrades taking at most `slots` slo... | test_03_plans_yanks_freezes (4), test_04_restart_transfer_parallel (1) |
+| S2-44  | A starting policy "with every package in its ecosystem, every version compared in that ecosystem's order, ... no deployment frozen on the plan's da... | test_03_plans_yanks_freezes (1) |
+| S2-45 **HR** | §2 "State survives a restart ..." and §12 "A repeat is recognised after a restart", for the stage-2 records | test_04_restart_transfer_parallel (3) |
+| S2-46  | §5 and §12 check order and §3 days, for `POST /yanks` and `POST /freezes` | test_03_plans_yanks_freezes (2) |
+| S2-47  | §13 "After an import, the service behaves as the exporting one would have", for a stage-2 export | test_04_restart_transfer_parallel (3) |
+| S2-48 **HR** | §2 "Concurrent requests: up to 50 in flight", with "the same version" and the new POSTs | test_04_restart_transfer_parallel (7) |
+| S2-49  | Stage 2 opening "The stage-1 requirements continue to apply, with the changes below." | make_plan (1) |
+
+**Slice 1 result:** no failure and no missing test. Next: the high-risk rows checked from source (slices 2 and 3), the over-limit body and restart checks, then the driver with my own seeds.

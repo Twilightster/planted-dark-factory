@@ -1,0 +1,7 @@
+test_a_bad_value_beside_another_bad_parameter_is_422 (test_01_ecosystems.ExposureFilter.test_a_bad_value_beside_another_bad_parameter_is_422) ... ok
+test_two_writings_of_one_version_at_once (test_04_restart_transfer_parallel.Parallel.test_two_writings_of_one_version_at_once) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.026s
+
+OK
