@@ -27,3 +27,4 @@ Stages in job: 4. Finished: 1 (verdict 9363742). Current: stage 2.
 - 21:22 Spec Tester RULES S2-01..49 (686205f) in; ruled R2-a..d.
 - 21:29 Builder group 1 done (435bb82, cdbd7d8, 78f6e2a); S2-01..21 examples agree. Group 2 sent to Builder. 48 stage-1 tests stop at the ecosystem field; Spec Tester asked for a tolerant rerun.
 - 21:41 Builder group 2 done (aa6e037, a8183c6, f1c81bd); examples agree, R2-e on summary day. world_2 seed 1 default 39,858,334 vs baseline 86,292,676 (Builder, before improvement). Group 3 sent.
+- 22:00 Builder group 3 done (4503117, ad7e5f9, fdb6970); Spec Tester TEST_PLAN + 48 S1 cases (ff2506b). Timing outlier 3.66 s (baseline, under load) -> Builder timing piece before the gate; Spec Tester gets model+driver world_2.
