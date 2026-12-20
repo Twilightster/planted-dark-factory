@@ -410,3 +410,55 @@ My own examples, from the stage 3 text alone (unit tests: `stage-3/tests/test_s3
 - `a` lists `b` and `b` lists `a`, both run: neither is top-level, an exposure on `a` has `via: []`.
 - A listed package the deployment does not run changes nothing. heron `libz` beside wren `libz` and wren `api`
   (lists `libz`): the heron exposure has `via: ["libz"]`.
+
+## Stage 3 — group 2, "Plans" and "A starting policy" (handed over 20 Dec 23:58)
+
+My own examples, from the stage 3 text alone (unit tests: `stage-3/tests/test_s3_group2.py`). Code:
+`stage-3/app/rule3.py` (the requirement check and the set search), `stage-3/app/policy_start.py` (the starting
+policy and `settle`, which every other way goes through).
+
+**Rule 3, third sentence** ("every requirement of an upgraded package holds, and so does every requirement on an
+upgraded package")
+- d1 runs `libz 1.0.0` and `app 1.0.0`; `app 1.0.0` lists `libz 1.2.0 .. 2.0.0` (it does not hold now, and nothing
+  forbids that). A1 covers `libz` below 1.1.0; libz has 1.1.0, 1.2.0, 1.3.0, 2.0.0. `libz -> 1.1.0` closes A1 but
+  the requirement on the upgraded libz would not hold; `1.2.0` and `1.3.0` are allowed, `2.0.0` is not.
+- `tool 2.0.0` lists `libq`, d1 runs only `tool 1.0.0`, A1 covers tool below 2.0.0: `tool -> 2.0.0` is not allowed
+  (a requirement on a package that is not run does not hold; Lead's reading 1). With `tool 3.0.0` released and
+  listing nothing, `tool -> 3.0.0` is.
+- `a 1.0.0` lists `b` from 5.0.0 on and d1 runs `b 1.0.0`; neither is upgraded. `c 1.0.0 -> 2.0.0` on d1 is
+  allowed: only requirements of and on upgraded packages are named.
+- "A deployment's upgrades on one day are carried out at the same time": the check looks at what the deployment
+  runs after all its upgrades of the plan, never at a step between them.
+
+**Rule 4 as replaced** (the text's example)
+- d1 runs `libz`, `api`, `worker` at 1.0.0; both clients list `libz` below 1.1.0; A1 covers libz below 1.1.0;
+  `api 2.0.0` lists libz from 1.1.0, `worker 2.0.0` lists libz 1.1.0 .. 2.0.0; libz has 1.1.0 and 2.0.0.
+  With 3 slots (or 9): the plan holds `libz -> 1.1.0`, `api -> 2.0.0`, `worker -> 2.0.0`; an empty plan is
+  not allowed. `libz -> 2.0.0` is in no plan (the worker's requirement). With 2 slots: `[]`.
+- d2 runs the same three and d3 only `libz 1.0.0`: with 3 slots the starting policy moves all seven (three slots,
+  each shared); with 1 slot only `d3 libz -> 1.1.0`.
+- Rule 4 speaks of sets "added to the plan": a way that has moved d3 to `libz 2.0.0` and has two slots left keeps
+  rule 4 with d1 and d2 left open, since no set of theirs fits the two slots beside it. Legal, and a loss the
+  improvement step can look at.
+
+**The starting policy**
+- The oldest version that closes and that rule 3 allows: the first example gives `libz -> 1.2.0`.
+- Walk again: d1 runs `libz 1.0.0`, `app 1.0.0`; `app 2.0.0` lists libz from 2.0.0; A1 on app (heaviest), A2 on
+  libz, A3 on d2's plain `liba` (lightest). 3 slots: walk 1 passes A1 over, adds `libz -> 2.0.0` and
+  `liba -> 1.1.0`; walk 2 adds `app -> 2.0.0`. 2 slots: walk 1 takes both slots, A1 stays open (a walk goes to
+  the end of the list before the next one starts). 1 slot: `libz -> 2.0.0` only.
+- A set with the fewest upgrades: `app 1.0.0` lists libz below 2.0.0, `app 2.0.0` lists libz from 2.0.0,
+  `app 3.0.0` lists libz from 2.0.0 and `core` from 2.0.0; A1 covers libz below 2.0.0. The set is
+  `{libz -> 2.0.0, app -> 2.0.0}` (two), not the three with `app 3.0.0` and `core`. With 1 slot: `[]`.
+
+**How the set search works** (`rule3.Board.closing_set`): start from each version of the exposure's package
+outside the advisory's ranges, oldest first; while a requirement of or on a moved package is broken, mend it by
+moving the required package into the range or the requiring one to a newer release (each package once, none the
+plan already moves, never past the slots, shared slots counted as stage 2 counts them); keep the smallest set
+found, the first of equals. Every set that works contains such a chain of mends, so "none" is exact.
+
+**The other ways** (`policy_start.settle`): the upgrades a stage-2 way proposes are added in its order when rule 3
+allows each; one that is refused waits for the others and is tried again. If any stays refused, the plan is
+finished the starting policy's way (walks, then sets), so it ends with a slot free only when rule 4 lets it.
+With no requirement on record the stage-2 answer is returned as it is.
+
