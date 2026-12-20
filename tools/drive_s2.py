@@ -192,14 +192,24 @@ class Maker(base.Maker):
         return [(pack, one) for pack, texts in sorted(model.releases.items()) for one in sorted(texts.values())]
 
     def yank(self, model):
-        known = self.released(model)
-        if known and not self.chance(0.2):
+        known, roll = self.released(model), self.rng.random()
+        if model.exposures and roll < 0.4:                  # the release the next plan would move to
+            pair = self.pick(sorted(model.exposures))
+            (ecosystem, package), closing = model.package_of(pair[1]), model.closing(pair)
+            version = closing[0] if closing else self.pick(VERSIONS[ecosystem])
+        elif model.yanked and roll < 0.55:                  # a second yank of the same release
+            ecosystem, package, key = self.pick(sorted(model.yanked))
+            version = model.releases[(ecosystem, package)][key]
+        elif known and roll < 0.85:
             (ecosystem, package), version = self.pick(known)
             if self.chance(0.3):
                 version = self.pick(VERSIONS[ecosystem])    # another writing of it, or not released
         else:
             ecosystem, package = self.pick(PACKS)
             version = self.version(ecosystem, 0.2)
+        same = [one for one in VERSIONS[ecosystem] if vkey(ecosystem, one) == vkey(ecosystem, version)]
+        if same and self.chance(0.3):
+            version = self.pick(same)                       # the same version, perhaps written another way
         return self.call(model, "POST", "/yanks", "feed",
                          dict(self.named(ecosystem, package, version), day=self.day(model)))
 
