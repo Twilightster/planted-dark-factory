@@ -77,7 +77,7 @@ def next_window(windows, day):
 
 class Pair:
     """One deployment and one package with open exposures, on a day inside its windows."""
-    __slots__ = ("dep_id", "package", "running", "crit", "gap", "open", "choices")
+    __slots__ = ("dep_id", "package", "running", "crit", "gap", "open", "choices", "same")
 
     def __init__(self, dep_id, package, running, crit, gap, choices):
         self.dep_id = dep_id
@@ -87,6 +87,7 @@ class Pair:
         self.gap = gap          # days until this deployment's next window
         self.open = {}          # advisory_id -> fix_by of the open exposure
         self.choices = choices  # options(): the upgrades worth looking at
+        self.same = None        # set by a policy: what pairs that score alike have in common
 
     def closable(self):
         """Rule 4 asks for this pair only when some newer release closes an open exposure."""

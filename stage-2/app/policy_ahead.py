@@ -125,9 +125,30 @@ def value_over(state, pair, left, day, days, chance_of=None):
     return worth
 
 
-def plan(state, day, slots):
-    horizon = horizon_of(state, day, slots)
+def kept_value(state, day, horizon):
+    """value(pair, left) for a plan, with each advisory's weight over the span worked out once.
+
+    §11: an exposure weighs its deployment's criticality times figures of the advisory, the
+    fix-by day and the day. So the sum for criticality 1 is kept per package, running version,
+    open exposures, span and advisories left, and a pair's value is its criticality times that
+    sum: the same number as value_over(), since every term is a whole number.
+    """
+    kept = {}
 
     def value(pair, left):
-        return value_over(state, pair, left, day, horizon(pair))
-    return common.choose(state, day, slots, value)
+        if pair.same is None:
+            pair.same = (pair.package, pair.running, frozenset(pair.open.items()), horizon(pair))
+        key = (pair.same, left)
+        unit = kept.get(key)
+        if unit is None:
+            crit, pair.crit = pair.crit, 1
+            try:
+                unit = kept[key] = value_over(state, pair, left, day, pair.same[3])
+            finally:
+                pair.crit = crit
+        return pair.crit * unit
+    return value
+
+
+def plan(state, day, slots):
+    return common.choose(state, day, slots, kept_value(state, day, horizon_of(state, day, slots)))
