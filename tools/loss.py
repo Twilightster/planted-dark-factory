@@ -89,6 +89,7 @@ def main() -> int:
     ap.add_argument("--seeds", required=True, help="e.g. 1,2,5-7")
     ap.add_argument("--size", choices=("default", "largest"), default="default")
     ap.add_argument("--start", help="command that starts the service from source")
+    ap.add_argument("--cwd", help="folder to run --start in (e.g. stage-1)")
     ap.add_argument("--json", help="also write the per-seed results to this file")
     args = ap.parse_args()
 
@@ -103,7 +104,7 @@ def main() -> int:
         env = {**os.environ, "PORT": str(args.port), "DATA_DIR": data}
         log = open(pathlib.Path(data).parent / (pathlib.Path(data).name + ".log"), "wb")  # pylint: disable=consider-using-with
         proc = subprocess.Popen(shlex.split(cmd, posix=os.name != "nt"), env=env,  # pylint: disable=consider-using-with
-                                stdout=log, stderr=subprocess.STDOUT)
+                                stdout=log, stderr=subprocess.STDOUT, cwd=args.cwd)
         print(f"started pid {proc.pid} on port {args.port}, data {data}", flush=True)
     try:
         if proc:

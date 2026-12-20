@@ -1,0 +1,5 @@
+started pid 14004 on port 18472, data C:\Users\HP\AppData\Local\Temp\loss-data-zrwa0b3w
+seed 41 [default] loss 73938026  (calls 5169, slowest 0.048 s, wall 42.5 s)
+seed 57 [default] loss 86103155  (calls 5389, slowest 0.039 s, wall 42.0 s)
+stopped pid 14004
+TOTAL loss 160041181 over 2 quarters; broken 0 []; slowest answer 0.048 s
