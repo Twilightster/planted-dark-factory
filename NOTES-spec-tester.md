@@ -102,3 +102,15 @@ Owed to me: the Reviewer's recheck of the PB6 test.
   text leaves open: unnamed methods, unknown paths without a token, a bad limit/after
   together with an unknown deployment_id.
 - Readings the Lead has not ruled on are listed in DECISIONS.md under "(Spec Tester)".
+
+## Team check (tools/check_s1.py)
+
+- `python tools/check_s1.py --src stage-1 --out <file>`: tests with PLAN_POLICY unset and
+  =baseline, driver unset (seed 400, rules 3 and 4) and baseline (seed 500, section 14 plan),
+  8 sequences each, plan timing at full volume (6 rounds). Suite and driver run side by side,
+  timing alone. Part limits 118 / 100 / 120 s, whole run 290 s. Exit 0 pass, 1 fail, 3 time.
+- The header names the commit and says when the stage folder holds uncommitted changes: then
+  the result is for the working tree, not for the commit. For a clean commit pass a snapshot
+  folder (git archive) as --src.
+- First run, HEAD 58cdcf2 plus the Builder's uncommitted exposures.py and state.py: 5 of 5
+  PASS in 178 s; 177 tests both ways; slowest POST /plans 0.641 s, slowest of all 0.735 s.
