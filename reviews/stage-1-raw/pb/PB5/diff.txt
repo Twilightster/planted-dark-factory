@@ -1,0 +1,25 @@
+diff --git a/stage-1/app/service.py b/stage-1/app/service.py
+index 8b728ff..90a1b5a 100644
+--- a/stage-1/app/service.py
++++ b/stage-1/app/service.py
+@@ -70,7 +70,7 @@ class Service:
+         except ApiError as e:
+             status, resp = e.status, e.body()
+         idem = [caller, key, req.path, bhash, status, resp]
+-        self.store.append({"op": op, "idem": idem})
++        self.store.append({"op": op})  # PB5: key records not journalled
+         state.remember(*idem)
+         return status, resp
+ 
+diff --git a/stage-1/app/store.py b/stage-1/app/store.py
+index 04709c1..3799ab8 100644
+--- a/stage-1/app/store.py
++++ b/stage-1/app/store.py
+@@ -45,6 +45,7 @@ class Store:
+                 snap = json.loads(f.read().decode("utf-8"))
+             self.gen = snap["gen"]
+             state = State.from_doc(snap["state"])
++            state.idem = {}  # PB5: key records not kept in the snapshot
+             replayed = self._replay(state)
+         if replayed or self.journal is None:
+             self.replace(state)

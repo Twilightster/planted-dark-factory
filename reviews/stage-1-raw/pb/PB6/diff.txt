@@ -1,0 +1,21 @@
+diff --git a/stage-1/app/service.py b/stage-1/app/service.py
+index 8b728ff..ef1346d 100644
+--- a/stage-1/app/service.py
++++ b/stage-1/app/service.py
+@@ -4,6 +4,7 @@ Order of checks (spec §4): token, what the caller may do, ids in the path, the
+ a repeated key, stale_time, then the state the request needs.
+ """
+ import threading
++import contextlib
+ 
+ from . import routes, validate
+ from .errors import ApiError, conflict
+@@ -34,7 +35,7 @@ class Service:
+                 return 405, ApiError(405, "method_not_allowed", "method not allowed").body()
+             return 404, ApiError(404, "not_found", "no such path").body()
+         try:
+-            with self.lock:
++            with (contextlib.nullcontext() if req.path == "/plans" else self.lock):  # PB6
+                 if route.kind == "open":
+                     return route.module.run(self, req)
+                 caller = self.state.caller_of(req.token)
