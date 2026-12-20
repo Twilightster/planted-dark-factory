@@ -101,6 +101,7 @@ class Model:
         self.plans = {}            # day -> plan as answered
         self.keys = {}             # (caller, key) -> (path, body, status, answer)
         self.day = 0
+        self.repeated = False      # the last call was a recognised repeat (§12)
 
     # ---- state transfer (§13): the model's own document is a copy of its records ----------
     def export(self):
@@ -112,6 +113,7 @@ class Model:
     # ---- one call -------------------------------------------------------------------------
     def handle(self, method, target, token=None, key=None, raw=None):
         """Returns (status, body). `raw` is the request body as bytes or None."""
+        self.repeated = False
         try:
             status, body = self.route(method, target, token, key, raw)
         except Refuse as no:
@@ -181,6 +183,7 @@ class Model:
         if where in self.keys:
             path, first, status, answer = self.keys[where]
             if path == split.path and first == body:
+                self.repeated = True
                 return status, copy.deepcopy(answer)
             raise Refuse(409, "idempotency_key_reuse")
         # 6. stale_time, 7. the state the request needs
