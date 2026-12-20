@@ -1,0 +1,20 @@
+(204, None)
+{"rel": [201, {"release": {"package": "libz", "version": "1.0.0", "day": 1}}], "rel2": [201, {"release": {"package": "libz", "version": "1.2.0", "day": 1}}], "adv": [201, {"advisory": {"advisory_id": "A1", "package": "libz", "ranges": [{"introduced": "1.0.0", "fixed": "1.2.0"}], "severity": 75, "lik
+rev-c10-s1-verdict
+rev-c10-s1-verdict
+rel replay-same
+rel2 replay-same
+adv replay-same
+scan replay-same
+dup replay-same
+exp replay-same
+chg replay-same
+tok replay-same
+plan replay-same
+read same
+read same
+read same
+read same
+old team token: 401 new: 200
+stale after restart: 409
+BAD 0

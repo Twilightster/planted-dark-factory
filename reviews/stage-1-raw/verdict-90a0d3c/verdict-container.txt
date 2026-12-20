@@ -1,0 +1,5 @@
+sha256:ef80a211813e05bf1ad7dd01dd8a829cd827eceb9a814265ed607b95e28960da
+build exit 0
+a3b5e07e2d5177918eb21df1f76b3b744ef6a58bd7041bd31ca74e32dec62b10
+NetworkMode=none
+health b'{"status":"ok"}'
