@@ -150,5 +150,22 @@ class Policies(unittest.TestCase):
             self.assertEqual(planner.POLICIES[name](state, 5, 1)[0]["deployment_id"], dep_id, name)
 
 
+    def test_wait_counts_a_window_on_a_day_with_few_slots_for_less(self):
+        from app import policy_ahead
+        even = [1.0] * 7
+        self.assertEqual(policy_ahead.wait((1,), 0, even), 1)        # next window tomorrow
+        self.assertEqual(policy_ahead.wait((0,), 0, even), 7)        # only this day of the week
+        thin = [1.0, 0.5, 1.0, 1.0, 1.0, 1.0, 1.0]                   # half the slots on day 1
+        self.assertEqual(policy_ahead.wait((1, 3), 0, thin), 0.5 * 1 + 0.5 * 3)
+        self.assertGreater(policy_ahead.wait((1,), 0, thin), 1)
+        running = self.running
+        running.reset()
+        for day, slots in ((0, 30), (1, 10), (2, 30)):
+            self.assertEqual(running.post("/plans", {"day": day, "slots": slots}, "tok-ops")[0], 201)
+        shares = policy_ahead.slot_shares(running.service.state, 30)
+        self.assertEqual(shares[:3], [1.0, 10 / 30, 1.0])
+        self.assertEqual(shares[3:], [1.0] * 4)                      # not planned yet: like today
+
+
 if __name__ == "__main__":
     unittest.main()

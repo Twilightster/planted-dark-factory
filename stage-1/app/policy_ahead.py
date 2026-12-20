@@ -6,16 +6,18 @@ five times as much once its fix-by day has passed. So an upgrade is worth the we
 on every day of a span ahead, with the fix-by days that fall inside the span counted on the
 days they apply, not the weight it removes today alone.
 
-PLAN_AHEAD_DAYS is the length of that span (14 when unset: two weeks, so every deployment's
-windows come round twice). PLAN_AHEAD_GAP=1 adds the days until the deployment's next window
-(§1 rule 3 "only deployments whose windows include the plan's day"), the first form of this
-way: a pair skipped today keeps its exposures at least that long.
+The span has two parts. PLAN_AHEAD_DAYS is the same for every pair (7 when unset: one round of
+every deployment's windows). PLAN_AHEAD_GAP adds the days the pair would wait if it is skipped
+today, since §1 rule 3 lets a plan upgrade "only deployments whose windows include the plan's
+day": 1 adds the days to the deployment's next window; 2 (when unset) counts a window less
+when it falls on a day of the week with few slots, as the service's own plans show them;
+0 adds nothing.
 """
 import os
 
 from . import policy_common as common
 
-DAYS = 14
+DAYS = 7
 
 
 def span_days():
@@ -27,7 +29,7 @@ def span_days():
 
 def gap_mode():
     """0: no gap; 1: days to the next window; 2: days to the next window that is likely to have a slot."""
-    return os.environ.get("PLAN_AHEAD_GAP", "0")
+    return os.environ.get("PLAN_AHEAD_GAP", "2")
 
 
 def slot_shares(state, slots):

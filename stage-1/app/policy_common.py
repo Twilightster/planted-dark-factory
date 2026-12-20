@@ -183,15 +183,19 @@ def quick(state, pair, day):
 
 
 def newest_wanted():
-    """PLAN_VERSION=newest: among the versions that leave the same advisories, take the newest."""
-    return os.environ.get("PLAN_VERSION", "oldest") == "newest"
+    """Among the versions that leave the same advisories, take the newest; PLAN_VERSION=oldest the oldest.
+
+    Advisories name ranges of versions (§7), and the ones still to come reach old versions too:
+    the newest release that closes the same exposures is the one least likely to be hit next.
+    """
+    return os.environ.get("PLAN_VERSION", "newest") != "oldest"
 
 
 def choose(state, day, slots, value):
     """Greedy plan: score each pair's best upgrade with value(pair, advisories left), best first.
 
-    value returns what the upgrade is worth; the pair's best version is the one worth most (the
-    oldest on a tie). Every pair that can close something is a candidate, so the plan stops short
+    value returns what the upgrade is worth; the pair's best version is the one worth most (see
+    newest_wanted for versions worth the same). Every pair that can close something is a candidate, so the plan stops short
     of `slots` only when nothing closable is left (rule 4). When the clock runs out the remaining
     pairs are scored the quick way, which keeps rules 3 and 4 as well.
     """
