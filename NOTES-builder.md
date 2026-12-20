@@ -141,3 +141,34 @@ Versions
 - A range `introduced 1.4.0-rc.1, fixed 1.4.0+build.9` of a wren advisory holds `1.4.0-rc.2+exp.7` and not `1.4.0+exp.7`;
   the advisory record shows the bounds as published.
 - An upgrade names the release as released: running `1.0.0.0`, fixed `2.0.0`, released `2.0` -> the plan says `2.0`.
+
+## Stage 2 group 2 — my own examples, from the stage-2 text alone (20 Dec)
+
+Plans (slots)
+- heron libz to `2.0` on d1, d2, d3: one slot, also when the versions are written `2.0`, `2.0.0`, `0!2` (the order's
+  sameness). heron libz to `2.1` on d4: a second slot. crane libz to `2.0`: a third (another package).
+- plain liba to `1.1.0` on d1, d2, d3: three slots.
+- `slots` 2 with d1 heron libz -> 2.0 and d1 plain liba -> 1.1.0 on the plan: d2 and d3 heron libz -> 2.0 still fit
+  (4 upgrades, 2 slots); a fifth to heron libz 2.1 does not.
+- Rule 4: `slots` 9 and six closable pairs -> all six are on the plan; `slots` 0 -> an empty plan.
+Yanks
+- heron libz released as `2.0`; `POST /yanks` with `2.0.0`, day 9 -> 200 and the yank says `"version": "2.0"`.
+- The same yank again under another key (`2`, `2.0`) -> 409 already_yanked; under the same key -> the first answer.
+- heron libz `2.1` never released -> 409 unknown_release. No `ecosystem` -> plain.
+- After the yank: releasing `2.0` again -> 409 already_released (R2-c); a scan reporting `2.0` -> 200.
+- Releases 1.0, 2.0, 3.0, advisory fixed 2.0, d1 runs 1.0: before the yank the starting policy says 2.0, after it 3.0.
+  With only 2.0 closing and 2.0 yanked: no upgrade for that exposure, under any policy.
+Freezes
+- ops or the deployment's team: `{"deployment_id": "d1", "from": 12, "until": 15, "day": 10}` -> 201 with the same four fields.
+- `from` 9 with `day` 10 -> 422; `until` 11 with `from` 12 -> 422; `from` = `until` = `day` -> 201 (one day).
+- Team t2 on t1's d1 -> 404; unknown deployment -> 404, for ops and for a team; feed or scanner -> 403.
+- The same body under two keys -> two freezes, both 201 (R2-d).
+- Freeze 2..3 on d1: plans of day 1 and 4 may upgrade d1, plans of day 2 and 3 have no upgrade of it, though its
+  windows hold every day. A second freeze 5..5: day 5 has none either.
+Starting policy
+- Ranked list (weight, deployment, advisory): d1 A1 heron libz, d1 A3 plain liba, d2 A1, d3 A1, d4 A2 heron libz
+  (needs 2.1), d4 A4 crane libz. slots 2 -> d1 heron 2.0, d1 plain 1.1.0, then d2 and d3 heron 2.0 on the first
+  slot; d4's two exposures are passed over and the walk still reaches the end. slots 1 -> d1, d2, d3 heron 2.0 only.
+- "The oldest that ... leaves the plan's upgrades taking at most `slots` slots": heron libq 1.0, 1.5, 1.6, 2.0;
+  d1 runs 1.6 (advisory fixed 2.0, heavier), d2 runs 1.0 (advisory fixed 1.5). slots 2 -> d2 goes to 1.5;
+  slots 1 -> d2 goes to 2.0, the only closing version that still fits.

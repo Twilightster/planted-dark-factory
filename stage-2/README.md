@@ -19,6 +19,8 @@ which upgrades to make each day. HTTP API only; Python standard library, no depe
 | `app/versions.py` | ecosystems, the package key (ecosystem plus name), versions and ranges as input (§3, stage 2) |
 | `app/orders.py` | the version texts and orders of `plain`, `wren`, `heron` and `crane` |
 | `app/exposures.py` | open, close, fix-by, weight, summary (§9, §11) |
+| `app/slots.py` | counting a plan's slots: one per `plain` upgrade, one per package and version otherwise |
+| `app/handlers/freezes.py` | `POST /freezes` |
 | `app/planner.py` | the plan policies by name; unset `PLAN_POLICY` runs the kept one, `PLAN_POLICY=baseline` the §14 starting policy |
 | `app/policy_common.py` | what the improved policies share: pairs, versions worth looking at, the planning clock |
 | `app/policy_gain.py`, `policy_ahead.py`, `policy_odds.py`, `policy_spare.py`, `policy_fade.py` | one measured way each (see `NOTES-builder.md`) |
@@ -35,6 +37,15 @@ ecosystem's order says; two texts with equal keys are the same version, so `2.0`
 of a `heron` package are one release. Records keep the text as the request wrote it: a release
 as released, ranges as published, a deployment's packages and an exposure's version as the
 latest scan wrote them, an upgrade as the release was released.
+
+## Slots, yanks and freezes (stage 2)
+
+A plan's size is counted in slots (`app/slots.py`): every upgrade of a `plain` package takes one,
+and all upgrades of one `wren`, `heron` or `crane` package to the same version take one together.
+`POST /yanks` (feed) marks a release that plans no longer move to; it stays released, so it cannot
+be released again and a scan may still report it. `POST /freezes` (the deployment's team, or ops)
+keeps a deployment out of every plan from `from` to `until`, both days included. Yanks and freezes
+are journal entries like every other change and are read back at start.
 
 ## Plans
 
