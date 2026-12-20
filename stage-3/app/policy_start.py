@@ -10,6 +10,8 @@ would close; add such a set with the fewest upgrades and walk again. Stop when t
 A walk is one pass over the whole ranked list. A plan built this way keeps the new rule 4: it
 ends with a slot free only when no such set is left.
 """
+import heapq
+
 from . import rule3, versions
 from .slots import Slots
 
@@ -22,23 +24,31 @@ class Build:
         self.slots = Slots(slots)
         self.board = rule3.Board(state, self.slots)
         self.upgrades = []
-        self.count = 0      # goes up with every upgrade added
-        self.dep_at = {}    # deployment_id -> count when its upgrades last changed
-        self.pkg_at = {}    # package -> count when a version of it last took a slot
         self.rank(ranked)
 
     def rank(self, ranked):
         advisories = self.state.advisories
         self.rows = [(dep_id, adv_id, advisories[adv_id]["package"], target) for _, dep_id, adv_id, target in ranked]
-        self.tried = [-1] * len(self.rows)   # count when a walk last tried the row
-        self.none = {}                       # row -> (count when no set was found, whether the slots cut the search)
+        self.of_dep, self.of_pkg = {}, {}    # deployment_id / package -> its rows, in list order
+        for at, (dep_id, _, package, _) in enumerate(self.rows):
+            self.of_dep.setdefault(dep_id, []).append(at)
+            self.of_pkg.setdefault(package, []).append(at)
+        self.due = set(range(len(self.rows)))   # the rows the next walk has to try
+        self.none = {}                          # row -> (count when no set was found, whether the slots cut the search)
 
     def add(self, dep_id, package, version):
-        self.board.add(dep_id, package, version)
+        """Add one upgrade; returns the rows whose answer it can change, which are due for a walk again.
+
+        Those are the rows of the deployment (the requirements) and, when the upgrade took a
+        slot that others can share, the rows of its package (the room).
+        """
+        fresh = self.board.add(dep_id, package, version)
         self.upgrades.append({"deployment_id": dep_id, "package": package, "version": version})
-        self.count += 1
-        self.dep_at[dep_id] = self.count
-        self.pkg_at[package] = self.count
+        touched = self.of_dep.get(dep_id, [])
+        if fresh:
+            touched = touched + self.of_pkg.get(package, [])
+        self.due.update(touched)
+        return touched
 
     def offer(self, proposed):
         """Add the upgrades another way proposes, each when rule 3 allows it; one may wait for another."""
@@ -70,7 +80,7 @@ class Build:
             return None
         if not board.involved(package):
             return target
-        for vkey, version in rule3.newer(state, package, running):
+        for vkey, version in board.newer(package, versions.key(package, running)):
             if not versions.inside_keys(vkey, rkeys) and board.allows(dep_id, package, version):
                 return version
         return None
@@ -78,23 +88,33 @@ class Build:
     def walk(self):
         """One pass over the list; True when it added an upgrade.
 
-        A row tried before is tried again only when something it depends on has changed since:
-        its deployment's upgrades (the requirements) or the slots its package has (the room).
+        A row tried before is tried again only when something it depends on has changed since
+        (see add): the pass takes the rows that are due in list order, and a row that falls due
+        behind the place the pass has reached waits for the next walk.
         """
         added = False
         moved = self.board.moved
-        for at, (dep_id, adv_id, package, target) in enumerate(self.rows):
+        todo, self.due = sorted(self.due), set()
+        queued = set(todo)
+        while todo:
             if self.slots.full() and not self.slots.shared:
-                break   # every slot holds a plain upgrade: nothing can join one
+                self.due.update(todo)   # every slot holds a plain upgrade: nothing can join one
+                break
+            at = heapq.heappop(todo)
+            queued.discard(at)
+            dep_id, adv_id, package, target = self.rows[at]
             if package in moved.get(dep_id, ()):
                 continue
-            if self.tried[at] >= self.dep_at.get(dep_id, 0) and self.tried[at] >= self.pkg_at.get(package, 0):
-                continue
-            self.tried[at] = self.count
             version = self.single(dep_id, adv_id, package, target)
-            if version is not None:
-                self.add(dep_id, package, version)
-                added = True
+            if version is None:
+                continue
+            added = True
+            for row in self.add(dep_id, package, version):
+                if row > at:
+                    self.due.discard(row)
+                    if row not in queued:
+                        queued.add(row)
+                        heapq.heappush(todo, row)
         return added
 
     def add_set(self):
@@ -109,11 +129,11 @@ class Build:
             if not self.board.involved(package):
                 continue   # alone it would have been added by the walk
             known = self.none.get(at)
-            if known is not None and known[0] >= self.dep_at.get(dep_id, 0) and (not known[1] or known[0] == self.count):
+            if known is not None and known[0] >= self.board.dep_at.get(dep_id, 0) and (not known[1] or known[0] == self.board.count):
                 continue
             found, limited = self.board.closing_set(dep_id, package, adv_id)
             if found is None:
-                self.none[at] = (self.count, limited)
+                self.none[at] = (self.board.count, limited)
                 continue
             for name, version in found.items():
                 self.add(dep_id, name, version)
