@@ -150,7 +150,7 @@ test shows as **none**.
 Run against a running service: `BASE_URL=http://127.0.0.1:<port> python -m unittest discover -s tests/stage-3`  
 Start the service from source on a free port and run: `python tests/stage-3/local.py` (and once more with `PLAN_POLICY=baseline` in the environment)  
 `test_05_restart_import_parallel.py` starts services of its own from `stage-3`, `stage-2` and `stage-1` (or SERVICE_SRC, STAGE2_SRC, STAGE1_SRC); everything is standard library.  
-The earlier rules keep their earlier tests: `python tests/stage-2/local.py --src stage-3` and `python tools/s1_on_later.py --src stage-3`.
+The earlier rules keep their earlier tests: `python tools/earlier_on_s3.py --tests stage-2` and `python tools/earlier_on_s3.py --tests stage-1`.
 
 | rule | marks | rule text (start) | tests |
 |---|---|---|---|
@@ -195,4 +195,4 @@ The earlier rules keep their earlier tests: `python tests/stage-2/local.py --src
 | S3-39 | HR PB | Upgrades "After such an import, as_of must also be at least the highest day the document records; earlier i... | test_05_restart_import_parallel.py::FromStage2.test_after_it_as_of_starts_at_the_highest_day_of_the_document |
 | S3-40 |  | Stage 2 "Upgrades" still holds: a stage-1 export imports | test_05_restart_import_parallel.py::FromStage1.test_a_stage_1_export_is_accepted<br>test_05_restart_import_parallel.py::FromStage1.test_after_it_as_of_starts_at_the_highest_day_of_the_document |
 | S3-41 | HR | §2 "Concurrent requests: up to 50 in flight", with as_of and requires | test_05_restart_import_parallel.py::Parallel.test_50_reads_of_the_past_and_scans_at_once<br>test_05_restart_import_parallel.py::Parallel.test_20_releases_of_one_version_with_two_lists_at_once<br>test_05_restart_import_parallel.py::Parallel.test_20_times_one_key_and_one_release_with_requirements<br>test_05_restart_import_parallel.py::Parallel.test_plans_and_reads_of_the_past_at_once |
-| S3-42 |  | Stage 3 opening "The stage-1 and stage-2 requirements continue to apply, with the changes below." | tests/stage-1 and tests/stage-2 run unchanged against stage-3 (`python tests/stage-2/local.py --src stage-3`, `python tools/s1_on_later.py --src stage-3`); the cases stage 3 changes are listed in DECISIONS.md |
+| S3-42 |  | Stage 3 opening "The stage-1 and stage-2 requirements continue to apply, with the changes below." | tests/stage-1 and tests/stage-2 run unchanged against stage-3 (`python tools/earlier_on_s3.py --tests stage-2`, `python tools/earlier_on_s3.py --tests stage-1`); each test that stage 3 makes fail has its S3-42 line in DECISIONS.md |

@@ -16,8 +16,8 @@ REPO = HERE.parents[1]
 HEADING = "## Stage 3"
 NEWLINE = chr(10)
 ELSEWHERE = {"S3-42": "tests/stage-1 and tests/stage-2 run unchanged against stage-3 "
-                      "(`python tests/stage-2/local.py --src stage-3`, `python tools/s1_on_later.py "
-                      "--src stage-3`); the cases stage 3 changes are listed in DECISIONS.md"}
+                      "(`python tools/earlier_on_s3.py --tests stage-2`, `python tools/earlier_on_s3.py "
+                      "--tests stage-1`); each test that stage 3 makes fail has its S3-42 line in DECISIONS.md"}
 
 
 def rules():
@@ -60,8 +60,8 @@ def main():
            "(and once more with `PLAN_POLICY=baseline` in the environment)  ",
            "`test_05_restart_import_parallel.py` starts services of its own from `stage-3`, `stage-2` "
            "and `stage-1` (or SERVICE_SRC, STAGE2_SRC, STAGE1_SRC); everything is standard library.  ",
-           "The earlier rules keep their earlier tests: `python tests/stage-2/local.py --src stage-3` "
-           "and `python tools/s1_on_later.py --src stage-3`.",
+           "The earlier rules keep their earlier tests: `python tools/earlier_on_s3.py --tests stage-2` "
+           "and `python tools/earlier_on_s3.py --tests stage-1`.",
            "", "| rule | marks | rule text (start) | tests |", "|---|---|---|---|"]
     for rule, marks, text in rules():
         names = by_rule.get(rule, [])
