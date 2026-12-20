@@ -170,3 +170,25 @@ All runs were from source on the frozen clone, on port 18471 (and 18472 for the 
 - Pictures, all in `reviews/stage-2-raw/audit/shots-bb5ff0d/`: `1280-1-before-open.png`, `1280-2-wrong-token.png`, `1280-3-open.png`, `1280-4-filter-heron.png`, `1280-5-after-refresh.png`, `390-1-before-open.png`, `390-2-wrong-token.png`, `390-3-open.png`, `390-4-filter-heron.png`, `390-5-after-refresh.png`.
 
 **Slice 3 result:** 118 checks (37 + 70 + 11), 0 failed. Next: the Spec Tester's driver with my own seeds.
+
+## Slice 4: the Spec Tester's driver with my own seeds
+I ran `tools/drive_s2.py` from the frozen clone against `stage-2/` from source. The driver starts the service on a free port with a fresh data folder, kills it hard in the middle of sequences, and stops it by its handle. With `--src1` set, every fourth sequence takes over a stage-1 state by export and import.
+
+| Seeds (mine) | Policy | Result | Raw |
+|---|---|---|---|
+| 48213, 20 sequences × 120 steps | baseline: every plan equals the model's starting-policy plan | 2400 steps, **0 with a difference**, exit 0 | `audit/drive-baseline-48213.txt` |
+| 90641, 20 sequences × 150 steps | unset (`ahead`): every plan checked against rules 3 and 4 as stage 2 writes them | 3000 steps, **0 with a difference**, exit 0 | `audit/drive-unset-90641.txt` |
+
+## Audit result on bb5ff0d (stage-2/ = 31085ad): PASS
+- **Coverage:** a test in tests/stage-2 names 48 of the 49 rows. S2-49 is covered by `tools/s1_on_later.py`, which the gate ran. No missing test.
+- **Agreement:** the team suite gives 127 OK in both policies, so the Builder's service gives the Spec Tester's example answer on every row. The two dabe00d tests pass in both policies.
+- **High-risk rows** S2-08, 14, 17, 18, 20, 21, 22, 27, 32, 33, 45 and 48 are sound on the gated code. Probe checks: g1 67/0, g2 173/0, import 37/0, restart BAD 0, and C1 plus test_04 for S2-48.
+- **Every-time checks:**
+  - An over-limit body is refused 422 within 1 ms on every stage-2 POST, and other calls stay fast while it stalls.
+  - Every record kind survives a hard kill, the key records included.
+- **Own probes:** 3 of the 5 allowed, all PASS.
+- **Dashboard:** 70/0 at 1280 and 390 px. No sideways scroll, a label on the input, visible focus, and contrast at least 5.59. Ten pictures are kept.
+- **Driver:** 0 differences on seeds 48213 (baseline) and 90641 (default).
+- **File size:** no source file is over about 300 lines; the largest is 278.
+- **Totals:** 1,135 runs counted from the commands in this step: 127 + 127 suite, 2 + 2 named, 67, 173, 37, 70 and 11 checks, plus 5,400 driver steps. 0 failed.
+- Nothing goes to the Builder and nothing to the Spec Tester. Planted bugs are next.
