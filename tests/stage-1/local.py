@@ -64,7 +64,8 @@ def main() -> int:
             if not wait_healthy(port):
                 print(f"no /health within 60 s; service log: {work}/service.log")
                 return 2
-            env = dict(os.environ, BASE_URL=f"http://127.0.0.1:{port}")
+            env = dict(os.environ, BASE_URL=f"http://127.0.0.1:{port}",
+                       SERVICE_SRC=str(pathlib.Path(args.src).resolve()))
             with open(out, "wb") as sink:
                 try:
                     done = subprocess.run(
