@@ -33,9 +33,11 @@ Answer time under many connections, both optional: `WORKERS` (default 64: the th
 for a connection from the start; more are started when more connections are open) and
 `SWITCH_INTERVAL` (default 0.0005: the seconds a thread runs before another may take its turn).
 
-Plan settings, all optional: `PLAN_POLICY` (default `ahead`, the kept policy; `baseline` is the
-§14 starting policy; `gain`, `odds`, `spare`, `fade` are the other measured ways),
-`PLAN_AHEAD_DAYS` (default 7), `PLAN_AHEAD_GAP` (default 2), `PLAN_VERSION` (default `newest`),
+Plan settings, all optional: `PLAN_POLICY` (default `ride`, the kept policy; `baseline` is the
+starting policy of the text; `ahead` was the default before the stage 2 improvement step;
+`group`, `wager`, `guard`, `gain`, `odds`, `spare`, `fade` are the other measured ways),
+`PLAN_AHEAD_DAYS` (default 7), `PLAN_AHEAD_GAP` (default 2; 3 also looks at freezes ahead),
+`PLAN_GUARD` (default 1.0, only for the way `guard`), `PLAN_VERSION` (default `newest`),
 `PLAN_CLOCK_SHARE` (default 0.5: the share of the answer time after which a plan stops scoring
 and finishes the quick way; 0 stops at once), `PLAN_TIME_LIMIT` (default 1.0 seconds).
 

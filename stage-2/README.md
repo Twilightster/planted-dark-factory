@@ -24,6 +24,7 @@ which upgrades to make each day. HTTP API only; Python standard library, no depe
 | `app/planner.py` | the plan policies by name; unset `PLAN_POLICY` runs the kept one, `PLAN_POLICY=baseline` the §14 starting policy |
 | `app/policy_common.py` | what the improved policies share: pairs, versions worth looking at, the planning clock |
 | `app/policy_gain.py`, `policy_ahead.py`, `policy_odds.py`, `policy_spare.py`, `policy_fade.py` | one measured way each (see `NOTES-builder.md`) |
+| `app/policy_group.py`, `policy_ride.py`, `policy_guard.py` | the stage 2 ways: upgrades that share a slot chosen together, free rides on slots taken (the kept policy), exposures kept from opening |
 | `app/policy_trace.py`, `policy_boot.py` | a diagnostic line per plan (`PLAN_TRACE`), not used in normal running |
 | `app/transfer.py` | export and import with a checksum (§13); reads a stage-1 export as well |
 | `app/dashboard/` | `GET /dashboard`: `page.html` (markup), `page.css` (design system and layout), `page.js` (behaviour), put into one document |
@@ -65,11 +66,16 @@ is repeated as stage 1 gave it. The next export is a stage-2 one.
 ## Plans
 
 `POST /plans` keeps rules 3 and 4 of §1 with every policy. Started with no settings the service
-plans with `ahead`: one upgrade per deployment and package, scored by all the weight it closes
-minus what it opens over the days ahead (the x5 after fix_by on the days it applies; the span
-is longer for a deployment whose next window is far off or falls on a day with few slots), and
-to the newest version among those that leave the same advisories. `PLAN_POLICY=baseline` is the policy
-of §14 as written. A plan works against a clock: the scoring stops once half of the one second
+plans with `ride`. An upgrade is scored by all the weight it closes minus what it opens over the
+days ahead (the x5 after fix_by on the days it applies; the span is longer for a deployment
+whose next window is far off or falls on a day with few slots) and goes to the newest version
+among those that leave the same advisories. A slot goes to whichever removes most: one `plain`
+upgrade, or one version of a `wren`, `heron` or `crane` package for every deployment that gains
+from it, since those share the slot. Then every other deployment in its windows and not frozen
+that runs such a package at an older version is moved to a version that already has a slot,
+when that opens nothing for it: the upgrade is allowed by rule 3 and takes no slot of its own.
+`PLAN_POLICY=baseline` is the starting policy of the text as written; `PLAN_POLICY=ahead` is the
+default of before the stage 2 improvement step. A plan works against a clock: the scoring stops once half of the one second
 an answer may take has passed since the call came in (`PLAN_CLOCK_SHARE`, default 0.5) and the
 rest is filled the quick way, so such an answer still keeps every rule but can differ from one
 run to the next.

@@ -4,7 +4,9 @@ The policy is a setting, PLAN_POLICY. Unset, the service plans with the policy n
 DEFAULT, the one that measured the lowest loss (§11). PLAN_POLICY=baseline is the starting
 policy of §14 as stage 2 words it ("A starting policy"): slots counted as in "Plans", no
 deployment frozen on the plan's day, no yanked release. The other names are the ways that
-were measured against it.
+were measured against it: "ahead" was the default up to the stage 2 gate, "ride" (choose
+together the upgrades that share a slot, then let every other deployment ride on the slots
+taken) measured the lowest loss in the stage 2 improvement step.
 """
 import bisect
 import os
@@ -12,7 +14,7 @@ import os
 from . import policy_ahead, policy_fade, policy_gain, policy_group, policy_odds, policy_ride, policy_spare, versions
 from .slots import Slots
 
-DEFAULT = "ahead"
+DEFAULT = "ride"
 
 
 def policy_name():
