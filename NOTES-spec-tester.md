@@ -158,3 +158,23 @@ Owed to me: the Reviewer's recheck of the PB6 test.
   PLAN_RIDE=always 127 OK (4 skipped). A first baseline run beside two others had one browser error
   (net::ERR_ADDRESS_IN_USE on the tests' own machine); alone it passes. Do not run three suites at once.
 - Not audited: the exact-plan checks of test_01, 03, 04, 05 against policies other than the three run here.
+
+## Stage 2 — audit of the exact-plan checks in test_01, 03, 04, 05 (after 03e8298)
+
+- Tool: `tools/wild_s2.py` (79b32eb) — my model behind HTTP; each plan is the lawful plan (Model.judge:
+  rules 3 and 4, slots as in "Plans") farthest from the starting plan among 400 seeded random ones.
+  Run: start it on a free port, then in tests/stage-2 `BASE_URL=http://127.0.0.1:<port> python -m unittest <modules>`.
+- It bites: the test_02 of dabe00d fails 8 of 8 exact-plan checks against it (test_plain too, which
+  PLAN_RIDE=always did not catch); the test_02 of a1b10e0 passes.
+- test_01 and test_03 pass against it on seeds 0-5 (58 tests, 4 baseline-only skipped); test_04 Parallel's
+  plan checks pass on seeds 1-3 (its failures there are the model server's own: answers over 1 s and refused
+  connections with 50 at once). So no check of test_01/03 pins more than rules 3 and 4 do: no change.
+- test_04 Restart, Transfer, FromStage1 (own service, export/import: not runnable against the tool) by hand:
+  day 8 (5 upgrades take 4 of 5 slots; every pair has one newer release not yanked; d3 has no window),
+  days 9, 12, 13 (one deployment with a window and no freeze, one newer release not yanked), the stage-1
+  takeover days 10, 11, 12 (9.9.9 the only newer release not yanked), the fresh fleet (2.0 only), the kill
+  test (every version inside the range is yanked; the check takes any later one). All forced: no change.
+- test_05 has no plan check.
+- Limit of the audit: the judge reads rule 4 as the driver does; a random search can miss a rare lawful plan.
+- Alone, one at a time, on the 4ee3e91 snapshot: default 127 OK (4 skipped), baseline 127 OK,
+  PLAN_RIDE=always 127 OK (4 skipped).
