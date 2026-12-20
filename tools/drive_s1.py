@@ -7,6 +7,7 @@ sequence of calls that shows it.
         starts the service itself from source (`python -m app` in --src) on a free port with a
         fresh data folder and PLAN_POLICY=<--policy>, restarts it in the middle of sequences
         (a hard kill), and stops it by its own process handle at the end.
+        --module <name> starts `python -m <name>` instead of `python -m app`.
 
   --policy baseline   (default) plans must equal the model's §14 plan (upgrades as a set)
   --policy <other>    plans are only checked against rules 3 and 4 of §1
@@ -83,7 +84,7 @@ class Service:
             conn.request(method, path, body=raw, headers=headers)
             got = conn.getresponse()
             return got.status, got.read()
-        except OSError as error:
+        except (OSError, http.client.HTTPException) as error:
             return 0, f"no answer within {limit} s: {error!r}".encode()
         finally:
             conn.close()
@@ -92,8 +93,8 @@ class Service:
 class Owned:
     """A service this driver started itself: free port, fresh data folder, own process."""
 
-    def __init__(self, src, policy):
-        self.src, self.policy = str(pathlib.Path(src).resolve()), policy
+    def __init__(self, src, policy, module="app"):
+        self.src, self.policy, self.module = str(pathlib.Path(src).resolve()), policy, module
         self.work = tempfile.mkdtemp(prefix="c10-drive-")
         with socket.socket() as probe:
             probe.bind(("127.0.0.1", 0))
@@ -106,7 +107,7 @@ class Owned:
         env = dict(os.environ, PORT=str(self.port), HOST="127.0.0.1", PLAN_POLICY=self.policy,
                    DATA_DIR=os.path.join(self.work, "data"))
         log = open(os.path.join(self.work, "service.log"), "ab")
-        self.process = subprocess.Popen([sys.executable, "-m", "app"], cwd=self.src, env=env,
+        self.process = subprocess.Popen([sys.executable, "-m", self.module], cwd=self.src, env=env,
                                         stdout=log, stderr=subprocess.STDOUT)
         log.close()
         deadline = time.monotonic() + 60
@@ -204,6 +205,8 @@ class Run:
         elif isinstance(m_body, dict) and "error" in m_body and not (
                 isinstance(s_body["error"].get("message"), str) and set(s_body["error"]) == {"code", "message"}):
             out.append(f"the refusal is not {{error: {{code, message}}}}: {text(s_raw)}")
+        if step["path"] == "/_test/reset" and m_status == 204:
+            self.first = {}        # a reset forgets every key
         if model.repeated:
             if where in self.first and self.first[where] != (s_status, s_raw):
                 out.append(f"a repeat must return the first response again; first "
@@ -282,6 +285,7 @@ class Maker:
     def __init__(self, seed, exact, owned):
         self.rng, self.exact, self.owned = random.Random(seed), exact, owned
         self.count, self.keyed = 0, []
+        self.queue, self.ties = [], 0      # calls already decided on; ties built so far
 
     def pick(self, items):
         return self.rng.choice(list(items))
@@ -420,6 +424,49 @@ class Maker:
                 "ranges": [{"introduced": None, "fixed": self.pick(VERSIONS[5:])}],
                 "severity": self.pick([40, 70, 70, 90]), "likelihood": 120, "day": model.day}
         return self.call(model, "POST", "/advisories", "feed", body, plain=True)
+
+    def tie(self, model):
+        """Two exposures of equal weight, on two deployments and two advisories whose ids
+        sort the opposite way, then a plan with one slot: §14 ranks by weight, "then
+        deployment_id, then advisory_id", so the lower deployment_id gets the slot. Eleven
+        calls: this one now, the rest queued."""
+        known = sorted(model.deployments)
+        if len(known) < 2:
+            return self.read(model)
+        low, high = sorted(self.rng.sample(known, 2))
+        one, two = self.rng.sample(PACKAGES, 2)
+        self.ties += 1
+        number, level = self.ties, {"criticality": self.pick([1, 3, 5]), "windows": list(range(7))}
+        severity = self.pick([40, 70, 100])
+
+        def free_day(m):
+            day = m.day
+            while day in m.plans:
+                day += 1
+            return day
+
+        def advisory(advisory_id, package):
+            return lambda m: self.call(m, "POST", "/advisories", "feed", {
+                "advisory_id": advisory_id, "package": package, "severity": severity,
+                "ranges": [{"introduced": None, "fixed": "3.0.0"}], "likelihood": 120,
+                "day": m.day}, plain=True)
+
+        def scan(deployment_id, package):
+            return lambda m: self.call(m, "POST", f"/deployments/{deployment_id}/scans", "scanner", {
+                "day": m.day, "packages": [{"package": package, "version": "1.0.0"}]}, plain=True)
+
+        calls = [lambda m, d=d: self.call(m, "POST", f"/deployments/{d}/changes", "ops",
+                                          dict(level, day=m.day), plain=True) for d in (low, high)]
+        calls += [lambda m, p=p, v=v: self.call(m, "POST", "/releases", "feed",
+                                                {"package": p, "version": v, "day": m.day}, plain=True)
+                  for p in (one, two) for v in ("1.0.0", "3.0.0")]
+        # the lower deployment meets the advisory with the higher id
+        calls += [advisory(f"Tb{number}", one), advisory(f"Ta{number}", two),
+                  scan(low, one), scan(high, two),
+                  lambda m: self.call(m, "POST", "/plans", "ops", {"day": free_day(m), "slots": 1},
+                                      plain=True)]
+        self.queue = calls[1:]
+        return calls[0](model)
 
     def exploited(self, model):
         known = sorted(model.advisories) or ["A1"]
@@ -568,7 +615,10 @@ class Maker:
         return {"kind": "batch", "calls": calls}
 
     def step(self, model):
-        kinds = [(self.release, 14), (self.advisory, 10), (self.plain_advisory, 5), (self.exploited, 5), (self.scan, 16),
+        if self.queue:
+            return self.queue.pop(0)(model)
+        kinds = [(self.tie, 2.5),
+                 (self.release, 14), (self.advisory, 10), (self.plain_advisory, 5), (self.exploited, 5), (self.scan, 16),
                  (self.change, 5), (self.tokens, 5), (self.plan, 13), (self.read, 20),
                  (self.retry, 9), (self.batch, 3),
                  (lambda m: {"kind": "export"}, 1.5), (lambda m: {"kind": "import"}, 1.5),
@@ -637,6 +687,7 @@ def main():
     parser.add_argument("--url")
     parser.add_argument("--src")
     parser.add_argument("--policy", default="baseline")
+    parser.add_argument("--module", default="app")
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--sequences", type=int, default=20)
     parser.add_argument("--steps", type=int, default=120)
@@ -645,7 +696,7 @@ def main():
     if bool(args.url) == bool(args.src):
         parser.error("give --url of a running service, or --src to start one")
     deadline, exact = time.monotonic() + args.limit, args.policy == "baseline"
-    owned = Owned(args.src, args.policy) if args.src else None
+    owned = Owned(args.src, args.policy, args.module) if args.src else None
     service = Service(owned.url if owned else args.url)
     done = calls = found = 0
     try:

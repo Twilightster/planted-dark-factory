@@ -5,7 +5,9 @@ acceptance tests against it, stop the service by its own process handle, print a
                                   [--out <file for the full output>]
 
 Standard library only. The start command is the one RUN.md gives for a run without Docker:
-`python -m app` in the stage folder with PORT and DATA_DIR in the environment.
+`python -m app` in the stage folder with PORT and DATA_DIR in the environment. The rest of
+the environment is passed on (PLAN_POLICY); SERVICE_MODULE names another module to start
+instead of `app`, for this run and for the restart tests.
 """
 from __future__ import annotations
 
@@ -31,7 +33,7 @@ def free_port() -> int:
 
 def start(src: pathlib.Path, port: int, data: str, log) -> subprocess.Popen:
     env = dict(os.environ, PORT=str(port), DATA_DIR=data, HOST="127.0.0.1")
-    return subprocess.Popen([sys.executable, "-m", "app"], cwd=str(src), env=env,
+    return subprocess.Popen([sys.executable, "-m", os.environ.get("SERVICE_MODULE", "app")], cwd=str(src), env=env,
                             stdout=log, stderr=subprocess.STDOUT)
 
 

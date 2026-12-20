@@ -171,7 +171,7 @@ class Service:
         self.starts += 1
         log = open(os.path.join(self.work, f"service-{self.starts}.log"), "wb")
         env = dict(os.environ, PORT=str(port), DATA_DIR=self.data, HOST="127.0.0.1")
-        self.process = subprocess.Popen([sys.executable, "-m", "app"], cwd=str(SRC), env=env,
+        self.process = subprocess.Popen([sys.executable, "-m", os.environ.get("SERVICE_MODULE", "app")], cwd=str(SRC), env=env,
                                         stdout=log, stderr=subprocess.STDOUT)
         log.close()
         base = f"http://127.0.0.1:{port}"
