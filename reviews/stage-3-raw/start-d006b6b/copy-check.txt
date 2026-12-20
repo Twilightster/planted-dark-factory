@@ -1,0 +1,87 @@
+clone /tmp/rev-c10-start-s3-d006b6b at d006b6b5d65ab1d66b7cbddf9522004838abcfdb
+tracked: stage-3 55, stage-2 55
+untracked/ignored in clone stage-3: 3
+find .git/__pycache__/*.pyc/*.log/data in stage-3:
+stage-3/app/dashboard/__pycache__
+stage-3/app/dashboard/__pycache__/__init__.cpython-313.pyc
+stage-3/app/handlers/__pycache__
+stage-3/app/handlers/__pycache__/deployments.cpython-313.pyc
+stage-3/app/handlers/__pycache__/exposures.cpython-313.pyc
+stage-3/app/handlers/__pycache__/feed.cpython-313.pyc
+stage-3/app/handlers/__pycache__/freezes.cpython-313.pyc
+stage-3/app/handlers/__pycache__/plans.cpython-313.pyc
+stage-3/app/handlers/__pycache__/system.cpython-313.pyc
+stage-3/app/handlers/__pycache__/tokens.cpython-313.pyc
+stage-3/app/handlers/__pycache__/__init__.cpython-313.pyc
+stage-3/app/__pycache__
+stage-3/app/__pycache__/errors.cpython-313.pyc
+stage-3/app/__pycache__/exposures.cpython-313.pyc
+stage-3/app/__pycache__/httpd.cpython-313.pyc
+stage-3/app/__pycache__/orders.cpython-313.pyc
+stage-3/app/__pycache__/planner.cpython-313.pyc
+stage-3/app/__pycache__/policy_ahead.cpython-313.pyc
+stage-3/app/__pycache__/policy_common.cpython-313.pyc
+stage-3/app/__pycache__/policy_fade.cpython-313.pyc
+stage-3/app/__pycache__/policy_gain.cpython-313.pyc
+stage-3/app/__pycache__/policy_group.cpython-313.pyc
+stage-3/app/__pycache__/policy_guard.cpython-313.pyc
+stage-3/app/__pycache__/policy_odds.cpython-313.pyc
+stage-3/app/__pycache__/policy_ride.cpython-313.pyc
+stage-3/app/__pycache__/policy_spare.cpython-313.pyc
+stage-3/app/__pycache__/routes.cpython-313.pyc
+stage-3/app/__pycache__/service.cpython-313.pyc
+stage-3/app/__pycache__/slots.cpython-313.pyc
+stage-3/app/__pycache__/state.cpython-313.pyc
+stage-3/app/__pycache__/store.cpython-313.pyc
+stage-3/app/__pycache__/transfer.cpython-313.pyc
+stage-3/app/__pycache__/validate.cpython-313.pyc
+stage-3/app/__pycache__/versions.cpython-313.pyc
+stage-3/app/__pycache__/__main__.cpython-313.pyc
+trees: stage-2@4ee3e91 34c8ea4a09888c8bdb0f2c5691aeef12c57d9e57 stage-3@d006b6b fbeb655d5daa3a921ef6066d0e3abd4cf3c1e548
+--- ls-tree diff (blob per path):
+2,4c2,4
+< 100644 blob 8280b4b5a2d672d20304dd5a90630ac70d9b4f73	README.md
+< 100644 blob d48fd2152a11179a9dd380938ffc69f61f9bb5c5	RUN.md
+< 100644 blob 1e307e91d2ec4294cb59ed4007358b1e19eaa42e	STATE.md
+---
+> 100644 blob 4ec2b11d3190208e52b5d5dd6fb54daadc53d5e9	README.md
+> 100644 blob 219a244ee6be85f5e14213ddb05cfaad45ea3c31	RUN.md
+> 100644 blob 3111275fcc5f633319996d337d1df2b9d27ed28c	STATE.md
+=== diff README.md
+1c1
+< # Exposure — stage 2
+---
+> # Exposure — stage 3
+=== diff RUN.md
+1c1
+< # Run stage 2
+---
+> # Run stage 3
+6,7c6,7
+< docker build -t exposure-stage-2 .
+< docker run --rm --network none -e PORT=8080 exposure-stage-2
+---
+> docker build -t exposure-stage-3 .
+> docker run --rm --network none -e PORT=8080 exposure-stage-3
+14c14
+< docker run -d --name exposure-2 -e PORT=8080 -p 8080:8080 exposure-stage-2
+---
+> docker run -d --name exposure-3 -e PORT=8080 -p 8080:8080 exposure-stage-3
+48c48
+< docker run --rm --network none -e PLAN_POLICY=baseline exposure-stage-2
+---
+> docker run --rm --network none -e PLAN_POLICY=baseline exposure-stage-3
+=== STATE.md d006b6b:
+# STATE — stage 3 (Builder)
+
+- Stage 3 handed over by the Lead at 23:51 on 20 Dec (text in the room, `spec/stage-3.md`).
+- `stage-3/` is a plain copy of `stage-2/` at 4ee3e91 (tracked files only: no data, logs or caches).
+- Group in hand: 1, "Requirements" and "Top-level packages" (`requires` on a release, requires and holds,
+  `via` on every exposure).
+- Done: the copy.
+- Next: group 1, then group 2 (Plans rules 3 and 4, the starting policy), then group 3 (Reading the past, Upgrades).
+- Last commit: the copy (see `git log -- stage-3`).
+- Last test result: none for stage 3 yet; stage 2 at 4ee3e91: `tests/stage-2` 127 run, 0 failed under both
+  policies, own unit tests 77 passed.
+--- git diff --stat 1e0bd11 d006b6b -- tests stage-1 stage-2 (empty = unchanged):
+--- git diff --stat 4ee3e91 d006b6b -- stage-2:

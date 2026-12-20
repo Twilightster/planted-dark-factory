@@ -1,0 +1,5 @@
+started pid 11312 on port 18474, data C:\Users\HP\AppData\Local\Temp\loss-data-nb614zq_
+world 3 standard seed 1 [default] BROKE day 0: WorldError: day 0: POST /releases {'ecosystem': 'plain', 'package': 'lib001', 'version': '1.0.0', 'day': 0, 'requires': []} answered 422: {'error': {'code': 'validation_failed', 'message': 'body has an unknown field: requires'}}  (calls 1, slowest 0.002 s)
+stopped pid 11312
+TOTAL loss 0 over 0 quarters; broken 1 [1]; slowest answer 0.002 s
+exit 1
