@@ -1,0 +1,24 @@
+started pid 34184 policy=unset data=C:\Users\HP\AppData\Local\Temp\rev-s2g2-c5n25guz
+PASS [unset] P1 example of Plans, slots=3: rules 3+4 by slots valid: 5 upgrades, 2 slots of 3
+PASS [unset] P1 example of Plans, slots=2: rules 3+4 by slots valid: 5 upgrades, 2 slots of 2
+PASS [unset] P1 example of Plans, slots=1: rules 3+4 by slots valid: 4 upgrades, 1 slots of 1
+PASS [unset] P1 INFO slots=1 sharing 4 upgrades in one slot: [('d1', '2.1'), ('d2', '2.1'), ('d3', '2.1'), ('d4', '2.1')]
+PASS [unset] P1 example of Plans, slots=0: rules 3+4 by slots valid: 0 upgrades, 0 slots of 0
+FAIL [unset] plans_slots aborted AssertionError(('plain', 'libp', '1.0', 422, {'error': {'code': 'validation_failed', 'message': 'version is not a version of plain'}}))
+FAIL [unset] yanks aborted AssertionError(('plain', 'libp', '1.0', 422, {'error': {'code': 'validation_failed', 'message': 'version is not a version of plain'}}))
+FAIL [unset] freezes aborted AssertionError(('plain', 'libp', '1.0', 422, {'error': {'code': 'validation_failed', 'message': 'version is not a version of plain'}}))
+stopped pid 34184
+started pid 33064 policy=baseline data=C:\Users\HP\AppData\Local\Temp\rev-s2g2-b7d_3m5w
+PASS [baseline] P1 example of Plans, slots=3: rules 3+4 by slots valid: 5 upgrades, 3 slots of 3
+PASS [baseline] P1 baseline slots=3: d1-d3 heron 2.0 share a slot, d4 heron 2.1 a 2nd, crane 2.0 a 3rd got [('d1', 'heron', 'libz', '2.0'), ('d2', 'heron', 'libz', '2.0'), ('d3', 'heron', 'libz', '2.0'), ('d4', 'heron', 'libz', '2.1'), ('d5', 'crane', 'libz', '2.0')] want [('d1', 'heron', 'libz', '2.0'), ('d2', 'heron', 'libz', '2.0'), ('d3', 'heron', 'libz', '2.0'), ('d4', 'heron', 'libz', '2.1'), (
+PASS [baseline] P1 example of Plans, slots=2: rules 3+4 by slots valid: 4 upgrades, 2 slots of 2
+PASS [baseline] P1 baseline slots=2: d1-d3 heron 2.0 share a slot, d4 heron 2.1 a 2nd, crane 2.0 a 3rd got [('d1', 'heron', 'libz', '2.0'), ('d2', 'heron', 'libz', '2.0'), ('d3', 'heron', 'libz', '2.0'), ('d4', 'heron', 'libz', '2.1')] want [('d1', 'heron', 'libz', '2.0'), ('d2', 'heron', 'libz', '2.0'), ('d3', 'heron', 'libz', '2.0'), ('d4', 'heron', 'libz', '2.1')]
+PASS [baseline] P1 example of Plans, slots=1: rules 3+4 by slots valid: 3 upgrades, 1 slots of 1
+PASS [baseline] P1 baseline slots=1: d1-d3 heron 2.0 share a slot, d4 heron 2.1 a 2nd, crane 2.0 a 3rd got [('d1', 'heron', 'libz', '2.0'), ('d2', 'heron', 'libz', '2.0'), ('d3', 'heron', 'libz', '2.0')] want [('d1', 'heron', 'libz', '2.0'), ('d2', 'heron', 'libz', '2.0'), ('d3', 'heron', 'libz', '2.0')]
+PASS [baseline] P1 example of Plans, slots=0: rules 3+4 by slots valid: 0 upgrades, 0 slots of 0
+PASS [baseline] P1 baseline slots=0: d1-d3 heron 2.0 share a slot, d4 heron 2.1 a 2nd, crane 2.0 a 3rd got [] want []
+FAIL [baseline] plans_slots aborted AssertionError(('plain', 'libp', '1.0', 422, {'error': {'code': 'validation_failed', 'message': 'version is not a version of plain'}}))
+FAIL [baseline] yanks aborted AssertionError(('plain', 'libp', '1.0', 422, {'error': {'code': 'validation_failed', 'message': 'version is not a version of plain'}}))
+FAIL [baseline] freezes aborted AssertionError(('plain', 'libp', '1.0', 422, {'error': {'code': 'validation_failed', 'message': 'version is not a version of plain'}}))
+stopped pid 33064
+TOTAL 19 checks, 6 failed ['[unset] plans_slots aborted', '[unset] yanks aborted', '[unset] freezes aborted', '[baseline] plans_slots aborted', '[baseline] yanks aborted', '[baseline] freezes aborted']

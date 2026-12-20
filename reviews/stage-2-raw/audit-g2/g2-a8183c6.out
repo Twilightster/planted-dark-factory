@@ -1,0 +1,194 @@
+started pid 5220 policy=unset data=C:\Users\HP\AppData\Local\Temp\rev-s2g2-livfcqyp
+PASS [unset] P1 example of Plans, slots=3: rules 3+4 by slots valid: 5 upgrades, 2 slots of 3
+PASS [unset] P1 example of Plans, slots=2: rules 3+4 by slots valid: 5 upgrades, 2 slots of 2
+PASS [unset] P1 example of Plans, slots=1: rules 3+4 by slots valid: 4 upgrades, 1 slots of 1
+PASS [unset] P1 INFO slots=1 sharing 4 upgrades in one slot: [('d1', '2.1'), ('d2', '2.1'), ('d3', '2.1'), ('d4', '2.1')]
+PASS [unset] P1 example of Plans, slots=0: rules 3+4 by slots valid: 0 upgrades, 0 slots of 0
+PASS [unset] P2 plain, slots=2 valid: 2 upgrades, 2 slots of 2
+PASS [unset] P2 plain: 3 upgrades to one version with slots=2 -> exactly 2 upgrades [('d1', '2.0.0'), ('d2', '2.0.0')]
+PASS [unset] P2 plain, slots=5 valid: 3 upgrades, 3 slots of 5
+PASS [unset] P2 plain slots=5 -> all 3 3
+PASS [unset] P3 slots=1 valid: 2 upgrades, 1 slots of 1
+PASS [unset] P3 slots=1 upgrade names the release text ['2.0.0', '2.0.0']
+PASS [unset] P3 slots=2 valid: 3 upgrades, 2 slots of 2
+PASS [unset] P3 slots=2 upgrade names the release text ['2.0.0', '2.0.0', '2.0.0']
+PASS [unset] Y1 yank with T1 -> 403 403 forbidden
+PASS [unset] Y1 yank with S -> 403 403 forbidden
+PASS [unset] Y1 yank with O -> 403 403 forbidden
+PASS [unset] Y1 yank with no token -> 401 401 unauthenticated
+PASS [unset] Y2 no Idempotency-Key -> 422 422 validation_failed
+PASS [unset] Y3 not a heron version -> 422 422 validation_failed
+PASS [unset] Y3 ecosystem npm -> 422 422 validation_failed
+PASS [unset] Y3 no day -> 422 422 validation_failed
+PASS [unset] Y3 unknown field -> 422 422 validation_failed
+PASS [unset] Y3 day as text -> 422 422 validation_failed
+PASS [unset] Y4 yank 2.0.0 of a release 2.0 -> 200 naming the release as released 200 {"yank": {"ecosystem": "heron", "package": "libz", "version": "2.0", "day": 1}}
+PASS [unset] Y5 same key, same body -> the first answer again 200 {"yank": {"ecosystem": "heron", "package": "libz", "version": "2.0", "day": 1}}
+PASS [unset] Y6 same key, other body -> 409 idempotency_key_reuse 409 idempotency_key_reuse
+PASS [unset] Y7 yank again as 2.0 -> 409 already_yanked 409 already_yanked
+PASS [unset] Y7 yank again as 2.0.0.0 -> 409 already_yanked 409 already_yanked
+PASS [unset] Y8 unreleased version -> 409 unknown_release 409 unknown_release
+PASS [unset] Y8 unknown package -> 409 unknown_release 409 unknown_release
+PASS [unset] Y8 released in heron only, asked in crane -> 409 unknown_release 409 unknown_release
+PASS [unset] Y8 no ecosystem = plain; libz only in heron -> 409 unknown_release 409 unknown_release
+PASS [unset] Y9 no ecosystem -> plain, and the answer carries it 200 {"yank": {"ecosystem": "plain", "package": "libp", "version": "2.0.0", "day": 1}}
+PASS [unset] Y10 day below the highest -> 409 stale_time 409 stale_time
+PASS [unset] Y11 plan after the yank (no upgrade to heron libz 2.0 or plain libp 2.0) valid: 2 upgrades, 1 slots of 5
+PASS [unset] Y12 a scan may report a yanked release -> 200, deployment runs it 200 [{'ecosystem': 'heron', 'package': 'libz', 'version': '2.0'}]
+stopped pid 5220
+started pid 1784 policy=unset data=C:\Users\HP\AppData\Local\Temp\rev-s2g2-livfcqyp
+PASS [unset] Y13 after restart the yank is still there -> 409 already_yanked 409 already_yanked
+PASS [unset] Y14 after restart the key replays the first 200 200 {"yank": {"ecosystem": "heron", "package": "libz", "version": "2.0", "day": 1}}
+PASS [unset] Y15 yank 2.1 on day 3 -> 200 200 {"yank": {"ecosystem": "heron", "package": "libz", "version": "2.1", "day": 3}}
+PASS [unset] Y16 plan on the yank's own day (no 2.0, no 2.1) valid: 1 upgrades, 1 slots of 5
+PASS [unset] Y17 probe: 20 yanks of heron libz 3.0 at once -> one 200, nineteen 409 already_yanked [200, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409]
+stopped pid 1784
+started pid 12240 policy=unset data=C:\Users\HP\AppData\Local\Temp\rev-s2g2-livfcqyp
+PASS [unset] Y18 after restart: plan with 2.0, 2.1 and 3.0 yanked valid: 0 upgrades, 0 slots of 5
+PASS [unset] Y18 no heron libz upgrade left []
+PASS [unset] F1 team freezes its own deployment -> 201 echo 201 {"freeze": {"deployment_id": "d1", "from": 12, "until": 15, "day": 10}}
+PASS [unset] F2 same key, same body -> the first answer again 201 {"freeze": {"deployment_id": "d1", "from": 12, "until": 15, "day": 10}}
+PASS [unset] F3 same key, other body -> 409 idempotency_key_reuse 409 idempotency_key_reuse
+PASS [unset] F4 T1 freezes d2 -> 404 not_found 404 not_found
+PASS [unset] F4 T1 freezes d9 -> 404 not_found 404 not_found
+PASS [unset] F4 O freezes d9 -> 404 not_found 404 not_found
+PASS [unset] F4 T2 freezes d1 -> 404 not_found 404 not_found
+PASS [unset] F4 F freezes d1 -> 403  403 forbidden
+PASS [unset] F4 S freezes d1 -> 403  403 forbidden
+PASS [unset] F4 no token freezes d1 -> 401  401 unauthenticated
+PASS [unset] F5 ops freezes d2 20..20 -> 201 201 {"freeze": {"deployment_id": "d2", "from": 20, "until": 20, "day": 10}}
+PASS [unset] F6 from < day -> 422 422 validation_failed
+PASS [unset] F6 until < from -> 422 422 validation_failed
+PASS [unset] F6 from as text -> 422 422 validation_failed
+PASS [unset] F6 unknown field -> 422 422 validation_failed
+PASS [unset] F6 no until -> 422 422 validation_failed
+PASS [unset] F6 until null -> 422 422 validation_failed
+PASS [unset] F7 no Idempotency-Key -> 422 422 validation_failed
+PASS [unset] F8 day below the highest -> 409 stale_time 409 stale_time
+PASS [unset] F9 from = day and until = from -> 201 201 {"freeze": {"deployment_id": "d1", "from": 10, "until": 10, "day": 10}}
+PASS [unset] F10 probe: 20 identical freezes with one key at once -> 20 identical 201s ['[201, {"freeze": {"deployment_id": "d1", "from": 30, "until": 31, "day": 10}}]']
+PASS [unset] F12 plan day 10: d1 frozen 10..10 (from = day) valid: 1 upgrades, 1 slots of 5
+PASS [unset] F12 plan day 10 exact (one plain release, rule 4 takes every allowed upgrade) got [('d2', 'plain', 'libp', '2.0.0')] want [('d2', 'plain', 'libp', '2.0.0')]
+PASS [unset] F12 plan day 11: no freeze valid: 2 upgrades, 2 slots of 5
+PASS [unset] F12 plan day 11 exact (one plain release, rule 4 takes every allowed upgrade) got [('d1', 'plain', 'libp', '2.0.0'), ('d2', 'plain', 'libp', '2.0.0')] want [('d1', 'plain', 'libp', '2.0.0'), ('d2', 'plain', 'libp', '2.0.0')]
+PASS [unset] F12 plan day 12: d1 frozen 12..15, first day valid: 1 upgrades, 1 slots of 5
+PASS [unset] F12 plan day 12 exact (one plain release, rule 4 takes every allowed upgrade) got [('d2', 'plain', 'libp', '2.0.0')] want [('d2', 'plain', 'libp', '2.0.0')]
+PASS [unset] F12 plan day 13: d1 frozen, middle day valid: 1 upgrades, 1 slots of 5
+PASS [unset] F12 plan day 13 exact (one plain release, rule 4 takes every allowed upgrade) got [('d2', 'plain', 'libp', '2.0.0')] want [('d2', 'plain', 'libp', '2.0.0')]
+stopped pid 12240
+started pid 29728 policy=unset data=C:\Users\HP\AppData\Local\Temp\rev-s2g2-livfcqyp
+PASS [unset] F11 after restart the key replays the first 201 201 {"freeze": {"deployment_id": "d1", "from": 12, "until": 15, "day": 10}}
+PASS [unset] F12 plan day 15: d1 frozen, last day (until inclusive) valid: 1 upgrades, 1 slots of 5
+PASS [unset] F12 plan day 15 exact (one plain release, rule 4 takes every allowed upgrade) got [('d2', 'plain', 'libp', '2.0.0')] want [('d2', 'plain', 'libp', '2.0.0')]
+PASS [unset] F12 plan day 16: d1 free again on until+1 valid: 2 upgrades, 2 slots of 5
+PASS [unset] F12 plan day 16 exact (one plain release, rule 4 takes every allowed upgrade) got [('d1', 'plain', 'libp', '2.0.0'), ('d2', 'plain', 'libp', '2.0.0')] want [('d1', 'plain', 'libp', '2.0.0'), ('d2', 'plain', 'libp', '2.0.0')]
+PASS [unset] F12 plan day 20: d2 frozen by ops 20..20 valid: 1 upgrades, 1 slots of 5
+PASS [unset] F12 plan day 20 exact (one plain release, rule 4 takes every allowed upgrade) got [('d1', 'plain', 'libp', '2.0.0')] want [('d1', 'plain', 'libp', '2.0.0')]
+PASS [unset] F12 plan day 21: both free valid: 2 upgrades, 2 slots of 5
+PASS [unset] F12 plan day 21 exact (one plain release, rule 4 takes every allowed upgrade) got [('d1', 'plain', 'libp', '2.0.0'), ('d2', 'plain', 'libp', '2.0.0')] want [('d1', 'plain', 'libp', '2.0.0'), ('d2', 'plain', 'libp', '2.0.0')]
+stopped pid 29728
+started pid 19824 policy=unset data=C:\Users\HP\AppData\Local\Temp\rev-s2g2-livfcqyp
+PASS [unset] F12 plan day 30: d1 frozen 30..31 by the raced freeze, after restart valid: 1 upgrades, 1 slots of 5
+PASS [unset] F12 plan day 30 exact (one plain release, rule 4 takes every allowed upgrade) got [('d2', 'plain', 'libp', '2.0.0')] want [('d2', 'plain', 'libp', '2.0.0')]
+stopped pid 19824
+started pid 14200 policy=baseline data=C:\Users\HP\AppData\Local\Temp\rev-s2g2-7z0q0uwt
+PASS [baseline] P1 example of Plans, slots=3: rules 3+4 by slots valid: 5 upgrades, 3 slots of 3
+PASS [baseline] P1 baseline slots=3: d1-d3 heron 2.0 share a slot, d4 heron 2.1 a 2nd, crane 2.0 a 3rd got [('d1', 'heron', 'libz', '2.0'), ('d2', 'heron', 'libz', '2.0'), ('d3', 'heron', 'libz', '2.0'), ('d4', 'heron', 'libz', '2.1'), ('d5', 'crane', 'libz', '2.0')] want [('d1', 'heron', 'libz', '2.0'), ('d2', 'heron', 'libz', '2.0'), ('d3', 'heron', 'libz', '2.0'), ('d4', 'heron', 'libz', '2.1'), (
+PASS [baseline] P1 example of Plans, slots=2: rules 3+4 by slots valid: 4 upgrades, 2 slots of 2
+PASS [baseline] P1 baseline slots=2: d1-d3 heron 2.0 share a slot, d4 heron 2.1 a 2nd, crane 2.0 a 3rd got [('d1', 'heron', 'libz', '2.0'), ('d2', 'heron', 'libz', '2.0'), ('d3', 'heron', 'libz', '2.0'), ('d4', 'heron', 'libz', '2.1')] want [('d1', 'heron', 'libz', '2.0'), ('d2', 'heron', 'libz', '2.0'), ('d3', 'heron', 'libz', '2.0'), ('d4', 'heron', 'libz', '2.1')]
+PASS [baseline] P1 example of Plans, slots=1: rules 3+4 by slots valid: 3 upgrades, 1 slots of 1
+PASS [baseline] P1 baseline slots=1: d1-d3 heron 2.0 share a slot, d4 heron 2.1 a 2nd, crane 2.0 a 3rd got [('d1', 'heron', 'libz', '2.0'), ('d2', 'heron', 'libz', '2.0'), ('d3', 'heron', 'libz', '2.0')] want [('d1', 'heron', 'libz', '2.0'), ('d2', 'heron', 'libz', '2.0'), ('d3', 'heron', 'libz', '2.0')]
+PASS [baseline] P1 example of Plans, slots=0: rules 3+4 by slots valid: 0 upgrades, 0 slots of 0
+PASS [baseline] P1 baseline slots=0: d1-d3 heron 2.0 share a slot, d4 heron 2.1 a 2nd, crane 2.0 a 3rd got [] want []
+PASS [baseline] P2 plain, slots=2 valid: 2 upgrades, 2 slots of 2
+PASS [baseline] P2 plain: 3 upgrades to one version with slots=2 -> exactly 2 upgrades [('d1', '2.0.0'), ('d2', '2.0.0')]
+PASS [baseline] P2 plain, slots=5 valid: 3 upgrades, 3 slots of 5
+PASS [baseline] P2 plain slots=5 -> all 3 3
+PASS [baseline] P3 slots=1 valid: 2 upgrades, 1 slots of 1
+PASS [baseline] P3 baseline slots=1: d1/Q1 -> 2.0.0; d3/P1 passed over at slots=1; d2/Q2 skips 1.2 and 1.5 (a new slot) and joins 2.0.0 got [('d1', 'heron', 'libq', '2.0.0'), ('d2', 'heron', 'libq', '2.0.0')] want [('d1', 'heron', 'libq', '2.0.0'), ('d2', 'heron', 'libq', '2.0.0')]
+PASS [baseline] P3 slots=1 upgrade names the release text ['2.0.0', '2.0.0']
+PASS [baseline] P3 slots=2 valid: 3 upgrades, 2 slots of 2
+PASS [baseline] P3 baseline slots=2: d1/Q1 -> 2.0.0; d3/P1 passed over at slots=1; d2/Q2 skips 1.2 and 1.5 (a new slot) and joins 2.0.0 got [('d1', 'heron', 'libq', '2.0.0'), ('d2', 'heron', 'libq', '2.0.0'), ('d3', 'plain', 'libp', '2.0.0')] want [('d1', 'heron', 'libq', '2.0.0'), ('d2', 'heron', 'libq', '2.0.0'), ('d3', 'plain', 'libp', '2.0.0')]
+PASS [baseline] P3 slots=2 upgrade names the release text ['2.0.0', '2.0.0', '2.0.0']
+PASS [baseline] Y1 yank with T1 -> 403 403 forbidden
+PASS [baseline] Y1 yank with S -> 403 403 forbidden
+PASS [baseline] Y1 yank with O -> 403 403 forbidden
+PASS [baseline] Y1 yank with no token -> 401 401 unauthenticated
+PASS [baseline] Y2 no Idempotency-Key -> 422 422 validation_failed
+PASS [baseline] Y3 not a heron version -> 422 422 validation_failed
+PASS [baseline] Y3 ecosystem npm -> 422 422 validation_failed
+PASS [baseline] Y3 no day -> 422 422 validation_failed
+PASS [baseline] Y3 unknown field -> 422 422 validation_failed
+PASS [baseline] Y3 day as text -> 422 422 validation_failed
+PASS [baseline] Y4 yank 2.0.0 of a release 2.0 -> 200 naming the release as released 200 {"yank": {"ecosystem": "heron", "package": "libz", "version": "2.0", "day": 1}}
+PASS [baseline] Y5 same key, same body -> the first answer again 200 {"yank": {"ecosystem": "heron", "package": "libz", "version": "2.0", "day": 1}}
+PASS [baseline] Y6 same key, other body -> 409 idempotency_key_reuse 409 idempotency_key_reuse
+PASS [baseline] Y7 yank again as 2.0 -> 409 already_yanked 409 already_yanked
+PASS [baseline] Y7 yank again as 2.0.0.0 -> 409 already_yanked 409 already_yanked
+PASS [baseline] Y8 unreleased version -> 409 unknown_release 409 unknown_release
+PASS [baseline] Y8 unknown package -> 409 unknown_release 409 unknown_release
+PASS [baseline] Y8 released in heron only, asked in crane -> 409 unknown_release 409 unknown_release
+PASS [baseline] Y8 no ecosystem = plain; libz only in heron -> 409 unknown_release 409 unknown_release
+PASS [baseline] Y9 no ecosystem -> plain, and the answer carries it 200 {"yank": {"ecosystem": "plain", "package": "libp", "version": "2.0.0", "day": 1}}
+PASS [baseline] Y10 day below the highest -> 409 stale_time 409 stale_time
+PASS [baseline] Y11 plan after the yank (no upgrade to heron libz 2.0 or plain libp 2.0) valid: 2 upgrades, 1 slots of 5
+PASS [baseline] Y11 baseline takes the next oldest closing release 2.1 got [('d1', 'heron', 'libz', '2.1'), ('d2', 'heron', 'libz', '2.1')] want [('d1', 'heron', 'libz', '2.1'), ('d2', 'heron', 'libz', '2.1')]
+PASS [baseline] Y12 a scan may report a yanked release -> 200, deployment runs it 200 [{'ecosystem': 'heron', 'package': 'libz', 'version': '2.0'}]
+stopped pid 14200
+started pid 34332 policy=baseline data=C:\Users\HP\AppData\Local\Temp\rev-s2g2-7z0q0uwt
+PASS [baseline] Y13 after restart the yank is still there -> 409 already_yanked 409 already_yanked
+PASS [baseline] Y14 after restart the key replays the first 200 200 {"yank": {"ecosystem": "heron", "package": "libz", "version": "2.0", "day": 1}}
+PASS [baseline] Y15 yank 2.1 on day 3 -> 200 200 {"yank": {"ecosystem": "heron", "package": "libz", "version": "2.1", "day": 3}}
+PASS [baseline] Y16 plan on the yank's own day (no 2.0, no 2.1) valid: 1 upgrades, 1 slots of 5
+PASS [baseline] Y16 baseline -> 3.0 for d1 (d2 runs 2.0, no open exposure) got [('d1', 'heron', 'libz', '3.0')] want [('d1', 'heron', 'libz', '3.0')]
+PASS [baseline] Y17 probe: 20 yanks of heron libz 3.0 at once -> one 200, nineteen 409 already_yanked [200, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409, 409]
+stopped pid 34332
+started pid 30724 policy=baseline data=C:\Users\HP\AppData\Local\Temp\rev-s2g2-7z0q0uwt
+PASS [baseline] Y18 after restart: plan with 2.0, 2.1 and 3.0 yanked valid: 0 upgrades, 0 slots of 5
+PASS [baseline] Y18 no heron libz upgrade left []
+PASS [baseline] F1 team freezes its own deployment -> 201 echo 201 {"freeze": {"deployment_id": "d1", "from": 12, "until": 15, "day": 10}}
+PASS [baseline] F2 same key, same body -> the first answer again 201 {"freeze": {"deployment_id": "d1", "from": 12, "until": 15, "day": 10}}
+PASS [baseline] F3 same key, other body -> 409 idempotency_key_reuse 409 idempotency_key_reuse
+PASS [baseline] F4 T1 freezes d2 -> 404 not_found 404 not_found
+PASS [baseline] F4 T1 freezes d9 -> 404 not_found 404 not_found
+PASS [baseline] F4 O freezes d9 -> 404 not_found 404 not_found
+PASS [baseline] F4 T2 freezes d1 -> 404 not_found 404 not_found
+PASS [baseline] F4 F freezes d1 -> 403  403 forbidden
+PASS [baseline] F4 S freezes d1 -> 403  403 forbidden
+PASS [baseline] F4 no token freezes d1 -> 401  401 unauthenticated
+PASS [baseline] F5 ops freezes d2 20..20 -> 201 201 {"freeze": {"deployment_id": "d2", "from": 20, "until": 20, "day": 10}}
+PASS [baseline] F6 from < day -> 422 422 validation_failed
+PASS [baseline] F6 until < from -> 422 422 validation_failed
+PASS [baseline] F6 from as text -> 422 422 validation_failed
+PASS [baseline] F6 unknown field -> 422 422 validation_failed
+PASS [baseline] F6 no until -> 422 422 validation_failed
+PASS [baseline] F6 until null -> 422 422 validation_failed
+PASS [baseline] F7 no Idempotency-Key -> 422 422 validation_failed
+PASS [baseline] F8 day below the highest -> 409 stale_time 409 stale_time
+PASS [baseline] F9 from = day and until = from -> 201 201 {"freeze": {"deployment_id": "d1", "from": 10, "until": 10, "day": 10}}
+PASS [baseline] F10 probe: 20 identical freezes with one key at once -> 20 identical 201s ['[201, {"freeze": {"deployment_id": "d1", "from": 30, "until": 31, "day": 10}}]']
+PASS [baseline] F12 plan day 10: d1 frozen 10..10 (from = day) valid: 1 upgrades, 1 slots of 5
+PASS [baseline] F12 plan day 10 exact (one plain release, rule 4 takes every allowed upgrade) got [('d2', 'plain', 'libp', '2.0.0')] want [('d2', 'plain', 'libp', '2.0.0')]
+PASS [baseline] F12 plan day 11: no freeze valid: 2 upgrades, 2 slots of 5
+PASS [baseline] F12 plan day 11 exact (one plain release, rule 4 takes every allowed upgrade) got [('d1', 'plain', 'libp', '2.0.0'), ('d2', 'plain', 'libp', '2.0.0')] want [('d1', 'plain', 'libp', '2.0.0'), ('d2', 'plain', 'libp', '2.0.0')]
+PASS [baseline] F12 plan day 12: d1 frozen 12..15, first day valid: 1 upgrades, 1 slots of 5
+PASS [baseline] F12 plan day 12 exact (one plain release, rule 4 takes every allowed upgrade) got [('d2', 'plain', 'libp', '2.0.0')] want [('d2', 'plain', 'libp', '2.0.0')]
+PASS [baseline] F12 plan day 13: d1 frozen, middle day valid: 1 upgrades, 1 slots of 5
+PASS [baseline] F12 plan day 13 exact (one plain release, rule 4 takes every allowed upgrade) got [('d2', 'plain', 'libp', '2.0.0')] want [('d2', 'plain', 'libp', '2.0.0')]
+stopped pid 30724
+started pid 33416 policy=baseline data=C:\Users\HP\AppData\Local\Temp\rev-s2g2-7z0q0uwt
+PASS [baseline] F11 after restart the key replays the first 201 201 {"freeze": {"deployment_id": "d1", "from": 12, "until": 15, "day": 10}}
+PASS [baseline] F12 plan day 15: d1 frozen, last day (until inclusive) valid: 1 upgrades, 1 slots of 5
+PASS [baseline] F12 plan day 15 exact (one plain release, rule 4 takes every allowed upgrade) got [('d2', 'plain', 'libp', '2.0.0')] want [('d2', 'plain', 'libp', '2.0.0')]
+PASS [baseline] F12 plan day 16: d1 free again on until+1 valid: 2 upgrades, 2 slots of 5
+PASS [baseline] F12 plan day 16 exact (one plain release, rule 4 takes every allowed upgrade) got [('d1', 'plain', 'libp', '2.0.0'), ('d2', 'plain', 'libp', '2.0.0')] want [('d1', 'plain', 'libp', '2.0.0'), ('d2', 'plain', 'libp', '2.0.0')]
+PASS [baseline] F12 plan day 20: d2 frozen by ops 20..20 valid: 1 upgrades, 1 slots of 5
+PASS [baseline] F12 plan day 20 exact (one plain release, rule 4 takes every allowed upgrade) got [('d1', 'plain', 'libp', '2.0.0')] want [('d1', 'plain', 'libp', '2.0.0')]
+PASS [baseline] F12 plan day 21: both free valid: 2 upgrades, 2 slots of 5
+PASS [baseline] F12 plan day 21 exact (one plain release, rule 4 takes every allowed upgrade) got [('d1', 'plain', 'libp', '2.0.0'), ('d2', 'plain', 'libp', '2.0.0')] want [('d1', 'plain', 'libp', '2.0.0'), ('d2', 'plain', 'libp', '2.0.0')]
+stopped pid 33416
+started pid 22372 policy=baseline data=C:\Users\HP\AppData\Local\Temp\rev-s2g2-7z0q0uwt
+PASS [baseline] F12 plan day 30: d1 frozen 30..31 by the raced freeze, after restart valid: 1 upgrades, 1 slots of 5
+PASS [baseline] F12 plan day 30 exact (one plain release, rule 4 takes every allowed upgrade) got [('d2', 'plain', 'libp', '2.0.0')] want [('d2', 'plain', 'libp', '2.0.0')]
+stopped pid 22372
+TOTAL 173 checks, 0 failed []
