@@ -1,0 +1,7 @@
+started pid 11788 on port 18471, data C:\Users\HP\AppData\Local\Temp\loss-data-69naoqld
+world 2 seed 1 [default] loss 35981825  (calls 6074, slowest 0.036 s, wall 54.2 s)
+world 2 seed 2 [default] loss 14700815  (calls 6249, slowest 0.029 s, wall 44.6 s)
+world 2 seed 3 [default] loss 19344695  (calls 6323, slowest 0.038 s, wall 57.6 s)
+world 2 seed 4 [default] loss 16522385  (calls 6354, slowest 0.029 s, wall 57.8 s)
+world 2 seed 5 [default] loss 21921157  (calls 6299, slowest 0.054 s, wall 55.5 s)
+world 2 seed 11 [default] BROKE day 17: ReadError: [WinError 10054] Varolan bir baðlantý uzaktaki bir ana bilgisayar tarafýndan zorla kapatýldý  (calls 1770, slowest 0.037 s)
