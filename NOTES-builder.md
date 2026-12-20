@@ -462,3 +462,39 @@ allows each; one that is refused waits for the others and is tried again. If any
 finished the starting policy's way (walks, then sets), so it ends with a slot free only when rule 4 lets it.
 With no requirement on record the stage-2 answer is returned as it is.
 
+### Stage 3 group 2 — plan answer times at full volume (measured 21 Dec, 00:27 to 00:41 machine clock)
+
+How: one largest world_3 quarter per profile played with the Reviewer's `tools/loss.py` from source (default
+policy, 300 deployments, 180 days), then the service started again on a copy of that quarter's data folder and
+asked for ten plans on the days after: five alone, five while 49 other calls (lists, summaries, pages) were in
+flight. Slots asked: the most the world asked (18), twice that (36), and `slots: 1000`, the upper end the text
+allows, which leaves most slots free and so makes the walks and the set search work longest. One run at a time,
+nothing else of mine running.
+
+| profile (seed) | open exposures | slowest answer in the played quarter | slowest plan alone | slowest plan with 50 in flight |
+|---|---|---|---|---|
+| standard (1) | 10,149 | 0.502 s | 0.435 s (1000 slots, 850 upgrades) | 0.501 s (1000 slots, 946 upgrades) |
+| shared (4) | 5,916 | 0.269 s | 0.269 s (1000 slots, 991 upgrades) | 0.335 s (1000 slots, 991 upgrades) |
+| staggered (1) | 9,088 | 0.305 s | 0.163 s (1000 slots, 824 upgrades) | 0.343 s (1000 slots, 850 upgrades) |
+
+With the world's own slot counts (18, 36) a plan took 0.02 to 0.20 s alone and 0.13 to 0.32 s with 50 in flight.
+Every figure is under 1 s with more than a fifth to spare. No plan in the three quarters broke a plan rule (each
+quarter still ends at the world's first `as_of` read, which is group 3).
+
+Before 30af77d this did not hold: on the shared quarter a `slots: 1000` plan took 2.95 s alone and 2.44 s with 50
+in flight. The time went into the set search (121,718 search nodes in 485 searches) and into 186 full walks.
+What 30af77d changed, with every plan unchanged (36 plans — four ways, nine slot counts — compared equal with
+6ccc318 on the played shared quarter):
+- the search remembers the move-sets it has looked at, so one reached by two orders of mends is searched once;
+- what a deployment runs is kept as version keys, so no version text is parsed inside the search;
+- a mend that cannot work is not tried: a requirement whose two packages can both no longer move ends the branch,
+  and a requiring package moves only to a release whose requirement the staying package meets;
+- a start version from which no set was found stays known while the deployment's upgrades are unchanged (and, if
+  the slots cut that search, while the plan is unchanged);
+- a walk visits only the rows that fell due: those of a deployment whose upgrades changed and those of a package
+  that took a new shared slot. It is still one pass in list order; a row that falls due behind the place the
+  pass has reached waits for the next walk.
+
+`python tests/stage-2/local.py --src stage-3` (once, 00:42): 127 run, 16 failed, 4 skipped. All 16 are whole-record
+comparisons that now meet `requires` on a release or `via` on an exposure (checked in the full output: every
+failure block names one of the two); the same 16 as at 23:57.

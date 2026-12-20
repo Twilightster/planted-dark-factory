@@ -7,10 +7,13 @@
   Group 2, slice 1: `app/rule3.py` (may one more upgrade be added; the fewest upgrades of one deployment that
   close an exposure together), `app/policy_start.py` (the starting policy: walks, then sets; `settle` for every
   other way), `state.req_by`, `planner.baseline` and every way in `POLICIES` going through them.
-- Next in group 2: examples in NOTES-builder.md, DECISIONS lines, README; `tests/stage-2` once against stage-3;
-  answer times of plans on world_3 with 50 in flight. Then group 3 (Reading the past, Upgrades).
-- Last commit: group 2 slice 1 (see `git log -- stage-3`).
-- Last test result: `cd stage-3 && python -m unittest discover -s tests` -> 96 passed, 0 failed (00:10, 21 Dec).
-- `python tests/stage-2/local.py --src stage-3` (run once, 23:57): 127 run, 16 failed, 4 skipped; every failure is a
+  Group 2, slice 2 (30af77d): the set search and the walks made faster with every plan unchanged.
+- Group 2 is finished: examples and figures in NOTES-builder.md ("Stage 3 — group 2", "plan answer times").
+  Slowest plan with 50 in flight at full volume: standard 0.501 s, shared 0.335 s, staggered 0.343 s (slots 1000).
+- Next: group 3, "Reading the past" (`as_of` on the three reads, kept on disk) and "Upgrades" (import of a
+  stage-2 export, the `as_of` floor after an import).
+- Last commit: group 2 figures (see `git log -- stage-3 NOTES-builder.md`).
+- Last test result: `cd stage-3 && python -m unittest discover -s tests` -> 96 passed, 0 failed (00:28, 21 Dec).
+- `python tests/stage-2/local.py --src stage-3` (run once, 00:42): 127 run, 16 failed, 4 skipped; every failure is a
   whole-record comparison that now meets `requires` on a release or `via` on an exposure (stage 3 text:
   "The release record always shows `requires`", "Every exposure gains `via`"). Named to the Lead.
