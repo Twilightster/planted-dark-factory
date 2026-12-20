@@ -1,15 +1,9 @@
 """Reading exposures (team: its own; ops: all) and the fleet summary (ops)."""
-from .. import exposures, validate, versions
+from .. import exposures, past, validate, versions
 from ..errors import invalid, not_found
 
 
-def _one(query, name):
-    values = query.get(name)
-    if values is None:
-        return None
-    if len(values) != 1:
-        raise invalid("%s is given more than once" % name)
-    return values[0]
+_one = validate.one
 
 
 class GetExposures:
@@ -21,15 +15,16 @@ class GetExposures:
         if limit is None:
             limit = 100
         else:
-            if not (limit.isascii() and limit.isdigit() and len(limit) <= 9) or not 1 <= int(limit) <= 500:
+            limit = validate.whole(limit)
+            if limit is None or not 1 <= limit <= 500:
                 raise invalid("limit must be an integer from 1 to 500")
-            limit = int(limit)
         after = _one(query, "after")
         if after is not None:
             parts = after.split("/")
             if len(parts) != 2 or not validate.is_id(parts[0]) or not validate.is_id(parts[1]):
                 raise invalid("after must be <deployment_id>/<advisory_id>")
             after = (parts[0], parts[1])
+        then = past.on(state, past.as_of(state, query))   # the day to read, None for the present
         eco = _one(query, "ecosystem")
         if eco is not None and eco not in versions.ECOSYSTEMS:
             raise invalid("ecosystem is not one of plain, wren, heron, crane")
@@ -46,14 +41,16 @@ class GetExposures:
         for dep_id in dep_ids:
             if after is not None and dep_id < after[0]:
                 continue
-            for adv_id in sorted(state.open.get(dep_id, ())):
+            mine = sorted(state.open.get(dep_id, ())) if then is None else then.open_of(dep_id)
+            for row in mine:
+                adv_id = row if then is None else row[0]
                 if after is not None and (dep_id, adv_id) <= after:
                     continue
                 if eco is not None and versions.split(state.advisories[adv_id]["package"])[0] != eco:
                     continue
                 if len(found) == limit:
                     return 200, {"exposures": found, "has_more": True}
-                found.append(exposures.view(state, dep_id, adv_id))
+                found.append(exposures.view(state, dep_id, adv_id) if then is None else then.view(dep_id, *row))
         return 200, {"exposures": found, "has_more": False}
 
 
@@ -62,4 +59,5 @@ class Summary:
 
     @staticmethod
     def run(state, caller, params, query):
-        return 200, exposures.summary(state)
+        then = past.on(state, past.as_of(state, query))
+        return 200, exposures.summary(state) if then is None else then.summary()

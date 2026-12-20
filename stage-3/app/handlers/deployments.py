@@ -1,5 +1,5 @@
 """Deployments: the scanner's reports, the record, and ops' changes."""
-from .. import validate, versions
+from .. import past, validate, versions
 from ..errors import conflict, invalid, not_found
 
 
@@ -62,7 +62,9 @@ class GetDeployment:
 
     @staticmethod
     def run(state, caller, params, query):
-        return 200, {"deployment": view(state, params["deployment_id"])}
+        then = past.on(state, past.as_of(state, query))   # the day to read, None for the present
+        dep_id = params["deployment_id"]
+        return 200, {"deployment": view(state, dep_id) if then is None else then.deployment(dep_id)}
 
 
 class Changes:

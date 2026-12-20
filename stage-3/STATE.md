@@ -10,10 +10,15 @@
   Group 2, slice 2 (30af77d): the set search and the walks made faster with every plan unchanged.
 - Group 2 is finished: examples and figures in NOTES-builder.md ("Stage 3 — group 2", "plan answer times").
   Slowest plan with 50 in flight at full volume: standard 0.501 s, shared 0.335 s, staggered 0.343 s (slots 1000).
-- Next: group 3, "Reading the past" (`as_of` on the three reads, kept on disk) and "Upgrades" (import of a
-  stage-2 export, the `as_of` floor after an import).
-- Last commit: group 2 figures (see `git log -- stage-3 NOTES-builder.md`).
-- Last test result: `cd stage-3 && python -m unittest discover -s tests` -> 96 passed, 0 failed (00:28, 21 Dec).
+- Group in hand: 3, "Reading the past" and "Upgrades".
+  Slice 1 (written, the 96 earlier unit tests pass, its own tests come next): `app/past.py` (`as_of` on
+  `GET /exposures`, `GET /summary`, `GET /deployments/{id}`), scan history per deployment in the state
+  (`scans`, each scan with what it changed), `state.closed_of`, `state.floor`, `app/upgrade.py` (stage-1 and
+  stage-2 documents), export format `exposure-export/3`.
+- Next: unit tests for group 3 (`tests/test_s3_group3.py`, a stage-2 export as fixture), examples in
+  NOTES-builder.md, DECISIONS lines, README; `tests/stage-3` runner; world_3 once per profile.
+- Last commit: group 3 slice 1 (see `git log -- stage-3`).
+- Last test result: `cd stage-3 && python -m unittest discover -s tests` -> 96 passed, 0 failed (00:45, 21 Dec).
 - `python tests/stage-2/local.py --src stage-3` (run once, 00:42): 127 run, 16 failed, 4 skipped; every failure is a
   whole-record comparison that now meets `requires` on a release or `via` on an exposure (stage 3 text:
   "The release record always shows `requires`", "Every exposure gains `via`"). Named to the Lead.

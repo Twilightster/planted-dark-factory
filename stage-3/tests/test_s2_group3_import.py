@@ -63,7 +63,7 @@ class Stage1Import(unittest.TestCase):
         r = self.s.post("/releases", {"ecosystem": "heron", "package": "liba", "version": "1.1", "day": 3}, token=FEED)
         self.assertEqual(r[0], 201)                                   # stage 2 goes on: another ecosystem, same name
         out = self.s.call("GET", "/_test/export")[1]
-        self.assertEqual(out["format"], "exposure-export/2")
+        self.assertEqual(out["format"], "exposure-export/3")
         before = self.s.call("GET", "/exposures", token=OPS)
         self.assertEqual(self.s.reset()[0], 204)
         self.assertEqual(self.s.call("POST", "/_test/import", body=out)[0], 204)
@@ -77,7 +77,7 @@ class Stage1Import(unittest.TestCase):
         doc["state"]["day"] = 9                                       # the checksum no longer fits
         bad.append(doc)
         doc = copy.deepcopy(FIXTURE["export"])
-        doc["format"] = "exposure-export/3"
+        doc["format"] = "exposure-export/3"                           # a stage-1 state under this service's name
         bad.append(doc)
         doc = copy.deepcopy(FIXTURE["export"])
         doc["format"] = "exposure-export/2"                           # a stage-1 state under the stage-2 name

@@ -92,3 +92,18 @@ def idem_key(value):
     if value is None or not 1 <= len(value) <= 200:
         raise invalid("an Idempotency-Key header of 1 to 200 characters is required")
     return value
+
+
+def one(query, name):
+    """The value of a query parameter given once, or None when it is not given."""
+    values = query.get(name)
+    if values is None:
+        return None
+    if len(values) != 1:
+        raise invalid("%s is given more than once" % name)
+    return values[0]
+
+
+def whole(text):
+    """A query value as a whole number, or None: decimal digits, at most nine."""
+    return int(text) if text.isascii() and text.isdigit() and len(text) <= 9 else None

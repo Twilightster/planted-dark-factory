@@ -35,7 +35,9 @@ def _settle(state, dep_id, adv_id, day):
     elif not now and adv_id in mine:
         opened, due = mine.pop(adv_id)
         state.figures += 1
-        state.closed.append([dep_id, adv_id, opened, due, day])
+        entry = [dep_id, adv_id, opened, due, day]
+        state.closed.append(entry)
+        state.closed_of.setdefault(dep_id, []).append(entry)
 
 
 def after_scan(state, dep_id, before, day):

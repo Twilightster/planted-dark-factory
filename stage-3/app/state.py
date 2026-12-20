@@ -9,7 +9,7 @@ import json
 
 from . import exposures, requires, versions
 
-FORMAT = "exposure-state/2"
+FORMAT = "exposure-state/3"
 
 
 def body_hash(body):
@@ -46,6 +46,9 @@ class State:
         self.change_log = []     # every change: op dicts
         self.open = {}           # deployment_id -> {advisory_id: [opened_day, fix_by]}
         self.closed = []         # [deployment_id, advisory_id, opened_day, fix_by, closed_day]
+        self.closed_of = {}      # deployment_id -> its entries of closed, derived
+        self.floor = 0           # the lowest day whose end can be read: above 0 after an older service's export
+        self.past = {}           # day -> past.Day of the days read lately, derived
         self.plans = {}          # day -> plan
         self.figures = 0         # counts the changes GET /summary can see, apart from the day
         self.summary_at = None   # ((figures, day), summary) of the last GET /summary, derived
@@ -65,6 +68,8 @@ class State:
             s.deployments[d["deployment_id"]] = {
                 "team_id": d["team_id"], "criticality": d["criticality"],
                 "windows": list(d["windows"]), "packages": {}, "last_scan_day": None,
+                # each scan with what it changed: [day, {package: version, or None when it left}]
+                "scans": [],
                 # each value with the day it holds from: [day, criticality, windows]
                 "history": [[0, d["criticality"], list(d["windows"])]]}
         return s
@@ -145,8 +150,11 @@ class State:
     def _op_scan(self, op):
         d = self.deployments[op["deployment_id"]]
         before = d["packages"]
-        d["packages"] = dict(op["packages"])
+        now = d["packages"] = dict(op["packages"])
         d["last_scan_day"] = op["day"]
+        changes = {package: version for package, version in now.items() if before.get(package) != version}
+        changes.update((package, None) for package in before if package not in now)
+        d["scans"].append([op["day"], changes])
         self.reach_at.pop(op["deployment_id"], None)
         exposures.after_scan(self, op["deployment_id"], before, op["day"])
 
@@ -194,6 +202,7 @@ class State:
             "tokens": self.tokens,
             "held": sorted(self.held),
             "day": self.day,
+            "floor": self.floor,
             "idem": [[c, k] + rec for (c, k), rec in self.idem.items()],
             "token_log": self.token_log,
             "releases": self.releases,
@@ -217,10 +226,13 @@ class State:
         if s.reset_doc is not None:
             s.teams = [t["team_id"] for t in s.reset_doc["teams"]]
         s.deployments = dict(doc["deployments"])
+        if any(type(dep["scans"]) is not list for dep in s.deployments.values()):
+            raise ValueError("bad scans")
         s.tokens = dict(doc["tokens"])
         s.held = set(doc["held"])
         s.day = doc["day"]
-        if type(s.day) is not int or s.day < 0:
+        s.floor = doc["floor"]
+        if type(s.day) is not int or type(s.floor) is not int or not 0 <= s.floor <= s.day:
             raise ValueError("bad day")
         for c, k, path, bhash, status, resp in doc["idem"]:
             s.idem[(c, k)] = [path, bhash, status, resp]
@@ -247,5 +259,7 @@ class State:
         s.change_log = list(doc["change_log"])
         s.open = {dep: dict(mine) for dep, mine in doc["open"].items()}
         s.closed = list(doc["closed"])
+        for entry in s.closed:
+            s.closed_of.setdefault(entry[0], []).append(entry)
         s.plans = {p["day"]: p for p in doc["plans"]}
         return s
