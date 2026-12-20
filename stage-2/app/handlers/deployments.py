@@ -7,7 +7,8 @@ def view(state, dep_id):
     d = state.deployments[dep_id]
     return {"deployment_id": dep_id, "team_id": d["team_id"], "criticality": d["criticality"],
             "windows": list(d["windows"]),
-            "packages": [{"package": p, "version": d["packages"][p]} for p in sorted(d["packages"])],
+            "packages": [dict(versions.shown(p), version=d["packages"][p])
+                         for p in sorted(d["packages"], key=versions.split)],   # ecosystem, then name
             "last_scan_day": d["last_scan_day"]}
 
 
@@ -33,21 +34,24 @@ class Scans:
         validate.day(body["day"])
         seen = set()
         for p in validate.array(body["packages"], "packages"):
-            validate.obj(p, ("package", "version"), what="a package entry")
+            validate.obj(p, ("package", "version"), ("ecosystem",), what="a package entry")
+            eco = versions.ecosystem(p)
             versions.package(p["package"])
-            versions.version(p["version"])
-            if p["package"] in seen:
+            versions.version(p["version"], eco)
+            if (eco, p["package"]) in seen:
                 raise invalid("a package is listed twice")
-            seen.add(p["package"])
+            seen.add((eco, p["package"]))
         return body
 
     @staticmethod
     def run(state, caller, params, clean):
+        running = {}
         for p in clean["packages"]:
-            if p["version"] not in state.releases.get(p["package"], {}):
-                raise conflict("unknown_release", "%s %s has not been released" % (p["package"], p["version"]))
-        op = {"t": "scan", "deployment_id": params["deployment_id"], "day": clean["day"],
-              "packages": {p["package"]: p["version"] for p in clean["packages"]}}
+            package = versions.pkey(versions.ecosystem(p), p["package"])
+            if state.released_as(package, p["version"]) is None:   # the same version, however written
+                raise conflict("unknown_release", "%s %s has not been released" % (package, p["version"]))
+            running[package] = p["version"]                        # kept as this scan wrote it
+        op = {"t": "scan", "deployment_id": params["deployment_id"], "day": clean["day"], "packages": running}
         state.apply(op)
         return 200, {"deployment": view(state, params["deployment_id"])}, op
 

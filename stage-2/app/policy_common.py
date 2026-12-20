@@ -48,7 +48,7 @@ def options(state, package, running):
     hit = per_package.get(running)
     if hit is not None:
         return hit
-    start = bisect.bisect_right([row[0] for row in rows], versions.key(running))
+    start = bisect.bisect_right([row[0] for row in rows], versions.key(package, running))
     seen = {}
     for vkey, ver, left in rows[start:]:
         if left in seen:
@@ -172,7 +172,8 @@ def quick(state, pair, day):
     for adv_id, due in pair.open.items():
         target = None
         for first, _, left in pair.choices:
-            if adv_id not in left and (target is None or versions.key(first) < versions.key(target)):
+            if adv_id not in left and (target is None or
+                                       versions.key(pair.package, first) < versions.key(pair.package, target)):
                 target = first
         if target is None:
             continue

@@ -1,22 +1,55 @@
-"""Versions and ranges (spec §3): MAJOR.MINOR.PATCH, compared as numbers."""
-import re
+"""Versions and ranges (spec §3; stage 2 "Ecosystems" and "Versions").
 
-from . import validate
+A package is its ecosystem and its name together. Inside the service that pair is one text,
+"<ecosystem>/<name>", the package key; a record shows the two side by side.
+The order of each ecosystem's versions is in orders.py.
+"""
+import functools
+
+from . import orders, validate
 from .errors import invalid
 
-_PART = r"(0|[1-9][0-9]{0,8})"
-VERSION_RE = re.compile(_PART + r"\." + _PART + r"\." + _PART)
+ECOSYSTEMS = ("plain", "wren", "heron", "crane")
+MAX_LENGTH = 64
 
 
-def key(text):
-    """The comparable form of a valid version: a tuple of three ints."""
-    a, b, c = text.split(".")
-    return (int(a), int(b), int(c))
+def ecosystem(body):
+    """The ecosystem a body names; without the field the package is in plain."""
+    value = body.get("ecosystem", "plain")
+    if type(value) is not str or value not in ECOSYSTEMS:
+        raise invalid("ecosystem is not one of plain, wren, heron, crane")
+    return value
 
 
-def version(value, what="version"):
-    if type(value) is not str or VERSION_RE.fullmatch(value) is None:
-        raise invalid("%s is not a version" % what)
+def pkey(eco, name):
+    return eco + "/" + name
+
+
+def split(package_key):
+    """(ecosystem, name) of a package key."""
+    eco, _, name = package_key.partition("/")
+    return eco, name
+
+
+def shown(package_key):
+    """The two fields a record carries for a package."""
+    eco, name = split(package_key)
+    return {"ecosystem": eco, "package": name}
+
+
+@functools.lru_cache(maxsize=200000)
+def _key(eco, text):
+    return orders.PARSE[eco](text)
+
+
+def key(package_key, text):
+    """The comparable form of a valid version of this package's ecosystem."""
+    return _key(package_key.partition("/")[0], text)
+
+
+def version(value, eco, what="version"):
+    if type(value) is not str or len(value) > MAX_LENGTH or _key(eco, value) is None:
+        raise invalid("%s is not a version of %s" % (what, eco))
     return value
 
 
@@ -26,7 +59,7 @@ def package(value):
     return value
 
 
-def ranges(value):
+def ranges(value, eco):
     validate.array(value, "ranges")
     if not 1 <= len(value) <= 10:
         raise invalid("ranges must hold 1 to 10 ranges")
@@ -34,30 +67,17 @@ def ranges(value):
         validate.obj(r, ("introduced", "fixed"), what="a range")
         for end in ("introduced", "fixed"):
             if r[end] is not None:
-                version(r[end], end)
+                version(r[end], eco, end)
         if r["introduced"] is not None and r["fixed"] is not None:
-            if not key(r["introduced"]) < key(r["fixed"]):
+            if not _key(eco, r["introduced"]) < _key(eco, r["fixed"]):
                 raise invalid("introduced must be older than fixed")
     return value
 
 
-def inside(vkey, rng):
-    """Is the version (as a key) inside one range?"""
-    if rng["introduced"] is not None and vkey < key(rng["introduced"]):
-        return False
-    if rng["fixed"] is not None and not vkey < key(rng["fixed"]):
-        return False
-    return True
-
-
-def inside_any(vkey, rngs):
-    return any(inside(vkey, r) for r in rngs)
-
-
-def range_keys(rngs):
+def range_keys(package_key, rngs):
     """Ranges in comparable form: [(introduced key or None, fixed key or None)]."""
-    return [(None if r["introduced"] is None else key(r["introduced"]),
-             None if r["fixed"] is None else key(r["fixed"])) for r in rngs]
+    return [(None if r["introduced"] is None else key(package_key, r["introduced"]),
+             None if r["fixed"] is None else key(package_key, r["fixed"])) for r in rngs]
 
 
 def inside_keys(vkey, rkeys):

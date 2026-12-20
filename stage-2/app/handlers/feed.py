@@ -3,24 +3,35 @@ from .. import validate, versions
 from ..errors import conflict, not_found
 
 
+def view(adv):
+    """The advisory record: the package's ecosystem beside its name, ranges as published."""
+    eco, name = versions.split(adv["package"])
+    return {"advisory_id": adv["advisory_id"], "ecosystem": eco, "package": name, "ranges": adv["ranges"],
+            "severity": adv["severity"], "likelihood": adv["likelihood"],
+            "published_day": adv["published_day"], "exploited_day": adv["exploited_day"]}
+
+
 class Releases:
     ROLES = ("feed",)
 
     @staticmethod
     def parse(body):
-        validate.obj(body, ("package", "version", "day"))
+        validate.obj(body, ("package", "version", "day"), ("ecosystem",))
+        eco = versions.ecosystem(body)
         versions.package(body["package"])
-        versions.version(body["version"])
+        versions.version(body["version"], eco)
         validate.day(body["day"])
         return body
 
     @staticmethod
     def run(state, caller, params, clean):
-        if clean["version"] in state.releases.get(clean["package"], {}):
+        package = versions.pkey(versions.ecosystem(clean), clean["package"])
+        if state.released_as(package, clean["version"]) is not None:   # the same version, however written
             raise conflict("already_released", "this package and version are already released")
-        op = {"t": "release", "package": clean["package"], "version": clean["version"], "day": clean["day"]}
+        op = {"t": "release", "package": package, "version": clean["version"], "day": clean["day"]}
         state.apply(op)
-        return 201, {"release": {"package": op["package"], "version": op["version"], "day": op["day"]}}, op
+        shown = dict(versions.shown(package), version=op["version"], day=op["day"])
+        return 201, {"release": shown}, op
 
 
 class Advisories:
@@ -28,10 +39,11 @@ class Advisories:
 
     @staticmethod
     def parse(body):
-        validate.obj(body, ("advisory_id", "package", "ranges", "severity", "likelihood", "day"))
+        validate.obj(body, ("advisory_id", "package", "ranges", "severity", "likelihood", "day"), ("ecosystem",))
         validate.ident(body["advisory_id"], "advisory_id")
+        eco = versions.ecosystem(body)
         versions.package(body["package"])
-        versions.ranges(body["ranges"])
+        versions.ranges(body["ranges"], eco)   # a range's bounds are in its advisory's ecosystem
         validate.integer(body["severity"], 0, 100, "severity")
         validate.integer(body["likelihood"], 0, 1000, "likelihood")
         validate.day(body["day"])
@@ -42,12 +54,13 @@ class Advisories:
         if clean["advisory_id"] in state.advisories:
             raise conflict("already_exists", "this advisory_id is already known")
         op = {"t": "advisory", "day": clean["day"], "advisory": {
-            "advisory_id": clean["advisory_id"], "package": clean["package"],
+            "advisory_id": clean["advisory_id"],
+            "package": versions.pkey(versions.ecosystem(clean), clean["package"]),
             "ranges": [{"introduced": r["introduced"], "fixed": r["fixed"]} for r in clean["ranges"]],
             "severity": clean["severity"], "likelihood": clean["likelihood"],
             "published_day": clean["day"], "exploited_day": None}}
         state.apply(op)
-        return 201, {"advisory": dict(state.advisories[clean["advisory_id"]])}, op
+        return 201, {"advisory": view(state.advisories[clean["advisory_id"]])}, op
 
 
 def _known_advisory(state, caller, params):
@@ -72,7 +85,7 @@ class Exploited:
             raise conflict("already_exploited", "this advisory is already flagged exploited")
         op = {"t": "exploited", "advisory_id": params["advisory_id"], "day": clean["day"]}
         state.apply(op)
-        return 200, {"advisory": dict(adv)}, op
+        return 200, {"advisory": view(adv)}, op
 
 
 class GetAdvisory:
@@ -81,4 +94,4 @@ class GetAdvisory:
 
     @staticmethod
     def run(state, caller, params, query):
-        return 200, {"advisory": dict(state.advisories[params["advisory_id"]])}
+        return 200, {"advisory": view(state.advisories[params["advisory_id"]])}

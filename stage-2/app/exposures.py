@@ -19,7 +19,8 @@ def fix_by(opened_day, severity):
 def holds(state, dep, adv):
     """Rule 2: the deployment runs the advisory's package at a version inside a range."""
     running = dep["packages"].get(adv["package"])
-    return running is not None and versions.inside_keys(versions.key(running), state.range_keys[adv["advisory_id"]])
+    return running is not None and versions.inside_keys(versions.key(adv["package"], running),
+                                                        state.range_keys[adv["advisory_id"]])
 
 
 def _settle(state, dep_id, adv_id, day):
@@ -69,8 +70,9 @@ def weight(state, dep_id, adv_id, day):
 def view(state, dep_id, adv_id):
     adv = state.advisories[adv_id]
     opened, due = state.open[dep_id][adv_id]
-    return {"deployment_id": dep_id, "advisory_id": adv_id, "package": adv["package"],
-            "version": state.deployments[dep_id]["packages"][adv["package"]],
+    eco, name = versions.split(adv["package"])
+    return {"deployment_id": dep_id, "advisory_id": adv_id, "ecosystem": eco, "package": name,
+            "version": state.deployments[dep_id]["packages"][adv["package"]],   # as the latest scan wrote it
             "opened_day": opened, "fix_by": due,
             "exploited": adv["exploited_day"] is not None, "overdue": state.day > due}
 

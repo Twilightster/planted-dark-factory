@@ -9,7 +9,7 @@ import json
 
 from . import exposures, versions
 
-FORMAT = "exposure-state/1"
+FORMAT = "exposure-state/2"
 
 
 def body_hash(body):
@@ -27,7 +27,8 @@ class State:
         self.day = 0             # highest accepted day
         self.idem = {}           # (caller, key) -> [path, body hash, status, response body]
         self.token_log = []      # every new token given: op dicts
-        self.releases = {}       # package -> {version: release day}
+        self.releases = {}       # package key -> {version as released: release day}
+        self.rel_text = {}       # package key -> {version key: version as released}, derived
         self.advisories = {}     # advisory_id -> advisory record
         self.by_package = {}     # package -> [advisory_id], derived
         self.sorted_rel = {}     # package -> [(version key, version)] oldest first, derived
@@ -82,7 +83,9 @@ class State:
 
     def _op_release(self, op):
         self.releases.setdefault(op["package"], {})[op["version"]] = op["day"]
-        bisect.insort(self.sorted_rel.setdefault(op["package"], []), (versions.key(op["version"]), op["version"]))
+        vkey = versions.key(op["package"], op["version"])
+        self.rel_text.setdefault(op["package"], {})[vkey] = op["version"]
+        bisect.insort(self.sorted_rel.setdefault(op["package"], []), (vkey, op["version"]))
         self.close_cache.pop(op["package"], None)  # a new release can change which version closes
 
     def _op_advisory(self, op):
@@ -93,7 +96,11 @@ class State:
 
     def _index_advisory(self, adv):
         self.by_package.setdefault(adv["package"], []).append(adv["advisory_id"])
-        self.range_keys[adv["advisory_id"]] = versions.range_keys(adv["ranges"])
+        self.range_keys[adv["advisory_id"]] = versions.range_keys(adv["package"], adv["ranges"])
+
+    def released_as(self, package, version):
+        """The text this version of the package was released under, or None: the same version, however written."""
+        return self.rel_text.get(package, {}).get(versions.key(package, version))
 
     def _op_exploited(self, op):
         self.advisories[op["advisory_id"]]["exploited_day"] = op["day"]
@@ -179,7 +186,8 @@ class State:
         for adv in s.advisories.values():
             s._index_advisory(adv)
         for package, released in s.releases.items():
-            s.sorted_rel[package] = sorted((versions.key(v), v) for v in released)
+            s.sorted_rel[package] = sorted((versions.key(package, v), v) for v in released)
+            s.rel_text[package] = {vkey: v for vkey, v in s.sorted_rel[package]}
         s.change_log = list(doc["change_log"])
         s.open = {dep: dict(mine) for dep, mine in doc["open"].items()}
         s.closed = list(doc["closed"])

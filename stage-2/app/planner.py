@@ -25,7 +25,8 @@ def closing_version(state, adv_id, package, running):
     released = state.sorted_rel.get(package, [])
     rkeys = state.range_keys[adv_id]
     target = None
-    for i in range(bisect.bisect_right(released, (versions.key(running), running)), len(released)):
+    newer = bisect.bisect_right(released, versions.key(package, running), key=lambda r: r[0])
+    for i in range(newer, len(released)):
         if not versions.inside_keys(released[i][0], rkeys):
             target = released[i][1]
             break

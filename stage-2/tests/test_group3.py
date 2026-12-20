@@ -52,7 +52,7 @@ class Group3(unittest.TestCase):
         self.assertEqual(self.exposures()["exposures"], [])
         self.scan("d1", 4, libz="1.0.0")  # opens through the scan, on the scan's day
         self.assertEqual(self.exposures(), {"exposures": [
-            {"deployment_id": "d1", "advisory_id": "A1", "package": "libz", "version": "1.0.0",
+            {"deployment_id": "d1", "advisory_id": "A1", "ecosystem": "plain", "package": "libz", "version": "1.0.0",
              "opened_day": 4, "fix_by": 34, "exploited": False, "overdue": False}], "has_more": False})
         self.scan("d1", 6, libz="1.1.0")  # still inside the range: the same exposure, new version
         e = self.exposures()["exposures"][0]
@@ -130,17 +130,17 @@ class Group3(unittest.TestCase):
         self.scan("d2", 0, libz="1.1.0")                 # criticality 5, window 1
         r = self.s.post("/plans", {"day": 7, "slots": 12}, token=OPS)  # day 7: 7 mod 7 = 0, only d1
         self.assertEqual(r, (201, {"plan": {"day": 7, "slots": 12, "upgrades": [
-            {"deployment_id": "d1", "package": "app", "version": "2.1.0"},     # weight 240
-            {"deployment_id": "d1", "package": "libz", "version": "1.2.0"}]}}))  # weight 225, oldest fix
+            {"deployment_id": "d1", "ecosystem": "plain", "package": "app", "version": "2.1.0"},     # weight 240
+            {"deployment_id": "d1", "ecosystem": "plain", "package": "libz", "version": "1.2.0"}]}}))  # weight 225, oldest fix
         r = self.s.post("/plans", {"day": 7, "slots": 1}, token=OPS)
         self.assertEqual((r[0], code(r)), (409, "already_planned"))
         # a plan changes nothing a deployment runs
         d = self.s.call("GET", "/deployments/d1", token=OPS)[1]["deployment"]
-        self.assertEqual(d["packages"], [{"package": "app", "version": "2.0.0"}, {"package": "libz", "version": "1.0.0"}])
+        self.assertEqual(d["packages"], [{"ecosystem": "plain", "package": "app", "version": "2.0.0"}, {"ecosystem": "plain", "package": "libz", "version": "1.0.0"}])
         r = self.s.post("/plans", {"day": 8, "slots": 0}, token=OPS)  # day 8: d2's window, no slots
         self.assertEqual(r[1]["plan"]["upgrades"], [])
         r = self.s.post("/plans", {"day": 10, "slots": 1}, token=OPS)  # day 10: 3, d1, one slot: the heavier
-        self.assertEqual(r[1]["plan"]["upgrades"], [{"deployment_id": "d1", "package": "app", "version": "2.1.0"}])
+        self.assertEqual(r[1]["plan"]["upgrades"], [{"deployment_id": "d1", "ecosystem": "plain", "package": "app", "version": "2.1.0"}])
         r = self.s.post("/plans", {"day": 11, "slots": 5}, token=OPS)  # no window on 4
         self.assertEqual(r[1]["plan"]["upgrades"], [])
         for body in ({"day": 12}, {"slots": 1}, {"day": 12, "slots": -1}, {"day": 12, "slots": 1001},

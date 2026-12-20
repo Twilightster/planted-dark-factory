@@ -28,7 +28,7 @@ class Group2(unittest.TestCase):
 
     def test_release(self):
         self.assertEqual(self.release("libz", "1.2.0"),
-                         (201, {"release": {"package": "libz", "version": "1.2.0", "day": 0}}))
+                         (201, {"release": {"ecosystem": "plain", "package": "libz", "version": "1.2.0", "day": 0}}))
         r = self.release("libz", "1.2.0", day=1)
         self.assertEqual((r[0], code(r)), (409, "already_released"))
         self.assertEqual(self.release("libz", "1.10.0")[0], 201)
@@ -47,7 +47,7 @@ class Group2(unittest.TestCase):
 
     def test_advisory(self):
         r = self.s.post("/advisories", ADV, token=FEED)  # the package has no release yet
-        want = dict(ADV, published_day=3, exploited_day=None)
+        want = dict(ADV, ecosystem="plain", published_day=3, exploited_day=None)
         del want["day"]
         self.assertEqual(r, (201, {"advisory": want}))
         r = self.s.post("/advisories", dict(ADV, package="other", day=4), token=FEED)
@@ -107,14 +107,14 @@ class Group2(unittest.TestCase):
                                        {"package": "app", "version": "2.0.0"}]}
         r = self.s.post("/deployments/d1/scans", body, token=SCAN)
         self.assertEqual(r[0], 200)
-        self.assertEqual(r[1]["deployment"]["packages"], [{"package": "app", "version": "2.0.0"},
-                                                          {"package": "libz", "version": "1.0.0"},
-                                                          {"package": "zed", "version": "0.1.0"}])
+        self.assertEqual(r[1]["deployment"]["packages"], [{"ecosystem": "plain", "package": "app", "version": "2.0.0"},
+                                                          {"ecosystem": "plain", "package": "libz", "version": "1.0.0"},
+                                                          {"ecosystem": "plain", "package": "zed", "version": "0.1.0"}])
         self.assertEqual(r[1]["deployment"]["last_scan_day"], 4)
         self.assertEqual(self.s.call("GET", "/deployments/d1", token=T1), r)
         # the list replaces everything; an empty list means it runs nothing
         r = self.s.post("/deployments/d1/scans", {"day": 5, "packages": [{"package": "libz", "version": "1.2.0"}]}, token=SCAN)
-        self.assertEqual(r[1]["deployment"]["packages"], [{"package": "libz", "version": "1.2.0"}])
+        self.assertEqual(r[1]["deployment"]["packages"], [{"ecosystem": "plain", "package": "libz", "version": "1.2.0"}])
         r = self.s.post("/deployments/d1/scans", {"day": 6, "packages": []}, token=SCAN)
         self.assertEqual((r[1]["deployment"]["packages"], r[1]["deployment"]["last_scan_day"]), ([], 6))
 

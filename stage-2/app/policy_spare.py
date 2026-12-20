@@ -30,7 +30,7 @@ def fill(state, day, slots, upgrades):
             rows = common.cover(state, package)
             if not rows or rows[-1][1] == running:
                 continue
-            here = versions.key(running)
+            here = versions.key(package, running)
             now = frozenset(a for a in state.by_package.get(package, ())
                             if versions.inside_keys(here, state.range_keys[a]))
             behind = 0

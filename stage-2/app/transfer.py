@@ -5,7 +5,7 @@ import json
 from .errors import invalid
 from .state import State
 
-FORMAT = "exposure-export/1"
+FORMAT = "exposure-export/2"
 
 
 def _digest(state_doc):

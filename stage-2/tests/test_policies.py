@@ -47,7 +47,7 @@ def check(test, state, day, slots, upgrades, label):
         test.assertIn(day % 7, state.values_on(up["deployment_id"], day)[1], label)
         test.assertIn(up["package"], dep["packages"], label)
         test.assertIn(up["version"], state.releases[up["package"]], label)
-        test.assertGreater(versions.key(up["version"]), versions.key(dep["packages"][up["package"]]), label)
+        test.assertGreater(versions.key(up["package"], up["version"]), versions.key(up["package"], dep["packages"][up["package"]]), label)
         test.assertNotIn((up["deployment_id"], up["package"]), seen, label)
         seen.add((up["deployment_id"], up["package"]))
     if len(upgrades) == slots:
@@ -59,10 +59,10 @@ def check(test, state, day, slots, upgrades, label):
             package = state.advisories[adv_id]["package"]
             if (dep_id, package) in seen:
                 continue
-            here = versions.key(state.deployments[dep_id]["packages"][package])
+            here = versions.key(package, state.deployments[dep_id]["packages"][package])
             for version in state.releases[package]:
-                closes = versions.key(version) > here and not versions.inside_keys(
-                    versions.key(version), state.range_keys[adv_id])
+                closes = versions.key(package, version) > here and not versions.inside_keys(
+                    versions.key(package, version), state.range_keys[adv_id])
                 test.assertFalse(closes, "%s: %s/%s could still be closed by %s" % (label, dep_id, adv_id, version))
 
 
@@ -104,10 +104,10 @@ class Policies(unittest.TestCase):
                      "tok-scan")
         state = running.service.state
         self.assertEqual(planner.POLICIES["baseline"](state, 0, 5),
-                         [{"deployment_id": "d1", "package": "libz", "version": "1.1.0"}])
+                         [{"deployment_id": "d1", "package": "plain/libz", "version": "1.1.0"}])
         for name in ("gain", "ahead", "odds", "spare", "fade"):
             self.assertEqual(planner.POLICIES[name](state, 0, 5),
-                             [{"deployment_id": "d1", "package": "libz", "version": "1.3.0"}], name)
+                             [{"deployment_id": "d1", "package": "plain/libz", "version": "1.3.0"}], name)
 
 
     def test_default_is_the_kept_policy_and_baseline_stays_selectable(self):
@@ -193,7 +193,7 @@ class Policies(unittest.TestCase):
         def value(pair, left):
             scored.append(pair.dep_id)
             return 1.0
-        want = [{"deployment_id": "d2", "package": "liba", "version": "1.1.0"}]
+        want = [{"deployment_id": "d2", "package": "plain/liba", "version": "1.1.0"}]
         os.environ["PLAN_CLOCK_SHARE"] = "0"       # the improving work stops at once
         self.assertEqual(policy_common.choose(state, 0, 5, value), want)
         self.assertEqual(scored, [])               # every pair was finished the quick way
