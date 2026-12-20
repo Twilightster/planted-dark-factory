@@ -1,0 +1,20 @@
+started pid 27344 on 18471, data C:\Users\HP\AppData\Local\Temp\rev-sumcache-__n4gzxw
+PASS C0 nothing open got {"day": 0, "open_exposures": 0, "overdue": 0, "exploited_open": 0, "risk": 0} want {"day": 0, "open_exposures": 0, "overdue": 0, "exploited_open": 0, "risk": 0}
+PASS C1 publication opens two got {"day": 0, "open_exposures": 2, "overdue": 0, "exploited_open": 0, "risk": 375} want {"day": 0, "open_exposures": 2, "overdue": 0, "exploited_open": 0, "risk": 375}
+PASS C2 exploited mark got {"day": 1, "open_exposures": 2, "overdue": 0, "exploited_open": 2, "risk": 3750} want {"day": 1, "open_exposures": 2, "overdue": 0, "exploited_open": 2, "risk": 3750}
+PASS C3 criticality change got {"day": 1, "open_exposures": 2, "overdue": 0, "exploited_open": 2, "risk": 6000} want {"day": 1, "open_exposures": 2, "overdue": 0, "exploited_open": 2, "risk": 6000}
+PASS C3b windows-only change leaves figures got {"day": 1, "open_exposures": 2, "overdue": 0, "exploited_open": 2, "risk": 6000} want {"day": 1, "open_exposures": 2, "overdue": 0, "exploited_open": 2, "risk": 6000}
+PASS C4 scan closes one got {"day": 2, "open_exposures": 1, "overdue": 0, "exploited_open": 1, "risk": 2250} want {"day": 2, "open_exposures": 1, "overdue": 0, "exploited_open": 1, "risk": 2250}
+PASS C5 scan opens again got {"day": 2, "open_exposures": 2, "overdue": 0, "exploited_open": 2, "risk": 6000} want {"day": 2, "open_exposures": 2, "overdue": 0, "exploited_open": 2, "risk": 6000}
+PASS C6 day = fix_by, nothing overdue got {"day": 30, "open_exposures": 2, "overdue": 0, "exploited_open": 2, "risk": 6000} want {"day": 30, "open_exposures": 2, "overdue": 0, "exploited_open": 2, "risk": 6000}
+PASS C7 a new day alone makes it overdue got {"day": 31, "open_exposures": 2, "overdue": 1, "exploited_open": 2, "risk": 15000} want {"day": 31, "open_exposures": 2, "overdue": 1, "exploited_open": 2, "risk": 15000}
+PASS C8 a refused write (already_released) leaves the day got {"day": 80, "open_exposures": 2, "overdue": 2, "exploited_open": 2, "risk": 30000} want {"day": 80, "open_exposures": 2, "overdue": 2, "exploited_open": 2, "risk": 30000}
+stopped pid 27344
+PASS C9 after a restart got {"day": 80, "open_exposures": 2, "overdue": 2, "exploited_open": 2, "risk": 30000} want {"day": 80, "open_exposures": 2, "overdue": 2, "exploited_open": 2, "risk": 30000}
+PASS C10 export 200 200
+PASS C11 after reset got {"day": 0, "open_exposures": 0, "overdue": 0, "exploited_open": 0, "risk": 0} want {"day": 0, "open_exposures": 0, "overdue": 0, "exploited_open": 0, "risk": 0}
+PASS C12 import accepted (204, None)
+PASS C13 after import got {"day": 80, "open_exposures": 2, "overdue": 2, "exploited_open": 2, "risk": 30000} want {"day": 80, "open_exposures": 2, "overdue": 2, "exploited_open": 2, "risk": 30000}
+PASS C14 publication after import got {"day": 80, "open_exposures": 4, "overdue": 2, "exploited_open": 2, "risk": 30320} want {"day": 80, "open_exposures": 4, "overdue": 2, "exploited_open": 2, "risk": 30320}
+stopped pid 13904
+TOTAL 16 checks, 0 failed []
