@@ -9,7 +9,7 @@ were measured against it.
 import bisect
 import os
 
-from . import policy_ahead, policy_fade, policy_gain, policy_group, policy_odds, policy_spare, versions
+from . import policy_ahead, policy_fade, policy_gain, policy_group, policy_odds, policy_ride, policy_spare, versions
 from .slots import Slots
 
 DEFAULT = "ahead"
@@ -113,6 +113,8 @@ POLICIES = {
     "spare": policy_spare.plan,
     "fade": policy_fade.plan,
     "group": policy_group.plan,
+    "ride": policy_ride.plan,
+    "wager": policy_ride.plan_odds,
 }
 
 

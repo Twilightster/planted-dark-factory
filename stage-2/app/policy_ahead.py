@@ -9,9 +9,9 @@ days they apply, not the weight it removes today alone.
 The span has two parts. PLAN_AHEAD_DAYS is the same for every pair (7 when unset: one round of
 every deployment's windows). PLAN_AHEAD_GAP adds the days the pair would wait if it is skipped
 today, since §1 rule 3 lets a plan upgrade "only deployments whose windows include the plan's
-day": 1 adds the days to the deployment's next window; 2 (when unset) counts a window less
-when it falls on a day of the week with few slots, as the service's own plans show them;
-0 adds nothing.
+day": 1 adds the days to the deployment's next window; 2 (when unset) counts a window less when
+it falls on a day of the week with few slots, as the service's own plans show them; 3 does
+the same and leaves out the windows on days the deployment is frozen; 0 adds nothing.
 """
 import os
 
@@ -46,13 +46,16 @@ def slot_shares(state, slots):
     return [seen.get(weekday, slots) / most for weekday in range(7)]
 
 
-def wait(windows, day, shares, far=28):
-    """Days a pair skipped today can expect to wait: a window on a day with few slots counts for less."""
+def wait(windows, day, shares, far=28, frozen=()):
+    """Days a pair skipped today can expect to wait: a window on a day with few slots counts for less.
+
+    frozen holds (from, until) of the deployment's freezes: a window on a frozen day is no window.
+    """
     left = 1.0
     days = 0.0
     for step in range(1, far + 1):
         weekday = (day + step) % 7
-        if weekday in windows:
+        if weekday in windows and not any(first <= day + step <= last for first, last in frozen):
             days += left * shares[weekday] * step
             left *= 1.0 - shares[weekday]
             if left <= 0.0:
@@ -66,7 +69,7 @@ def horizon_of(state, day, slots):
     mode = gap_mode()
     if mode == "1":
         return lambda pair: max(1, days + pair.gap)
-    if mode == "2":
+    if mode in ("2", "3"):
         shares = slot_shares(state, slots)
         known = {}
 
@@ -75,7 +78,17 @@ def horizon_of(state, day, slots):
             if windows not in known:
                 known[windows] = max(1, days + int(round(wait(windows, day, shares))))
             return known[windows]
-        return with_wait
+        if mode == "2":
+            return with_wait
+        # stage 2 "Freezes": "On a day it is frozen, a plan has no upgrade of it, whatever its
+        # windows", and a freeze is known from the day it is posted: the wait skips those days
+        def thawed(pair):
+            ahead = tuple(sorted((first, last) for first, last in state.frozen.get(pair.dep_id, ()) if last > day))
+            if not ahead:
+                return with_wait(pair)
+            windows = tuple(state.values_on(pair.dep_id, day)[1])
+            return max(1, days + int(round(wait(windows, day, shares, frozen=ahead))))
+        return thawed
     return lambda pair: max(1, days)
 
 
@@ -125,13 +138,14 @@ def value_over(state, pair, left, day, days, chance_of=None):
     return worth
 
 
-def kept_value(state, day, horizon):
+def kept_value(state, day, horizon, chance_of=None):
     """value(pair, left) for a plan, with each advisory's weight over the span worked out once.
 
     §11: an exposure weighs its deployment's criticality times figures of the advisory, the
     fix-by day and the day. So the sum for criticality 1 is kept per package, running version,
     open exposures, span and advisories left, and a pair's value is its criticality times that
-    sum: the same number as value_over(), since every term is a whole number.
+    sum: the same number as value_over(), since every term is a whole number. chance_of(advisory)
+    is the daily chance it becomes exploited, when a way counts that in (see policy_odds).
     """
     kept = {}
 
@@ -143,7 +157,7 @@ def kept_value(state, day, horizon):
         if unit is None:
             crit, pair.crit = pair.crit, 1
             try:
-                unit = kept[key] = value_over(state, pair, left, day, pair.same[3])
+                unit = kept[key] = value_over(state, pair, left, day, pair.same[3], chance_of)
             finally:
                 pair.crit = crit
         return pair.crit * unit

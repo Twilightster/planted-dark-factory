@@ -15,6 +15,7 @@ def measure(state, day, slots, upgrades):
            "no_fix_released": 0, "closed_by_plan": 0, "left_by_version": 0, "no_slot": 0,
            "opened_by_plan": 0, "overdue": 0, "exploited": 0, "exposures": 0,
            "gap_weight": 0, "idle_upgrades": 0, "frozen": 0, "frozen_fixable": 0,
+           "open_plain": 0, "no_slot_plain": 0, "outside_window_plain": 0, "closed_plain": 0,
            "slots_used": slot_count.count(upgrades, versions.key),
            "plain_upgrades": sum(1 for u in upgrades if u["package"].startswith("plain/"))}
     for pair in common.pairs(state, day, every_deployment=True):
@@ -43,6 +44,8 @@ def measure(state, day, slots, upgrades):
             adv = state.advisories[adv_id]
             fixable = any(adv_id not in left for _, _, left in pair.choices)
             out["open"] += w
+            plain = w if pair.package.startswith("plain/") else 0
+            out["open_plain"] += plain
             out["exposures"] += 1
             if day > due:
                 out["overdue"] += w
@@ -54,17 +57,20 @@ def measure(state, day, slots, upgrades):
                     out["frozen_fixable"] += w
             elif not inside:
                 out["outside_window"] += w
+                out["outside_window_plain"] += plain
                 if fixable:
                     out["outside_window_fixable"] += w
             elif not fixable:
                 out["no_fix_released"] += w
             elif target is None:
                 out["no_slot"] += w
+                out["no_slot_plain"] += plain
                 out["gap_weight"] += w * pair.gap
             elif left_after is not None and adv_id in left_after:
                 out["left_by_version"] += w
             else:
                 out["closed_by_plan"] += w
+                out["closed_plain"] += plain
     return out
 
 

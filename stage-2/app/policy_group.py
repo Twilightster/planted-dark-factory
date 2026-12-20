@@ -66,9 +66,9 @@ class Package:
         self.round += 1
 
 
-def plan(state, day, slots):
+def plan(state, day, slots, chance_of=None):
     clock = common.Clock()
-    value = ahead.kept_value(state, day, ahead.horizon_of(state, day, slots))
+    value = ahead.kept_value(state, day, ahead.horizon_of(state, day, slots), chance_of)
     newest = common.newest_wanted()
     plain, shared = [], {}
     for pair in common.pairs(state, day):
