@@ -8,6 +8,7 @@ data folder: `python -m app` in the stage folder with PORT, DATA_DIR and HOST se
 The stage folder is SERVICE_SRC, or `stage-1` at the top of the repo. They stop only the
 process they started, by its own handle.
 """
+import http.client
 import os
 import pathlib
 import socket
@@ -183,7 +184,7 @@ class Service:
                 with urllib.request.urlopen(base + "/health", timeout=2) as got:
                     if got.status == 200:
                         return base
-            except OSError:
+            except (OSError, http.client.HTTPException):
                 time.sleep(0.1)
         self.kill()
         raise AssertionError(f"no /health within 60 s after start {self.starts}; log in {self.work}")

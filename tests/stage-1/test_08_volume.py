@@ -253,6 +253,25 @@ class Volume(unittest.TestCase):
         late = plan(2, 1)
         self.assertEqual((late.status, late.json["error"]["code"]), (409, "already_planned"))
 
+    def test_4b_twenty_plans_a_day_at_once_give_one_plan(self):             # S1-56
+        """§10: a day has one plan. At this volume a plan takes long enough to work out that
+        twenty requests for one day are all under way together; days 3 to 8, twenty each."""
+        for day in range(3, 9):
+            out = self.together([lambda: plan(day, 1000) for _ in range(20)])
+            for got, _ in out:
+                self.assertTrue(hasattr(got, "status"), f"day {day}: no answer: {got!r}")
+            self.assertEqual(sorted(got.status for got, _ in out), [201] + [409] * 19,
+                             f"twenty plans for day {day} in flight: one plan, nineteen refused")
+            for got, _ in out:
+                if got.status == 409:
+                    self.assertEqual(got.json["error"]["code"], "already_planned", f"day {day}")
+                else:
+                    self.assertEqual((got.json["plan"]["day"], got.json["plan"]["slots"],
+                                      len(got.json["plan"]["upgrades"])), (day, 1000, 1000))
+        again = plan(8, 1)
+        self.assertEqual((again.status, again.json["error"]["code"]), (409, "already_planned"))
+        self.assertEqual(self.summary(), dict(AFTER, day=8))
+
     def test_5_reset_over_the_full_volume_within_10_s(self):                # S1-10
         got, seconds = timed(reset)
         self.assertEqual(got.status, 204, repr(got))
