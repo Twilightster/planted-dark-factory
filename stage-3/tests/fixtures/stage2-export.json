@@ -1,0 +1,1212 @@
+{
+ "export": {
+  "checksum": "338a3f8335a8329c26d63254763f1858059bb3b5d0afe421ac433d17a7fa1a07",
+  "format": "exposure-export/2",
+  "state": {
+   "advisories": {
+    "A1": {
+     "advisory_id": "A1",
+     "exploited_day": 3,
+     "likelihood": 10,
+     "package": "heron/libz",
+     "published_day": 0,
+     "ranges": [
+      {
+       "fixed": "2.0",
+       "introduced": null
+      }
+     ],
+     "severity": 80
+    },
+    "A2": {
+     "advisory_id": "A2",
+     "exploited_day": null,
+     "likelihood": 0,
+     "package": "plain/liba",
+     "published_day": 0,
+     "ranges": [
+      {
+       "fixed": "1.1.0",
+       "introduced": null
+      }
+     ],
+     "severity": 95
+    }
+   },
+   "change_log": [
+    {
+     "criticality": 4,
+     "day": 3,
+     "deployment_id": "d1",
+     "t": "change"
+    }
+   ],
+   "closed": [
+    [
+     "d1",
+     "A2",
+     1,
+     8,
+     4
+    ]
+   ],
+   "day": 4,
+   "deployments": {
+    "d1": {
+     "criticality": 4,
+     "history": [
+      [
+       0,
+       3,
+       [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      ],
+      [
+       3,
+       4,
+       [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      ]
+     ],
+     "last_scan_day": 4,
+     "packages": {
+      "heron/libz": "1",
+      "plain/liba": "1.1.0"
+     },
+     "team_id": "t1",
+     "windows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    "d2": {
+     "criticality": 5,
+     "history": [
+      [
+       0,
+       5,
+       [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      ]
+     ],
+     "last_scan_day": 2,
+     "packages": {
+      "heron/libz": "1.0.0"
+     },
+     "team_id": "t2",
+     "windows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    "d3": {
+     "criticality": 1,
+     "history": [
+      [
+       0,
+       1,
+       [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      ]
+     ],
+     "last_scan_day": null,
+     "packages": {},
+     "team_id": "t2",
+     "windows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   "format": "exposure-state/2",
+   "freezes": [
+    [
+     "d2",
+     4,
+     5,
+     3
+    ]
+   ],
+   "held": [
+    "tok-feed",
+    "tok-ops",
+    "tok-scan",
+    "tok-t1",
+    "tok-t2"
+   ],
+   "idem": [
+    [
+     "feed",
+     "r1",
+     "/releases",
+     "e6c924c39885d321654c9a89378d189d9acdb23fc6c70ac1249ef8d95664bc62",
+     201,
+     {
+      "release": {
+       "day": 0,
+       "ecosystem": "heron",
+       "package": "libz",
+       "version": "1.0"
+      }
+     }
+    ],
+    [
+     "feed",
+     "r2",
+     "/releases",
+     "f4bcb54c4f85c1720a50b4bd11df9fd10a49aa9fb754db089c790ea93d962f40",
+     201,
+     {
+      "release": {
+       "day": 0,
+       "ecosystem": "heron",
+       "package": "libz",
+       "version": "2.0"
+      }
+     }
+    ],
+    [
+     "feed",
+     "r3",
+     "/releases",
+     "d25d58dd256b79745c51fe19f47678c3e49b3c6ad4c626c0992a1de56dedc12b",
+     201,
+     {
+      "release": {
+       "day": 0,
+       "ecosystem": "heron",
+       "package": "libz",
+       "version": "2.1"
+      }
+     }
+    ],
+    [
+     "feed",
+     "r4",
+     "/releases",
+     "808af242a446b8a27cbd2f5e4293138918573eeb78c615963c4edace099ee7c6",
+     201,
+     {
+      "release": {
+       "day": 0,
+       "ecosystem": "plain",
+       "package": "liba",
+       "version": "1.0.0"
+      }
+     }
+    ],
+    [
+     "feed",
+     "r5",
+     "/releases",
+     "436f5d32062937c2dba408824d78defe605e8a974b27cfc039ba5cc6eaf8b596",
+     201,
+     {
+      "release": {
+       "day": 0,
+       "ecosystem": "plain",
+       "package": "liba",
+       "version": "1.1.0"
+      }
+     }
+    ],
+    [
+     "feed",
+     "r6",
+     "/releases",
+     "34f58a2dca838377604bd9ab9b7613aaf9528902fbee34499b079dd9c3cc1422",
+     409,
+     {
+      "error": {
+       "code": "already_released",
+       "message": "this package and version are already released"
+      }
+     }
+    ],
+    [
+     "feed",
+     "a1",
+     "/advisories",
+     "245c1d95f837605b26ecb249405a6a9f24ff1ba87ce7976bbb7ce71103dfbd2f",
+     201,
+     {
+      "advisory": {
+       "advisory_id": "A1",
+       "ecosystem": "heron",
+       "exploited_day": null,
+       "likelihood": 10,
+       "package": "libz",
+       "published_day": 0,
+       "ranges": [
+        {
+         "fixed": "2.0",
+         "introduced": null
+        }
+       ],
+       "severity": 80
+      }
+     }
+    ],
+    [
+     "feed",
+     "a2",
+     "/advisories",
+     "c99c260865185a921176d0852d37a31aecc9b3c2bb85e3efdc2d889872884643",
+     201,
+     {
+      "advisory": {
+       "advisory_id": "A2",
+       "ecosystem": "plain",
+       "exploited_day": null,
+       "likelihood": 0,
+       "package": "liba",
+       "published_day": 0,
+       "ranges": [
+        {
+         "fixed": "1.1.0",
+         "introduced": null
+        }
+       ],
+       "severity": 95
+      }
+     }
+    ],
+    [
+     "scanner",
+     "s1",
+     "/deployments/d1/scans",
+     "280502c49da372dae3bbf8da4c16fc90a59ab681802cd05f0184c18ba1081258",
+     200,
+     {
+      "deployment": {
+       "criticality": 3,
+       "deployment_id": "d1",
+       "last_scan_day": 1,
+       "packages": [
+        {
+         "ecosystem": "heron",
+         "package": "libz",
+         "version": "1"
+        },
+        {
+         "ecosystem": "plain",
+         "package": "liba",
+         "version": "1.0.0"
+        }
+       ],
+       "team_id": "t1",
+       "windows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      }
+     }
+    ],
+    [
+     "scanner",
+     "s2",
+     "/deployments/d2/scans",
+     "f1ea8028b2542d2e7f4d84303c6788e74000911a7834856145d5cd4094993914",
+     200,
+     {
+      "deployment": {
+       "criticality": 5,
+       "deployment_id": "d2",
+       "last_scan_day": 2,
+       "packages": [
+        {
+         "ecosystem": "heron",
+         "package": "libz",
+         "version": "1.0.0"
+        }
+       ],
+       "team_id": "t2",
+       "windows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      }
+     }
+    ],
+    [
+     "ops",
+     "c1",
+     "/deployments/d1/changes",
+     "c5eb766028285ef42dbc60aeb314fd1ea9501f6fa8a88a4a26bc2a82cfa342a2",
+     200,
+     {
+      "deployment": {
+       "criticality": 4,
+       "deployment_id": "d1",
+       "last_scan_day": 1,
+       "packages": [
+        {
+         "ecosystem": "heron",
+         "package": "libz",
+         "version": "1"
+        },
+        {
+         "ecosystem": "plain",
+         "package": "liba",
+         "version": "1.0.0"
+        }
+       ],
+       "team_id": "t1",
+       "windows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      }
+     }
+    ],
+    [
+     "feed",
+     "e1",
+     "/advisories/A1/exploited",
+     "5fa671ada70a44cdf19480560b0d6f8d15b2174a196eae39d09216e04a43140c",
+     200,
+     {
+      "advisory": {
+       "advisory_id": "A1",
+       "ecosystem": "heron",
+       "exploited_day": 3,
+       "likelihood": 10,
+       "package": "libz",
+       "published_day": 0,
+       "ranges": [
+        {
+         "fixed": "2.0",
+         "introduced": null
+        }
+       ],
+       "severity": 80
+      }
+     }
+    ],
+    [
+     "feed",
+     "y1",
+     "/yanks",
+     "42babe5d829252b547b00fc974ff48636c05a09b3d9dc3ef119d3cb150792fd3",
+     200,
+     {
+      "yank": {
+       "day": 3,
+       "ecosystem": "heron",
+       "package": "libz",
+       "version": "2.0"
+      }
+     }
+    ],
+    [
+     "ops",
+     "f1",
+     "/freezes",
+     "3168ec3e1711420147099ee96849a7a5f191fbba33d89f09e8768f26b2f1e60d",
+     201,
+     {
+      "freeze": {
+       "day": 3,
+       "deployment_id": "d2",
+       "from": 4,
+       "until": 5
+      }
+     }
+    ],
+    [
+     "ops",
+     "p1",
+     "/plans",
+     "3ca2882a73b8c64afda0dbbea8ad607df3c3f9c7986dd9e03ab5cd747e3d8f48",
+     201,
+     {
+      "plan": {
+       "day": 4,
+       "slots": 1,
+       "upgrades": [
+        {
+         "deployment_id": "d1",
+         "ecosystem": "heron",
+         "package": "libz",
+         "version": "2.1"
+        }
+       ]
+      }
+     }
+    ],
+    [
+     "scanner",
+     "s3",
+     "/deployments/d1/scans",
+     "fb6ed6a8ef2dff98a1355daa68a0ff43e2834bccec86873a611421e9c5010323",
+     200,
+     {
+      "deployment": {
+       "criticality": 4,
+       "deployment_id": "d1",
+       "last_scan_day": 4,
+       "packages": [
+        {
+         "ecosystem": "heron",
+         "package": "libz",
+         "version": "1"
+        },
+        {
+         "ecosystem": "plain",
+         "package": "liba",
+         "version": "1.1.0"
+        }
+       ],
+       "team_id": "t1",
+       "windows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      }
+     }
+    ]
+   ],
+   "open": {
+    "d1": {
+     "A1": [
+      1,
+      31
+     ]
+    },
+    "d2": {
+     "A1": [
+      2,
+      32
+     ]
+    }
+   },
+   "plans": [
+    {
+     "day": 4,
+     "slots": 1,
+     "upgrades": [
+      {
+       "deployment_id": "d1",
+       "package": "heron/libz",
+       "version": "2.1"
+      }
+     ]
+    }
+   ],
+   "releases": {
+    "heron/libz": {
+     "1.0": 0,
+     "2.0": 0,
+     "2.1": 0
+    },
+    "plain/liba": {
+     "1.0.0": 0,
+     "1.1.0": 0
+    }
+   },
+   "reset": {
+    "deployments": [
+     {
+      "criticality": 3,
+      "deployment_id": "d1",
+      "team_id": "t1",
+      "windows": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     {
+      "criticality": 5,
+      "deployment_id": "d2",
+      "team_id": "t2",
+      "windows": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     {
+      "criticality": 1,
+      "deployment_id": "d3",
+      "team_id": "t2",
+      "windows": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    ],
+    "feed_token": "tok-feed",
+    "ops_token": "tok-ops",
+    "scanner_token": "tok-scan",
+    "teams": [
+     {
+      "team_id": "t1",
+      "token": "tok-t1"
+     },
+     {
+      "team_id": "t2",
+      "token": "tok-t2"
+     }
+    ]
+   },
+   "token_log": [],
+   "tokens": {
+    "tok-feed": "feed",
+    "tok-ops": "ops",
+    "tok-scan": "scanner",
+    "tok-t1": "team:t1",
+    "tok-t2": "team:t2"
+   },
+   "yanks": [
+    [
+     "heron/libz",
+     "2.0",
+     3
+    ]
+   ]
+  }
+ },
+ "made_by": "the stage-2 service (stage-2/, commit 4ee3e91), played by the Builder",
+ "reads": {
+  "/deployments/d1": {
+   "deployment": {
+    "criticality": 4,
+    "deployment_id": "d1",
+    "last_scan_day": 4,
+    "packages": [
+     {
+      "ecosystem": "heron",
+      "package": "libz",
+      "version": "1"
+     },
+     {
+      "ecosystem": "plain",
+      "package": "liba",
+      "version": "1.1.0"
+     }
+    ],
+    "team_id": "t1",
+    "windows": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  "/deployments/d2": {
+   "deployment": {
+    "criticality": 5,
+    "deployment_id": "d2",
+    "last_scan_day": 2,
+    "packages": [
+     {
+      "ecosystem": "heron",
+      "package": "libz",
+      "version": "1.0.0"
+     }
+    ],
+    "team_id": "t2",
+    "windows": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  "/deployments/d3": {
+   "deployment": {
+    "criticality": 1,
+    "deployment_id": "d3",
+    "last_scan_day": null,
+    "packages": [],
+    "team_id": "t2",
+    "windows": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  "/exposures": {
+   "exposures": [
+    {
+     "advisory_id": "A1",
+     "deployment_id": "d1",
+     "ecosystem": "heron",
+     "exploited": true,
+     "fix_by": 31,
+     "opened_day": 1,
+     "overdue": false,
+     "package": "libz",
+     "version": "1"
+    },
+    {
+     "advisory_id": "A1",
+     "deployment_id": "d2",
+     "ecosystem": "heron",
+     "exploited": true,
+     "fix_by": 32,
+     "opened_day": 2,
+     "overdue": false,
+     "package": "libz",
+     "version": "1.0.0"
+    }
+   ],
+   "has_more": false
+  },
+  "/summary": {
+   "day": 4,
+   "exploited_open": 2,
+   "open_exposures": 2,
+   "overdue": 0,
+   "risk": 7200
+  }
+ },
+ "replies": [
+  {
+   "body": {
+    "day": 0,
+    "ecosystem": "heron",
+    "package": "libz",
+    "version": "1.0"
+   },
+   "key": "r1",
+   "path": "/releases",
+   "response": {
+    "release": {
+     "day": 0,
+     "ecosystem": "heron",
+     "package": "libz",
+     "version": "1.0"
+    }
+   },
+   "status": 201,
+   "token": "tok-feed"
+  },
+  {
+   "body": {
+    "day": 0,
+    "ecosystem": "heron",
+    "package": "libz",
+    "version": "2.0"
+   },
+   "key": "r2",
+   "path": "/releases",
+   "response": {
+    "release": {
+     "day": 0,
+     "ecosystem": "heron",
+     "package": "libz",
+     "version": "2.0"
+    }
+   },
+   "status": 201,
+   "token": "tok-feed"
+  },
+  {
+   "body": {
+    "day": 0,
+    "ecosystem": "heron",
+    "package": "libz",
+    "version": "2.1"
+   },
+   "key": "r3",
+   "path": "/releases",
+   "response": {
+    "release": {
+     "day": 0,
+     "ecosystem": "heron",
+     "package": "libz",
+     "version": "2.1"
+    }
+   },
+   "status": 201,
+   "token": "tok-feed"
+  },
+  {
+   "body": {
+    "day": 0,
+    "package": "liba",
+    "version": "1.0.0"
+   },
+   "key": "r4",
+   "path": "/releases",
+   "response": {
+    "release": {
+     "day": 0,
+     "ecosystem": "plain",
+     "package": "liba",
+     "version": "1.0.0"
+    }
+   },
+   "status": 201,
+   "token": "tok-feed"
+  },
+  {
+   "body": {
+    "day": 0,
+    "package": "liba",
+    "version": "1.1.0"
+   },
+   "key": "r5",
+   "path": "/releases",
+   "response": {
+    "release": {
+     "day": 0,
+     "ecosystem": "plain",
+     "package": "liba",
+     "version": "1.1.0"
+    }
+   },
+   "status": 201,
+   "token": "tok-feed"
+  },
+  {
+   "body": {
+    "day": 0,
+    "ecosystem": "heron",
+    "package": "libz",
+    "version": "2.0.0"
+   },
+   "key": "r6",
+   "path": "/releases",
+   "response": {
+    "error": {
+     "code": "already_released",
+     "message": "this package and version are already released"
+    }
+   },
+   "status": 409,
+   "token": "tok-feed"
+  },
+  {
+   "body": {
+    "advisory_id": "A1",
+    "day": 0,
+    "ecosystem": "heron",
+    "likelihood": 10,
+    "package": "libz",
+    "ranges": [
+     {
+      "fixed": "2.0",
+      "introduced": null
+     }
+    ],
+    "severity": 80
+   },
+   "key": "a1",
+   "path": "/advisories",
+   "response": {
+    "advisory": {
+     "advisory_id": "A1",
+     "ecosystem": "heron",
+     "exploited_day": null,
+     "likelihood": 10,
+     "package": "libz",
+     "published_day": 0,
+     "ranges": [
+      {
+       "fixed": "2.0",
+       "introduced": null
+      }
+     ],
+     "severity": 80
+    }
+   },
+   "status": 201,
+   "token": "tok-feed"
+  },
+  {
+   "body": {
+    "advisory_id": "A2",
+    "day": 0,
+    "likelihood": 0,
+    "package": "liba",
+    "ranges": [
+     {
+      "fixed": "1.1.0",
+      "introduced": null
+     }
+    ],
+    "severity": 95
+   },
+   "key": "a2",
+   "path": "/advisories",
+   "response": {
+    "advisory": {
+     "advisory_id": "A2",
+     "ecosystem": "plain",
+     "exploited_day": null,
+     "likelihood": 0,
+     "package": "liba",
+     "published_day": 0,
+     "ranges": [
+      {
+       "fixed": "1.1.0",
+       "introduced": null
+      }
+     ],
+     "severity": 95
+    }
+   },
+   "status": 201,
+   "token": "tok-feed"
+  },
+  {
+   "body": {
+    "day": 1,
+    "packages": [
+     {
+      "ecosystem": "heron",
+      "package": "libz",
+      "version": "1"
+     },
+     {
+      "package": "liba",
+      "version": "1.0.0"
+     }
+    ]
+   },
+   "key": "s1",
+   "path": "/deployments/d1/scans",
+   "response": {
+    "deployment": {
+     "criticality": 3,
+     "deployment_id": "d1",
+     "last_scan_day": 1,
+     "packages": [
+      {
+       "ecosystem": "heron",
+       "package": "libz",
+       "version": "1"
+      },
+      {
+       "ecosystem": "plain",
+       "package": "liba",
+       "version": "1.0.0"
+      }
+     ],
+     "team_id": "t1",
+     "windows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   "status": 200,
+   "token": "tok-scan"
+  },
+  {
+   "body": {
+    "day": 2,
+    "packages": [
+     {
+      "ecosystem": "heron",
+      "package": "libz",
+      "version": "1.0.0"
+     }
+    ]
+   },
+   "key": "s2",
+   "path": "/deployments/d2/scans",
+   "response": {
+    "deployment": {
+     "criticality": 5,
+     "deployment_id": "d2",
+     "last_scan_day": 2,
+     "packages": [
+      {
+       "ecosystem": "heron",
+       "package": "libz",
+       "version": "1.0.0"
+      }
+     ],
+     "team_id": "t2",
+     "windows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   "status": 200,
+   "token": "tok-scan"
+  },
+  {
+   "body": {
+    "criticality": 4,
+    "day": 3
+   },
+   "key": "c1",
+   "path": "/deployments/d1/changes",
+   "response": {
+    "deployment": {
+     "criticality": 4,
+     "deployment_id": "d1",
+     "last_scan_day": 1,
+     "packages": [
+      {
+       "ecosystem": "heron",
+       "package": "libz",
+       "version": "1"
+      },
+      {
+       "ecosystem": "plain",
+       "package": "liba",
+       "version": "1.0.0"
+      }
+     ],
+     "team_id": "t1",
+     "windows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   "status": 200,
+   "token": "tok-ops"
+  },
+  {
+   "body": {
+    "day": 3
+   },
+   "key": "e1",
+   "path": "/advisories/A1/exploited",
+   "response": {
+    "advisory": {
+     "advisory_id": "A1",
+     "ecosystem": "heron",
+     "exploited_day": 3,
+     "likelihood": 10,
+     "package": "libz",
+     "published_day": 0,
+     "ranges": [
+      {
+       "fixed": "2.0",
+       "introduced": null
+      }
+     ],
+     "severity": 80
+    }
+   },
+   "status": 200,
+   "token": "tok-feed"
+  },
+  {
+   "body": {
+    "day": 3,
+    "ecosystem": "heron",
+    "package": "libz",
+    "version": "2.0"
+   },
+   "key": "y1",
+   "path": "/yanks",
+   "response": {
+    "yank": {
+     "day": 3,
+     "ecosystem": "heron",
+     "package": "libz",
+     "version": "2.0"
+    }
+   },
+   "status": 200,
+   "token": "tok-feed"
+  },
+  {
+   "body": {
+    "day": 3,
+    "deployment_id": "d2",
+    "from": 4,
+    "until": 5
+   },
+   "key": "f1",
+   "path": "/freezes",
+   "response": {
+    "freeze": {
+     "day": 3,
+     "deployment_id": "d2",
+     "from": 4,
+     "until": 5
+    }
+   },
+   "status": 201,
+   "token": "tok-ops"
+  },
+  {
+   "body": {
+    "day": 4,
+    "slots": 1
+   },
+   "key": "p1",
+   "path": "/plans",
+   "response": {
+    "plan": {
+     "day": 4,
+     "slots": 1,
+     "upgrades": [
+      {
+       "deployment_id": "d1",
+       "ecosystem": "heron",
+       "package": "libz",
+       "version": "2.1"
+      }
+     ]
+    }
+   },
+   "status": 201,
+   "token": "tok-ops"
+  },
+  {
+   "body": {
+    "day": 4,
+    "packages": [
+     {
+      "ecosystem": "heron",
+      "package": "libz",
+      "version": "1"
+     },
+     {
+      "package": "liba",
+      "version": "1.1.0"
+     }
+    ]
+   },
+   "key": "s3",
+   "path": "/deployments/d1/scans",
+   "response": {
+    "deployment": {
+     "criticality": 4,
+     "deployment_id": "d1",
+     "last_scan_day": 4,
+     "packages": [
+      {
+       "ecosystem": "heron",
+       "package": "libz",
+       "version": "1"
+      },
+      {
+       "ecosystem": "plain",
+       "package": "liba",
+       "version": "1.1.0"
+      }
+     ],
+     "team_id": "t1",
+     "windows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   "status": 200,
+   "token": "tok-scan"
+  }
+ ]
+}

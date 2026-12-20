@@ -11,10 +11,13 @@
 - Group 2 is finished: examples and figures in NOTES-builder.md ("Stage 3 — group 2", "plan answer times").
   Slowest plan with 50 in flight at full volume: standard 0.501 s, shared 0.335 s, staggered 0.343 s (slots 1000).
 - Group in hand: 3, "Reading the past" and "Upgrades".
-  Slice 1 (written, the 96 earlier unit tests pass, its own tests come next): `app/past.py` (`as_of` on
-  `GET /exposures`, `GET /summary`, `GET /deployments/{id}`), scan history per deployment in the state
-  (`scans`, each scan with what it changed), `state.closed_of`, `state.floor`, `app/upgrade.py` (stage-1 and
-  stage-2 documents), export format `exposure-export/3`.
+  Slice 1 (211cac4): `app/past.py` (`as_of` on `GET /exposures`, `GET /summary`, `GET /deployments/{id}`),
+  scan history per deployment in the state (`scans`, each scan with what it changed), `state.closed_of`,
+  `state.floor`, `app/upgrade.py` (stage-1 and stage-2 documents), export format `exposure-export/3`.
+  Slice 2: `tests/test_s3_group3.py` (13 tests) with `tests/fixtures/stage2-export.json`, made by the stage-2
+  service itself. Last result: `python -m unittest discover -s tests` in `stage-3/`, 109 tests, OK (00:51).
+  Next: the Spec Tester's runner (`python tests/stage-3/local.py --src stage-3`), world_3 once per profile,
+  reads of the past at full volume with 50 in flight, examples in NOTES-builder.md, DECISIONS, README, container.
 - Next: unit tests for group 3 (`tests/test_s3_group3.py`, a stage-2 export as fixture), examples in
   NOTES-builder.md, DECISIONS lines, README; `tests/stage-3` runner; world_3 once per profile.
 - Last commit: group 3 slice 1 (see `git log -- stage-3`).
