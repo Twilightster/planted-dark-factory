@@ -178,3 +178,13 @@ Owed to me: the Reviewer's recheck of the PB6 test.
 - Limit of the audit: the judge reads rule 4 as the driver does; a random search can miss a rare lawful plan.
 - Alone, one at a time, on the 4ee3e91 snapshot: default 127 OK (4 skipped), baseline 127 OK,
   PLAN_RIDE=always 127 OK (4 skipped).
+
+## Stage 3 — rows (RULES.md "## Stage 3", S3-01..S3-42)
+
+- Written from spec/stage-3.md alone; stage-3/ product code not opened. 12 HR, 8 PB proposed.
+- Timeline T (in RULES intro) carries every as_of example: (d1,L9) opens day 2, fix_by 9; via api -> libz on
+  day 4; exploited day 5; criticality 4 from day 6; overdue from day 10; closed day 12. Risk 285, 2850, 3800, 19000.
+- The libz/api/worker example: the triple is the only lawful non-empty set, so 3 slots force it and 2 force [].
+- Next: tests/stage-3 in slices: 01 requirements and record; 02 via; 03 plans; 04 as_of; 05 stage-2 import,
+  restart, parallel; then TEST_PLAN stage 3 and tests/stage-1, tests/stage-2 unchanged against stage-3.
+- Stage-2 export for the import test: start stage-2/ from source (final, never edited), build, export.
