@@ -1,0 +1,107 @@
+"""Everything the service knows, held in memory. The store keeps it on disk.
+
+A change reaches the state only as an op (a small dict) through apply(), both when a
+request is accepted and when the journal is replayed at start, so the two cannot differ.
+"""
+import hashlib
+import json
+
+FORMAT = "exposure-state/1"
+
+
+def body_hash(body):
+    text = json.dumps(body, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+class State:
+    def __init__(self):
+        self.reset_doc = None    # the reset body as it was accepted
+        self.teams = []          # team ids, in reset order
+        self.deployments = {}    # deployment_id -> record
+        self.tokens = {}         # live token -> caller ("feed", "scanner", "ops", "team:<id>")
+        self.held = set()        # every token any caller holds or has held
+        self.day = 0             # highest accepted day
+        self.idem = {}           # (caller, key) -> [path, body hash, status, response body]
+        self.token_log = []      # every new token given: op dicts
+
+    # ---- reset -------------------------------------------------------------------
+    @classmethod
+    def from_reset(cls, doc):
+        s = cls()
+        s.reset_doc = doc
+        for t in doc["teams"]:
+            s.teams.append(t["team_id"])
+            s.tokens[t["token"]] = "team:" + t["team_id"]
+        for role in ("feed", "scanner", "ops"):
+            s.tokens[doc[role + "_token"]] = role
+        s.held = set(s.tokens)
+        for d in doc["deployments"]:
+            s.deployments[d["deployment_id"]] = {
+                "team_id": d["team_id"], "criticality": d["criticality"],
+                "windows": list(d["windows"]), "packages": {}, "last_scan_day": None}
+        return s
+
+    # ---- callers -----------------------------------------------------------------
+    def caller_of(self, token):
+        return self.tokens.get(token) if token is not None else None
+
+    def has_team(self, team_id):
+        return team_id in self.teams
+
+    # ---- ops ---------------------------------------------------------------------
+    def apply(self, op):
+        getattr(self, "_op_" + op["t"])(op)
+        if op["day"] > self.day:
+            self.day = op["day"]
+
+    def _op_token(self, op):
+        caller = op["caller"]
+        for tok in [t for t, c in self.tokens.items() if c == caller]:
+            del self.tokens[tok]
+        self.tokens[op["token"]] = caller
+        self.held.add(op["token"])
+        self.token_log.append(op)
+
+    def remember(self, caller, key, path, bhash, status, resp):
+        self.idem[(caller, key)] = [path, bhash, status, resp]
+
+    def replay(self, entry):
+        if entry.get("op") is not None:
+            self.apply(entry["op"])
+        i = entry.get("idem")
+        if i is not None:
+            self.remember(*i)
+
+    # ---- document (snapshot and export) --------------------------------------------
+    def to_doc(self):
+        return {
+            "format": FORMAT,
+            "reset": self.reset_doc,
+            "deployments": self.deployments,
+            "tokens": self.tokens,
+            "held": sorted(self.held),
+            "day": self.day,
+            "idem": [[c, k] + rec for (c, k), rec in self.idem.items()],
+            "token_log": self.token_log,
+        }
+
+    @classmethod
+    def from_doc(cls, doc):
+        """Rebuild a state from to_doc() output. Raises on anything else."""
+        if type(doc) is not dict or doc.get("format") != FORMAT:
+            raise ValueError("not a state document")
+        s = cls()
+        s.reset_doc = doc["reset"]
+        if s.reset_doc is not None:
+            s.teams = [t["team_id"] for t in s.reset_doc["teams"]]
+        s.deployments = dict(doc["deployments"])
+        s.tokens = dict(doc["tokens"])
+        s.held = set(doc["held"])
+        s.day = doc["day"]
+        if type(s.day) is not int or s.day < 0:
+            raise ValueError("bad day")
+        for c, k, path, bhash, status, resp in doc["idem"]:
+            s.idem[(c, k)] = [path, bhash, status, resp]
+        s.token_log = list(doc["token_log"])
+        return s
