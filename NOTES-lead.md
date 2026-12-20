@@ -9,3 +9,4 @@ Stages in job: 4. Finished: none. Current: stage 1.
 - Stage 1 kickoff: spec posted in 2 parts; Builder group 1, Spec Tester RULES+tests, Reviewer audit list + planted-bug prep.
 - Group 1 accepted (8cba852). Group 2 sent to Builder. Spec Tester RULES rows e3ecc6d (69 rows); PB set reconciled to Reviewer list (S1-48,15,02,13,09/62,56,22,50). Rulings 7be96e7.
 - Group 2 accepted (c31e558,984e459), examples compared: no differences. Group 3 sent (exposures, list, summary, plans baseline behind PLAN_POLICY, export/import, concurrency) + baseline loss run.
+- Group 3 accepted (f325d21,d37ac7a,e8f3fe7,c22343c). Baseline loss seeds 1-3 = 222,951,335 (71,929,400 / 71,666,129 / 79,355,806). Gate sent to Reviewer on c22343c+tests a7c3ef1 (out s1-01). Builder started improvement in new files only. Spec Tester on model (97bd197) + driver.
