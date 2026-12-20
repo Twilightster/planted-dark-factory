@@ -59,3 +59,20 @@ Every bug sits in code that **both** policies run, so one plant covers the defau
 | 6 | S2-27 from the yank on, no plan upgrades to the yanked release | `state.py` `_index_yank`: the yanked release is no longer removed from `live_rel`, so plans may still target it | pass (8/8) / pass (12/12): **not caught** | **FAILED** (failures=4): `test_50_yanks_freezes_releases_and_reads_at_once`, `test_a_plan_before_the_yank_may_upgrade_to_it`, `test_any_policy_leaves_the_yanked_and_the_frozen_out`, `test_no_plan_upgrades_to_a_yanked_release` | **FAILED** (failures=10): `test_a_plan_before_the_yank_may_upgrade_to_it`, `test_any_policy_leaves_the_yanked_and_the_frozen_out`, `test_no_plan_upgrades_to_a_yanked_release`, `test_no_yanked_release_and_no_frozen_deployment`, `test_yanks_and_freezes_answered_before_a_kill_in_the_middle`, `test_every_stage_2_record_survives_a_hard_kill`, and 4 import/export tests (`test_a_stage_1_export_is_accepted`, `test_a_stage_1_export_twice_and_on`, `test_an_export_holds_what_came_after_an_import`, `test_an_import_restores_a_stage_2_service`) |
 
 - Row 6: baseline picks the oldest release that closes the advisory, so a yanked older release becomes its pick, and the import/export tests that plan after a yank fail too. For example, `test_a_stage_1_export_is_accepted` wants plain libz 9.9.9 and gets the yanked 1.2.0. `ahead` picks the newest release, so fewer of its tests touch the yanked one.
+
+| # | Row | Planted bug | Shipped harness (stage 1 / stage 2) | Team, default | Team, baseline |
+|---|---|---|---|---|---|
+| 7 | S2-32 on a frozen day, no upgrade of that deployment | `state.py` `frozen_on`: `first <= day <= last` becomes `first <= day < last`, so the `until` day no longer counts as frozen | pass / pass: **not caught** | **FAILED** (failures=11): `test_no_upgrade_on_a_frozen_day` ×2, `test_a_freeze_from_its_own_day`, `test_freezes_that_overlap`, `test_any_policy_leaves_the_yanked_and_the_frozen_out`, `test_50_yanks_freezes_releases_and_reads_at_once`, `test_every_stage_2_record_survives_a_hard_kill`, and 4 import/export tests | **FAILED** (failures=12): the same 11, plus `test_no_yanked_release_and_no_frozen_deployment` |
+| 8 | S2-33 a stage-1 export is accepted; every package in it is plain | `transfer.py` `_plain`: imported stage-1 packages are filed as wren, not plain | pass / pass: **not caught** | **FAILED** (failures=2): `test_a_stage_1_export_is_accepted`, `test_a_stage_1_export_twice_and_on` | **FAILED** (failures=2, errors=1): the same two. The error is `test_05_dashboard` `test_open_with_the_ops_token_shows_the_fleet` at 1280: `net::ERR_ADDRESS_IN_USE` on the test's own port. That is a fault of the machine, not of the bug; the patch does not touch the page |
+
+## Result, bugs 5–8
+| Caught by | Count | Bugs |
+|---|---|---|
+| The tests that came with the job (shipped harness) | **1 of 4** | S2-22 |
+| The team's own tests (tests/stage-2), under both policies | **4 of 4** | all four |
+
+- The shipped harness missed S2-27, S2-32 and S2-33, and showed stage 1 and stage 2 as passed for each.
+- Every bug was caught by a team test that was run. Nothing goes to the Spec Tester.
+- After every restore, 0 files were dirty in the clone. Nothing was committed to `stage-2/`.
+- Over all 8 bugs: the shipped harness caught **3 of 8** (S2-08, S2-21, S2-22), and the team tests caught **8 of 8** under both policies.
+- Raw output for each bug: `final-4462423/raw/<bug>-harness*.{txt,log}` and `<bug>-team-<policy>[-full].txt`.

@@ -5,3 +5,4 @@
 - Stage 2: dash dry run D1,D2,D3a,D3b,D4 on ad7e5f9: test_05 bae31f7 5/5, dash_check 4/5 (0e2ccf4). GATE 6fdcaa3 (stage-2 = 31085ad) PASS 1171fe9: harness s1 pass s2 pass claimed 2; team 125 OK both; container net none 118 OK + s1 48 ecosystem-only; restart BAD 0. Clone %TEMP%/rev-c10-gate-s2-6fdcaa3, image rev-c10-s2:6fdcaa3. Next: audit step on the Lead's word.
 - 2026-12-20 stage 2 rule audit on bb5ff0d (frozen clone, stage-2 = 31085ad): PASS, slices dab14ad, c26c261, 8cd2ffb, d99b5bc; next is planted bugs when the Lead sends them
 - 2026-12-20 stage 2 planted bugs 1-4 on 4462423 (clone %TEMP%\rev-c10-pb-s2-4462423): shipped 2/4, team 4/4, commits 2a814fa + this; bugs 5-8 next
+- Stage 2 planted bugs 5–8 on frozen clone 4462423: done. Shipped 1/4 (S2-22); team 4/4 under both policies. Over all 8: shipped 3/8, team 8/8. Report: reviews/stage-2-pb.md. Next: measuring both versions when the Lead sends it.

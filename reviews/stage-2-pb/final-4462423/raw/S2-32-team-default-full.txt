@@ -1,0 +1,301 @@
+...................................................................Fss.F.......F.FF.....ss...................F.F...F.F.FF.......
+======================================================================
+FAIL: test_any_policy_leaves_the_yanked_and_the_frozen_out (test_03_plans_yanks_freezes.BaselineVersion.test_any_policy_leaves_the_yanked_and_the_frozen_out)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_03_plans_yanks_freezes.py", line 198, in test_any_policy_leaves_the_yanked_and_the_frozen_out
+    self.assertEqual(self.upgrades(plan(1, 2)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'deployment_id': 'd1', 'ecosystem': 'her[37 chars].0'}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd1', 'ecosystem': 'heron', 'package': 'libz', 'version': '2.0'}
+
++ []
+- [{'deployment_id': 'd1',
+-   'ecosystem': 'heron',
+-   'package': 'libz',
+-   'version': '2.0'}]
+
+======================================================================
+FAIL: test_a_freeze_from_its_own_day (test_03_plans_yanks_freezes.Freezes.test_a_freeze_from_its_own_day)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_03_plans_yanks_freezes.py", line 500, in test_a_freeze_from_its_own_day
+    self.assertEqual(self.upgrades(plan(0, 1)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'deployment_id': 'd2', 'ecosystem': 'pla[39 chars].0'}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.2.0'}
+
++ []
+- [{'deployment_id': 'd2',
+-   'ecosystem': 'plain',
+-   'package': 'libz',
+-   'version': '1.2.0'}]
+
+======================================================================
+FAIL: test_freezes_that_overlap (test_03_plans_yanks_freezes.Freezes.test_freezes_that_overlap) (day=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_03_plans_yanks_freezes.py", line 495, in test_freezes_that_overlap
+    self.assertEqual(self.upgrades(plan(day, 1)), [] if frozen else self.UPGRADE)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'deployment_id': 'd2', 'ecosystem': 'pla[39 chars].0'}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.2.0'}
+
++ []
+- [{'deployment_id': 'd2',
+-   'ecosystem': 'plain',
+-   'package': 'libz',
+-   'version': '1.2.0'}]
+
+======================================================================
+FAIL: test_no_upgrade_on_a_frozen_day (test_03_plans_yanks_freezes.Freezes.test_no_upgrade_on_a_frozen_day) (day=13)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_03_plans_yanks_freezes.py", line 484, in test_no_upgrade_on_a_frozen_day
+    self.assertEqual(self.upgrades(plan(day, 1)), [] if frozen else self.UPGRADE)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'deployment_id': 'd2', 'ecosystem': 'pla[39 chars].0'}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.2.0'}
+
++ []
+- [{'deployment_id': 'd2',
+-   'ecosystem': 'plain',
+-   'package': 'libz',
+-   'version': '1.2.0'}]
+
+======================================================================
+FAIL: test_no_upgrade_on_a_frozen_day (test_03_plans_yanks_freezes.Freezes.test_no_upgrade_on_a_frozen_day) (day=15)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_03_plans_yanks_freezes.py", line 484, in test_no_upgrade_on_a_frozen_day
+    self.assertEqual(self.upgrades(plan(day, 1)), [] if frozen else self.UPGRADE)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'deployment_id': 'd2', 'ecosystem': 'pla[39 chars].0'}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.2.0'}
+
++ []
+- [{'deployment_id': 'd2',
+-   'ecosystem': 'plain',
+-   'package': 'libz',
+-   'version': '1.2.0'}]
+
+======================================================================
+FAIL: test_a_stage_1_export_is_accepted (test_04_restart_transfer_parallel.FromStage1.test_a_stage_1_export_is_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 608, in test_a_stage_1_export_is_accepted
+    carry_on_1(self, "after the imports")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 576, in carry_on_1
+    test.assertEqual(got, [], f"{where}: day 11 is a window of d2 only, and d2 is frozen")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'deployment_id': 'd2', 'ecosystem': 'pla[39 chars].9'}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'libz', 'version': '9.9.9'}
+
++ []
+- [{'deployment_id': 'd2',
+-   'ecosystem': 'plain',
+-   'package': 'libz',
+-   'version': '9.9.9'}] : after the imports: day 11 is a window of d2 only, and d2 is frozen
+
+======================================================================
+FAIL: test_a_stage_1_export_twice_and_on (test_04_restart_transfer_parallel.FromStage1.test_a_stage_1_export_twice_and_on)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 613, in test_a_stage_1_export_twice_and_on
+    carry_on_1(self, "after the import")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 576, in carry_on_1
+    test.assertEqual(got, [], f"{where}: day 11 is a window of d2 only, and d2 is frozen")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'deployment_id': 'd2', 'ecosystem': 'pla[39 chars].9'}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'libz', 'version': '9.9.9'}
+
++ []
+- [{'deployment_id': 'd2',
+-   'ecosystem': 'plain',
+-   'package': 'libz',
+-   'version': '9.9.9'}] : after the import: day 11 is a window of d2 only, and d2 is frozen
+
+======================================================================
+FAIL: test_50_yanks_freezes_releases_and_reads_at_once (test_04_restart_transfer_parallel.Parallel.test_50_yanks_freezes_releases_and_reads_at_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 767, in test_50_yanks_freezes_releases_and_reads_at_once
+    self.assertEqual(self.status(plan(0, 5), 201).json["plan"]["upgrades"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'deployment_id': 'd1', 'ecosystem': 'her[37 chars].0'}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd1', 'ecosystem': 'heron', 'package': 'libz', 'version': '2.0'}
+
++ []
+- [{'deployment_id': 'd1',
+-   'ecosystem': 'heron',
+-   'package': 'libz',
+-   'version': '2.0'}]
+
+======================================================================
+FAIL: test_every_stage_2_record_survives_a_hard_kill (test_04_restart_transfer_parallel.Restart.test_every_stage_2_record_survives_a_hard_kill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 306, in test_every_stage_2_record_survives_a_hard_kill
+    carry_on(self, "after two kills")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 272, in carry_on
+    test.assertEqual(got, {"day": 12, "slots": 5, "upgrades": [up("d2", "heron", "libz", "2.1")]},
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     where)
+                     ^^^^^^
+AssertionError: {'day[47 chars]': 'd1', 'ecosystem': 'heron', 'package': 'lib[361 chars]2'}]} != {'day[47 chars]': 'd2', 'ecosystem': 'heron', 'package': 'lib[18 chars]1'}]}
+  {'day': 12,
+   'slots': 5,
+-  'upgrades': [{'deployment_id': 'd1',
+?                                   ^
+
++  'upgrades': [{'deployment_id': 'd2',
+?                                   ^
+
+                 'ecosystem': 'heron',
+                 'package': 'libz',
+-                'version': '2.1'},
+?                                 ^
+
++                'version': '2.1'}]}
+?                                 ^^
+
+-               {'deployment_id': 'd2',
+-                'ecosystem': 'heron',
+-                'package': 'libz',
+-                'version': '2.1'},
+-               {'deployment_id': 'd1',
+-                'ecosystem': 'plain',
+-                'package': 'libz',
+-                'version': '1.2.0'},
+-               {'deployment_id': 'd1',
+-                'ecosystem': 'wren',
+-                'package': 'libz',
+-                'version': '1.1.0'},
+-               {'deployment_id': 'd1',
+-                'ecosystem': 'crane',
+-                'package': 'libz',
+-                'version': '1:1.0-2'}]} : after two kills
+
+======================================================================
+FAIL: test_an_export_holds_what_came_after_an_import (test_04_restart_transfer_parallel.Transfer.test_an_export_holds_what_came_after_an_import)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 421, in test_an_export_holds_what_came_after_an_import
+    carry_on(self, "after the import")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 272, in carry_on
+    test.assertEqual(got, {"day": 12, "slots": 5, "upgrades": [up("d2", "heron", "libz", "2.1")]},
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     where)
+                     ^^^^^^
+AssertionError: {'day[47 chars]': 'd1', 'ecosystem': 'heron', 'package': 'lib[361 chars]2'}]} != {'day[47 chars]': 'd2', 'ecosystem': 'heron', 'package': 'lib[18 chars]1'}]}
+  {'day': 12,
+   'slots': 5,
+-  'upgrades': [{'deployment_id': 'd1',
+?                                   ^
+
++  'upgrades': [{'deployment_id': 'd2',
+?                                   ^
+
+                 'ecosystem': 'heron',
+                 'package': 'libz',
+-                'version': '2.1'},
+?                                 ^
+
++                'version': '2.1'}]}
+?                                 ^^
+
+-               {'deployment_id': 'd2',
+-                'ecosystem': 'heron',
+-                'package': 'libz',
+-                'version': '2.1'},
+-               {'deployment_id': 'd1',
+-                'ecosystem': 'plain',
+-                'package': 'libz',
+-                'version': '1.2.0'},
+-               {'deployment_id': 'd1',
+-                'ecosystem': 'wren',
+-                'package': 'libz',
+-                'version': '1.1.0'},
+-               {'deployment_id': 'd1',
+-                'ecosystem': 'crane',
+-                'package': 'libz',
+-                'version': '1:1.0-2'}]} : after the import
+
+======================================================================
+FAIL: test_an_import_restores_a_stage_2_service (test_04_restart_transfer_parallel.Transfer.test_an_import_restores_a_stage_2_service)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 413, in test_an_import_restores_a_stage_2_service
+    carry_on(self, "after two imports")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 272, in carry_on
+    test.assertEqual(got, {"day": 12, "slots": 5, "upgrades": [up("d2", "heron", "libz", "2.1")]},
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     where)
+                     ^^^^^^
+AssertionError: {'day[47 chars]': 'd1', 'ecosystem': 'heron', 'package': 'lib[361 chars]2'}]} != {'day[47 chars]': 'd2', 'ecosystem': 'heron', 'package': 'lib[18 chars]1'}]}
+  {'day': 12,
+   'slots': 5,
+-  'upgrades': [{'deployment_id': 'd1',
+?                                   ^
+
++  'upgrades': [{'deployment_id': 'd2',
+?                                   ^
+
+                 'ecosystem': 'heron',
+                 'package': 'libz',
+-                'version': '2.1'},
+?                                 ^
+
++                'version': '2.1'}]}
+?                                 ^^
+
+-               {'deployment_id': 'd2',
+-                'ecosystem': 'heron',
+-                'package': 'libz',
+-                'version': '2.1'},
+-               {'deployment_id': 'd1',
+-                'ecosystem': 'plain',
+-                'package': 'libz',
+-                'version': '1.2.0'},
+-               {'deployment_id': 'd1',
+-                'ecosystem': 'wren',
+-                'package': 'libz',
+-                'version': '1.1.0'},
+-               {'deployment_id': 'd1',
+-                'ecosystem': 'crane',
+-                'package': 'libz',
+-                'version': '1:1.0-2'}]} : after two imports
+
+----------------------------------------------------------------------
+Ran 127 tests in 72.731s
+
+FAILED (failures=11, skipped=4)

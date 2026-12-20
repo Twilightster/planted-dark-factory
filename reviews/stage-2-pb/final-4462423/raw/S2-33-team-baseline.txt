@@ -1,0 +1,8 @@
+ERROR: test_open_with_the_ops_token_shows_the_fleet (test_05_dashboard.Dashboard.test_open_with_the_ops_token_shows_the_fleet) (width=1280)
+FAIL: test_a_stage_1_export_is_accepted (test_04_restart_transfer_parallel.FromStage1.test_a_stage_1_export_is_accepted)
+FAIL: test_a_stage_1_export_twice_and_on (test_04_restart_transfer_parallel.FromStage1.test_a_stage_1_export_twice_and_on)
+----------------------------------------------------------------------
+Ran 127 tests in 68.683s
+
+FAILED (failures=2, errors=1)
+exit 1; full output: C:\Users\HP\Desktop\df26\c10\result-c10\reviews\stage-2-pb\final-4462423\raw\S2-33-team-baseline-full.txt

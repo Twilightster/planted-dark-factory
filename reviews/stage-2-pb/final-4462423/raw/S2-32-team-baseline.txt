@@ -1,0 +1,17 @@
+FAIL: test_any_policy_leaves_the_yanked_and_the_frozen_out (test_03_plans_yanks_freezes.BaselineVersion.test_any_policy_leaves_the_yanked_and_the_frozen_out)
+FAIL: test_no_yanked_release_and_no_frozen_deployment (test_03_plans_yanks_freezes.BaselineVersion.test_no_yanked_release_and_no_frozen_deployment)
+FAIL: test_a_freeze_from_its_own_day (test_03_plans_yanks_freezes.Freezes.test_a_freeze_from_its_own_day)
+FAIL: test_freezes_that_overlap (test_03_plans_yanks_freezes.Freezes.test_freezes_that_overlap) (day=4)
+FAIL: test_no_upgrade_on_a_frozen_day (test_03_plans_yanks_freezes.Freezes.test_no_upgrade_on_a_frozen_day) (day=13)
+FAIL: test_no_upgrade_on_a_frozen_day (test_03_plans_yanks_freezes.Freezes.test_no_upgrade_on_a_frozen_day) (day=15)
+FAIL: test_a_stage_1_export_is_accepted (test_04_restart_transfer_parallel.FromStage1.test_a_stage_1_export_is_accepted)
+FAIL: test_a_stage_1_export_twice_and_on (test_04_restart_transfer_parallel.FromStage1.test_a_stage_1_export_twice_and_on)
+FAIL: test_50_yanks_freezes_releases_and_reads_at_once (test_04_restart_transfer_parallel.Parallel.test_50_yanks_freezes_releases_and_reads_at_once)
+FAIL: test_every_stage_2_record_survives_a_hard_kill (test_04_restart_transfer_parallel.Restart.test_every_stage_2_record_survives_a_hard_kill)
+FAIL: test_an_export_holds_what_came_after_an_import (test_04_restart_transfer_parallel.Transfer.test_an_export_holds_what_came_after_an_import)
+FAIL: test_an_import_restores_a_stage_2_service (test_04_restart_transfer_parallel.Transfer.test_an_import_restores_a_stage_2_service)
+----------------------------------------------------------------------
+Ran 127 tests in 69.699s
+
+FAILED (failures=12)
+exit 1; full output: C:\Users\HP\Desktop\df26\c10\result-c10\reviews\stage-2-pb\final-4462423\raw\S2-32-team-baseline-full.txt

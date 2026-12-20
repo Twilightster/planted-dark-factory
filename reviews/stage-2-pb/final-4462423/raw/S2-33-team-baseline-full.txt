@@ -1,0 +1,88 @@
+............................................................................................................F.F...........E....
+======================================================================
+ERROR: test_open_with_the_ops_token_shows_the_fleet (test_05_dashboard.Dashboard.test_open_with_the_ops_token_shows_the_fleet) (width=1280)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_05_dashboard.py", line 56, in run
+    test(self, width)
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_05_dashboard.py", line 251, in test_open_with_the_ops_token_shows_the_fleet
+    page = self.load(width)
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_05_dashboard.py", line 79, in load
+    got = page.goto(s1.BASE_URL + "/dashboard", wait_until="load")
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\sync_api\_generated.py", line 9903, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        )
+        ^
+    )
+    ^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_page.py", line 562, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_frame.py", line 157, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_ADDRESS_IN_USE at http://127.0.0.1:49853/dashboard
+Call log:
+  - navigating to "http://127.0.0.1:49853/dashboard", waiting until "load"
+
+
+======================================================================
+FAIL: test_a_stage_1_export_is_accepted (test_04_restart_transfer_parallel.FromStage1.test_a_stage_1_export_is_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 602, in test_a_stage_1_export_is_accepted
+    check_1(self, first, "after the import")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 520, in check_1
+    test.assertEqual(got.json, want, f"{where}: GET {path}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dep[111 chars]m': 'wren', 'package': 'libz', 'version': '1.0[22 chars]: 2}} != {'dep[111 chars]m': 'plain', 'package': 'libz', 'version': '1.[23 chars]: 2}}
+  {'deployment': {'criticality': 4,
+                  'deployment_id': 'd1',
+                  'last_scan_day': 2,
+-                 'packages': [{'ecosystem': 'wren',
+?                                             ^^^
+
++                 'packages': [{'ecosystem': 'plain',
+?                                             ^^^^
+
+                                'package': 'libz',
+                                'version': '1.0.0'}],
+                  'team_id': 't1',
+                  'windows': [1, 5]}} : after the import: GET /deployments/d1
+
+======================================================================
+FAIL: test_a_stage_1_export_twice_and_on (test_04_restart_transfer_parallel.FromStage1.test_a_stage_1_export_twice_and_on)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 613, in test_a_stage_1_export_twice_and_on
+    carry_on_1(self, "after the import")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 555, in carry_on_1
+    got = test.status(release("wren", "libz", "1.0.0", 9, token="feed-b"), 201)
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 409 != 201 :  -> <409 {"error":{"code":"already_released","message":"this package and version are already released"}}>
+
+----------------------------------------------------------------------
+Ran 127 tests in 68.683s
+
+FAILED (failures=2, errors=1)

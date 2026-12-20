@@ -1,0 +1,44 @@
+....................................................................ss.................ss...................F.F................
+======================================================================
+FAIL: test_a_stage_1_export_is_accepted (test_04_restart_transfer_parallel.FromStage1.test_a_stage_1_export_is_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 602, in test_a_stage_1_export_is_accepted
+    check_1(self, first, "after the import")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 520, in check_1
+    test.assertEqual(got.json, want, f"{where}: GET {path}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dep[111 chars]m': 'wren', 'package': 'libz', 'version': '1.0[22 chars]: 2}} != {'dep[111 chars]m': 'plain', 'package': 'libz', 'version': '1.[23 chars]: 2}}
+  {'deployment': {'criticality': 4,
+                  'deployment_id': 'd1',
+                  'last_scan_day': 2,
+-                 'packages': [{'ecosystem': 'wren',
+?                                             ^^^
+
++                 'packages': [{'ecosystem': 'plain',
+?                                             ^^^^
+
+                                'package': 'libz',
+                                'version': '1.0.0'}],
+                  'team_id': 't1',
+                  'windows': [1, 5]}} : after the import: GET /deployments/d1
+
+======================================================================
+FAIL: test_a_stage_1_export_twice_and_on (test_04_restart_transfer_parallel.FromStage1.test_a_stage_1_export_twice_and_on)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 613, in test_a_stage_1_export_twice_and_on
+    carry_on_1(self, "after the import")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_04_restart_transfer_parallel.py", line 555, in carry_on_1
+    got = test.status(release("wren", "libz", "1.0.0", 9, token="feed-b"), 201)
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 409 != 201 :  -> <409 {"error":{"code":"already_released","message":"this package and version are already released"}}>
+
+----------------------------------------------------------------------
+Ran 127 tests in 70.891s
+
+FAILED (failures=2, skipped=4)
