@@ -1,0 +1,32 @@
+$ C:\Users\HP\Desktop\df26\starfield-buildathon-2026\.venv\Scripts\python.exe -m pytest C:\Users\HP\Desktop\df26\starfield-buildathon-2026\challenges\exposure\test\stage_2 --base-url http://127.0.0.1:50131 -p harness.plugin --rootdir C:\Users\HP\Desktop\df26\starfield-buildathon-2026\challenges\exposure\test -q --control-dir C:\Users\HP\AppData\Local\Temp\rev-pb-harness-S2-22\control --previous-base-url http://127.0.0.1:50251 --implementation-stage 2 --harness-summary C:\Users\HP\AppData\Local\Temp\rev-pb-harness-S2-22\stage-2.counts.json
+
+.......F....                                                                                                                                                                                     [100%]
+============================================================================================== FAILURES ===============================================================================================
+______________________________________________________________________________ test_upgrades_to_one_version_share_a_slot ______________________________________________________________________________
+
+fleet = namespace(body={'teams': [{'team_id': 't1', 'token': 'team-token-t1'}, {'team_id': 't2', 'token': 'team-token-t2'}], '...arness.http.Api object at 0x0000028CFC0DF770>, team=<built-in method __getitem__ of dict object at 0x0000028CFC0E4C00>)
+post = <function post.<locals>._post at 0x0000028CFC1040E0>
+
+    def test_upgrades_to_one_version_share_a_slot(fleet, post):
+        """All three deployments run the exposed version and are in their windows on day 0. The
+        three upgrades take one slot of two, so the plan makes all three."""
+        release(fleet, post, "crane", "libq", "1.0-1", "1.0-2")
+        assert_status(post(fleet.feed, "/advisories", {
+            "advisory_id": "A1", "ecosystem": "crane", "package": "libq",
+            "ranges": [{"introduced": None, "fixed": "1.0-2"}], "severity": 50, "likelihood": 10,
+            "day": 0}), 201)
+        for deployment_id in ("d1", "d2", "d3"):
+            assert_status(scan(fleet, post, deployment_id, ("crane", "libq", "1.0-1")), 200)
+        plan = assert_status(post(fleet.ops, "/plans", {"day": 0, "slots": 2}), 201).json()["plan"]
+>       assert sorted((u["deployment_id"], u["ecosystem"], u["package"]) for u in plan["upgrades"]) \
+            == [(d, "crane", "libq") for d in ("d1", "d2", "d3")]
+E       AssertionError: assert [('d1', 'cran...ane', 'libq')] == [('d1', 'cran...ane', 'libq')]
+E         
+E         Right contains one more item: ('d3', 'crane', 'libq')
+E         Use -v to get more diff
+
+challenges\exposure\test\stage_2\test_sample.py:93: AssertionError
+======================================================================================= short test summary info =======================================================================================
+FAILED challenges\exposure\test\stage_2\test_sample.py::test_upgrades_to_one_version_share_a_slot - AssertionError: assert [('d1', 'cran...ane', 'libq')] == [('d1', 'cran...ane', 'libq')]
+1 failed, 11 passed in 52.44s
+

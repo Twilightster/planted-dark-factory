@@ -1,0 +1,13 @@
+diff --git a/stage-2/app/slots.py b/stage-2/app/slots.py
+index 06849b4..b02f27b 100644
+--- a/stage-2/app/slots.py
++++ b/stage-2/app/slots.py
+@@ -28,7 +28,7 @@ class Slots:
+         return self.used < self.limit or self.has(package, vkey)
+ 
+     def take(self, package, vkey):
+-        if package.startswith("plain/"):
++        if True:   # PB S2-22: every upgrade takes a slot of its own, as in plain
+             self.used += 1
+         elif not self.has(package, vkey):
+             bisect.insort(self.shared.setdefault(package, []), vkey)

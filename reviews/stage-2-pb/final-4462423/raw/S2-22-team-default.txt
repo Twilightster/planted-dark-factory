@@ -1,0 +1,9 @@
+FAIL: test_rule_3_counts_slots (test_03_plans_yanks_freezes.Slots.test_rule_3_counts_slots) (slots=3)
+FAIL: test_upgrades_of_one_package_to_one_version_share_a_slot (test_03_plans_yanks_freezes.Slots.test_upgrades_of_one_package_to_one_version_share_a_slot) (ecosystem='heron')
+FAIL: test_upgrades_of_one_package_to_one_version_share_a_slot (test_03_plans_yanks_freezes.Slots.test_upgrades_of_one_package_to_one_version_share_a_slot) (ecosystem='wren')
+FAIL: test_upgrades_of_one_package_to_one_version_share_a_slot (test_03_plans_yanks_freezes.Slots.test_upgrades_of_one_package_to_one_version_share_a_slot) (ecosystem='crane')
+----------------------------------------------------------------------
+Ran 127 tests in 72.710s
+
+FAILED (failures=4, skipped=4)
+exit 1; full output: C:\Users\HP\Desktop\df26\c10\result-c10\reviews\stage-2-pb\final-4462423\raw\S2-22-team-default-full.txt

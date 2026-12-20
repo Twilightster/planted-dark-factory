@@ -1,0 +1,13 @@
+diff --git a/stage-2/app/state.py b/stage-2/app/state.py
+index 3f31249..68af419 100644
+--- a/stage-2/app/state.py
++++ b/stage-2/app/state.py
+@@ -116,7 +116,7 @@ class State:
+         """A yanked release stays released; plans stop seeing it."""
+         vkey = versions.key(package, version)
+         self.yanked.setdefault(package, set()).add(vkey)
+-        self.live_rel[package] = [r for r in self.live_rel.get(package, []) if r[0] != vkey]
++        # PB S2-27: the yanked release is left among the releases a plan may target
+         self.close_cache.pop(package, None)
+ 
+     def is_yanked(self, package, version):

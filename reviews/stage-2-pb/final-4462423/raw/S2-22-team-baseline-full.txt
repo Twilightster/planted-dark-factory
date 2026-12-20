@@ -1,0 +1,213 @@
+.....................................................................F.................FF..F.FFF.................................
+======================================================================
+FAIL: test_the_oldest_version_that_closes_and_fits (test_03_plans_yanks_freezes.BaselineVersion.test_the_oldest_version_that_closes_and_fits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_03_plans_yanks_freezes.py", line 179, in test_the_oldest_version_that_closes_and_fits
+    self.assertEqual(self.upgrades(plan(0, 1)), [
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        up("d2", "heron", "libz", "2.1"), up("d1", "heron", "libz", "2.1")])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[73 chars]2.1'}] != [{'de[73 chars]2.1'}, {'deployment_id': 'd1', 'ecosystem': 'h[39 chars].1'}]
+
+Second list contains 1 additional elements.
+First extra element 1:
+{'deployment_id': 'd1', 'ecosystem': 'heron', 'package': 'libz', 'version': '2.1'}
+
+  [{'deployment_id': 'd2',
+    'ecosystem': 'heron',
+    'package': 'libz',
++   'version': '2.1'},
++  {'deployment_id': 'd1',
++   'ecosystem': 'heron',
++   'package': 'libz',
+    'version': '2.1'}]
+
+======================================================================
+FAIL: test_baseline_shares_the_slot_and_passes_over_what_does_not_fit (test_03_plans_yanks_freezes.Slots.test_baseline_shares_the_slot_and_passes_over_what_does_not_fit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_03_plans_yanks_freezes.py", line 133, in test_baseline_shares_the_slot_and_passes_over_what_does_not_fit
+    self.assertEqual(self.upgrades(plan(0, 2)), [
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        up("d2", "heron", "libz", "2.0"), up("d2", "plain", "app", "1.1.0"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        up("d1", "heron", "libz", "2.0"), up("d3", "heron", "libz", "2.0")])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[158 chars]1.0'}] != [{'de[158 chars]1.0'}, {'deployment_id': 'd1', 'ecosystem': 'h[123 chars].0'}]
+
+Second list contains 2 additional elements.
+First extra element 2:
+{'deployment_id': 'd1', 'ecosystem': 'heron', 'package': 'libz', 'version': '2.0'}
+
+  [{'deployment_id': 'd2',
+    'ecosystem': 'heron',
+    'package': 'libz',
+    'version': '2.0'},
+   {'deployment_id': 'd2',
+    'ecosystem': 'plain',
+    'package': 'app',
+-   'version': '1.1.0'}]
+?                      ^
+
++   'version': '1.1.0'},
+?                      ^
+
++  {'deployment_id': 'd1',
++   'ecosystem': 'heron',
++   'package': 'libz',
++   'version': '2.0'},
++  {'deployment_id': 'd3',
++   'ecosystem': 'heron',
++   'package': 'libz',
++   'version': '2.0'}]
+
+======================================================================
+FAIL: test_baseline_the_example_of_the_text (test_03_plans_yanks_freezes.Slots.test_baseline_the_example_of_the_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_03_plans_yanks_freezes.py", line 157, in test_baseline_the_example_of_the_text
+    self.assertEqual(self.upgrades(plan(0, 3)), [
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        up("d2", "heron", "libz", "2.0"), up("d1", "crane", "libz", "2.0"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        up("d1", "heron", "libz", "2.0"), up("d4", "heron", "libz", "2.1"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        up("d3", "heron", "libz", "2.0")])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[241 chars]2.0'}] != [{'de[241 chars]2.0'}, {'deployment_id': 'd4', 'ecosystem': 'h[123 chars].0'}]
+
+Second list contains 2 additional elements.
+First extra element 3:
+{'deployment_id': 'd4', 'ecosystem': 'heron', 'package': 'libz', 'version': '2.1'}
+
+  [{'deployment_id': 'd2',
+    'ecosystem': 'heron',
+    'package': 'libz',
+    'version': '2.0'},
+   {'deployment_id': 'd1',
+    'ecosystem': 'crane',
+    'package': 'libz',
+    'version': '2.0'},
+   {'deployment_id': 'd1',
+    'ecosystem': 'heron',
+    'package': 'libz',
++   'version': '2.0'},
++  {'deployment_id': 'd4',
++   'ecosystem': 'heron',
++   'package': 'libz',
++   'version': '2.1'},
++  {'deployment_id': 'd3',
++   'ecosystem': 'heron',
++   'package': 'libz',
+    'version': '2.0'}]
+
+======================================================================
+FAIL: test_rule_3_counts_slots (test_03_plans_yanks_freezes.Slots.test_rule_3_counts_slots) (slots=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_03_plans_yanks_freezes.py", line 107, in test_rule_3_counts_slots
+    self.assertEqual(slots_of(got), slots, f"the plan takes {slots} slots: {got}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 3 : the plan takes 3 slots: [{'deployment_id': 'd2', 'ecosystem': 'heron', 'package': 'libz', 'version': '2.0'}, {'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'app', 'version': '1.1.0'}, {'deployment_id': 'd1', 'ecosystem': 'heron', 'package': 'libz', 'version': '2.0'}]
+
+======================================================================
+FAIL: test_upgrades_of_one_package_to_one_version_share_a_slot (test_03_plans_yanks_freezes.Slots.test_upgrades_of_one_package_to_one_version_share_a_slot) (ecosystem='heron')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_03_plans_yanks_freezes.py", line 57, in test_upgrades_of_one_package_to_one_version_share_a_slot
+    self.assertEqual(in_order(got), [up(d, ecosystem, "libz", new)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                     for d in ("d1", "d2", "d3", "d4")])
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[157 chars]2.0'}] != [{'de[157 chars]2.0'}, {'deployment_id': 'd3', 'ecosystem': 'h[123 chars].0'}]
+
+Second list contains 2 additional elements.
+First extra element 2:
+{'deployment_id': 'd3', 'ecosystem': 'heron', 'package': 'libz', 'version': '2.0'}
+
+  [{'deployment_id': 'd1',
+    'ecosystem': 'heron',
+    'package': 'libz',
+    'version': '2.0'},
+   {'deployment_id': 'd2',
+    'ecosystem': 'heron',
+    'package': 'libz',
++   'version': '2.0'},
++  {'deployment_id': 'd3',
++   'ecosystem': 'heron',
++   'package': 'libz',
++   'version': '2.0'},
++  {'deployment_id': 'd4',
++   'ecosystem': 'heron',
++   'package': 'libz',
+    'version': '2.0'}]
+
+======================================================================
+FAIL: test_upgrades_of_one_package_to_one_version_share_a_slot (test_03_plans_yanks_freezes.Slots.test_upgrades_of_one_package_to_one_version_share_a_slot) (ecosystem='wren')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_03_plans_yanks_freezes.py", line 57, in test_upgrades_of_one_package_to_one_version_share_a_slot
+    self.assertEqual(in_order(got), [up(d, ecosystem, "libz", new)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                     for d in ("d1", "d2", "d3", "d4")])
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[159 chars]1.0'}] != [{'de[159 chars]1.0'}, {'deployment_id': 'd3', 'ecosystem': 'w[125 chars].0'}]
+
+Second list contains 2 additional elements.
+First extra element 2:
+{'deployment_id': 'd3', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.1.0'}
+
+  [{'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'package': 'libz',
+    'version': '1.1.0'},
+   {'deployment_id': 'd2',
+    'ecosystem': 'wren',
+    'package': 'libz',
++   'version': '1.1.0'},
++  {'deployment_id': 'd3',
++   'ecosystem': 'wren',
++   'package': 'libz',
++   'version': '1.1.0'},
++  {'deployment_id': 'd4',
++   'ecosystem': 'wren',
++   'package': 'libz',
+    'version': '1.1.0'}]
+
+======================================================================
+FAIL: test_upgrades_of_one_package_to_one_version_share_a_slot (test_03_plans_yanks_freezes.Slots.test_upgrades_of_one_package_to_one_version_share_a_slot) (ecosystem='crane')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s2-4462423\tests\stage-2\test_03_plans_yanks_freezes.py", line 57, in test_upgrades_of_one_package_to_one_version_share_a_slot
+    self.assertEqual(in_order(got), [up(d, ecosystem, "libz", new)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                     for d in ("d1", "d2", "d3", "d4")])
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[161 chars]0-1'}] != [{'de[161 chars]0-1'}, {'deployment_id': 'd3', 'ecosystem': 'c[127 chars]-1'}]
+
+Second list contains 2 additional elements.
+First extra element 2:
+{'deployment_id': 'd3', 'ecosystem': 'crane', 'package': 'libz', 'version': '1.0-1'}
+
+  [{'deployment_id': 'd1',
+    'ecosystem': 'crane',
+    'package': 'libz',
+    'version': '1.0-1'},
+   {'deployment_id': 'd2',
+    'ecosystem': 'crane',
+    'package': 'libz',
++   'version': '1.0-1'},
++  {'deployment_id': 'd3',
++   'ecosystem': 'crane',
++   'package': 'libz',
++   'version': '1.0-1'},
++  {'deployment_id': 'd4',
++   'ecosystem': 'crane',
++   'package': 'libz',
+    'version': '1.0-1'}]
+
+----------------------------------------------------------------------
+Ran 127 tests in 71.895s
+
+FAILED (failures=7)

@@ -1,0 +1,13 @@
+diff --git a/stage-2/app/transfer.py b/stage-2/app/transfer.py
+index 83b46cf..ba969e9 100644
+--- a/stage-2/app/transfer.py
++++ b/stage-2/app/transfer.py
+@@ -28,7 +28,7 @@ def export(state):
+ def _plain(name):
+     if not validate.is_name(name):
+         raise ValueError("not a package name")
+-    return versions.pkey("plain", name)
++    return versions.pkey("wren", name)   # PB S2-33: a stage-1 package imported into wren, not plain
+ 
+ 
+ def from_stage_1(doc):

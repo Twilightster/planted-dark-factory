@@ -42,3 +42,17 @@ Failure counts include subtests.
 - Stage 1 passed on the shipped harness for all four bugs. That is expected: stage 1 knows only plain, and none of these patches changes the plain order.
 - The earlier-stage team tests (tests/stage-1) are left for the verdict, as RULES.md says.
 - Bugs 5–8 (S2-22, 27, 32, 33) follow.
+
+# Planted bugs 5–8, same frozen clone (4462423)
+
+**Method:** the same as bugs 1–4. The patches come from `final-4462423/make_patches_5_8.py`, and `run_one.sh` runs each bug.
+
+Every bug sits in code that **both** policies run, so one plant covers the default and the baseline path:
+- `Slots.take`: used by `planner.baseline` and by `policy_common.choose`, which `ahead` uses.
+- `State._index_yank` / `live_rel`: read by `planner` candidates and `policy_common.cover`.
+- `State.frozen_on`: used by `planner.baseline` and `policy_common.pairs`.
+- `transfer._plain`: the stage-1 import, which has no policy.
+
+| # | Row | Planted bug | Shipped harness (stage 1 / stage 2) | Team, default | Team, baseline |
+|---|---|---|---|---|---|
+| 5 | S2-22 one slot per wren/heron/crane version; plain one each | `slots.py` `Slots.take`: every upgrade takes a slot of its own, as in plain | pass / **FAIL** (1 of 12): `test_upgrades_to_one_version_share_a_slot` | **FAILED** (failures=4): `test_upgrades_of_one_package_to_one_version_share_a_slot` ×3, `test_rule_3_counts_slots` | **FAILED** (failures=7): the same tests, plus `test_baseline_shares_the_slot_and_passes_over_what_does_not_fit`, `test_baseline_the_example_of_the_text`, `test_the_oldest_version_that_closes_and_fits` |
