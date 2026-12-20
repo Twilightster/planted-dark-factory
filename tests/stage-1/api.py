@@ -9,10 +9,13 @@ Run:  BASE_URL=http://127.0.0.1:<port> python -m unittest discover -s tests/stag
 from __future__ import annotations
 
 import copy
+import errno
 import http.client
 import itertools
 import json
 import os
+import threading
+import time
 import unittest
 import urllib.parse
 import uuid
@@ -60,6 +63,28 @@ class Resp:
         return f"<{self.status} {self.text[:300]}>"
 
 
+REUSE = False            # True while a test sends thousands of requests: one connection a thread
+_kept = threading.local()
+
+
+def connect(host, port, limit) -> http.client.HTTPConnection:
+    """A connected connection. This side of a busy Windows machine can run out of client
+    ports (error 10048) when thousands of connections were closed a moment ago; nothing has
+    reached the service then, so wait and try again, for up to 20 s."""
+    deadline = time.monotonic() + 20
+    while True:
+        conn = http.client.HTTPConnection(host, port, timeout=limit)
+        try:
+            conn.connect()
+            return conn
+        except OSError as error:
+            conn.close()
+            ours = getattr(error, "winerror", None) == 10048 or error.errno == errno.EADDRINUSE
+            if not ours or time.monotonic() > deadline:
+                raise
+            time.sleep(0.25)
+
+
 def call(method: str, path: str, token=None, body=AUTO, key=AUTO, raw=None, auth=None,
          timeout=None) -> Resp:
     """One request. `body` is sent as JSON; `raw` (bytes) is sent as is instead. A POST gets a
@@ -86,13 +111,30 @@ def call(method: str, path: str, token=None, body=AUTO, key=AUTO, raw=None, auth
         if data is None:
             data = b""
     limit = timeout if timeout is not None else REQUEST_LIMIT
-    conn = http.client.HTTPConnection(url.hostname, url.port or 80, timeout=limit)
-    try:
-        conn.request(method, path, body=data, headers=headers)
-        got = conn.getresponse()
-        return Resp(got.status, got.read(), dict(got.getheaders()))
-    finally:
-        conn.close()
+    kept = getattr(_kept, "conn", None) if REUSE else None
+    _kept.conn = None
+    while True:
+        conn = kept or connect(url.hostname, url.port or 80, limit)
+        try:
+            if conn.sock is not None:
+                conn.sock.settimeout(limit)
+            conn.request(method, path, body=data, headers=headers)
+            got = conn.getresponse()
+            answer = Resp(got.status, got.read(), dict(got.getheaders()))
+        except (http.client.RemoteDisconnected, ConnectionError):
+            conn.close()
+            if kept is None:
+                raise
+            kept = None          # the service had closed the kept connection: once more, afresh
+            continue
+        except BaseException:
+            conn.close()
+            raise
+        if REUSE:
+            _kept.conn = conn
+        else:
+            conn.close()
+        return answer
 
 
 def get(path: str, token=None, **more) -> Resp:

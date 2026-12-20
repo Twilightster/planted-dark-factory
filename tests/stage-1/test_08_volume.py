@@ -22,6 +22,7 @@ import threading
 import time
 import unittest
 
+import api
 from api import (FEED, OPS, SCANNER, SLOW_LIMIT, call, exposures, fleet, get, plan, post,
                  release, reset, scan)
 
@@ -103,11 +104,15 @@ class Volume(unittest.TestCase):
     def run_all(jobs, want):
         """Send the jobs eight at a time; the first answer that is not `want`, or None."""
         deadline = time.monotonic() + 150
-        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-            for got in pool.map(lambda job: Volume.one(job, deadline), jobs):
-                if isinstance(got, str) or got.status != want:
-                    Volume.stop.set()              # the jobs still waiting answer at once
-                    return f"building the full volume: wanted {want}, got {got!r}"
+        api.REUSE = True            # eight connections for the build, not four thousand
+        try:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+                for got in pool.map(lambda job: Volume.one(job, deadline), jobs):
+                    if isinstance(got, str) or got.status != want:
+                        Volume.stop.set()              # the jobs still waiting answer at once
+                        return f"building the full volume: wanted {want}, got {got!r}"
+        finally:
+            api.REUSE = False
         return None
 
     @staticmethod

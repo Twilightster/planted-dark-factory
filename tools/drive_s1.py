@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import errno
 import http.client
 import json
 import os
@@ -66,7 +67,18 @@ class Service:
             headers["Content-Type"] = "application/json"
         elif method == "POST":
             raw = b""
-        conn = http.client.HTTPConnection(self.host, self.port, timeout=limit)
+        wait = time.monotonic() + 20
+        while True:      # this side can run out of client ports on a busy Windows machine
+            conn = http.client.HTTPConnection(self.host, self.port, timeout=limit)
+            try:
+                conn.connect()
+                break
+            except OSError as error:
+                conn.close()
+                ours = getattr(error, "winerror", None) == 10048 or error.errno == errno.EADDRINUSE
+                if not ours or time.monotonic() > wait:
+                    return 0, f"no connection: {error!r}".encode()
+                time.sleep(0.25)
         try:
             conn.request(method, path, body=raw, headers=headers)
             got = conn.getresponse()
