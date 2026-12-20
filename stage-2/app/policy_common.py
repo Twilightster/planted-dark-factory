@@ -194,17 +194,20 @@ def newest_wanted():
     return os.environ.get("PLAN_VERSION", "newest") != "oldest"
 
 
-def joining(state, plan, pair, value):
+def joining(state, plan, pair, value, clock, memo):
     """For a pair whose own best version has no slot left: the best version that already has one.
 
     Stage 2 "Plans": upgrades of one wren, heron or crane package to the same version share a
     slot, so such a pair can still ride on a slot the plan has taken, if that closes something.
+    Once the clock has run out the oldest such version is taken without weighing the others.
     """
     held = plan.shared.get(pair.package)
     if not held:
         return None
     here = versions.key(pair.package, pair.running)
-    left_of = {vkey: (ver, left) for vkey, ver, left in cover(state, pair.package)}
+    left_of = memo.get(pair.package)
+    if left_of is None:
+        left_of = memo[pair.package] = {vkey: (ver, left) for vkey, ver, left in cover(state, pair.package)}
     best = None
     for vkey in held:
         if vkey <= here or vkey not in left_of:
@@ -212,6 +215,8 @@ def joining(state, plan, pair, value):
         ver, left = left_of[vkey]
         if all(adv_id in left for adv_id in pair.open):
             continue   # closes nothing
+        if clock.expired():
+            return ver
         worth = value(pair, left)
         if best is None or worth > best[0]:
             best = (worth, ver)
@@ -267,4 +272,6 @@ def choose(state, day, slots, value):
                 best = (worth, last if newest else first)
         scored.append((best[0], pair.dep_id, pair.package, best[1], pair))
     scored.sort(key=lambda s: (-s[0], s[1], s[2]))
-    return fit(state, slots, [s[1:] for s in scored], lambda plan, pair: joining(state, plan, pair, value))
+    memo = {}
+    return fit(state, slots, [s[1:] for s in scored],
+               lambda plan, pair: joining(state, plan, pair, value, clock, memo))
