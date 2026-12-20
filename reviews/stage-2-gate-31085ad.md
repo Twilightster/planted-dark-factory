@@ -44,3 +44,49 @@ Stage 1 and stage 2 each read pass, and the claimed stage is 2.
 - The remaining 1 is test_07_restart_transfer.test_every_record_survives_a_hard_kill. It starts its own service, so the filter cannot stand in front of it. Its assertion shows the only difference is `'ecosystem': 'plain'` in `packages`.
 - 0 fail for another reason.
 - Raw: `s1-on-later.txt`.
+
+## 4. Container, network off
+- **Build:** one build from the clone's `stage-2/` with `docker build --network none -t rev-c10-s2:6fdcaa3 .`, in 11 s. Image sha256:4acfae5a26ad…
+- **Start:** `docker run -d --name rev-c10-s2-gate --network none rev-c10-s2:6fdcaa3`. `NetworkMode=none`, and `/health` answered 200 from inside the container. With network none no port can be published, so every test ran inside the container.
+- **Test copies:** the clone's `tests/` and `stage-1/` were copied in as `/t/tests` and `/t/stage-1`. The tests ran unchanged against the container's own service, with `BASE_URL=http://127.0.0.1:8080`, `SERVICE_SRC=/srv` and `STAGE1_SRC=/t/stage-1`.
+
+**Stage 2 tests 01–04 inside the container:**
+- Result: Ran 118 tests in 20.661s, OK (skipped=4, the baseline-only tests).
+- Raw: `container-stage2-tests.txt`.
+- test_05 (the dashboard) needs Playwright and Chromium, which the image does not hold, so it did not run in there. It passed 7 of 7 from source in both team runs above.
+
+**Stage 1 tests, unchanged, from their own folder inside the container:**
+- Result: Ran 177 tests in 55.165s, FAILED (failures=48).
+- Raw: `container-stage1-tests.txt`.
+- These are the same 48 names that s1_on_later's straight run lists (`diff` empty). Its filtered run shows 47 of them differ only by the added `ecosystem` field. The remaining 1 is the own-service restart test, whose only difference is also `'ecosystem': 'plain'`.
+
+**Restart probe** (`restart_probe_s2.py`, raw `container-restart-probe.txt`):
+- **Before:** 20 keyed POSTs covering every kind of record stage 2 keeps:
+  - releases in heron, wren, crane and plain;
+  - a refused duplicate, 409 already_released;
+  - advisories in heron and plain;
+  - two scans;
+  - exploited;
+  - a change;
+  - a token;
+  - a freeze;
+  - a yank, and a refused yank, 409 already_yanked;
+  - a plan.
+  Plus 6 reads.
+- Then `docker kill` and `docker start`. Health was 200 again.
+- **After the restart:**
+  - All 20 keys repeat their first answer byte for byte, including both refusals.
+  - All 6 reads are equal.
+  - The old team token gives 401 and the new one 200.
+  - The yank is still refused already_yanked.
+  - A stale day is refused with stale_time.
+  - The day-5 plan leaves out the frozen d1 and has no upgrade to the yanked heron libz 2.0.
+  - **BAD 0.**
+- The container was stopped and removed afterwards. The image is kept for later steps.
+
+## Verdict for step 1: PASS
+- Harness: stage 1 pass, stage 2 pass, claimed stage 2.
+- Team suite: 125 OK in both policies.
+- Inside the network-off container: stage 2 tests 118 OK. The stage 1 tests show only the 48 expected differences, all from the added ecosystem field.
+- The records survive a hard kill.
+- Nothing goes to the Builder.
