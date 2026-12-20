@@ -202,12 +202,10 @@ def choose(state, day, slots, value):
     clock = Clock()
     newest = newest_wanted()
     scored = []
-    for count, pair in enumerate(pairs(state, day)):
+    for pair in pairs(state, day):
         if not pair.closable():
             continue
-        if count % 64 == 0:
-            clock.expired()
-        if clock.cut:
+        if clock.expired():   # read for every pair that is scored, however the pairs fall
             fast = quick(state, pair, day)
             scored.append((fast[0], pair.dep_id, pair.package, fast[1]))
             continue

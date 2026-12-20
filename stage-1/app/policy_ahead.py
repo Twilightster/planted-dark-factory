@@ -88,6 +88,15 @@ def span(state, crit, adv_id, due, day, days, chance=0.0):
     adv = state.advisories[adv_id]
     base = crit * adv["severity"]
     exploited = adv["exploited_day"]
+    if exploited is not None and exploited <= day:
+        base *= 10
+        exploited = None
+        chance = 0.0
+    if exploited is None and chance <= 0.0:
+        # no day in the span changes the x10, so the sum is two runs of equal days: the same
+        # total as the loop below, without walking the days
+        in_time = min(days, max(0, due - day + 1))
+        return float(base * (in_time + 5 * (days - in_time)))
     total = 0.0
     safe = 1.0
     for step in range(days):
