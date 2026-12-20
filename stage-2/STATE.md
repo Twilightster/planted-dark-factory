@@ -18,4 +18,8 @@
   - `cd stage-2/tests && python -m unittest discover` -> 51 passed, 0 failed.
   - Container `c10-builder-s2`, `--network none`: health, releases, advisories, scans, plan, kill and
     start, plan replay, already_planned, stale_time: all held.
-  - `python tests/stage-1/local.py --src stage-2`: see the group report.
+  - `python tests/stage-1/local.py --src stage-2` -> 129 passed, 48 failed; every one of the 48 stops
+    at the `ecosystem` field stage 2 adds to a record (release, advisory, deployment packages,
+    exposure, upgrade), so what those tests check after that line is not checked by this run.
+  - `python tools/time_plans_s1.py --src stage-2`, alone, default policy, full volume, 50 in flight:
+    slowest POST /plans 0.398 s, slowest of all requests 0.400 s over 6 rounds.
