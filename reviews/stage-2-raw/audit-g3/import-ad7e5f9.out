@@ -1,0 +1,49 @@
+started s1 pid 30172 on 18472, data C:\Users\HP\AppData\Local\Temp\rev-s2g3-imp0-uh8gn_p7
+stage-1 answers: {"r1": [201, null], "r2": [201, null], "r3": [201, null], "rdup": [409, "already_released"], "s1": [200, null], "s2": [200, null], "a1": [201, null], "x1": [200, null], "c1": [200, null], "p1": [201, null], "pdup": [409, "already_planned"], "t1": [200, null], "stale": [409, "stale_time"]}
+PASS I0 stage-1 export -> 200 200
+stopped s1 pid 30172
+started s2 pid 34720 on 18471, data C:\Users\HP\AppData\Local\Temp\rev-s2g3-imp1-8sypu19a
+PASS I1 stage-2 imports the stage-1 export -> 204 204 None
+PASS I2 /deployments/d1: every package record carries ecosystem plain ['plain', 'plain']
+PASS I2 /deployments/d1: without ecosystem it equals the stage-1 read stage-2 200 {"deployment": {"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": [0, 3], "packages": [{"package": "liby", "version": "2.0.0"}, {"package": "libz", "version": "1 / stage-1 {"deployment": {"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": [0, 3], "packages": [{"package": "liby", "version": "2.0.0"}, {"package": "libz", "version": "1
+PASS I2 /deployments/d2: every package record carries ecosystem plain ['plain']
+PASS I2 /deployments/d2: without ecosystem it equals the stage-1 read stage-2 200 {"deployment": {"deployment_id": "d2", "team_id": "t2", "criticality": 4, "windows": [0, 1, 2, 3, 4, 5, 6], "packages": [{"package": "libz", "version": "1.2.0"}], "last_scan_day":  / stage-1 {"deployment": {"deployment_id": "d2", "team_id": "t2", "criticality": 4, "windows": [0, 1, 2, 3, 4, 5, 6], "packages": [{"package": "libz", "version": "1.2.0"}], "last_scan_day": 
+PASS I2 /exposures: every package record carries ecosystem plain ['plain', 'plain']
+PASS I2 /exposures: without ecosystem it equals the stage-1 read stage-2 200 {"exposures": [{"deployment_id": "d1", "advisory_id": "A1", "package": "libz", "version": "1.2.0", "opened_day": 2, "fix_by": 32, "exploited": true, "overdue": false}, {"deployment / stage-1 {"exposures": [{"deployment_id": "d1", "advisory_id": "A1", "package": "libz", "version": "1.2.0", "opened_day": 2, "fix_by": 32, "exploited": true, "overdue": false}, {"deployment
+PASS I2 /summary equals the stage-1 read stage-2 200 {"day": 4, "open_exposures": 2, "overdue": 0, "exploited_open": 2, "risk": 5250} / stage-1 {"day": 4, "open_exposures": 2, "overdue": 0, "exploited_open": 2, "risk": 5250}
+PASS I2 /advisories/A1: every package record carries ecosystem plain ['plain']
+PASS I2 /advisories/A1: without ecosystem it equals the stage-1 read stage-2 200 {"advisory": {"advisory_id": "A1", "package": "libz", "ranges": [{"introduced": "1.0.0", "fixed": "1.3.0"}], "severity": 75, "likelihood": 10, "published_day": 2, "exploited_day":  / stage-1 {"advisory": {"advisory_id": "A1", "package": "libz", "ranges": [{"introduced": "1.0.0", "fixed": "1.3.0"}], "severity": 75, "likelihood": 10, "published_day": 2, "exploited_day": 
+PASS I3 key r1 (POST /releases) repeats the stage-1 answer exactly stage-2 201 {"release": {"package": "libz", "version": "1.2.0", "day": 0}} / stage-1 201 {"release": {"package": "libz", "version": "1.2.0", "day": 0}}
+PASS I3 key r2 (POST /releases) repeats the stage-1 answer exactly stage-2 201 {"release": {"package": "libz", "version": "1.3.0", "day": 0}} / stage-1 201 {"release": {"package": "libz", "version": "1.3.0", "day": 0}}
+PASS I3 key r3 (POST /releases) repeats the stage-1 answer exactly stage-2 201 {"release": {"package": "liby", "version": "2.0.0", "day": 0}} / stage-1 201 {"release": {"package": "liby", "version": "2.0.0", "day": 0}}
+PASS I3 key rdup (POST /releases) repeats the stage-1 answer exactly stage-2 409 {"error": {"code": "already_released", "message": "this package and version are already released"}} / stage-1 409 {"error": {"code": "already_released", "message": "this package and version are already released"}}
+PASS I3 key s1 (POST /deployments/d1/scans) repeats the stage-1 answer exactly stage-2 200 {"deployment": {"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": [0, 3], "packages": [{"package": "liby", "version": "2.0.0"}, {"package": "libz", "version": "1.2.0"}], "last_scan_ / stage-1 200 {"deployment": {"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": [0, 3], "packages": [{"package": "liby", "version": "2.0.0"}, {"package": "libz", "versi
+PASS I3 key s2 (POST /deployments/d2/scans) repeats the stage-1 answer exactly stage-2 200 {"deployment": {"deployment_id": "d2", "team_id": "t2", "criticality": 2, "windows": [0, 1, 2, 3, 4, 5, 6], "packages": [{"package": "libz", "version": "1.2.0"}], "last_scan_day": 1}} / stage-1 200 {"deployment": {"deployment_id": "d2", "team_id": "t2", "criticality": 2, "windows": [0, 1, 2, 3, 4, 5, 6], "packages": [{"package": "libz", "version": "1.2.0"}], "last_scan_day": 1}}
+PASS I3 key a1 (POST /advisories) repeats the stage-1 answer exactly stage-2 201 {"advisory": {"advisory_id": "A1", "package": "libz", "ranges": [{"introduced": "1.0.0", "fixed": "1.3.0"}], "severity": 75, "likelihood": 10, "published_day": 2, "exploited_day": null}} / stage-1 201 {"advisory": {"advisory_id": "A1", "package": "libz", "ranges": [{"introduced": "1.0.0", "fixed": "1.3.0"}], "severity": 75, "likelihood": 10, "published_day": 2, "exploited_day": null}}
+PASS I3 key x1 (POST /advisories/A1/exploited) repeats the stage-1 answer exactly stage-2 200 {"advisory": {"advisory_id": "A1", "package": "libz", "ranges": [{"introduced": "1.0.0", "fixed": "1.3.0"}], "severity": 75, "likelihood": 10, "published_day": 2, "exploited_day": 2}} / stage-1 200 {"advisory": {"advisory_id": "A1", "package": "libz", "ranges": [{"introduced": "1.0.0", "fixed": "1.3.0"}], "severity": 75, "likelihood": 10, "published_day": 2, "exploited_day": 2}}
+PASS I3 key c1 (POST /deployments/d2/changes) repeats the stage-1 answer exactly stage-2 200 {"deployment": {"deployment_id": "d2", "team_id": "t2", "criticality": 4, "windows": [0, 1, 2, 3, 4, 5, 6], "packages": [{"package": "libz", "version": "1.2.0"}], "last_scan_day": 1}} / stage-1 200 {"deployment": {"deployment_id": "d2", "team_id": "t2", "criticality": 4, "windows": [0, 1, 2, 3, 4, 5, 6], "packages": [{"package": "libz", "version": "1.2.0"}], "last_scan_day": 1}}
+PASS I3 key p1 (POST /plans) repeats the stage-1 answer exactly stage-2 201 {"plan": {"day": 3, "slots": 1, "upgrades": [{"deployment_id": "d1", "package": "libz", "version": "1.3.0"}]}} / stage-1 201 {"plan": {"day": 3, "slots": 1, "upgrades": [{"deployment_id": "d1", "package": "libz", "version": "1.3.0"}]}}
+PASS I3 key pdup (POST /plans) repeats the stage-1 answer exactly stage-2 409 {"error": {"code": "already_planned", "message": "this day already has a plan"}} / stage-1 409 {"error": {"code": "already_planned", "message": "this day already has a plan"}}
+PASS I3 key t1 (POST /tokens) repeats the stage-1 answer exactly stage-2 200 {"token": {"team_id": "t1", "day": 4}} / stage-1 200 {"token": {"team_id": "t1", "day": 4}}
+PASS I3 key stale (POST /releases) repeats the stage-1 answer exactly stage-2 409 {"error": {"code": "stale_time", "message": "day is lower than the highest accepted day"}} / stage-1 409 {"error": {"code": "stale_time", "message": "day is lower than the highest accepted day"}}
+PASS I4 a stage-1 key with another body -> 409 idempotency_key_reuse 409 idempotency_key_reuse
+PASS I5 day 3 below the imported highest day 4 -> 409 stale_time 409 stale_time
+PASS I6 the stage-1 token change holds: old T1 -> 401, new T1b -> 200 401 200
+PASS I7 the imported release is plain libz: releasing plain libz 1.2.0 again -> 409 already_released 409 already_released
+PASS I8 heron libz 1.2.0 is another package -> 201 201 None
+PASS I9 a plan for day 4 -> 201 (d2 runs plain libz 1.2.0 inside A1; the upgrade names plain 1.3.0) 201 {"plan": {"day": 4, "slots": 1, "upgrades": [{"deployment_id": "d2", "ecosystem": "plain", "package": "libz", "version": "1.3.0"}]}}
+PASS I10 a second plan for day 4 -> 409 already_planned 409 already_planned
+PASS I11 a plan for day 3 (stale) -> 409 stale_time 409 stale_time
+stopped s2 pid 34720
+started s2 pid 29288 on 18471, data C:\Users\HP\AppData\Local\Temp\rev-s2g3-imp1-8sypu19a
+PASS I12 after a restart every stage-1 key still repeats its stage-1 answer 13 keys
+stopped s2 pid 29288
+started s2 pid 34796 on 18471, data C:\Users\HP\AppData\Local\Temp\rev-s2g3-imp2-ww13cl9m
+PASS I13 stage-2 export of the imported state -> another stage-2: import 204, every stage-1 key repeats 204 []
+stopped s2 pid 34796
+started s2 pid 32988 on 18471, data C:\Users\HP\AppData\Local\Temp\rev-s2g3-imp3-wljpxc3p
+PASS I14 tampered stage-1 document (not an object) -> 422, nothing changed 422 validation_failed changed=False
+PASS I14 tampered stage-1 document (an unknown top-level field) -> 422, nothing changed 422 validation_failed changed=False
+PASS I14 tampered stage-1 document (a top-level field removed) -> 422, nothing changed 422 validation_failed changed=False
+stopped s2 pid 32988
+TOTAL 37 checks, 0 failed []

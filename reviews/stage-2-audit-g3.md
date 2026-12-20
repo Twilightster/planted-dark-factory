@@ -26,3 +26,44 @@
 - Narrow: the same content as stacked cards. Fix-by is labelled "due day"; the advisory and version show without labels. This is noted, not failed: every value is on the page and the wide view names the columns.
 - Neither screen looks unfinished or unbalanced.
 - The 390 pass shows day 11, because the 1280 pass marked H1 exploited at day 11 before its refresh. The tool compared every value with the API at the moment it read it.
+
+## (b) The stage-1 import
+**Result: 37 checks, 0 failed** (`reviews/stage-2-raw/audit-g3/import-ad7e5f9.out`; probe `import_probe.py`).
+
+**Sentences tested:**
+- spec/stage-2.md "Upgrades": "`POST /_test/import` also accepts a document exported by the stage-1 service. Every package in it is in `plain`, and the quarter continues from where the export left it. A response completed before the export is repeated exactly as it was."
+- stage-1 §13: "An import of a document the service did not produce is `422 validation_failed` and changes nothing."
+
+**How it was run:**
+- stage-1 came from `git archive fc05056 stage-1` and ran from source on port 18472.
+- stage-2 at ad7e5f9 ran on port 18471.
+- Every start was through Popen with a fresh DATA_DIR, and every stop was by PID. 5 starts and 5 stops; both ports were free afterwards.
+
+**The stage-1 quarter:** 13 keyed calls on stage-1, and every answer was kept:
+- 3 releases;
+- 1 duplicate release (409 already_released);
+- 2 scans;
+- advisory A1, then A1 marked exploited;
+- a change;
+- a plan for day 3;
+- a second plan for day 3 (409 already_planned);
+- a new token for t1 on day 4;
+- a stale release (409 stale_time).
+
+Then `GET /_test/export`.
+
+| Check | Expected | Observed |
+|---|---|---|
+| I0 / I1 stage-1 export; stage-2 import | 200 / 204 | 200 / 204 |
+| I2 `GET /deployments/d1`, `/deployments/d2`, `/exposures` and `/advisories/A1` on stage-2 | every package record has `"ecosystem": "plain"`; with that field removed, each equals the stage-1 read | as expected (8 checks) |
+| I2 `GET /summary` | equals the stage-1 read | equal |
+| I3 every one of the 13 stage-1 keys repeated on stage-2 with its body | status and body exactly as stage-1 answered, **without `ecosystem`**, refusals included | 13 of 13 exact. For example, plan p1 repeats `{"deployment_id":"d1","package":"libz","version":"1.3.0"}` |
+| I4 a stage-1 key with another body | 409 idempotency_key_reuse | as expected |
+| I5 / I11 a release and a plan dated day 3 (the imported highest day is 4) | 409 stale_time | as expected |
+| I6 the token change from stage-1 | old T1 → 401; T1b → 200 | as expected |
+| I7 / I8 release plain libz 1.2.0 / heron libz 1.2.0 | 409 already_released (the imported release is plain) / 201 | as expected |
+| I9 a plan for day 4 with slots=1 | the only allowed upgrade: d2 → plain libz 1.3.0 (d1 is out of its window on day 4) | `[{"deployment_id":"d2","ecosystem":"plain","package":"libz","version":"1.3.0"}]` |
+| I10 a second plan for day 4 | 409 already_planned | as expected |
+| I12 after a restart | all 13 stage-1 keys still repeat exactly | 13 of 13 |
+| I13 stage-2 export of the imported state, imported into another fresh stage-2 | 204, and all 13 keys repeat exactly | as expected |
+| I14 a tampered stage-1 document: not an object / an unknown top-level field / a top-level field removed | 422 validation_failed, and the export before equals the export after | 422 ×3, nothing changed |
