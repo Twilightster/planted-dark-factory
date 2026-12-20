@@ -30,6 +30,8 @@ Runs were made against a fresh clone at 6bbd744, `%TEMP%\rev-c10-s1-pol-6bbd744`
 
 ## Answer time measured
 
+**Withdrawn (db9fb76):** the planning-probe times below may come from a stale c22343c server of mine that was still listening on the same port. See stage-1-loss.md. The full-volume timing in stage-1-recheck-fc05056.md replaces them: worst answer 0.506 s.
+
 - **world_1 at the largest size, seed 63, default policy (odds), with `tools/loss.py`:** slowest answer 0.056 s, 0 broken quarters. Loss was 133,848,470, against 257,453,442 for the starting policy on the same seed (from the audit). This is one seed only; the full measurement of both versions comes after the Builder's hand-in.
 - **My own planning probe, `plan_clock_probe.py`:** 300 deployments, each running 16 packages, 586 advisories, 175,800 open exposures and 3 exploited advisories, then POST /plans with 1000 slots, timed by the client. This is inside the §2 volume.
 
