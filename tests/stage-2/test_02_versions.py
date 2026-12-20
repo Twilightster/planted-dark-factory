@@ -6,7 +6,11 @@ both are versions, `introduced` is older than `fixed`", otherwise 422), and agai
 through releases, scans, exposures and plans."""
 from __future__ import annotations
 
+import os
+
 from api import (Case, OPS, advise, fleet_g, get, plan, release, rng, scan, up)
+
+BASELINE = os.environ.get("PLAN_POLICY") == "baseline"
 
 NINE = "999999999"
 
@@ -336,8 +340,35 @@ class CraneOrder(Case):
         self.older("crane", "1.0aZ", "1.0aa")
 
 
-class SameVersion(Case):
+class Planned(Case):
+    """A plan with slots to spare, one open exposure and one upgrade that closes it."""
+
     FLEET = staticmethod(fleet_g)
+
+    def plan_closes(self, slots, closing, others):
+        """The plan of day 0 with `slots` slots. `closing` is the one upgrade allowed by rule 3
+        that closes the open exposure; `others` are all the other upgrades rule 3 allows.
+        `slots` is more than every allowed upgrade together can take, so rule 4 puts `closing`
+        on the plan under any policy. The starting policy makes no other upgrade ("A starting
+        policy" walks the open exposures); another policy may: "Which upgrades go on the plan
+        is the service's decision"."""
+        got = self.upgrades(plan(0, slots))
+        if BASELINE:
+            self.assertEqual(got, [closing], "the starting policy: the closing upgrade only")
+            return
+        self.assertIn(closing, got, f"rule 4: {slots} slots and the open exposure stays open")
+        for one in got:
+            self.assertIn(one, [closing] + others, "rule 3 does not allow this upgrade")
+        pairs = [(one["deployment_id"], one["ecosystem"], one["package"]) for one in got]
+        self.assertEqual(len(pairs), len(set(pairs)),
+                         "rule 3: at most one upgrade per deployment and package")
+        plain = sum(1 for one in got if one["ecosystem"] == "plain")
+        shared = {(one["ecosystem"], one["package"], one["version"]) for one in got
+                  if one["ecosystem"] != "plain"}
+        self.assertLessEqual(plain + len(shared), slots, "rule 3: at most `slots` slots")
+
+
+class SameVersion(Planned):
 
     def test_a_release_of_the_same_version_is_already_released(self):         # S2-08
         for ecosystem, first, again in (("heron", "2.0", ("2.0.0", "0!2", "2", "2.0.0.0.0")),
@@ -376,7 +407,8 @@ class SameVersion(Case):
             {"deployment_id": "d2", "advisory_id": "H3", "ecosystem": "heron", "package": "libz",
              "version": "2.0", "opened_day": 0, "fix_by": 30, "exploited": False,
              "overdue": False}])
-        self.assertEqual(self.upgrades(plan(0, 3)), [up("d2", "heron", "libz", "2.1")])
+        self.plan_closes(3, up("d2", "heron", "libz", "2.1"),
+                         [up("d1", "heron", "libz", "2"), up("d1", "heron", "libz", "2.1")])
 
     def test_a_scan_that_rewrites_the_version_keeps_the_exposure(self):       # S2-08, S2-09
         self.ok(release("heron", "libz", "1.9"), 201)
@@ -429,15 +461,14 @@ class AsWritten(Case):
         self.assertEqual(self.upgrades(plan(0, 1)), [up("d1", "heron", "libz", "0!2.0.0")])
 
 
-class EndToEnd(Case):
+class EndToEnd(Planned):
     """The order that validates a range is the order that opens exposures and picks upgrades."""
 
-    FLEET = staticmethod(fleet_g)
-
-    def run_through(self, ecosystem, versions, introduced, fixed, exposed, target):
+    def run_through(self, ecosystem, versions, introduced, fixed, exposed, target, others):
         """d1, d2, d3 run versions[0..2]; all of `versions` are released. Only `exposed`
-        (a deployment id) is in [introduced, fixed); the one upgrade that closes it is
-        `target`."""
+        (a deployment id and its version) is in [introduced, fixed); the one upgrade that
+        closes it is to `target`. `others` are the other newer releases, (deployment id,
+        version): the exposed deployment has none, so the plan is judged on the order too."""
         for text in versions:
             self.ok(release(ecosystem, "libz", text), 201)
         self.ok(advise("E1", ecosystem, "libz", [rng(introduced, fixed)]), 201)
@@ -445,33 +476,36 @@ class EndToEnd(Case):
             self.ok(scan(deployment_id, 0, [(ecosystem, "libz", text)]), 200)
         self.assertEqual([(r["deployment_id"], r["version"]) for r in self.open_exposures()],
                          [exposed])
-        self.assertEqual(self.upgrades(plan(0, 3)),
-                         [up(exposed[0], ecosystem, "libz", target)])
+        self.plan_closes(3, up(exposed[0], ecosystem, "libz", target),
+                         [up(deployment_id, ecosystem, "libz", text)
+                          for deployment_id, text in others])
 
     def test_plain(self):                                                     # S2-11
         self.run_through("plain", ["1.9.0", "1.10.0", "1.11.0"], "1.10.0", "1.11.0",
-                         ("d2", "1.10.0"), "1.11.0")
+                         ("d2", "1.10.0"), "1.11.0", [("d1", "1.10.0"), ("d1", "1.11.0")])
 
     def test_wren(self):                                                      # S2-14
         self.run_through("wren", ["1.0.0-alpha.beta", "1.0.0-alpha.1", "1.0.0"],
-                         "1.0.0-alpha.1", "1.0.0-beta", ("d2", "1.0.0-alpha.1"), "1.0.0")
+                         "1.0.0-alpha.1", "1.0.0-beta", ("d2", "1.0.0-alpha.1"), "1.0.0",
+                         [("d1", "1.0.0-alpha.1"), ("d1", "1.0.0")])
 
     def test_wren_the_newest_pre_release_is_the_numeric_one(self):            # S2-14
         self.run_through("wren", ["1.0.0-rc.1", "1.0.0-1", "1.0.0-alpha"],
-                         "1.0.0-beta", "1.0.0-0", ("d1", "1.0.0-rc.1"), "1.0.0-1")
+                         "1.0.0-beta", "1.0.0-0", ("d1", "1.0.0-rc.1"), "1.0.0-1",
+                         [("d3", "1.0.0-rc.1"), ("d3", "1.0.0-1")])
 
     def test_heron(self):                                                     # S2-18
         self.run_through("heron", ["2.0.dev1", "2.0", "2.0.post1"], "2.0rc1", "2.0.post1",
-                         ("d2", "2.0"), "2.0.post1")
+                         ("d2", "2.0"), "2.0.post1", [("d1", "2.0"), ("d1", "2.0.post1")])
 
     def test_heron_a_pre_release_of_the_fixed_version_is_still_affected(self):   # S2-18
         self.run_through("heron", ["2.0rc1", "2.0", "1.9"], "2.0a1", "2.0",
-                         ("d1", "2.0rc1"), "2.0")
+                         ("d1", "2.0rc1"), "2.0", [("d3", "2.0rc1"), ("d3", "2.0")])
 
     def test_crane(self):                                                     # S2-21
         self.run_through("crane", ["1.0~rc1", "1.0-1", "1.0.1"], "1.0", "1.0.1",
-                         ("d2", "1.0-1"), "1.0.1")
+                         ("d2", "1.0-1"), "1.0.1", [("d1", "1.0-1"), ("d1", "1.0.1")])
 
     def test_crane_a_tilde_revision_is_older(self):                           # S2-21
         self.run_through("crane", ["1.2-1~1", "1.2-1", "1.2"], "1.2-1~", "1.2-1",
-                         ("d1", "1.2-1~1"), "1.2-1")
+                         ("d1", "1.2-1~1"), "1.2-1", [("d3", "1.2-1~1"), ("d3", "1.2-1")])
