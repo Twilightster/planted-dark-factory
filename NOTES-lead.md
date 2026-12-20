@@ -1,0 +1,9 @@
+Stages in job: 4. Finished: none. Current: stage 1.
+
+# Lead notes
+- Run started 2026-12-20. Seats: builder-c10, spec-tester-c10, reviewer-c10, timekeeper (watch program).
+- Gate command (from kickoff folder): .venv\Scripts\python.exe -m harness run --track exposure --repo C:\Users\HP\Desktop\df26\c10\result-c10 --stage N --out C:\Users\HP\Desktop\df26\c10\checks-c10\<new>
+- Stage 1 files seats may open: challenges/exposure/spec/stage-1.md, challenges/exposure/test/world_1.py, test/stage_1/, test/held.py, conftest.py, fixtures.py.
+
+## Log
+- Stage 1 kickoff: spec posted in 2 parts; Builder group 1, Spec Tester RULES+tests, Reviewer audit list + planted-bug prep.
