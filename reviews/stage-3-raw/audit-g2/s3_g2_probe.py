@@ -81,6 +81,14 @@ try:
     adv("P1", "zz", "1.1.0", eco="plain"); scan("d2", [("zz", "1.0.0")], eco="plain")
     plan("C25 walk again after a set", 4, exact=TRIPLE | {U("d2", "zz", "1.1.0", "plain")})
     plan("C25 single before set", 3, base={U("d2", "zz", "1.1.0", "plain")})
+    # C25: walk again after a set - tool 2.0.0 needs libz >= 1.1.0, so only after the set is in
+    reset([("d1", 3)]); example_releases(); day[0] = 0
+    rel("tool", "1.0.0"); rel("tool", "2.0.0", [("libz", rng("1.1.0", None))])
+    st, b = call("POST", "/advisories", {"ecosystem": "wren", "package": "tool", "advisory_id": "T1",
+                 "ranges": [rng(None, "2.0.0")], "severity": 10, "likelihood": 10, "day": 0}, "F"); assert st == 201, b
+    scan("d1", [("api", "1.0.0"), ("libz", "1.0.0"), ("tool", "1.0.0"), ("worker", "1.0.0")])
+    plan("C25 a single that fits only after the set", 4, base=TRIPLE | {U("d1", "tool", "2.0.0")})
+    plan("C25 a single that fits only after the set", 3, base=TRIPLE)
     # reading 1 + oldest version rule 3 allows: libz 1.1.0 requires ghost (not run), 1.2.0 nothing
     reset([("d1", 3)]); day[0] = 0
     rel("libz", "1.0.0"); rel("libz", "1.1.0", [("ghost", rng(None, None))]); rel("libz", "1.2.0")
