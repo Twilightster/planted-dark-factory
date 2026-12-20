@@ -1,0 +1,76 @@
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=556, family=2, type=1, proto=0, laddr=('127.0.0.1', 50369), raddr=('127.0.0.1', 50354)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=512, family=2, type=1, proto=0, laddr=('127.0.0.1', 50367), raddr=('127.0.0.1', 50354)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=524, family=2, type=1, proto=0, laddr=('127.0.0.1', 50368), raddr=('127.0.0.1', 50354)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=488, family=2, type=1, proto=0, laddr=('127.0.0.1', 50365), raddr=('127.0.0.1', 50354)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=568, family=2, type=1, proto=0, laddr=('127.0.0.1', 50370), raddr=('127.0.0.1', 50354)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=372, family=2, type=1, proto=0, laddr=('127.0.0.1', 50366), raddr=('127.0.0.1', 50354)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=476, family=2, type=1, proto=0, laddr=('127.0.0.1', 50363), raddr=('127.0.0.1', 50354)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=348, family=2, type=1, proto=0, laddr=('127.0.0.1', 50364), raddr=('127.0.0.1', 50354)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=448, family=2, type=1, proto=0, laddr=('127.0.0.1', 51606), raddr=('127.0.0.1', 50354)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=868, family=2, type=1, proto=0, laddr=('127.0.0.1', 51607), raddr=('127.0.0.1', 50354)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=920, family=2, type=1, proto=0, laddr=('127.0.0.1', 51610), raddr=('127.0.0.1', 50354)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=348, family=2, type=1, proto=0, laddr=('127.0.0.1', 51602), raddr=('127.0.0.1', 50354)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=848, family=2, type=1, proto=0, laddr=('127.0.0.1', 51603), raddr=('127.0.0.1', 50354)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=564, family=2, type=1, proto=0, laddr=('127.0.0.1', 51608), raddr=('127.0.0.1', 50354)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=480, family=2, type=1, proto=0, laddr=('127.0.0.1', 51604), raddr=('127.0.0.1', 50354)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=368, family=2, type=1, proto=0, laddr=('127.0.0.1', 51605), raddr=('127.0.0.1', 50354)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....F.
+======================================================================
+FAIL: test_4b_twenty_plans_a_day_at_once_give_one_plan (test_08_volume.Volume.test_4b_twenty_plans_a_day_at_once_give_one_plan)
+§10: a day has one plan. At this volume a plan takes long enough to work out that
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\Desktop\df26\c10\result-c10\tests\stage-1\test_08_volume.py", line 263, in test_4b_twenty_plans_a_day_at_once_give_one_plan
+    self.assertEqual(sorted(got.status for got, _ in out), [201] + [409] * 19,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     f"twenty plans for day {day} in flight: one plan, nineteen refused")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [201, 201, 201, 409, 409, 409, 409, 409, 409, 4[48 chars] 409] != [201, 409, 409, 409, 409, 409, 409, 409, 409, 4[48 chars] 409]
+
+First differing element 1:
+201
+409
+
+  [201,
+-  201,
+-  201,
++  409,
++  409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409] : twenty plans for day 3 in flight: one plan, nineteen refused
+
+----------------------------------------------------------------------
+Ran 6 tests in 18.275s
+
+FAILED (failures=1)

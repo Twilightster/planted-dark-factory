@@ -1,0 +1,99 @@
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=524, family=2, type=1, proto=0, laddr=('127.0.0.1', 64573), raddr=('127.0.0.1', 64558)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=508, family=2, type=1, proto=0, laddr=('127.0.0.1', 64572), raddr=('127.0.0.1', 64558)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=420, family=2, type=1, proto=0, laddr=('127.0.0.1', 64567), raddr=('127.0.0.1', 64558)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=496, family=2, type=1, proto=0, laddr=('127.0.0.1', 64571), raddr=('127.0.0.1', 64558)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=432, family=2, type=1, proto=0, laddr=('127.0.0.1', 64568), raddr=('127.0.0.1', 64558)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=540, family=2, type=1, proto=0, laddr=('127.0.0.1', 64574), raddr=('127.0.0.1', 64558)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=464, family=2, type=1, proto=0, laddr=('127.0.0.1', 64569), raddr=('127.0.0.1', 64558)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=480, family=2, type=1, proto=0, laddr=('127.0.0.1', 64570), raddr=('127.0.0.1', 64558)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=496, family=2, type=1, proto=0, laddr=('127.0.0.1', 50250), raddr=('127.0.0.1', 64558)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=444, family=2, type=1, proto=0, laddr=('127.0.0.1', 50251), raddr=('127.0.0.1', 64558)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=1000, family=2, type=1, proto=0, laddr=('127.0.0.1', 50253), raddr=('127.0.0.1', 64558)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=984, family=2, type=1, proto=0, laddr=('127.0.0.1', 50252), raddr=('127.0.0.1', 64558)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=424, family=2, type=1, proto=0, laddr=('127.0.0.1', 50246), raddr=('127.0.0.1', 64558)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=468, family=2, type=1, proto=0, laddr=('127.0.0.1', 50247), raddr=('127.0.0.1', 64558)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=476, family=2, type=1, proto=0, laddr=('127.0.0.1', 50248), raddr=('127.0.0.1', 64558)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<sys>:0: ResourceWarning: unclosed <socket.socket fd=988, family=2, type=1, proto=0, laddr=('127.0.0.1', 50249), raddr=('127.0.0.1', 64558)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..F.F.
+======================================================================
+FAIL: test_3_fifty_in_flight_each_within_1_s (test_08_volume.Volume.test_3_fifty_in_flight_each_within_1_s)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\Desktop\df26\c10\result-c10\tests\stage-1\test_08_volume.py", line 196, in test_3_fifty_in_flight_each_within_1_s
+    self.assertEqual(sorted(got.status for got, _ in out[:6]), [201] + [409] * 5,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "six plans for day 2 in flight: one plan, five already_planned")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [201, 201, 409, 409, 409, 409] != [201, 409, 409, 409, 409, 409]
+
+First differing element 1:
+201
+409
+
+- [201, 201, 409, 409, 409, 409]
+?       -----
+
++ [201, 409, 409, 409, 409, 409]
+?                      +++++
+ : six plans for day 2 in flight: one plan, five already_planned
+
+======================================================================
+FAIL: test_4b_twenty_plans_a_day_at_once_give_one_plan (test_08_volume.Volume.test_4b_twenty_plans_a_day_at_once_give_one_plan)
+§10: a day has one plan. At this volume a plan takes long enough to work out that
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\Desktop\df26\c10\result-c10\tests\stage-1\test_08_volume.py", line 263, in test_4b_twenty_plans_a_day_at_once_give_one_plan
+    self.assertEqual(sorted(got.status for got, _ in out), [201] + [409] * 19,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     f"twenty plans for day {day} in flight: one plan, nineteen refused")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [201, 201, 201, 201, 409, 409, 409, 409, 409, 4[48 chars] 409] != [201, 409, 409, 409, 409, 409, 409, 409, 409, 4[48 chars] 409]
+
+First differing element 1:
+201
+409
+
+  [201,
+-  201,
+-  201,
+-  201,
++  409,
++  409,
++  409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409] : twenty plans for day 3 in flight: one plan, nineteen refused
+
+----------------------------------------------------------------------
+Ran 6 tests in 18.268s
+
+FAILED (failures=2)

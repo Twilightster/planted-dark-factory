@@ -94,7 +94,7 @@ Team tests were run from the repo at 7b57831, which is later than a672b07, again
 | PB | Rule (§) | Harness | Team | Driver |
 |---|---|---|---|---|
 | PB5 | S1-09/S1-62 a repeat is recognised after a restart (§2, §12) | **MISSED** (8 passed) | CAUGHT (4 failed) | CAUGHT (3 differences in 10 sequences) |
-| PB6 | S1-56 one plan per day, racing calls (§10) | **MISSED** (8 passed) | **MISSED** (176 OK) | **MISSED** (0 differences in 15 sequences) |
+| PB6 | S1-56 one plan per day, racing calls (§10) | **MISSED** (8 passed) | CAUGHT on recheck by test_4b (ac66e72); missed at 7b57831 (176 OK) | **MISSED** (0 differences in 15 sequences) |
 | PB7 | S1-22 unknown field inside a range → 422 (§4) | **MISSED** (8 passed) | CAUGHT (3 failed) | CAUGHT (1 difference in 15 sequences) |
 | PB8 | S1-50 overdue only after fix_by (§9) | **MISSED** (8 passed) | CAUGHT (8 failed) | CAUGHT (4 differences in 9 sequences) |
 
@@ -140,6 +140,25 @@ All 30 races gave exactly one 201 and 19 × 409 (raw: `stage-1-raw/pb/PB6/race-*
 | | Caught |
 |---|---|
 | Tests that came with the job (harness, default mode) | **2 of 8**: PB1, PB3 |
-| Team tests, tests/stage-1 | **7 of 8**: all except PB6 |
+| Team tests, tests/stage-1 | **8 of 8**: PB6 since ac66e72 (recheck below) |
 | Team driver, tools/drive_s1.py | **7 of 8**: all except PB6 |
-| Any team set | **7 of 8**. PB6 is open with the Spec Tester; no client run observed it. |
+| Any team set | **8 of 8** |
+
+## PB6 recheck, team tests at 8cc30d7 (which includes ac66e72)
+
+The Spec Tester's new test is `test_08_volume.py::Volume.test_4b_twenty_plans_a_day_at_once_give_one_plan`. At the full §2 volume it fires twenty POST /plans at once for each of days 3 to 8, and each day must give exactly one 201. It was run with `python tests/stage-1/local.py --src <clone>/stage-1 --pattern "test_08*.py"`.
+
+| Build | Run | Result |
+|---|---|---|
+| c22343c + PB6 | 1 | FAILED (2 failures): test_4b got `[201, 201, 409, …]`, and test_3 also failed |
+| c22343c + PB6 | 2 | FAILED (1 failure): test_4b got `[201, 201, 201, 409, …]` |
+| c22343c, unchanged | 1 | OK, 6 tests |
+
+PB6 is caught by the team tests, in 2 runs of 2. It is still missed by the harness and by the driver. The clone was restored afterwards with 0 dirty files. Raw output: `stage-1-raw/pb/PB6/recheck-8cc30d7-*.txt`.
+
+My earlier races missed it because, as the Spec Tester found, my fleets planned too fast for two calls to overlap. At the full volume a plan takes long enough for them to overlap.
+
+Final count over the eight bugs:
+- tests that came with the job: **2 of 8**
+- team tests: **8 of 8**
+- driver: **7 of 8**
