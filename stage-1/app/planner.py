@@ -7,7 +7,7 @@ policy of §14, word for word; the other names are the ways that were measured a
 import bisect
 import os
 
-from . import policy_ahead, policy_gain, policy_odds, policy_spare, versions
+from . import policy_ahead, policy_fade, policy_gain, policy_odds, policy_spare, versions
 
 DEFAULT = "ahead"
 
@@ -85,6 +85,7 @@ POLICIES = {
     "ahead": policy_ahead.plan,
     "odds": policy_odds.plan,
     "spare": policy_spare.plan,
+    "fade": policy_fade.plan,
 }
 
 

@@ -105,7 +105,7 @@ class Policies(unittest.TestCase):
         state = running.service.state
         self.assertEqual(planner.POLICIES["baseline"](state, 0, 5),
                          [{"deployment_id": "d1", "package": "libz", "version": "1.1.0"}])
-        for name in ("gain", "ahead", "odds", "spare"):
+        for name in ("gain", "ahead", "odds", "spare", "fade"):
             self.assertEqual(planner.POLICIES[name](state, 0, 5),
                              [{"deployment_id": "d1", "package": "libz", "version": "1.3.0"}], name)
 
