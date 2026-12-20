@@ -354,6 +354,40 @@ class Transfer(Case):
                 self.error(self.bring(raw), 422, "validation_failed", name)
         check(self, first, "after the refused imports")
 
+    def test_its_own_export_with_one_part_altered(self):                    # S1-68
+        """An export that was changed on the way is not a document the service produced:
+        each top-level part in turn replaced by the text "garbage", and each in turn left out."""
+        first = build(self)
+        document = self.export()
+        whole = document.json
+        if isinstance(whole, dict):
+            places = list(whole)
+        elif isinstance(whole, list):
+            places = list(range(len(whole)))[:8]
+        else:
+            self.skipTest("the export has no top-level parts to alter")
+        self.assertTrue(places, "the export of a service with records has parts")
+        self.elsewhere()                      # so an import that did go through would show
+        other = self.status(get("/summary", "x-ops"), 200).json
+        self.assertEqual(other, {"day": 50, "open_exposures": 0, "overdue": 0,
+                                 "exploited_open": 0, "risk": 0})
+        for place in places:
+            altered = dict(whole) if isinstance(whole, dict) else list(whole)
+            altered[place] = "garbage"
+            dropped = dict(whole) if isinstance(whole, dict) else list(whole)
+            del dropped[place]
+            for name, changed in ((f"{place!r} replaced by garbage", altered),
+                                  (f"{place!r} left out", dropped)):
+                with self.subTest(name):
+                    self.error(self.bring(api.json.dumps(changed).encode()), 422,
+                               "validation_failed", name)
+                    self.assertEqual(self.status(get("/summary", "x-ops"), 200, name).json, other,
+                                     f"{name}: the refused import changed nothing")
+        self.error(release("libz", "1.0.0", 50, token="x-feed"), 409, "already_released")
+        self.error(get("/summary", OPS), 401, "unauthenticated", "nothing of the export came in")
+        self.status(self.bring(document.raw), 204, "the unaltered export still imports")
+        check(self, first, "after the unaltered import")
+
 
 if __name__ == "__main__":
     import unittest
