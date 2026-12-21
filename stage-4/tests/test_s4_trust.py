@@ -94,6 +94,23 @@ class Counting(unittest.TestCase):
         st.deployments["d8"] = dep("t9", "1.0.0", 0, (0, {"plain/liba": "1.0.0"}, 8))
         self.assertEqual(factor_of("quick", st, 4)("d8", "plain/liba"), 1.0)                # a team with no offers yet
 
+    def test_sharp_weighs_a_team_only_when_chance_alone_does_not_explain_it(self):
+        self.assertEqual(factor_of("sharp", self.late_scans(), 4)("d6", "plain/liba"), 1.0)   # one offer tells nothing
+        deployments, offers = {}, []
+        for at in range(8):
+            deployments["a%d" % at] = dep("t1", "1.1.0", 4, (0, {"plain/liba": "1.0.0"}, 1 + at),
+                                          (4, {"plain/liba": "1.1.0"}, 40 + at))
+            deployments["b%d" % at] = dep("t2", "1.0.0", 0, (0, {"plain/liba": "1.0.0"}, 10 + at))
+            offers += [offer("a%d" % at), offer("b%d" % at)]
+        deployments["a9"] = dep("t1", "1.0.0", 0, (0, {"plain/liba": "1.0.0"}, 20))
+        deployments["b9"] = dep("t2", "1.0.0", 0, (0, {"plain/liba": "1.0.0"}, 21))
+        st = state({3: {"upgrades": offers}}, deployments, [[0, 1], [3, 30], [4, 39]])
+        factor = factor_of("sharp", st, 4)
+        # all teams: 8 shown of 16; t2: 0 of 8, further below a half than two standard deviations (0.35)
+        self.assertEqual(factor("a9", "plain/liba"), 1.0)
+        self.assertAlmostEqual(factor("b9", "plain/liba"), (0.0 + 0.5) / (8.0 + 1.0) / 0.5)
+        self.assertEqual(factor("b0", "plain/liba"), 0.0)                                   # its offer stands: held
+
     def test_an_older_document_without_numbers(self):
         st = self.late_scans()
         for name in st.deployments:

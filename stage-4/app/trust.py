@@ -1,4 +1,4 @@
-"""Stage 4 ways "doubt", "hold", "crew", "sure", "late" and "both": what an upgrade offered today is likely to do.
+"""Stage 4 ways that weigh an upgrade offered today by what the service's records say it is likely to do.
 
 Rests on "Upgrades that fail": "A team may fail to carry out an upgrade of a plan. The deployment
 then runs what it ran before, and the scanner reports a change only when there is one (§8)." and
@@ -30,6 +30,13 @@ those records while the service runs, and with no records yet an offer counts in
 - "spell" weighs an upgrade by how its team's last day with offers looked the morning after:
   the share carried out on the next such day of teams whose day looked the same, as many days
   before. "wait" is "hold" and "spell", "chance" is "late" and "spell", "calm" is "hold" and "crew".
+- "even", "quick" and "fresh" are "hold" with a team weighed against the share of all teams
+  instead of against 1: a team at or above the usual share counts in full, one below it by how
+  far below. They differ in how fast a day is forgotten: the day before counts twice ("even"),
+  four times ("quick") the day before that, or alone ("fresh").
+- "clear" is "even" for teams only whose share lies further below the usual one than chance
+  alone gives (two standard deviations of a share counted from that many offers); "sharp" is
+  "quick" with that same test.
 
 The ways only change the order in which the day's choices are taken (policy_ahead.kept_value);
 every upgrade is still added through the starting policy's Build and the plan is finished its
