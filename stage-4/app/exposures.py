@@ -56,6 +56,17 @@ def after_advisory(state, adv_id, day):
             _settle(state, dep_id, adv_id, day)
 
 
+def after_amendment(state, adv_id, day):
+    """An amendment or a withdrawal: rule 2 is settled with the new values from this day on, and
+    the fix_by of what stays open follows the severity the advisory has now (stage 4, rule 5)."""
+    after_advisory(state, adv_id, day)
+    severity = state.advisories[adv_id]["severity"]
+    for mine in state.open.values():
+        held = mine.get(adv_id)
+        if held is not None:
+            held[1] = fix_by(held[0], severity)
+
+
 def weight(state, dep_id, adv_id, day):
     """The weight of an open exposure on a day (§11), with the values in force on that day."""
     adv = state.advisories[adv_id]

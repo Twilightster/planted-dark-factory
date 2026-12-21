@@ -154,7 +154,8 @@ class Records(unittest.TestCase):
         self.assertEqual(r, (201, {"advisory": {
             "advisory_id": "A1", "ecosystem": "wren", "package": "libz",
             "ranges": [{"introduced": "1.4.0-rc.1", "fixed": "1.4.0+build.9"}],   # as published
-            "severity": 75, "likelihood": 0, "published_day": 3, "exploited_day": None}}))
+            "severity": 75, "likelihood": 0, "published_day": 3, "exploited_day": None,
+            "amended_day": None, "withdrawn_day": None}}))   # stage 4: always on the record
         self.assertEqual(self.s.call("GET", "/advisories/A1", token=OPS), (200, r[1]))
         r = self.scan("d1", 4, ("wren", "libz", "1.4.0-rc.2+exp.7"), ("plain", "libz", "1.4.0"))
         self.assertEqual(r[0], 200, r)

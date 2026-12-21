@@ -68,7 +68,7 @@ class Service:
 
     def _write(self, mod, req, caller, params):
         body = validate.parse_json(req.raw)
-        clean = mod.parse(body)
+        clean = mod.parse_in(self.state, params, body) if hasattr(mod, "parse_in") else mod.parse(body)
         key = validate.idem_key(req.key)
         bhash = body_hash(body)
         state = self.state

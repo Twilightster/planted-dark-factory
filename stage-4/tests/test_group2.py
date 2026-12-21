@@ -47,7 +47,8 @@ class Group2(unittest.TestCase):
 
     def test_advisory(self):
         r = self.s.post("/advisories", ADV, token=FEED)  # the package has no release yet
-        want = dict(ADV, ecosystem="plain", published_day=3, exploited_day=None)
+        want = dict(ADV, ecosystem="plain", published_day=3, exploited_day=None,
+                    amended_day=None, withdrawn_day=None)   # stage 4: always on the record
         del want["day"]
         self.assertEqual(r, (201, {"advisory": want}))
         r = self.s.post("/advisories", dict(ADV, package="other", day=4), token=FEED)

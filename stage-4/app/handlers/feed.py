@@ -1,14 +1,18 @@
-"""What the feed publishes: releases, advisories, the exploited flag. Ops reads advisories."""
+"""What the feed publishes: releases, advisories, the exploited flag. Ops reads advisories.
+
+Amendments and withdrawals of an advisory (stage 4) are in handlers/amend.py.
+"""
 from .. import requires, validate, versions
 from ..errors import conflict, not_found
 
 
 def view(adv):
-    """The advisory record: the package's ecosystem beside its name, ranges as published."""
+    """The advisory record: the package's ecosystem beside its name, its current ranges and severity."""
     eco, name = versions.split(adv["package"])
     return {"advisory_id": adv["advisory_id"], "ecosystem": eco, "package": name, "ranges": adv["ranges"],
             "severity": adv["severity"], "likelihood": adv["likelihood"],
-            "published_day": adv["published_day"], "exploited_day": adv["exploited_day"]}
+            "published_day": adv["published_day"], "exploited_day": adv["exploited_day"],
+            "amended_day": adv["amended_day"], "withdrawn_day": adv["withdrawn_day"]}
 
 
 class Releases:
@@ -86,39 +90,54 @@ class Advisories:
             "package": versions.pkey(versions.ecosystem(clean), clean["package"]),
             "ranges": [{"introduced": r["introduced"], "fixed": r["fixed"]} for r in clean["ranges"]],
             "severity": clean["severity"], "likelihood": clean["likelihood"],
-            "published_day": clean["day"], "exploited_day": None}}
+            "published_day": clean["day"], "exploited_day": None,
+            "amended_day": None, "withdrawn_day": None}}
         state.apply(op)
         return 201, {"advisory": view(state.advisories[clean["advisory_id"]])}, op
 
 
-def _known_advisory(state, caller, params):
+def known_advisory(state, caller, params):
     if params["advisory_id"] not in state.advisories:
         raise not_found("unknown advisory")
 
 
+def standing(state, advisory_id):
+    """The advisory, when it is not withdrawn (stage 4: amending, withdrawing or flagging one is 409)."""
+    adv = state.advisories[advisory_id]
+    if adv["withdrawn_day"] is not None:
+        raise conflict("withdrawn", "this advisory is withdrawn")
+    return adv
+
+
 class Exploited:
     ROLES = ("feed",)
-    path_check = staticmethod(_known_advisory)
+    path_check = staticmethod(known_advisory)
 
     @staticmethod
     def parse(body):
-        validate.obj(body, ("day",))
+        validate.obj(body, ("day",), ("since",))
         validate.day(body["day"])
+        if "since" in body:   # stage 4: the day from which it has been exploited, 0 to the flag's day
+            validate.integer(body["since"], 0, body["day"], "since")
         return body
 
     @staticmethod
     def run(state, caller, params, clean):
-        adv = state.advisories[params["advisory_id"]]
+        adv = standing(state, params["advisory_id"])
         if adv["exploited_day"] is not None:
             raise conflict("already_exploited", "this advisory is already flagged exploited")
         op = {"t": "exploited", "advisory_id": params["advisory_id"], "day": clean["day"]}
+        if "since" in clean:
+            if clean["since"] < adv["published_day"]:
+                raise conflict("before_publication", "since is earlier than the advisory's published_day")
+            op["since"] = clean["since"]
         state.apply(op)
         return 200, {"advisory": view(adv)}, op
 
 
 class GetAdvisory:
     ROLES = ("ops",)
-    path_check = staticmethod(_known_advisory)
+    path_check = staticmethod(known_advisory)
 
     @staticmethod
     def run(state, caller, params, query):

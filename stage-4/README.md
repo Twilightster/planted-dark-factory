@@ -1,4 +1,4 @@
-# Exposure — stage 3
+# Exposure — stage 4
 
 Backend that tracks what each deployment runs, which advisories it is exposed to, and
 which upgrades to make each day. HTTP API only; Python standard library, no dependencies.
@@ -69,6 +69,18 @@ elements the text names carry its `data-testid`s and hold the exact value only; 
 `POST /_test/import` also takes an export of the stage-1 service (`exposure-export/1`): every
 package becomes a `plain` one, the day, the plans and the kept answers stay, so a stage-1 answer
 is repeated as stage 1 gave it.
+
+## Amendments, withdrawals and exploits found late (stage 4, group 1)
+
+`POST /advisories/{advisory_id}/amendments` (feed) gives an advisory new `ranges`, a new `severity`
+or both from its `day` on; `POST /advisories/{advisory_id}/withdrawal` (feed) takes it back, and
+from that day it exposes nothing. Both take an `Idempotency-Key`. A withdrawn advisory is
+`409 withdrawn` to an amendment, a withdrawal and a flag. Every advisory record carries
+`amended_day` and `withdrawn_day`. A flag may carry `since`, the day from which the advisory has
+been exploited (0 to the flag's `day`, not before its `published_day`): it becomes the
+`exploited_day`. The two calls are in `app/handlers/amend.py`; the state changes are the ops
+`amendment` and `withdrawal` in `app/state.py`, and `app/exposures.py` settles the exposures
+of the advisory from that day (`after_amendment`).
 
 ## Reading the past and upgrades (stage 3)
 

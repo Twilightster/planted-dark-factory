@@ -939,3 +939,48 @@ e5cd156); the container build; seeds 4-6 on e5cd156 (measured on f1d17c5: 0.3094
 - Own tests: 150 pass. The time box ended at 03:50: no new way after this.
 - Left unmeasured: a largest quarter with the tool; bursts on the largest quarter of the standard
   and shared profiles on e5cd156; seeds 4-6 on e5cd156; the container build of this commit.
+
+## Stage 4 — group 1, "Amendments and withdrawals" and "Exploits found late" (handed over 21 Dec 04:31)
+
+My own examples, from the stage-4 text alone. Fleet: d1 runs libz 1.0.0 from a scan on day 4; A1 on libz,
+ranges [1.0.0, 1.2.0), severity 75, published on day 3.
+
+| rule (sentence of the text) | example | answer |
+|---|---|---|
+| "The advisory record ... always carries `amended_day` ... and `withdrawn_day` (or `null`)" | GET /advisories/A1 before any change | both `null`, beside the §7 fields |
+| "An amendment carries `day` and at least one of `ranges` and `severity`, each as in §7" | amendments `{"day": 12, "ranges": [1.0.0, 1.3.0), "severity": 85}` | 200, record with the new ranges, severity 85, `amended_day` 12 |
+| the same | `{"day": 12, "severity": 10}`; `{"day": 12, "ranges": [..]}` | 200 each; the field left out keeps its value |
+| the same | `{"day": 12}`; severity 101, "85", true; ranges `[]`, 11 ranges, introduced not older than fixed; a `likelihood` or `package` field | 422 `validation_failed` |
+| "From then on, the advisory has the new values" | d1 on 1.0.0 (open since 4), d2 on 1.2.0 (not exposed); amendment on day 12 to [1.1.0, 1.3.0) | d1's exposure closes on day 12; d2's opens with `opened_day` 12 |
+| the same, with rule 5 as restated ("the advisory's `severity` on the day read") | severity 75 -> 95 on day 12, exposure open since 4 | `opened_day` stays 4, `fix_by` 34 -> 11, `overdue` true on day 12 |
+| "the day of its last amendment" | amendments on days 12 and 15 | `amended_day` 15 |
+| "A withdrawal carries `day` only" | `{"day": 14}`; `{"day": 14, "severity": 3}`; `{}` | 200 with `withdrawn_day` 14; 422; 422 |
+| "From then on, the advisory exposes nothing" | d1 open on A1, withdrawal on day 14, then d2 scans libz 1.1.0 on day 15 | d1's exposure closes on day 14, d2's never opens, `open_exposures` 0, a plan lists nothing |
+| "Amending, withdrawing or flagging (§7) a withdrawn advisory is `409 withdrawn`" | after the withdrawal: amendment, withdrawal, flag, flag with `since` | 409 `withdrawn` each; a body that is wrong in itself is still 422 (§4: the body before the state) |
+| "Both take an `Idempotency-Key` as in §12" | the amendment of day 12 sent again with its key after another amendment on day 14 | the first answer again, record unchanged (severity and `amended_day` of day 14); the same key with another body is 409 `idempotency_key_reuse`; a withdrawal repeated with its key is the 200 again, not 409 `withdrawn`; no key is 422 |
+| feed only, known advisory (§4, §5) | ops or a team; advisory `nope` | 403; 404, also with a wrong body |
+| "A flag may carry `since` ... an integer from 0 to the flag's `day`" | flag `{"day": 30, "since": 24}` | 200, `exploited_day` 24 |
+| "Anything else is `422 validation_failed`" | since 31, -1, "24", 24.0, null, true | 422, nothing flagged |
+| "A `since` earlier than the advisory's `published_day` is `409 before_publication`" | since 2 (published 3); since 3 | 409, nothing flagged; 200 with `exploited_day` 3 |
+| "without it, the flag's `day`, as in §7" | flag `{"day": 30}` | `exploited_day` 30 |
+
+Choices the text leaves open (each one line in DECISIONS.md):
+
+1. Order of the 409s on a flag: `withdrawn`, then `already_exploited`, then `before_publication`.
+2. An amendment that repeats the values the advisory has is accepted and moves `amended_day`.
+3. A withdrawn advisory's record keeps its last `ranges` and `severity` (the text says only what it exposes).
+4. An exposure that holds under the old and the new ranges goes on with its `opened_day`; only its `fix_by`
+   follows the new severity. One the new ranges no longer cover closes on the amendment's day.
+5. The `ranges` of an amendment are read in the advisory's own ecosystem (the package is not part of an amendment).
+6. A flag with `since` changes what earlier days show: read again, days from `since` on show the exposure
+   exploited ("Reading the past shows each day as it is known now"). Group 2 does the same for late scans.
+
+Left for group 2: the values an advisory had on an earlier day (`as_of` before an amendment still reads the
+values of now), `fix_by` of closed exposures by the severity on the day read, moments within one day.
+Left for group 3: the stored and exported formats still carry the stage-3 names.
+
+Code: `app/handlers/amend.py` (the two calls), `app/handlers/feed.py` (`since`, `standing`, the record),
+`app/state.py` (`_op_amendment`, `_op_withdrawal`, `_covers_anew`; a withdrawn advisory is on no package's list
+and has no ranges, so every reader of rule 2 sees it cover nothing), `app/exposures.py` (`after_amendment`),
+`app/service.py` (`parse_in`: a body read with the path's record at hand), `app/policy_common.py` (the cover
+table also goes when a range changes). Tests: `tests/test_s4_group1.py`, 18.

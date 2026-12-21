@@ -1,17 +1,17 @@
-# Run stage 3
+# Run stage 4
 
 Build and start (no manual setup; outbound network is not needed at run time):
 
 ```
-docker build -t exposure-stage-3 .
-docker run --rm --network none -e PORT=8080 exposure-stage-3
+docker build -t exposure-stage-4 .
+docker run --rm --network none -e PORT=8080 exposure-stage-4
 ```
 
 `--network none` proves the service needs no outbound network. To reach it from the host,
 start it with a port mapping instead:
 
 ```
-docker run -d --name exposure-3 -e PORT=8080 -p 8080:8080 exposure-stage-3
+docker run -d --name exposure-4 -e PORT=8080 -p 8080:8080 exposure-stage-4
 curl http://localhost:8080/health
 ```
 
@@ -51,7 +51,7 @@ aims at; the time the uncut part of the last five plans took is taken off it),
 The starting policy for comparison:
 
 ```
-docker run --rm --network none -e PLAN_POLICY=baseline exposure-stage-3
+docker run --rm --network none -e PLAN_POLICY=baseline exposure-stage-4
 ```
 
 Unit tests: `cd tests && python -m unittest discover -v`

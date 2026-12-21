@@ -33,7 +33,7 @@ def cover(state, package):
     tables = _tables(state)
     released = state.live_rel.get(package, [])
     advs = state.by_package.get(package, ())
-    mark = (len(released), len(advs), len(state.yanked.get(package, ())))
+    mark = (len(released), len(advs), len(state.yanked.get(package, ())), state.range_mark.get(package, 0))
     hit = tables["cover"].get(package)
     if hit is not None and hit[0] == mark:
         return hit[1]
