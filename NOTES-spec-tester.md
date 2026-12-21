@@ -578,9 +578,14 @@ now accepted. Then model_s4 / drive_s4 when the Lead sends it.
 ### Stage 4: driver on the Builder's improvement commit 110acdd (21 Dec, Lead's message a2016015)
 
 - stage-4 at 110acdd taken with `git archive` into ../st-work/s4-at-110acdd; driver at 1b4337b, model at 30fbed0; own free
-  port, fresh data folder; outputs ../st-work/s4-110acdd-N.txt. Work in progress: three of six runs done.
+  port, fresh data folder; outputs ../st-work/s4-110acdd-N.txt. All seven seed ranges of the earlier runs:
+  330 sequences, 39 600 steps, no difference.
   | run | policy | takeovers | seeds | steps | differences |
   |---|---|---|---|---|---|
   | 7 | baseline | every 3rd | 401-450 | 6000 | 0 |
   | 8 | unset | every 2nd | 501-550 | 6000 | 0 |
   | 1+2 | baseline | no | 1-68 | 8160 | 0 |
+  | 3 | unset | no | 101-140 | 4800 | 0 |
+  | 5 | baseline | every 2nd | 201-260 | 7200 | 0 |
+  | 6 | unset | every 3rd | 301-350 | 6000 | 0 |
+  | 4 | baseline | every 3rd | 1-12 | 1440 | 0 |
