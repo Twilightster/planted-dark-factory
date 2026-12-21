@@ -327,3 +327,107 @@ Owed to me: the Reviewer's recheck of the PB6 test.
 - Open: nothing of mine. A rerun is owed again if the product code changes after 915336e (the working
   tree held uncommitted changes to stage-3/app/policy_start.py and rule3.py during these runs; they
   are not in the figures).
+
+## Stage 3 — loss breakdown on bc604da (21 Dec)
+
+`tools/loss.py --breakdown [--day-band 15]` (4a833a1; WIP 0c7cb6a) splits one quarter's loss by the
+factors of the weight in spec stage-1 §11 and the fields of an exposure: day band, state (the x10
+and x5 factors), fix-by term (the severity bands of §9), criticality, days open, ecosystem, and
+stage 3's `via`. It stands between the simulator and the service, passes every call on unchanged,
+and at the end of each day reads GET /exposures as ops over its own connection. It then carries
+out the day's plan itself: an exposure on an upgraded package holds only when the advisory's
+ranges contain the upgrade's version (§10); an advisory whose ranges contain it opens one. The
+fix-by day is the first day the exposure holds so plus the term of its severity (§9). Nothing of
+the simulator is used but the loss it reports: on all four quarters below the parts add up to
+exactly that loss.
+
+Two things found on the way, neither a product fault. (1) The scanner reports a plan's upgrades
+the day after (§8), so the service's list at the end of a day still holds what that day's plan
+closed; the tool removes it. (2) The loss counts fix-by from the day an exposure truly starts to
+hold. The service's record follows the scans (rule 1 of §1), so it differs where an upgrade opened
+an exposure (recorded a day later) or where a plan closed one and the team's own deploy brought
+the package back before the next scan (the record never closed). The row `recorded fix_by
+differs` counts those exposure-days; using the recorded fix_by instead puts the total 0.002 % to
+0.014 % above the simulator's.
+
+Run, per quarter (PLAN_POLICY unset or `baseline`, own port):
+`<kickoff python> tools/loss.py --world 3 --profile standard --seeds 1 --breakdown --start "python -m app"
+--cwd ../st-work/src3-bc604da/stage-3 --port 19661 --json <file>`. Seed 1, default size, four
+quarters side by side, 85-91 s each. Loss and share of the quarter's loss:
+
+By day:
+
+| part | standard, default | standard, baseline | shared, default | shared, baseline |
+|---|---|---|---|---|
+| days 0- 14 | 3625577 (1.7 %) | 4015125 (1.8 %) | 3773402 (1.2 %) | 4211873 (1.3 %) |
+| days 15- 29 | 24247702 (11.4 %) | 25150346 (11.1 %) | 28097179 (8.8 %) | 28235827 (8.7 %) |
+| days 30- 44 | 33989008 (16.0 %) | 35900509 (15.9 %) | 47322383 (14.8 %) | 48904011 (15.1 %) |
+| days 45- 59 | 41988627 (19.7 %) | 45594639 (20.1 %) | 67297783 (21.0 %) | 68120076 (21.1 %) |
+| days 60- 74 | 51346801 (24.1 %) | 54281666 (24.0 %) | 78897538 (24.7 %) | 79305057 (24.5 %) |
+| days 75- 89 | 57469340 (27.0 %) | 61453474 (27.1 %) | 94574557 (29.6 %) | 94848966 (29.3 %) |
+
+By state:
+
+| part | standard, default | standard, baseline | shared, default | shared, baseline |
+|---|---|---|---|---|
+| open, x1 | 44221750 (20.8 %) | 52958024 (23.4 %) | 46225142 (14.4 %) | 54322395 (16.8 %) |
+| overdue, x5 | 65952405 (31.0 %) | 74514655 (32.9 %) | 68350260 (21.4 %) | 74608485 (23.1 %) |
+| exploited, x10 | 15753250 (7.4 %) | 17180380 (7.6 %) | 17069090 (5.3 %) | 18570580 (5.7 %) |
+| exploited and overdue, x50 | 86739650 (40.8 %) | 81742700 (36.1 %) | 188318350 (58.9 %) | 176124350 (54.4 %) |
+
+By fix_by:
+
+| part | standard, default | standard, baseline | shared, default | shared, baseline |
+|---|---|---|---|---|
+| severity 0-39, fix within 180 days | 6489335 (3.0 %) | 7031602 (3.1 %) | 6528544 (2.0 %) | 7277154 (2.2 %) |
+| severity 40-69, fix within 90 days | 29370317 (13.8 %) | 35275366 (15.6 %) | 29679803 (9.3 %) | 35146277 (10.9 %) |
+| severity 70-89, fix within 30 days | 40826865 (19.2 %) | 45177785 (20.0 %) | 68265381 (21.3 %) | 72309392 (22.3 %) |
+| severity 90-100, fix within 7 days | 135980538 (63.9 %) | 138911006 (61.4 %) | 215489114 (67.3 %) | 208892987 (64.5 %) |
+
+By criticality:
+
+| part | standard, default | standard, baseline | shared, default | shared, baseline |
+|---|---|---|---|---|
+| criticality 1 | 17226629 (8.1 %) | 18061127 (8.0 %) | 21320501 (6.7 %) | 22609478 (7.0 %) |
+| criticality 2 | 33952684 (16.0 %) | 38295454 (16.9 %) | 46773794 (14.6 %) | 50241406 (15.5 %) |
+| criticality 3 | 47924802 (22.5 %) | 50070015 (22.1 %) | 73023171 (22.8 %) | 75830088 (23.4 %) |
+| criticality 4 | 47933920 (22.5 %) | 52466448 (23.2 %) | 83591596 (26.1 %) | 81340128 (25.1 %) |
+| criticality 5 | 65629020 (30.9 %) | 67502715 (29.8 %) | 95253780 (29.8 %) | 93604710 (28.9 %) |
+
+By open since:
+
+| part | standard, default | standard, baseline | shared, default | shared, baseline |
+|---|---|---|---|---|
+| opened that day | 2958378 (1.4 %) | 3170209 (1.4 %) | 3054441 (0.9 %) | 3253152 (1.0 %) |
+| 1-7 days | 18197396 (8.6 %) | 21312538 (9.4 %) | 20166803 (6.3 %) | 23128816 (7.1 %) |
+| 8-30 days | 84034055 (39.5 %) | 91713445 (40.5 %) | 123068023 (38.5 %) | 125772039 (38.9 %) |
+| over 30 days | 107477226 (50.5 %) | 110199567 (48.7 %) | 173673575 (54.3 %) | 171471803 (53.0 %) |
+
+By ecosystem:
+
+| part | standard, default | standard, baseline | shared, default | shared, baseline |
+|---|---|---|---|---|
+| crane | 15014264 (7.1 %) | 21086949 (9.3 %) | 13804485 (4.3 %) | 20813079 (6.4 %) |
+| heron | 21562505 (10.1 %) | 34983043 (15.4 %) | 17975729 (5.6 %) | 32470328 (10.0 %) |
+| plain | 161154016 (75.8 %) | 153960461 (68.0 %) | 175869992 (55.0 %) | 160040357 (49.5 %) |
+| wren | 14936270 (7.0 %) | 16365306 (7.2 %) | 112312636 (35.1 %) | 110302046 (34.1 %) |
+
+By via:
+
+| part | standard, default | standard, baseline | shared, default | shared, baseline |
+|---|---|---|---|---|
+| opened by that day's own upgrade | 175695 (0.1 %) | 242500 (0.1 %) | 180694 (0.1 %) | 256246 (0.1 %) |
+| required by another package | 187965765 (88.4 %) | 195763382 (86.5 %) | 296586433 (92.7 %) | 293807910 (90.8 %) |
+| top-level package | 24525595 (11.5 %) | 30389877 (13.4 %) | 23195715 (7.2 %) | 29561654 (9.1 %) |
+
+Totals:
+
+| part | standard, default | standard, baseline | shared, default | shared, baseline |
+|---|---|---|---|---|
+| loss (parts = simulator) | 212667055 | 226395759 | 319962842 | 323625810 |
+| recorded fix_by differs, exposure-days | 7442 | 8931 | 7799 | 10275 |
+| exposure-days | 346624 | 404481 | 360706 | 415447 |
+
+Read: 86-93 % of the loss sits on packages another package requires; 61-67 % on severity 90+;
+the x50 state (exploited and overdue) is 36-41 % on standard and 54-59 % on shared; about half
+is on exposures open over 30 days. On shared, wren alone is 34-35 %. Outputs ../st-work/brk3/.
