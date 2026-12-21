@@ -1,0 +1,46 @@
+$ C:\Users\HP\Desktop\df26\starfield-buildathon-2026\.venv\Scripts\python.exe -m pytest C:\Users\HP\Desktop\df26\starfield-buildathon-2026\challenges\exposure\test\stage_4 --base-url http://127.0.0.1:52169 -p harness.plugin --rootdir C:\Users\HP\Desktop\df26\starfield-buildathon-2026\challenges\exposure\test -q --control-dir C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s4-pb-7c02c5f-PB-19\control --previous-base-url http://127.0.0.1:58800 --implementation-stage 4 --harness-summary C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s4-pb-7c02c5f-PB-19\stage-4.counts.json
+
+.....F                                                                                                                                                                                           [100%]
+============================================================================================== FAILURES ===============================================================================================
+_____________________________________________________________________________ test_a_small_quarter_with_revisions_adds_up _____________________________________________________________________________
+
+service = <world_1.Http object at 0x000001C68E61E7B0>
+
+    def test_a_small_quarter_with_revisions_adds_up(service):
+        played = sim.World(sim.make_quarter(5, deployments=24, teams=3, packages=14,
+                                            advisories=50, days=28), service, stage=4)
+>       played.play()
+
+challenges\exposure\test\stage_4\test_sample.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+challenges\exposure\test\world_1.py:656: in play
+    self.step()
+challenges\exposure\test\world_4.py:348: in step
+    return world_1.World.step(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+challenges\exposure\test\world_1.py:619: in step
+    self.compare()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <world_4.World object at 0x000001C68E61F8C0>
+
+    def compare(self) -> None:
+        """The fabrication rule: the service's open exposures are what it has been told."""
+        got = self.pages("/exposures", "exposures",
+                         lambda row: f"{row['deployment_id']}/{row['advisory_id']}")
+        want = self.shown()
+        fields = list(want[0]) if want else []
+        got = [{name: row.get(name, "(missing)") for name in fields} for row in got]
+        if got != want:
+            extra = [r for r in got if r not in want][:3]
+            missing = [r for r in want if r not in got][:3]
+>           raise WorldError(f"day {self.day}: exposures differ ({len(got)} listed, "
+                             f"{len(want)} open); listed but not open {extra}; open but not "
+                             f"listed {missing}")
+E           world_1.WorldError: day 9: exposures differ (91 listed, 91 open); listed but not open [{'deployment_id': 'd024', 'advisory_id': 'ADV-0003', 'ecosystem': 'heron', 'package': 'lib003', 'version': '1.3', 'opened_day': 1, 'fix_by': 91, 'exploited': False, 'overdue': False, 'via': ['lib003'], 'accepted_until': 39}]; open but not listed [{'deployment_id': 'd024', 'advisory_id': 'ADV-0003', 'ecosystem': 'heron', 'package': 'lib003', 'version': '1.3', 'opened_day': 1, 'fix_by': 181, 'exploited': False, 'overdue': False, 'via': ['lib003'], 'accepted_until': 39}]
+
+challenges\exposure\test\world_1.py:788: WorldError
+======================================================================================= short test summary info =======================================================================================
+FAILED challenges\exposure\test\stage_4\test_sample.py::test_a_small_quarter_with_revisions_adds_up - world_1.WorldError: day 9: exposures differ (91 listed, 91 open); listed but not open [{'deploy...
+1 failed, 5 passed in 22.83s
+

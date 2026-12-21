@@ -1,0 +1,13 @@
+diff --git a/stage-4/app/exposures.py b/stage-4/app/exposures.py
+index 94cdf81..eb30392 100644
+--- a/stage-4/app/exposures.py
++++ b/stage-4/app/exposures.py
+@@ -71,7 +71,7 @@ def after_amendment(state, adv_id, day):
+     severity = state.advisories[adv_id]["severity"]
+     for mine in state.open.values():
+         held = mine.get(adv_id)
+-        if held is not None:
++        if held is not None and False:   # PLANTED PB-19
+             held[1] = fix_by(held[0], severity)
+ 
+ 

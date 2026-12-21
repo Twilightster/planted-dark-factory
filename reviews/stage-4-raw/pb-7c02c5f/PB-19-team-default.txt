@@ -1,0 +1,8 @@
+FAIL: test_s4_19_fix_by_follows_the_severity_on_the_day_read (test_03_moments_late_scans.Moments.test_s4_19_fix_by_follows_the_severity_on_the_day_read)
+FAIL: test_s4_39_a_stage_2_export_is_still_accepted (test_07_import.FromStage2.test_s4_39_a_stage_2_export_is_still_accepted)
+FAIL: test_s4_37_the_quarter_continues_with_the_stage_4_requests (test_07_import.FromStage3.test_s4_37_the_quarter_continues_with_the_stage_4_requests)
+----------------------------------------------------------------------
+Ran 60 tests in 37.079s
+
+FAILED (failures=3, skipped=1)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp/rev-s4-pb-PB-19-default.txt

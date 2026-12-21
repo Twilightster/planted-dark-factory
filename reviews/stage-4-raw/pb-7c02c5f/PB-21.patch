@@ -1,0 +1,13 @@
+diff --git a/stage-4/app/late.py b/stage-4/app/late.py
+index 1dc304f..fc9fb19 100644
+--- a/stage-4/app/late.py
++++ b/stage-4/app/late.py
+@@ -13,7 +13,7 @@ from its scans and from what each advisory said then (advisory_log).
+ """
+ from . import advisory_log, exposures, versions
+ 
+-DAYS = 14            # how far below the highest accepted day a scan may be dated
++DAYS = 15            # how far below the highest accepted day a scan may be dated
+ END = float("inf")   # the place of a late scan in its day: after every request accepted with it
+ 
+ 

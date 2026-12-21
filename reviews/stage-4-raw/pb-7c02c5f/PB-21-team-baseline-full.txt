@@ -1,0 +1,112 @@
+...............F..F...........................F.....FFFF....
+======================================================================
+FAIL: test_s4_21_a_scan_may_be_up_to_14_days_late_and_nothing_else (test_03_moments_late_scans.LateScans.test_s4_21_a_scan_may_be_up_to_14_days_late_and_nothing_else)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_03_moments_late_scans.py", line 147, in test_s4_21_a_scan_may_be_up_to_14_days_late_and_nothing_else
+    self.error(scan("d1", 5, libz("1.0.0")), 409, "stale_time", "a scan of day 5: 15 lower")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-1\api.py", line 221, in error
+    self.assertEqual(got.status, status, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 409 : a scan of day 5: 15 lower -> <200 {"deployment":{"deployment_id":"d1","team_id":"t1","criticality":3,"windows":[0,1,2,3,4,5,6],"packages":[],"last_scan_day":6}}>
+
+======================================================================
+FAIL: test_s4_24_a_late_scan_under_sections_3_4_8_and_12 (test_03_moments_late_scans.LateScans.test_s4_24_a_late_scan_under_sections_3_4_8_and_12)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_03_moments_late_scans.py", line 245, in test_s4_24_a_late_scan_under_sections_3_4_8_and_12
+    self.error(scan("d2", 5, libz("1.0.0")), 409, "stale_time", "a new scan of day 5")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-1\api.py", line 221, in error
+    self.assertEqual(got.status, status, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 409 : a new scan of day 5 -> <200 {"deployment":{"deployment_id":"d2","team_id":"t2","criticality":5,"windows":[0,1,2,3,4,5,6],"packages":[{"ecosystem":"wren","package":"libz","version":"1.0.0"}],"last_scan_day":5}}>
+
+======================================================================
+FAIL: test_s4_38_the_floors_after_the_import (test_07_import.FromStage3.test_s4_38_the_floors_after_the_import)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_07_import.py", line 122, in test_s4_38_the_floors_after_the_import
+    self.error(scan("d1", 15, LIBZ_100), 409, "stale_time", "day 15 is 15 days below")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-1\api.py", line 221, in error
+    self.assertEqual(got.status, status, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 409 : day 15 is 15 days below -> <200 {"deployment":{"deployment_id":"d1","team_id":"t1","criticality":3,"windows":[0,1,2,3,4,5,6],"packages":[{"ecosystem":"wren","package":"libz","version":"1.0.0"}],"last_scan_day":16}}>
+
+======================================================================
+FAIL: test_s4_40_the_stage_4_records_survive_a_hard_kill (test_08_restart_export_parallel.Restart.test_s4_40_the_stage_4_records_survive_a_hard_kill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 256, in test_s4_40_the_stage_4_records_survive_a_hard_kill
+    check_records(self, first, "after the first kill")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 195, in check_records
+    test.error(scan("d4", 1, libz("1.2.0")), 409, "stale_time",
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               f"{where}: a scan of day 1 is 15 below day 16")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-1\api.py", line 221, in error
+    self.assertEqual(got.status, status, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 409 : after the first kill: a scan of day 1 is 15 below day 16 -> <200 {"deployment":{"deployment_id":"d4","team_id":"t2","criticality":2,"windows":[0,1,2,3,4,5,6],"packages":[{"ecosystem":"wren","package":"libz","version":"1.2.0"}],"last_scan_day":1}}>
+
+======================================================================
+FAIL: test_s4_41_a_foreign_document_changes_nothing (test_08_restart_export_parallel.Transfer.test_s4_41_a_foreign_document_changes_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 332, in test_s4_41_a_foreign_document_changes_nothing
+    check_records(self, first, "after the refused imports")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 195, in check_records
+    test.error(scan("d4", 1, libz("1.2.0")), 409, "stale_time",
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               f"{where}: a scan of day 1 is 15 below day 16")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-1\api.py", line 221, in error
+    self.assertEqual(got.status, status, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 409 : after the refused imports: a scan of day 1 is 15 below day 16 -> <200 {"deployment":{"deployment_id":"d4","team_id":"t2","criticality":2,"windows":[0,1,2,3,4,5,6],"packages":[{"ecosystem":"wren","package":"libz","version":"1.2.0"}],"last_scan_day":1}}>
+
+======================================================================
+FAIL: test_s4_41_an_export_holds_what_came_after_an_import (test_08_restart_export_parallel.Transfer.test_s4_41_an_export_holds_what_came_after_an_import)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 307, in test_s4_41_an_export_holds_what_came_after_an_import
+    carry_on(self, "after the first import")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 222, in carry_on
+    check_after(test, where)
+    ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 244, in check_after
+    test.error(scan("d4", 3, libz("1.2.0")), 409, "stale_time",
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               f"{where}: a scan of day 3 is 15 below day 18")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-1\api.py", line 221, in error
+    self.assertEqual(got.status, status, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 409 : after the first import: a scan of day 3 is 15 below day 18 -> <200 {"deployment":{"deployment_id":"d4","team_id":"t2","criticality":2,"windows":[0,1,2,3,4,5,6],"packages":[{"ecosystem":"wren","package":"libz","version":"1.2.0"}],"last_scan_day":3}}>
+
+======================================================================
+FAIL: test_s4_41_an_import_restores_the_stage_4_records (test_08_restart_export_parallel.Transfer.test_s4_41_an_import_restores_the_stage_4_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 299, in test_s4_41_an_import_restores_the_stage_4_records
+    check_records(self, first, "after the import")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 195, in check_records
+    test.error(scan("d4", 1, libz("1.2.0")), 409, "stale_time",
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               f"{where}: a scan of day 1 is 15 below day 16")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-1\api.py", line 221, in error
+    self.assertEqual(got.status, status, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 409 : after the import: a scan of day 1 is 15 below day 16 -> <200 {"deployment":{"deployment_id":"d4","team_id":"t2","criticality":2,"windows":[0,1,2,3,4,5,6],"packages":[{"ecosystem":"wren","package":"libz","version":"1.2.0"}],"last_scan_day":1}}>
+
+----------------------------------------------------------------------
+Ran 60 tests in 26.330s
+
+FAILED (failures=7)

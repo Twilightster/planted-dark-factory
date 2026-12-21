@@ -1,0 +1,102 @@
+......................F...............s...F.F...............
+======================================================================
+FAIL: test_s4_19_fix_by_follows_the_severity_on_the_day_read (test_03_moments_late_scans.Moments.test_s4_19_fix_by_follows_the_severity_on_the_day_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_03_moments_late_scans.py", line 88, in test_s4_19_fix_by_follows_the_severity_on_the_day_read
+    self.assertEqual(self.listed(), [xrow("d1", "1.0.0", 3, 10, overdue=True)],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "3 + 7, and day 12 is past it")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[140 chars]by': 33, 'exploited': False, 'overdue': False,[20 chars]one}] != [{'de[140 chars]by': 10, 'exploited': False, 'overdue': True, [19 chars]one}]
+
+First differing element 0:
+{'dep[139 chars]by': 33, 'exploited': False, 'overdue': False,[19 chars]None}
+{'dep[139 chars]by': 10, 'exploited': False, 'overdue': True, [18 chars]None}
+
+  [{'accepted_until': None,
+    'advisory_id': 'A1',
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+-   'fix_by': 33,
+?             ^^
+
++   'fix_by': 10,
+?             ^^
+
+    'opened_day': 3,
+-   'overdue': False,
+?              ^^^^
+
++   'overdue': True,
+?              ^^^
+
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}] : 3 + 7, and day 12 is past it
+
+======================================================================
+FAIL: test_s4_39_a_stage_2_export_is_still_accepted (test_07_import.FromStage2.test_s4_39_a_stage_2_export_is_still_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_07_import.py", line 207, in test_s4_39_a_stage_2_export_is_still_accepted
+    self.assertEqual(self.listed(), [dict(H1, fix_by=12)], "severity 95: 5 + 7")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[139 chars]by': 35, 'exploited': False, 'overdue': False,[20 chars]one}] != [{'de[139 chars]by': 12, 'exploited': False, 'overdue': False,[20 chars]one}]
+
+First differing element 0:
+{'dep[138 chars]by': 35, 'exploited': False, 'overdue': False,[19 chars]None}
+{'dep[138 chars]by': 12, 'exploited': False, 'overdue': False,[19 chars]None}
+
+  [{'accepted_until': None,
+    'advisory_id': 'H1',
+    'deployment_id': 'd1',
+    'ecosystem': 'heron',
+    'exploited': False,
+-   'fix_by': 35,
+?             ^^
+
++   'fix_by': 12,
+?             ^^
+
+    'opened_day': 5,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.9',
+    'via': ['libz']}] : severity 95: 5 + 7
+
+======================================================================
+FAIL: test_s4_37_the_quarter_continues_with_the_stage_4_requests (test_07_import.FromStage3.test_s4_37_the_quarter_continues_with_the_stage_4_requests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_07_import.py", line 85, in test_s4_37_the_quarter_continues_with_the_stage_4_requests
+    self.assertEqual(self.listed(), [xrow("d1", "1.0.0", 4, 11)], "severity 95: 4 + 7")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[140 chars]by': 34, 'exploited': False, 'overdue': False,[20 chars]one}] != [{'de[140 chars]by': 11, 'exploited': False, 'overdue': False,[20 chars]one}]
+
+First differing element 0:
+{'dep[139 chars]by': 34, 'exploited': False, 'overdue': False,[19 chars]None}
+{'dep[139 chars]by': 11, 'exploited': False, 'overdue': False,[19 chars]None}
+
+  [{'accepted_until': None,
+    'advisory_id': 'A1',
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+-   'fix_by': 34,
+?             ^^
+
++   'fix_by': 11,
+?             ^^
+
+    'opened_day': 4,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}] : severity 95: 4 + 7
+
+----------------------------------------------------------------------
+Ran 60 tests in 37.079s
+
+FAILED (failures=3, skipped=1)
