@@ -14,6 +14,12 @@ The run took 13 h 07 min from the first to the last seat message, with one human
 (the dispatch) and no approval or rerun. Two seats ran on Claude Fable 5.2 (Builder, Spec
 Tester) and two on Claude Opus 5.5 (Lead, Reviewer).
 
+**A line we kept.** The product uses nothing from the simulator's code. The seats play the
+simulator to measure and to compare ways; a quantity the spec does not give, such as how soon
+a published advisory is usually exploited, is worked out by the service from its own records
+while it runs. The organizers' last word on this before we submitted was to rely only on what
+the spec states. `FACTORY.md` gives the reason and the cost under *Design choices*.
+
 ## How to read this repository
 
 | Path | What it is | Written by |
