@@ -62,8 +62,167 @@ def wait_healthy(url: str, limit: float) -> None:
     raise SystemExit(f"service at {url} not healthy within {limit:g} s")
 
 
+TERMS = ((90, "severity 90-100, fix within 7 days"), (70, "severity 70-89, fix within 30 days"),
+         (40, "severity 40-69, fix within 90 days"), (0, "severity 0-39, fix within 180 days"))
+STATES = {(False, False): "open, x1", (False, True): "overdue, x5",
+          (True, False): "exploited, x10", (True, True): "exploited and overdue, x50"}
+
+
+class Breakdown:  # pylint: disable=too-many-instance-attributes
+    """--breakdown: stands between the simulator and the service, passes every call on unchanged
+    and splits the quarter's loss as spec stage-1 §11 defines it: "the sum, over its days, of
+    the weights of the exposures that hold once that day's plan has been carried out", with
+    weight = criticality x severity x (10 if exploited) x (5 if day > fix_by).
+
+    At the end of each day (before the first POST of a later day) it reads GET /exposures as
+    ops over a connection of its own. The plan's upgrades are carried out on the plan's day
+    (§10) but the scanner reports them later (§8), so it applies them itself: an exposure on
+    an upgraded package holds only if the advisory's ranges contain the upgrade's version
+    (§10), and an advisory whose ranges contain it opens a new exposure that day. Severity,
+    ranges, exploited days and criticality are taken from the service's own answers to the
+    simulator's POSTs. Nothing is read from the simulator but the loss it reports, which the
+    total is checked against."""
+
+    def __init__(self, inner, url: str, band: int):
+        import model_s2  # pylint: disable=import-outside-toplevel  (tools/: the version orders of the stage-2 text)
+        self.inside = model_s2.inside
+        self.inner, self.url, self.band = inner, url.rstrip("/"), band
+        self.criticality: dict = {}
+        self.advisories: dict = {}
+        self.on_package: dict = {}
+        self.plan_day, self.upgrades, self.ops = None, [], None
+        self.parts: dict = {}
+        self.total = 0
+        self.days = 0
+
+    def __getattr__(self, name):                 # calls, slowest, close, reconnect, get, ...
+        return getattr(self.inner, name)
+
+    def reset(self, body: dict) -> None:
+        self.inner.reset(body)
+        self.criticality = {row["deployment_id"]: row["criticality"] for row in body["deployments"]}
+        self.advisories, self.on_package = {}, {}
+        self.plan_day, self.upgrades, self.parts, self.total, self.days = None, [], {}, 0, 0
+
+    def learn(self, row: dict) -> dict:
+        known = self.advisories.setdefault(row["advisory_id"], {})
+        if not known:
+            self.on_package.setdefault((row.get("ecosystem", "plain"), row["package"]), []).append(
+                row["advisory_id"])
+        known.update(
+            ecosystem=row.get("ecosystem", "plain"), package=row["package"], severity=row["severity"],
+            exploited_day=row.get("exploited_day"),
+            ranges=[{"introduced": r.get("introduced"), "fixed": r.get("fixed")} for r in row["ranges"]])
+        return known
+
+    def post(self, path: str, token: str, body: dict, key: str):
+        day = body.get("day") if isinstance(body, dict) else None
+        if (self.plan_day is not None and isinstance(day, int) and day > self.plan_day
+                and not path.startswith("/_test/")):
+            self.finish()
+        status, answer = self.inner.post(path, token, body, key)
+        if path == "/plans" and status == 201:
+            self.plan_day, self.upgrades, self.ops = body["day"], answer["plan"]["upgrades"], token
+        elif path.startswith("/advisories") and status in (200, 201):
+            self.learn(answer["advisory"])
+        elif path.endswith("/changes") and status == 200:
+            self.criticality[answer["deployment"]["deployment_id"]] = answer["deployment"]["criticality"]
+        return status, answer
+
+    def read(self, path: str, **params) -> dict:
+        import urllib.parse  # pylint: disable=import-outside-toplevel
+        request = urllib.request.Request(
+            self.url + path + ("?" + urllib.parse.urlencode(params) if params else ""),
+            headers={"Authorization": f"Bearer {self.ops}"})
+        with urllib.request.urlopen(request, timeout=10) as resp:
+            return json.loads(resp.read())
+
+    def advisory(self, advisory_id: str) -> dict:
+        return self.advisories.get(advisory_id) or self.learn(
+            self.read(f"/advisories/{advisory_id}")["advisory"])
+
+    def add(self, day: int, deployment_id: str, known: dict, row: dict | None) -> None:
+        """One exposure that holds at the end of `day`; `row` is None when the day's plan opened it."""
+        exploited = row["exploited"] if row else (known["exploited_day"] is not None
+                                                  and known["exploited_day"] <= day)
+        overdue = bool(row) and day > row["fix_by"]
+        level = self.criticality[deployment_id]
+        weight = level * known["severity"] * (10 if exploited else 1) * (5 if overdue else 1)
+        age = day - row["opened_day"] if row else 0
+        low = day - day % self.band
+        names = {
+            "day": f"days {low:3d}-{low + self.band - 1:3d}",
+            "state": STATES[(bool(exploited), overdue)],
+            "fix_by": next(text for least, text in TERMS if known["severity"] >= least),
+            "criticality": f"criticality {level}",
+            "open since": ("opened that day" if age == 0 else "1-7 days" if age <= 7
+                           else "8-30 days" if age <= 30 else "over 30 days"),
+            "ecosystem": known["ecosystem"],
+        }
+        if row is None:
+            names["via"] = "opened by that day's own upgrade"
+        elif "via" in row:
+            names["via"] = ("top-level package" if row["package"] in row["via"]
+                            else "required by another package" if row["via"] else "reached from no top-level")
+        self.total += weight
+        for split, part in names.items():
+            cell = self.parts.setdefault(split, {}).setdefault(part, [0, 0])
+            cell[0] += weight
+            cell[1] += 1
+
+    def finish(self) -> None:
+        """Close the day of the last plan: what holds once its upgrades are carried out."""
+        if self.plan_day is None:
+            return
+        day, self.plan_day = self.plan_day, None
+        moved = {(u["deployment_id"], u.get("ecosystem", "plain"), u["package"]): u["version"]
+                 for u in self.upgrades}
+        seen, after = set(), None
+        while True:
+            params = {"limit": 500, **({"after": after} if after else {})}
+            page = self.read("/exposures", **params)
+            for row in page["exposures"]:
+                known = self.advisory(row["advisory_id"])
+                seen.add((row["deployment_id"], row["advisory_id"]))
+                version = moved.get((row["deployment_id"], known["ecosystem"], row["package"]))
+                if version is None or self.inside(known["ecosystem"], version, known["ranges"]):
+                    self.add(day, row["deployment_id"], known, row)
+            if not page["has_more"] or not page["exposures"]:
+                break
+            after = f"{page['exposures'][-1]['deployment_id']}/{page['exposures'][-1]['advisory_id']}"
+        for (deployment_id, ecosystem, package), version in moved.items():
+            for advisory_id in self.on_package.get((ecosystem, package), ()):
+                known = self.advisories[advisory_id]
+                if (deployment_id, advisory_id) not in seen and self.inside(ecosystem, version, known["ranges"]):
+                    self.add(day, deployment_id, known, None)
+        self.days += 1
+
+    def table(self) -> dict:
+        return {"total": self.total, "days": self.days,
+                "splits": {split: {part: {"loss": cell[0], "exposure_days": cell[1],
+                                          "share": round(cell[0] / self.total, 4) if self.total else 0.0}
+                                   for part, cell in sorted(parts.items())}
+                           for split, parts in self.parts.items()}}
+
+
+def show(table: dict, loss: int | None) -> None:
+    """Print a breakdown: one line per part with its loss, its share and its exposure-days."""
+    if loss is None:
+        print(f"  breakdown of the {table['days']} days played before the quarter broke: {table['total']}")
+    elif table["total"] == loss:
+        print(f"  breakdown: the parts add up to the simulator's loss {loss} over {table['days']} days")
+    else:
+        print(f"  breakdown: the parts add up to {table['total']}, the simulator's loss is {loss} "
+              f"(DIFFERS by {table['total'] - loss})")
+    for split, parts in table["splits"].items():
+        print(f"  by {split}:")
+        for part, cell in parts.items():
+            print(f"    {part:38s} {cell['loss']:12d}  {cell['share'] * 100:5.1f} %  "
+                  f"{cell['exposure_days']:7d} exposure-days")
+
+
 def play(sim, url: str, seed: int, size: str, stage: int = 1,  # pylint: disable=too-many-arguments,too-many-positional-arguments
-         profile: str | None = None, past: str | None = None) -> dict:
+         profile: str | None = None, past: str | None = None, band: int = 0) -> dict:
     sizes = {} if size == "default" else (sim.largest(profile) if profile else sim.largest())
     if sizes:
         sizes = {"deployments": sizes["deployments"], "teams": sizes["teams"],
@@ -77,9 +236,12 @@ def play(sim, url: str, seed: int, size: str, stage: int = 1,  # pylint: disable
     if profile:
         entry["profile"] = profile
     started = time.monotonic()
+    watch = Breakdown(service, url, band) if band else None
     try:
-        world = sim.World(quarter, service, stage)
+        world = sim.World(quarter, watch or service, stage)
         world.play()
+        if watch:
+            watch.finish()
         if past:
             sim.audit(world, days=past)
         else:
@@ -91,6 +253,8 @@ def play(sim, url: str, seed: int, size: str, stage: int = 1,  # pylint: disable
         entry["day"] = getattr(locals().get("world"), "day", None)
     entry.update(calls=service.calls, slowest_s=round(service.slowest, 3),
                  wall_s=round(time.monotonic() - started, 1))
+    if watch:
+        entry["breakdown"] = watch.table()
     service.close()
     return entry
 
@@ -108,8 +272,15 @@ def main() -> int:
     ap.add_argument("--profile", help="world 3 only: standard, shared or staggered")
     ap.add_argument("--past", choices=("all",), help="world 3 only: read the past on every day")
     ap.add_argument("--json", help="also write the per-seed results to this file")
+    ap.add_argument("--breakdown", action="store_true",
+                    help="split each quarter's loss (spec stage-1 §11) by day band, state, "
+                         "fix-by term, criticality, age, ecosystem and via")
+    ap.add_argument("--day-band", type=int, default=15, help="days per band of --breakdown")
     args = ap.parse_args()
+    if args.day_band < 1:
+        raise SystemExit("--day-band is at least 1")
 
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
     sys.path.insert(0, str(TEST_DIR))
     import importlib  # pylint: disable=import-outside-toplevel
     sim = importlib.import_module(f"world_{args.world}")
@@ -138,7 +309,8 @@ def main() -> int:
         if args.profile:
             tag += f"{args.profile} "
         for seed in seeds_of(args.seeds):
-            entry = play(sim, url, seed, args.size, args.world, args.profile, args.past)
+            entry = play(sim, url, seed, args.size, args.world, args.profile, args.past,
+                         args.day_band if args.breakdown else 0)
             results.append(entry)
             if entry["loss"] is None:
                 print(f"{tag}seed {seed} [{args.size}] BROKE day {entry.get('day')}: "
@@ -148,6 +320,8 @@ def main() -> int:
                 print(f"{tag}seed {seed} [{args.size}] loss {entry['loss']}  (calls "
                       f"{entry['calls']}, slowest {entry['slowest_s']} s, wall "
                       f"{entry['wall_s']} s)", flush=True)
+            if "breakdown" in entry:
+                show(entry["breakdown"], entry["loss"])
     finally:
         if proc:
             proc.terminate()
