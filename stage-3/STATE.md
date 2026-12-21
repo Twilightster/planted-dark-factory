@@ -16,12 +16,14 @@
   `state.floor`, `app/upgrade.py` (stage-1 and stage-2 documents), export format `exposure-export/3`.
   Slice 2: `tests/test_s3_group3.py` (13 tests) with `tests/fixtures/stage2-export.json`, made by the stage-2
   service itself. Last result: `python -m unittest discover -s tests` in `stage-3/`, 109 tests, OK (00:51).
-  Next: the Spec Tester's runner (`python tests/stage-3/local.py --src stage-3`), world_3 once per profile,
-  reads of the past at full volume with 50 in flight, examples in NOTES-builder.md, DECISIONS, README, container.
-- Next: unit tests for group 3 (`tests/test_s3_group3.py`, a stage-2 export as fixture), examples in
-  NOTES-builder.md, DECISIONS lines, README; `tests/stage-3` runner; world_3 once per profile.
-- Last commit: group 3 slice 1 (see `git log -- stage-3`).
-- Last test result: `cd stage-3 && python -m unittest discover -s tests` -> 96 passed, 0 failed (00:45, 21 Dec).
+  Slice 3 (09a7a13): examples in NOTES-builder.md, eight DECISIONS lines, README section.
+  Slice 4: the summary of an earlier day kept once worked out (`state.sums`); figures in NOTES-builder.md.
+  `python tests/stage-3/local.py --src stage-3`: 115 run, OK (00:52). world_3, one seed per profile, default
+  size and one largest: no broken rule, slowest answer 0.547 s. Reads of the past with 50 in flight at full
+  volume: slowest 0.471 s.
+- Next: hard-kill check of the past, container build with network off, report of group 3 to the Lead.
+- Last commit: see `git log -- stage-3`.
+- Last test result: `cd stage-3 && python -m unittest discover -s tests` -> 109 passed, 0 failed (01:04, 21 Dec).
 - `python tests/stage-2/local.py --src stage-3` (run once, 00:42): 127 run, 16 failed, 4 skipped; every failure is a
   whole-record comparison that now meets `requires` on a release or `via` on an exposure (stage 3 text:
   "The release record always shows `requires`", "Every exposure gains `via`"). Named to the Lead.

@@ -568,3 +568,25 @@ stage-2 service, `stage-3/tests/fixtures/stage2-export.json`)
   After a scan on day 6, `as_of=4` and `as_of=5` show the fleet as the export left it, `as_of=3` is still 422.
 - The floor travels: after this service's own export and import, `as_of=3` is still 422.
 - A stage-1 export of day 2 (the Lead's ruling): `as_of=1` is 422, `as_of=2` the present.
+
+### Stage 3 group 3 — the tool and the reads of the past at full volume (measured 21 Dec, 00:52 to 01:04 machine clock)
+
+`python tools/loss.py --world 3 --seeds 1 --port <own> --start "python -m app" --cwd stage-3`, default policy,
+one run at a time, nothing else of mine running:
+
+| profile | size | loss | calls | slowest answer | broken |
+|---|---|---|---|---|---|
+| standard | default | 212667055 | 9553 | 0.101 s | 0 |
+| shared | default | 319962842 | 9722 | 0.134 s | 0 |
+| staggered | default | 314823662 | 9615 | 0.172 s | 0 |
+| standard | largest | 946213011 | 25059 | 0.547 s | 0 |
+
+Reads of the past on the state the largest standard quarter left (300 deployments, day 179, 10149 open; the
+service started on a copy of the data folder the stopped service left, so this is also the past after a restart):
+- alone: the summary of a day read for the first time 0.014 to 0.039 s (slowest of all 179 days 0.083 s), read
+  again 0.002 s; `GET /exposures?limit=500&as_of=` 0.005 to 0.028 s; a deployment 0.001 to 0.009 s.
+- 50 in flight (49 readers, each on a different earlier day and one of the four kinds of read, and one
+  `POST /plans`): slowest read 0.471 s, slowest plan 0.437 s (slots 1000), 1311 reads, none over 1 s, all 200.
+- Before the summary's figures were kept per day (they were worked out again whenever a day fell out of the
+  eight kept): slowest read 0.720 s, slowest plan 0.688 s in the same run. A day below the highest accepted one
+  cannot change, so its five figures are kept for good (`state.sums`).

@@ -7,7 +7,8 @@ Nothing is stored twice for this. The state keeps every scan with what it change
 change of criticality and windows with its day, and every exposure with the day it opened and,
 once closed, the day it closed; a Day reads those. A request is accepted only with a day at or
 above the highest accepted one, so the end of an earlier day never changes again: what a Day
-has worked out stays true, and the days read lately are kept (state.past).
+has worked out stays true: the days read lately are kept (state.past), and the five figures of
+a day's summary are kept for good (state.sums).
 """
 from . import requires, validate, versions
 from .errors import invalid
@@ -107,6 +108,8 @@ class Day:
     def summary(self):
         """The summary's figures from the exposures open then, with the weights of that day (§11)."""
         if self.figures is None:
+            self.figures = self.state.sums.get(self.day)
+        if self.figures is None:
             state, day = self.state, self.day
             count = overdue = exploited = risk = 0
             for dep_id in state.deployments:
@@ -125,6 +128,6 @@ class Day:
                         overdue += 1
                         w *= 5
                     risk += w
-            self.figures = {"day": day, "open_exposures": count, "overdue": overdue,
-                            "exploited_open": exploited, "risk": risk}
+            self.figures = state.sums[day] = {"day": day, "open_exposures": count, "overdue": overdue,
+                                              "exploited_open": exploited, "risk": risk}
         return dict(self.figures)

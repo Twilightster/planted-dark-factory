@@ -49,6 +49,7 @@ class State:
         self.closed_of = {}      # deployment_id -> its entries of closed, derived
         self.floor = 0           # the lowest day whose end can be read: above 0 after an older service's export
         self.past = {}           # day -> past.Day of the days read lately, derived
+        self.sums = {}           # day -> the summary of that earlier day once worked out, derived
         self.plans = {}          # day -> plan
         self.figures = 0         # counts the changes GET /summary can see, apart from the day
         self.summary_at = None   # ((figures, day), summary) of the last GET /summary, derived
