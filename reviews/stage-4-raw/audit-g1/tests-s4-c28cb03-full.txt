@@ -1,0 +1,167 @@
+.....F.FFFF
+======================================================================
+FAIL: test_s4_06_an_amendment_opens_and_closes_exposures (test_01_amendments.Amendments.test_s4_06_an_amendment_opens_and_closes_exposures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g1-34c9d3a\tests\stage-4\test_01_amendments.py", line 139, in test_s4_06_an_amendment_opens_and_closes_exposures
+    self.assertEqual(self.listed(), [first], "opens on the amendment's day; 12 + 30")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[149 chars] 'exploited': False, 'overdue': False}] != [{'de[149 chars] 'exploited': False, 'overdue': False, 'accepted_until': None}]
+
+First differing element 0:
+{'dep[147 chars], 'exploited': False, 'overdue': False}
+{'dep[147 chars], 'exploited': False, 'overdue': False, 'accepted_until': None}
+
++ [{'accepted_until': None,
+- [{'advisory_id': 'A1',
+? ^^
+
++   'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+    'fix_by': 42,
+    'opened_day': 12,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.1.0',
+    'via': ['libz']}] : opens on the amendment's day; 12 + 30
+
+======================================================================
+FAIL: test_s4_08_a_withdrawn_advisory_exposes_nothing (test_01_amendments.Withdrawals.test_s4_08_a_withdrawn_advisory_exposes_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g1-34c9d3a\tests\stage-4\test_01_amendments.py", line 174, in test_s4_08_a_withdrawn_advisory_exposes_nothing
+    self.exposed()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g1-34c9d3a\tests\stage-4\test_01_amendments.py", line 171, in exposed
+    self.assertEqual(self.listed(), [xrow("d1", "1.0.0", 3, 33)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[148 chars] 'exploited': False, 'overdue': False}] != [{'de[148 chars] 'exploited': False, 'overdue': False, 'accepted_until': None}]
+
+First differing element 0:
+{'dep[146 chars], 'exploited': False, 'overdue': False}
+{'dep[146 chars], 'exploited': False, 'overdue': False, 'accepted_until': None}
+
++ [{'accepted_until': None,
+- [{'advisory_id': 'A1',
+? ^^
+
++   'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+    'fix_by': 33,
+    'opened_day': 3,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}]
+
+======================================================================
+FAIL: test_s4_09_a_withdrawal_carries_day_only (test_01_amendments.Withdrawals.test_s4_09_a_withdrawal_carries_day_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g1-34c9d3a\tests\stage-4\test_01_amendments.py", line 191, in test_s4_09_a_withdrawal_carries_day_only
+    self.exposed()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g1-34c9d3a\tests\stage-4\test_01_amendments.py", line 171, in exposed
+    self.assertEqual(self.listed(), [xrow("d1", "1.0.0", 3, 33)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[148 chars] 'exploited': False, 'overdue': False}] != [{'de[148 chars] 'exploited': False, 'overdue': False, 'accepted_until': None}]
+
+First differing element 0:
+{'dep[146 chars], 'exploited': False, 'overdue': False}
+{'dep[146 chars], 'exploited': False, 'overdue': False, 'accepted_until': None}
+
++ [{'accepted_until': None,
+- [{'advisory_id': 'A1',
+? ^^
+
++   'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+    'fix_by': 33,
+    'opened_day': 3,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}]
+
+======================================================================
+FAIL: test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag (test_01_amendments.Withdrawals.test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g1-34c9d3a\tests\stage-4\test_01_amendments.py", line 207, in test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag
+    self.exposed()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g1-34c9d3a\tests\stage-4\test_01_amendments.py", line 171, in exposed
+    self.assertEqual(self.listed(), [xrow("d1", "1.0.0", 3, 33)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[148 chars] 'exploited': False, 'overdue': False}] != [{'de[148 chars] 'exploited': False, 'overdue': False, 'accepted_until': None}]
+
+First differing element 0:
+{'dep[146 chars], 'exploited': False, 'overdue': False}
+{'dep[146 chars], 'exploited': False, 'overdue': False, 'accepted_until': None}
+
++ [{'accepted_until': None,
+- [{'advisory_id': 'A1',
+? ^^
+
++   'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+    'fix_by': 33,
+    'opened_day': 3,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}]
+
+======================================================================
+FAIL: test_s4_11_a_withdrawn_advisory_stays_known (test_01_amendments.Withdrawals.test_s4_11_a_withdrawn_advisory_stays_known)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g1-34c9d3a\tests\stage-4\test_01_amendments.py", line 235, in test_s4_11_a_withdrawn_advisory_stays_known
+    self.exposed()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g1-34c9d3a\tests\stage-4\test_01_amendments.py", line 171, in exposed
+    self.assertEqual(self.listed(), [xrow("d1", "1.0.0", 3, 33)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[148 chars] 'exploited': False, 'overdue': False}] != [{'de[148 chars] 'exploited': False, 'overdue': False, 'accepted_until': None}]
+
+First differing element 0:
+{'dep[146 chars], 'exploited': False, 'overdue': False}
+{'dep[146 chars], 'exploited': False, 'overdue': False, 'accepted_until': None}
+
++ [{'accepted_until': None,
+- [{'advisory_id': 'A1',
+? ^^
+
++   'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+    'fix_by': 33,
+    'opened_day': 3,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}]
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.088s
+
+FAILED (failures=5)

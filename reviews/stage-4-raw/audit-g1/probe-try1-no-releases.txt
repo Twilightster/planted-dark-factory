@@ -1,0 +1,59 @@
+started pid 6980
+PASS S4-01 amendment 200 with the full record 
+PASS S4-01 GET /advisories/A1 the same record 
+PASS S4-01 summary day 12 
+PASS S4-02 severity only keeps ranges; ranges only keeps severity 
+PASS S4-02 day only / no day / extra field -> 422 validation_failed 
+PASS S4-02 after the 422s record as after day 13, summary day 13 
+PASS S4-03 16 bad amendment bodies -> 422 
+PASS S4-03 record unchanged after them 
+PASS S4-03 ten ranges, severity 0, severity 100 -> 200 
+PASS S4-04 ops/scan/team tokens -> 403 (also with a broken body) 
+PASS S4-04 no token -> 401 
+PASS S4-04 unknown advisory -> 404 not_found, also with a broken body 
+PASS S4-04 amendment on day 2 after A1 on day 3 -> 409 stale_time, unchanged 
+PASS S4-04 withdrawal on day 2 -> 409 stale_time, withdrawn_day null 
+PASS S4-05 replay with ka -> the first 200 exactly, record keeps severity 20 / amended 13 
+PASS S4-05 ka other body / ka on withdrawal -> 409 idempotency_key_reuse 
+PASS S4-05 no key -> 422 
+PASS S4-05 withdrawal with kw twice -> the same 200, not 409 withdrawn 
+FAIL S4-06 [] / opened 12 fix_by 42 / [] / new exposure opened 15 fix_by 45 ([], [], [], [])
+FAIL S4-06 as_of 13 -> first one; 14 -> []; 11 -> [] ([], [], [])
+PASS S4-07 201 carries amended_day/withdrawn_day null 
+PASS S4-07 flag 200 carries exploited 16 amended 15 withdrawn null 
+PASS S4-08 withdrawal 200 record withdrawn_day 14, values unchanged 
+PASS S4-08 exposures [] and summary zeros day 14 
+FAIL S4-08 as_of 13 shows it (3, 33); as_of 14 [] (R4-b) ([], [])
+PASS S4-08 scan of d2 on day 15 opens nothing 
+PASS S4-09 8 bad withdrawal bodies (incl. day true, 14.0) -> 422 
+PASS S4-09 withdrawn_day null after them; then {day:14} -> 200 
+PASS S4-10 amend/withdraw/flag/flag+since on withdrawn -> 409 withdrawn 
+PASS S4-10 record as the withdrawal left it; summary day 14 
+PASS S4-10 release on day 15 -> 201 
+PASS S4-10 order: broken body 422, day 13 -> 409 stale_time (before withdrawn) 
+PASS S4-11 still known (200, withdrawn 14); re-create -> 409 already_exists 
+FAIL S4-11 acceptance -> 409 not_exposed (group 3; reported for information) (404, {'error': {'code': 'not_found', 'message': 'no such path'}})
+PASS S4-12 flag since 24 -> exploited_day 24, summary day 30 
+PASS S4-12 second flag -> 409 already_exploited 
+PASS S4-12 no since -> day; since=day; since=published 
+PASS S4-13 10 bad since (incl. false, 24.0) / extra field with since 2 -> 422 
+PASS S4-13 exploited_day null after them 
+PASS S4-14 since 2 / 0 -> 409 before_publication 
+PASS S4-14 exploited null, summary day still 3 
+PASS S4-14 repeated key -> the 409 again 
+PASS S4-14 since 3 -> 200 exploited 3 
+FAIL S4-15 exposure exploited true now []
+FAIL S4-15 as_of 23 false, 24 true ([], [])
+FAIL S4-15 summary as_of 23 risk 225 / 24 risk 2250 exploited_open 1 ((200, {'day': 23, 'open_exposures': 0, 'overdue': 0, 'exploited_open': 0, 'risk': 0}), (200, {'day': 24, 'open_exposures': 0, 'overdue': 0, 'exploited_open': 0, 'risk': 0}))
+INFO S4-15 known=29 (group 3, not judged here): (200, {'day': 24, 'open_exposures': 0, 'overdue': 0, 'exploited_open': 0, 'risk': 0})
+PASS P-a one key, two bodies in parallel -> one 200 and one 409 idempotency_key_reuse; record = the winner 
+PASS P-b amendment and withdrawal racing on day 12: withdrawal 200; amendment 200 (applied) or 409 withdrawn (not applied) 
+PASS P-c published+scan+amendment all on day 3 closing it: exposures [] now and as_of 3 [] (closed within the day) 
+PASS seat (a) Content-Length 50 MB, 1 byte sent -> refused in 0.00 s 
+hard-killed pid 6980
+started pid 35796
+PASS seat (b) after a hard kill: amended, withdrawn, since-flagged records, exposures now and past, summary identical 
+PASS seat (b) key records after the kill: amendment, withdrawal, flag 200s and a 409 before_publication replayed exactly 
+PASS seat (b) r-am with another body after the kill -> 409 idempotency_key_reuse 
+stopped pid 35796
+FAILS 7 ['S4-06 [] / opened 12 fix_by 42 / [] / new exposure opened 15 fix_by 45', 'S4-06 as_of 13 -> first one; 14 -> []; 11 -> []', 'S4-08 as_of 13 shows it (3, 33); as_of 14 [] (R4-b)', 'S4-11 acceptance -> 409 not_exposed (group 3; reported for information)', 'S4-15 exposure exploited true now', 'S4-15 as_of 23 false, 24 true', 'S4-15 summary as_of 23 risk 225 / 24 risk 2250 exploited_open 1']

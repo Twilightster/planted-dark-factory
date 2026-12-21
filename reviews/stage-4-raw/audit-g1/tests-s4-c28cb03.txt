@@ -1,0 +1,10 @@
+FAIL: test_s4_06_an_amendment_opens_and_closes_exposures (test_01_amendments.Amendments.test_s4_06_an_amendment_opens_and_closes_exposures)
+FAIL: test_s4_08_a_withdrawn_advisory_exposes_nothing (test_01_amendments.Withdrawals.test_s4_08_a_withdrawn_advisory_exposes_nothing)
+FAIL: test_s4_09_a_withdrawal_carries_day_only (test_01_amendments.Withdrawals.test_s4_09_a_withdrawal_carries_day_only)
+FAIL: test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag (test_01_amendments.Withdrawals.test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag)
+FAIL: test_s4_11_a_withdrawn_advisory_stays_known (test_01_amendments.Withdrawals.test_s4_11_a_withdrawn_advisory_stays_known)
+----------------------------------------------------------------------
+Ran 11 tests in 2.088s
+
+FAILED (failures=5)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st4-29a_uxen\tests.txt
