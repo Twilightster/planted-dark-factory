@@ -19,6 +19,15 @@ EDITS["PB7@30af77d"] = [("rule3.py", "            if left < 0:\n", "            
 # Not a PB row: the Spec Tester's AfterASet case (3df2458): the starting policy stops after adding a set
 EDITS["STOP@30af77d"] = [("policy_start.py", "            if not self.add_set():\n                return self.upgrades\n",
                           "            self.add_set()\n            return self.upgrades\n")]
+# Group 3 (as_of, restart, stage-2 import) at af90960
+EDITS["PB4@af90960"] = [("past.py", "                if day > self.day:\n", "                if day >= self.day:\n")]
+EDITS["PB5@af90960"] = [("past.py", "\"overdue\": self.day > due}", "\"overdue\": self.state.day > due}")]
+EDITS["PB6@af90960"] = [("state.py", "        if entry.get(\"op\") is not None:\n            self.apply(entry[\"op\"])\n",
+                         "        if entry.get(\"op\") is not None:\n            self.apply(entry[\"op\"])\n"
+                         "            if entry[\"op\"][\"t\"] == \"scan\":\n"
+                         "                d = self.deployments[entry[\"op\"][\"deployment_id\"]]\n"
+                         "                d[\"scans\"] = [[d[\"last_scan_day\"], dict(d[\"packages\"])]]\n")]
+EDITS["PB8@af90960"] = [("upgrade.py", "    new[\"floor\"] = doc[\"day\"]\n", "    new[\"floor\"] = 0\n")]
 for name, old, new in EDITS[pb]:
     f = app / name; s = f.read_text(encoding="utf-8")
     assert s.count(old) == 1, (pb, name)

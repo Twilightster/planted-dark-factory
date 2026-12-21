@@ -1,0 +1,18 @@
+FAIL: test_a_team_reads_its_own_past (test_04_as_of.OtherParameters.test_a_team_reads_its_own_past)
+FAIL: test_deployment_limit_after_and_ecosystem (test_04_as_of.OtherParameters.test_deployment_limit_after_and_ecosystem)
+FAIL: test_overdue_is_judged_on_that_day (test_04_as_of.Rows.test_overdue_is_judged_on_that_day)
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=2)
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=3)
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=4)
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=5)
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=9)
+FAIL: test_50_reads_of_the_past_and_scans_at_once (test_05_restart_import_parallel.Parallel.test_50_reads_of_the_past_and_scans_at_once)
+FAIL: test_a_kill_in_the_middle_of_the_timeline (test_05_restart_import_parallel.Restart.test_a_kill_in_the_middle_of_the_timeline)
+FAIL: test_the_past_and_the_requirements_survive_a_hard_kill (test_05_restart_import_parallel.Restart.test_the_past_and_the_requirements_survive_a_hard_kill)
+FAIL: test_an_export_holds_what_came_after_an_import (test_05_restart_import_parallel.Transfer.test_an_export_holds_what_came_after_an_import)
+FAIL: test_an_import_restores_the_past_and_the_requirements (test_05_restart_import_parallel.Transfer.test_an_import_restores_the_past_and_the_requirements)
+----------------------------------------------------------------------
+Ran 115 tests in 24.573s
+
+FAILED (failures=13)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st3-yr5rxkid\tests.txt

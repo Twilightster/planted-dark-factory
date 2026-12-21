@@ -1,0 +1,7 @@
+FAIL: test_a_kill_in_the_middle_of_the_timeline (test_05_restart_import_parallel.Restart.test_a_kill_in_the_middle_of_the_timeline)
+FAIL: test_the_past_and_the_requirements_survive_a_hard_kill (test_05_restart_import_parallel.Restart.test_the_past_and_the_requirements_survive_a_hard_kill)
+----------------------------------------------------------------------
+Ran 115 tests in 30.622s
+
+FAILED (failures=2)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st3-eft93kvv\tests.txt

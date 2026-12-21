@@ -1,0 +1,7 @@
+FAIL: test_after_it_as_of_starts_at_the_highest_day_of_the_document (test_05_restart_import_parallel.FromStage1.test_after_it_as_of_starts_at_the_highest_day_of_the_document)
+FAIL: test_after_it_as_of_starts_at_the_highest_day_of_the_document (test_05_restart_import_parallel.FromStage2.test_after_it_as_of_starts_at_the_highest_day_of_the_document)
+----------------------------------------------------------------------
+Ran 115 tests in 38.685s
+
+FAILED (failures=2)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st3-x24oklxn\tests.txt

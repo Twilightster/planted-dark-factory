@@ -1,0 +1,8 @@
+planted PB4@af90960
+PB4@af90960 exit=1 failing_tests=9 Ran 115 tests in 26.814s
+planted PB5@af90960
+PB5@af90960 exit=1 failing_tests=13 Ran 115 tests in 24.573s
+planted PB6@af90960
+PB6@af90960 exit=1 failing_tests=2 Ran 115 tests in 30.622s
+planted PB8@af90960
+PB8@af90960 exit=1 failing_tests=2 Ran 115 tests in 38.685s
