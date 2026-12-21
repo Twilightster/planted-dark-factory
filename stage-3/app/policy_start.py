@@ -34,20 +34,27 @@ class Build:
             self.of_dep.setdefault(dep_id, []).append(at)
             self.of_pkg.setdefault(package, []).append(at)
         self.due = set(range(len(self.rows)))   # the rows the next walk has to try
-        self.none = {}                          # row -> (count when no set was found, whether the slots cut the search)
+        self.sets = None                        # the rows add_set has to try, lowest first; made at its first call
 
     def add(self, dep_id, package, version):
         """Add one upgrade; returns the rows whose answer it can change, which are due for a walk again.
 
-        Those are the rows of the deployment (the requirements) and, when the upgrade took a
-        slot that others can share, the rows of its package (the room).
+        Those are the rows of the deployment whose package a requirement ties to the upgraded
+        one (rule 3 looks at no other) and, when the upgrade took a slot that others can share,
+        the rows of its package (the room).
         """
         fresh = self.board.add(dep_id, package, version)
         self.upgrades.append({"deployment_id": dep_id, "package": package, "version": version})
-        touched = self.of_dep.get(dep_id, [])
+        near, rows = self.board.near(package), self.rows
+        touched = [at for at in self.of_dep.get(dep_id, ()) if rows[at][2] in near] if near else []
         if fresh:
             touched = touched + self.of_pkg.get(package, [])
         self.due.update(touched)
+        if self.sets is not None:   # a set for a row of this deployment may be there now
+            for at in self.of_dep.get(dep_id, ()):
+                if self.in_set[at] and at not in self.queued:
+                    self.queued.add(at)
+                    heapq.heappush(self.sets, at)
         return touched
 
     def offer(self, proposed):
@@ -75,13 +82,13 @@ class Build:
             for vkey in self.slots.shared.get(package, ()):
                 if vkey > here and not versions.inside_keys(vkey, rkeys):
                     version = state.rel_text[package][vkey]
-                    if board.allows(dep_id, package, version):
+                    if board.allows_key(dep_id, package, vkey):
                         return version
             return None
         if not board.involved(package):
             return target
         for vkey, version in board.newer(package, versions.key(package, running)):
-            if not versions.inside_keys(vkey, rkeys) and board.allows(dep_id, package, version):
+            if not versions.inside_keys(vkey, rkeys) and board.allows_key(dep_id, package, vkey):
                 return version
         return None
 
@@ -118,27 +125,46 @@ class Build:
         return added
 
     def add_set(self):
-        """Add a set with the fewest upgrades for the first exposure on the list that a set would close."""
+        """Add a set with the fewest upgrades for the first exposure on the list that a set would close.
+
+        A row for which no set was found is tried again only when its deployment's upgrades
+        have changed since (see add), or when the slots cut the search short. A row whose package
+        is tied to no requirement is never tried: alone it would have been added by the walk.
+        """
         full = self.slots.full()
         if full and not self.slots.shared:
             return False
+        if self.sets is None:
+            self.in_set = [self.board.involved(package) for _, _, package, _ in self.rows]
+            self.sets = [at for at, wanted in enumerate(self.in_set) if wanted]   # in order: a heap as it stands
+            self.queued = set(self.sets)
         moved = self.board.moved
-        for at, (dep_id, adv_id, package, _) in enumerate(self.rows):
-            if package in moved.get(dep_id, ()) or (full and package not in self.slots.shared):
-                continue
-            if not self.board.involved(package):
-                continue   # alone it would have been added by the walk
-            known = self.none.get(at)
-            if known is not None and known[0] >= self.board.dep_at.get(dep_id, 0) and (not known[1] or known[0] == self.board.count):
-                continue
-            found, limited = self.board.closing_set(dep_id, package, adv_id)
-            if found is None:
-                self.none[at] = (self.board.count, limited)
-                continue
-            for name, version in found.items():
-                self.add(dep_id, name, version)
-            return True
-        return False
+        held = []   # passed over for now: the next call tries them again
+        try:
+            while self.sets:
+                at = heapq.heappop(self.sets)
+                dep_id, adv_id, package, _ = self.rows[at]
+                if package in moved.get(dep_id, ()):
+                    self.queued.discard(at)
+                    continue
+                if full and package not in self.slots.shared:
+                    held.append(at)
+                    continue
+                found, limited = self.board.closing_set(dep_id, package, adv_id)
+                if found is None:
+                    if limited:
+                        held.append(at)   # more shared slots in the plan could change this
+                    else:
+                        self.queued.discard(at)
+                    continue
+                self.queued.discard(at)
+                for name, version in found.items():
+                    self.add(dep_id, name, version)
+                return True
+            return False
+        finally:
+            for at in held:
+                heapq.heappush(self.sets, at)
 
     def run(self):
         while True:

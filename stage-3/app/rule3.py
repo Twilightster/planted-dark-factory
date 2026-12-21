@@ -25,7 +25,8 @@ class Board:
         self.moved = {}      # deployment_id -> the packages the plan upgrades
         self.count = 0       # goes up with every upgrade added
         self.dep_at = {}     # deployment_id -> count when its upgrades last changed
-        self.above = {}      # package -> the packages with a release that requires it, in a fixed order
+        self.beside = {}     # package -> the packages a requirement ties it to, either way round
+        self.onto = {}       # package -> [(requiring package, {its version key: [(low, high)] on the package})]
         self.dead = {}       # (deployment_id, package, version key) -> (count, limited): no set starts there
 
     def running(self, dep_id):
@@ -39,6 +40,20 @@ class Board:
     def involved(self, package):
         """Whether any release of the package requires something, or any release requires the package."""
         return package in self.state.req_keys or package in self.state.req_by
+
+    def near(self, package):
+        """The packages a requirement ties to this one: those a release of it requires, those that require it.
+
+        Whether an upgrade of this package may be added to a deployment rests on the versions
+        the deployment runs of these packages and of no other.
+        """
+        found = self.beside.get(package)
+        if found is None:
+            found = set(self.state.req_by.get(package, ()))
+            for listed in self.state.req_keys.get(package, {}).values():
+                found.update(required for required, _, _ in listed)
+            self.beside[package] = found
+        return found
 
     def newer(self, package, here):
         """The releases not yanked that are newer than this version key: [(version key, version)], oldest first."""
@@ -61,33 +76,65 @@ class Board:
                     at = running.get(required)
                     if at is None or (low is not None and at < low) or (high is not None and at >= high):
                         found.append((package, required, low, high))
-            above = self.above.get(package)
-            if above is None:
-                above = self.above[package] = sorted(self.state.req_by.get(package, ()))
-            for other in above:
+            for other, ranges_at in self.required_by(package):
                 at = running.get(other)
                 if at is None:
                     continue
-                for required, low, high in req_keys[other].get(at, ()):
-                    if required == package and ((low is not None and here < low) or (high is not None and here >= high)):
-                        found.append((other, required, low, high))
+                for low, high in ranges_at.get(at, ()):
+                    if (low is not None and here < low) or (high is not None and here >= high):
+                        found.append((other, package, low, high))
         return found
 
-    def allows(self, dep_id, package, version):
-        """Whether the plan may take this upgrade as well: a pair once, the slots, and the requirements.
+    def required_by(self, package):
+        """The requirements on the package: [(requiring package, {its version key: [(low, high)]})], in a fixed order."""
+        found = self.onto.get(package)
+        if found is None:
+            found = self.onto[package] = []
+            req_keys = self.state.req_keys
+            for other in sorted(self.state.req_by.get(package, ())):
+                ranges_at = {}
+                for at, listed in req_keys[other].items():
+                    mine = [(low, high) for required, low, high in listed if required == package]
+                    if mine:
+                        ranges_at[at] = mine
+                found.append((other, ranges_at))
+        return found
 
-        The plan so far keeps rule 3, so only the requirements of and on this package can change.
+    def holds(self, running, package, here):
+        """Whether every requirement of and on the package holds once the deployment runs it at this version key.
+
+        The answer of faults() for this one package moved, without the list and without a copy
+        of what the deployment runs.
         """
+        mine = self.state.req_keys.get(package)
+        if mine:
+            for required, low, high in mine.get(here, ()):
+                at = here if required == package else running.get(required)
+                if at is None or (low is not None and at < low) or (high is not None and at >= high):
+                    return False
+        for other, ranges_at in self.required_by(package):
+            at = here if other == package else running.get(other)
+            if at is None:
+                continue
+            for low, high in ranges_at.get(at, ()):
+                if (low is not None and here < low) or (high is not None and here >= high):
+                    return False
+        return True
+
+    def allows(self, dep_id, package, version):
+        """Whether the plan may take this upgrade as well: a pair once, the slots, and the requirements."""
+        return self.allows_key(dep_id, package, versions.key(package, version))
+
+    def allows_key(self, dep_id, package, vkey):
+        """allows() for a version key. The plan so far keeps rule 3, so only the requirements of
+        and on this package can change."""
         if package in self.moved.get(dep_id, ()):
             return False
-        vkey = versions.key(package, version)
         if not self.slots.fits(package, vkey):
             return False
         if not self.involved(package):
             return True
-        running = dict(self.running(dep_id))
-        running[package] = vkey
-        return not self.faults(running, (package,))
+        return self.holds(self.running(dep_id), package, vkey)
 
     def add(self, dep_id, package, version):
         """Add the upgrade to the plan; True when it took a slot that further upgrades can share."""
@@ -122,6 +169,7 @@ class Board:
         req_keys = state.req_keys
         found = {"best": None, "cut": False}
         seen = set()
+        work = dict(base)   # what the deployment would run with the moves of the search in hand
 
         def movable(name, moves):
             return name in base and name not in fixed and name not in moves
@@ -134,9 +182,7 @@ class Board:
             if mark in seen:
                 return
             seen.add(mark)
-            running = dict(base)
-            running.update(moves)
-            bad = self.faults(running, moves)
+            bad = self.faults(work, moves)
             if not bad:
                 found["best"] = moves
                 return
@@ -155,7 +201,7 @@ class Board:
                 for vkey, _ in self.newer(above, base[above]):
                     step(moves, free, above, vkey)
                 return
-            at = running.get(required)   # the required package stays: the requiring one must list a range it is in
+            at = work.get(required)   # the required package stays: the requiring one must list a range it is in
             for vkey, _ in self.newer(above, base[above]):
                 for name, low, high in req_keys[above].get(vkey, ()):
                     if name == required and (at is None or (low is not None and at < low)
@@ -169,7 +215,10 @@ class Board:
             if left < 0:
                 found["cut"] = True
             else:
+                was = work[name]
+                work[name] = vkey
                 mend({**moves, name: vkey}, left)
+                work[name] = was
 
         limited = False
         rkeys = state.range_keys[adv_id]

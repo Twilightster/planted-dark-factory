@@ -32,3 +32,18 @@
 - `python tests/stage-2/local.py --src stage-3` (run once, 00:42): 127 run, 16 failed, 4 skipped; every failure is a
   whole-record comparison that now meets `requires` on a release or `via` on an exposure (stage 3 text:
   "The release record always shows `requires`", "Every exposure gains `via`"). Named to the Lead.
+
+## Answer time of POST /plans under a burst (Reviewer's early notice, c9873f1) — open
+
+- Found: a plan that waits behind 44 reads reaches the planning clock (half the answer time,
+  counted from when the call came in); the finish after the clock is stage 3's completion for
+  rules 3 and 4 (walks and sets), and that took as long as the starting policy itself: 0.33 s
+  alone on day 156 at slots 1000, so wait + clock + finish went past 0.8 s.
+- Slice 1 (this commit): rule 3's checks made cheaper, plans unchanged (same plan on days 108
+  and 156, slots 1000 and 18, default and baseline, clock at half and at once): no copy of what
+  a deployment runs per check, the requirements on a package indexed once per plan, a walk tries
+  again only the rows a requirement ties to the upgraded package, add_set keeps a queue of rows
+  instead of reading the whole list each time. Day 156 slots 1000 in-process: default 0.312 ->
+  0.197 s, baseline 0.377 -> 0.205 s, cut short at once 0.326 -> 0.234 s. Own tests 109 pass.
+- Next: the burst itself on days 108, 144, 156, 168, 179 (6 plans, 22 summary, 22 exposures),
+  then the reads and the clock if an answer is still over 0.8 s; tests/stage-3; notes; report.
