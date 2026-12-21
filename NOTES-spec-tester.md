@@ -271,6 +271,35 @@ Owed to me: the Reviewer's recheck of the PB6 test.
   with --cross: 30 plans, 758 cross checks, 0 different.
   It reports planted faults (../st-work/judge3_sens.py, in the model only): rule 3 made too strict gives
   13 breaches, rule 4 made too strict 27.
+- judge_w3 on bc604da (the Builder's timing-fix slice 2; snapshot ../st-work/src3-bc604da). No breach,
+  no search cut off, model and service never parted, every quarter played to its last day.
+  Full quarters (90 days, 90 plans each), "below" = plans that take fewer slots than they have, where
+  rule 4 is searched:
+
+  | policy   | seed | profile   | upgrades | below | breaches |
+  |----------|------|-----------|----------|-------|----------|
+  | default  | 2    | standard  | 6154     | 1     | 0        |
+  | default  | 2    | shared    | 6525     | 4     | 0        |
+  | default  | 2    | staggered | 6181     | 0     | 0        |
+  | default  | 3    | standard  | 6141     | 0     | 0        |
+  | default  | 3    | shared    | 6311     | 8     | 0        |
+  | default  | 3    | staggered | 6329     | 0     | 0        |
+  | baseline | 1    | standard  | 3269     | 2     | 0        |
+  | baseline | 1    | shared    | 3184     | 10    | 0        |
+  | baseline | 1    | staggered | 3335     | 3     | 0        |
+
+  810 plans in all, 28 of them below their slots.
+  Small quarters, default policy, seeds 11-15 per profile (`--deployments 20 --packages 14
+  --advisories 40 --days 30 --cross`), 30 plans each:
+
+  | profile   | plans | upgrades (seeds 11..15)   | below (11..15)      | breaches | cross checks, different |
+  |-----------|-------|---------------------------|---------------------|----------|-------------------------|
+  | standard  | 150   | 294, 195, 218, 216, 199   | 24, 28, 30, 29, 30  | 0        | 4062, 0                 |
+  | shared    | 150   | 313, 223, 231, 257, 242   | 22, 27, 29, 28, 29  | 0        | 4010, 0                 |
+  | staggered | 150   | 312, 221, 235, 239, 237   | 22, 27, 29, 28, 28  | 0        | 3984, 0                 |
+
+  450 plans, 410 of them below their slots; 12056 cross checks of the quick search, 0 different.
+  Outputs ../st-work/judge3-bc6-*.txt.
 - Open: nothing of mine. A rerun is owed again if the product code changes after 915336e (the working
   tree held uncommitted changes to stage-3/app/policy_start.py and rule3.py during these runs; they
   are not in the figures).
