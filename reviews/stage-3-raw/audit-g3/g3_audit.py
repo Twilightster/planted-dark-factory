@@ -39,12 +39,12 @@ def kill():
     proc.kill(); proc.wait(10); print("killed service pid", proc.pid, flush=True)
 
 
-def call(m, p, body=None, tok=None, key=None, raw=None, timeout=10):
+def call(m, p, body=None, tok=None, key=None, raw=None, timeout=10, base=None):
     h = {"Content-Type": "application/json"}
     if tok: h["Authorization"] = "Bearer " + tok
     if key: h["Idempotency-Key"] = key
     data = raw if raw is not None else (None if body is None else json.dumps(body).encode())
-    r = urllib.request.Request(B + p, method=m, headers=h, data=data)
+    r = urllib.request.Request((base or B) + p, method=m, headers=h, data=data)
     try:
         with urllib.request.urlopen(r, timeout=timeout) as x: s, t = x.status, x.read()
     except urllib.error.HTTPError as e: s, t = e.code, e.read()
@@ -296,10 +296,185 @@ def part_b():
     r = call("GET", "/health"); check("standing-1", "service still answers after the refused bodies", "GET /health 200", r[0] == 200, r)
 
 
+def other(stage, fill):
+    """Start the finished stage-1 or stage-2 service of the same clone (own port, fresh data), let fill(base)
+    build records there, return (fill's result, its export). Stopped by its own handle."""
+    p2 = port + 1
+    base = f"http://127.0.0.1:{p2}"
+    q = subprocess.Popen([sys.executable, "-m", "app"], cwd=os.path.join(os.path.dirname(src), stage),
+                         env={**os.environ, "PORT": str(p2), "DATA_DIR": tempfile.mkdtemp(prefix="rev-g3o-")},
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        for _ in range(150):
+            try:
+                if call("GET", "/health", timeout=1, base=base)[0] == 200: break
+            except Exception:                    # noqa: BLE001
+                pass
+            time.sleep(0.2)
+        made = fill(base)
+        doc = urllib.request.urlopen(urllib.request.Request(base + "/_test/export", headers={"Authorization": "Bearer " + O}), timeout=30).read()
+        return made, doc
+    finally:
+        q.kill(); q.wait(10); print("stopped", stage, "service pid", q.pid, flush=True)
+
+
+H1 = {"deployment_id": "d1", "advisory_id": "H1", "ecosystem": "heron", "package": "libz", "version": "1.9", "via": ["libz"],
+      "opened_day": 5, "fix_by": 35, "exploited": False, "overdue": False}
+S38 = ("POST /_test/import also accepts a document exported by the stage-2 service. Its releases require nothing, every package keeps "
+       "its ecosystem, and the quarter continues from where the export left it. A response completed before the export is repeated exactly as it was.")
+S39 = "After such an import, as_of must also be at least the highest day the document records; earlier is 422 validation_failed."
+KR = {"ecosystem": "heron", "package": "libz", "version": "2.0", "day": 0}
+
+
+def fill2(b):
+    c = lambda m, p, body, tok, key=None: call(m, p, body, tok, key or f"s2-{time.time_ns()}", base=b)
+    assert c("POST", "/_test/reset", G, O)[0] in (200, 204)
+    assert c("POST", "/releases", {"ecosystem": "heron", "package": "libz", "version": "1.9", "day": 0}, F)[0] == 201
+    first = {"kr": c("POST", "/releases", KR, F, "kr")}
+    c("POST", "/deployments/d1/scans", {"day": 3, "packages": [{"ecosystem": "heron", "package": "libz", "version": "1.9"}]}, S)
+    c("POST", "/advisories", {"advisory_id": "H1", "ecosystem": "heron", "package": "libz", "ranges": [{"introduced": None, "fixed": "2.0"}],
+                              "severity": 75, "likelihood": 120, "day": 5}, F)
+    first["kp"] = c("POST", "/plans", {"day": 9, "slots": 1}, O, "kp")
+    print("stage-2 answers", json.dumps(first)[:400])
+    return first
+
+
+def import2():
+    first, doc = other("stage-2", fill2)
+    call("POST", "/_test/reset", G, O)
+    r = call("POST", "/_test/import", raw=doc, tok=O, timeout=60)
+    return first, doc, r
+
+
+def floor_ok(tag, want):
+    """as_of 8 and 0 -> 422 on the three reads, 9 -> 200 (want=True); returns (ok, seen)."""
+    seen = {d: [call("GET", p + f"?as_of={d}", tok=O)[0] for p in ("/exposures", "/summary", "/deployments/d1")] for d in (0, 8, 9)}
+    return seen == {0: [422] * 3, 8: [422] * 3, 9: [200] * 3}, seen
+
+
+def part_c():
+    # S3-38
+    first, doc, r = import2()
+    check("S3-38", S38, "stage-2 export imports -> 204", r[0] == 204, r)
+    r = ex(""); check("S3-38", S38, "GET /exposures -> exactly (d1,H1) heron 1.9 via [libz] opened 5 fix_by 35", r == (200, {"exposures": [H1], "has_more": False}), r)
+    r = sm(""); check("S3-38", S38, "summary {day 9, 1 open, risk 225}", r == (200, {"day": 9, "open_exposures": 1, "overdue": 0, "exploited_open": 0, "risk": 225}), r)
+    r = call("POST", "/releases", KR, F, "kr")
+    check("S3-38", S38, "kr with the same body repeats the stage-2 answer exactly, without requires", r == tuple(first["kr"]) and r[0] == 201 and "requires" not in r[1]["release"], [r, first["kr"]])
+    r = call("POST", "/plans", {"day": 9, "slots": 1}, O, "kp"); check("S3-38", S38, "kp repeats the stage-2 plan exactly", r == tuple(first["kp"]), [r, first["kp"]])
+    r = post("/releases", {"ecosystem": "heron", "package": "libz", "version": "2.0.0", "day": 9}, F)
+    check("S3-38", S38, "heron libz 2.0.0 -> 409 already_released (same version as 2.0)", r[0] == 409 and code(r) == "already_released", r)
+    r = post("/plans", {"day": 9, "slots": 1}, O); check("S3-38", S38, "a plan for day 9 -> 409 already_planned", r[0] == 409 and code(r) == "already_planned", r)
+    r = post("/releases", {"ecosystem": "heron", "package": "zz", "version": "1.0", "day": 8}, F); check("S3-38", S38, "a release on day 8 -> 409 stale_time", r[0] == 409 and code(r) == "stale_time", r)
+    r = dp("d1", ""); check("S3-38", S38, "d1 keeps heron libz 1.9, last_scan_day 3", r[0] == 200 and r[1].get("packages") == [{"ecosystem": "heron", "package": "libz", "version": "1.9"}] and r[1].get("last_scan_day") == 3, r)
+    # S3-39
+    ok, seen = floor_ok("S3-39", True); check("S3-39", S39, "as_of 0 and 8 -> 422 on /exposures, /summary, /deployments/d1; 9 -> 200", ok, seen)
+    r = call("GET", "/exposures?as_of=8", tok=O); check("S3-39", S39, "the 422 is validation_failed", code(r) == "validation_failed", r)
+    r = post("/releases", {"ecosystem": "heron", "package": "app", "version": "1.0", "day": 9}, F)
+    check("S3-38", S38, "a new release heron app 1.0 on day 9 -> 201 with requires []", r[0] == 201 and r[1]["release"].get("requires") == [], r)
+    post("/releases", {"ecosystem": "heron", "package": "app", "version": "1.1", "day": 11}, F)
+    r = ex("?as_of=10"); s = sm("?as_of=10")
+    check("S3-39", S39, "after a release on day 11: as_of=10 -> (d1,H1), summary day 10 risk 225", rows(r) == [H1] and s[1] == {"day": 10, "open_exposures": 1, "overdue": 0, "exploited_open": 0, "risk": 225}, [r, s])
+    got = [ex(f"?as_of={d}")[0] for d in (11, 8, 12)]; check("S3-39", S39, "as_of 11 -> 200, 8 -> 422, 12 -> 422", got == [200, 422, 422], got)
+    # P3 (own probe, interrupted): the floor survives a hard kill
+    kill(); start()
+    ok, seen = floor_ok("P3", True); check("P3", S39 + " + §2 state survives a restart", "after a stage-2 import and a hard kill: as_of 0/8 -> 422, 9 -> 200", ok, seen)
+    # P4 (own probe, unusual order): stage-3 export of the imported quarter, reset, import again: the floor is still 9
+    exp = urllib.request.urlopen(urllib.request.Request(B + "/_test/export", headers={"Authorization": "Bearer " + O}), timeout=30).read()
+    call("POST", "/_test/reset", G, O); r = call("POST", "/_test/import", raw=exp, tok=O, timeout=60)
+    ok, seen = floor_ok("P4", True); check("P4", S39, "stage-2 import, then a stage-3 export/reset/import round trip: floor still 9 (conservative reading)", r[0] == 204 and ok, [r, seen])
+    # P5 (own probe): a reset after the import starts a fresh quarter, as_of 0 -> 200
+    call("POST", "/_test/reset", G, O); r = ex("?as_of=0")
+    check("P5", S28, "reset after a stage-2 import: as_of=0 -> 200 [] (the floor goes with the quarter)", r == (200, {"exposures": [], "has_more": False}), r)
+    # S3-40: a stage-1 export
+    FF = {"teams": G["teams"], "deployments": [{"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": [0, 3]},
+                                               {"deployment_id": "d2", "team_id": "t2", "criticality": 5, "windows": EVERY}],
+          "feed_token": F, "scanner_token": S, "ops_token": O}
+    R1 = {"package": "libz", "version": "1.0.0", "day": 0}
+    def fill1(b):
+        c = lambda m, p, body, tok, key=None: call(m, p, body, tok, key or f"s1-{time.time_ns()}", base=b)
+        assert c("POST", "/_test/reset", FF, O)[0] in (200, 204)
+        first = {"r1": c("POST", "/releases", R1, F, "r1")}
+        c("POST", "/releases", {"package": "libz", "version": "1.2.0", "day": 0}, F)
+        c("POST", "/advisories", {"advisory_id": "A1", "package": "libz", "ranges": [{"introduced": "1.0.0", "fixed": "1.2.0"}], "severity": 75, "likelihood": 120, "day": 0}, F)
+        c("POST", "/deployments/d1/scans", {"day": 2, "packages": [{"package": "libz", "version": "1.0.0"}]}, S)
+        first["p1"] = c("POST", "/plans", {"day": 3, "slots": 5}, O, "p1")
+        print("stage-1 answers", json.dumps(first)[:400])
+        return first
+    S40 = "Stage 2 Upgrades still holds: a stage-1 export imports"
+    first1, doc1 = other("stage-1", fill1)
+    r = call("POST", "/_test/import", raw=doc1, tok=O, timeout=60); check("S3-40", S40, "stage-1 export imports -> 204", r[0] == 204, r)
+    r = ex(""); e = (rows(r) or [{}])[0]
+    check("S3-40", S40, "the exposure carries ecosystem plain and via [libz]", e.get("ecosystem") == "plain" and e.get("via") == ["libz"], r)
+    r = call("POST", "/releases", R1, F, "r1"); check("S3-40", S40, "key r1 repeats its stage-1 answer exactly", r == tuple(first1["r1"]), [r, first1["r1"]])
+    r = call("POST", "/plans", {"day": 3, "slots": 5}, O, "p1"); check("S3-40", S40, "key p1 repeats its stage-1 plan exactly", r == tuple(first1["p1"]), [r, first1["p1"]])
+    r = post("/releases", {"package": "libq", "version": "1.0.0", "day": 3}, F)
+    check("S3-40", S40, "a new release shows requires []", r[0] == 201 and r[1]["release"].get("requires") == [], r)
+    got = [ex(f"?as_of={d}")[0] for d in (2, 3)]
+    check("S3-40", S40 + " (floor after a stage-1 import: DECISIONS, Lead)", "as_of 2 -> 422, 3 -> 200", got == [422, 200], got)
+
+
+def part_d():
+    S41 = "§2 Concurrent requests: up to 50 in flight, with as_of and requires"
+    timeline()
+    want = {"/exposures?as_of=3": ex("?as_of=3"), "/summary?as_of=10": sm("?as_of=10"), "/deployments/d1?as_of=5": call("GET", "/deployments/d1?as_of=5", tok=O)}
+    jobs = [("GET", q, None) for q in want for _ in range(14)] + [("POST", f"/deployments/d{2 + i % 3}/scans", {"day": 12, "packages": [W("libz", "1.0.5")]}) for i in range(8)]
+    res = [None] * len(jobs); gate = threading.Barrier(len(jobs))
+    def run(i, j):
+        gate.wait(); t0 = time.perf_counter()
+        r = call(j[0], j[1], j[2], S if j[0] == "POST" else O, f"burst-{i}" if j[0] == "POST" else None)
+        res[i] = (j, r, time.perf_counter() - t0)
+    ts = [threading.Thread(target=run, args=(i, j)) for i, j in enumerate(jobs)]; [t.start() for t in ts]; [t.join(30) for t in ts]
+    bad = [(j[1], r[0]) for j, r, _ in res if j[0] == "GET" and r != want[j[1]]] + [(j[1], r[0]) for j, r, _ in res if j[0] == "POST" and r[0] not in (200, 201)]
+    slow = max(dt for _, _, dt in res)
+    check("S3-41", S41, f"50 at once (42 as_of reads, 8 day-12 scans): every read equals its single answer, scans accepted; slowest {slow:.3f} s < 1 s", not bad and slow < 1, [bad, slow])
+    jobs = [{"ecosystem": "wren", "package": "api", "version": "3.0.0", "day": 12, **({"requires": [{"package": "libz", "range": {"introduced": None, "fixed": None}}]} if i < 10 else {})} for i in range(20)]
+    res = [None] * 20; gate = threading.Barrier(20)
+    def rel(i, b):
+        gate.wait(); res[i] = call("POST", "/releases", b, F, f"api3-{i}")
+    ts = [threading.Thread(target=rel, args=(i, b)) for i, b in enumerate(jobs)]; [t.start() for t in ts]; [t.join(30) for t in ts]
+    won = [r for r in res if r and r[0] == 201]; lost = [r for r in res if r and r[0] == 409 and code(r) == "already_released"]
+    check("S3-41", S41, f"20 releases of api 3.0.0 at once (10 with requires libz, 10 without): {len(won)} x 201, {len(lost)} x 409 already_released", len(won) == 1 and len(lost) == 19, res)
+    post("/deployments/d4/scans", {"day": 12, "packages": [W("api", "3.0.0"), W("libz", "1.0.0")]}, S)
+    r = ex("?deployment_id=d4"); v = (rows(r) or [{}])[0].get("via")
+    need = ["api"] if won and won[0][1]["release"].get("requires") else ["libz"]
+    check("S3-41", S41, f"via of (d4,L9) under api 3.0.0 is {need}, agreeing with the record of the 201 (requires {won[0][1]['release'].get('requires') if won else None})", v == need, [r, won])
+
+
+def part_e():
+    """S3-42 dashboard: the stage-2 dashboard opens on the stage-3 service and lists the exposures (Chromium, 1280 and 390 wide)."""
+    from playwright.sync_api import sync_playwright
+    S42 = "The stage-1 and stage-2 requirements continue to apply: the stage-2 dashboard still opens and lists the exposures"
+    timeline(extra_d2=True)
+    post("/deployments/d3/scans", {"day": 12, "packages": [W("api", "1.0.0"), W("libz", "1.0.5")]}, S)
+    api = rows(ex("?limit=500"))
+    shots = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shots")
+    os.makedirs(shots, exist_ok=True)
+    with sync_playwright() as pw:
+        br = pw.chromium.launch()
+        try:
+            for w, h in ((1280, 800), (390, 844)):
+                pg = br.new_page(viewport={"width": w, "height": h})
+                pg.goto(B + "/dashboard", timeout=10000)
+                pg.fill("#token", O); pg.click("[data-testid=dashboard-open]")
+                pg.wait_for_function("document.querySelector('#note').textContent.indexOf('Showing day') >= 0", timeout=10000)
+                text = pg.inner_text("body")
+                listed = [e for e in api if e["deployment_id"] in text and e["advisory_id"] in text]
+                sideways = pg.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth")
+                tall = pg.evaluate("document.documentElement.scrollHeight")
+                pg.screenshot(path=os.path.join(shots, f"dashboard-{w}.png"), full_page=True)
+                check("S3-42", S42, f"{w} px: dashboard opens with the ops token, shows day 12 and all {len(api)} exposures of GET /exposures; no sideways scroll; page {tall} px tall",
+                      "Showing day 12" in text and len(listed) == len(api) and len(api) > 0 and not sideways, [text[:500], sideways])
+                vias = [e for e in api if e["deployment_id"] == "d3"]
+                print(w, "px page text:", json.dumps(text[:700]))
+                pg.close()
+        finally:
+            br.close()
+
+
 watch = threading.Timer(270, lambda: (print("DEADLINE", flush=True), proc and proc.kill())); watch.daemon = True; watch.start()
 start()
 try:
-    {"A": part_a, "B": part_b}[part]()
+    {"A": part_a, "B": part_b, "C": part_c, "D": part_d, "E": part_e}[part]()
 finally:
     kill()
 print("FAILS", fails)

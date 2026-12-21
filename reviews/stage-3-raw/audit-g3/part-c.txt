@@ -1,0 +1,30 @@
+stage-2 answers {"kr": [201, {"release": {"ecosystem": "heron", "package": "libz", "version": "2.0", "day": 0}}], "kp": [201, {"plan": {"day": 9, "slots": 1, "upgrades": [{"deployment_id": "d1", "ecosystem": "heron", "package": "libz", "version": "2.0"}]}}]}
+stopped stage-2 service pid 30424
+PASS S3-38 "POST /_test/import also accepts a document exported by the stage-2 service. Its releases require nothing, every package keeps its ecosystem, and the quarter continues from where the export left it. A response completed before the export is repeated exactly as it was." stage-2 export imports -> 204 
+PASS S3-38 "POST /_test/import also accepts a document exported by the stage-2 service. Its releases require nothing, every package keeps its ecosystem, and the quarter continues from where the export left it. A response completed before the export is repeated exactly as it was." GET /exposures -> exactly (d1,H1) heron 1.9 via [libz] opened 5 fix_by 35 
+PASS S3-38 "POST /_test/import also accepts a document exported by the stage-2 service. Its releases require nothing, every package keeps its ecosystem, and the quarter continues from where the export left it. A response completed before the export is repeated exactly as it was." summary {day 9, 1 open, risk 225} 
+PASS S3-38 "POST /_test/import also accepts a document exported by the stage-2 service. Its releases require nothing, every package keeps its ecosystem, and the quarter continues from where the export left it. A response completed before the export is repeated exactly as it was." kr with the same body repeats the stage-2 answer exactly, without requires 
+PASS S3-38 "POST /_test/import also accepts a document exported by the stage-2 service. Its releases require nothing, every package keeps its ecosystem, and the quarter continues from where the export left it. A response completed before the export is repeated exactly as it was." kp repeats the stage-2 plan exactly 
+PASS S3-38 "POST /_test/import also accepts a document exported by the stage-2 service. Its releases require nothing, every package keeps its ecosystem, and the quarter continues from where the export left it. A response completed before the export is repeated exactly as it was." heron libz 2.0.0 -> 409 already_released (same version as 2.0) 
+PASS S3-38 "POST /_test/import also accepts a document exported by the stage-2 service. Its releases require nothing, every package keeps its ecosystem, and the quarter continues from where the export left it. A response completed before the export is repeated exactly as it was." a plan for day 9 -> 409 already_planned 
+PASS S3-38 "POST /_test/import also accepts a document exported by the stage-2 service. Its releases require nothing, every package keeps its ecosystem, and the quarter continues from where the export left it. A response completed before the export is repeated exactly as it was." a release on day 8 -> 409 stale_time 
+PASS S3-38 "POST /_test/import also accepts a document exported by the stage-2 service. Its releases require nothing, every package keeps its ecosystem, and the quarter continues from where the export left it. A response completed before the export is repeated exactly as it was." d1 keeps heron libz 1.9, last_scan_day 3 
+PASS S3-39 "After such an import, as_of must also be at least the highest day the document records; earlier is 422 validation_failed." as_of 0 and 8 -> 422 on /exposures, /summary, /deployments/d1; 9 -> 200 
+PASS S3-39 "After such an import, as_of must also be at least the highest day the document records; earlier is 422 validation_failed." the 422 is validation_failed 
+PASS S3-38 "POST /_test/import also accepts a document exported by the stage-2 service. Its releases require nothing, every package keeps its ecosystem, and the quarter continues from where the export left it. A response completed before the export is repeated exactly as it was." a new release heron app 1.0 on day 9 -> 201 with requires [] 
+PASS S3-39 "After such an import, as_of must also be at least the highest day the document records; earlier is 422 validation_failed." after a release on day 11: as_of=10 -> (d1,H1), summary day 10 risk 225 
+PASS S3-39 "After such an import, as_of must also be at least the highest day the document records; earlier is 422 validation_failed." as_of 11 -> 200, 8 -> 422, 12 -> 422 
+killed service pid 8088
+PASS P3 "After such an import, as_of must also be at least the highest day the document records; earlier is 422 validation_failed. + \u00a72 state survives a restart" after a stage-2 import and a hard kill: as_of 0/8 -> 422, 9 -> 200 
+PASS P4 "After such an import, as_of must also be at least the highest day the document records; earlier is 422 validation_failed." stage-2 import, then a stage-3 export/reset/import round trip: floor still 9 (conservative reading) 
+PASS P5 "as_of query parameter: a day, an integer from 0 to the highest accepted day. Anything else is 422 validation_failed" reset after a stage-2 import: as_of=0 -> 200 [] (the floor goes with the quarter) 
+stage-1 answers {"r1": [201, {"release": {"package": "libz", "version": "1.0.0", "day": 0}}], "p1": [201, {"plan": {"day": 3, "slots": 5, "upgrades": [{"deployment_id": "d1", "package": "libz", "version": "1.2.0"}]}}]}
+stopped stage-1 service pid 37796
+PASS S3-40 "Stage 2 Upgrades still holds: a stage-1 export imports" stage-1 export imports -> 204 
+PASS S3-40 "Stage 2 Upgrades still holds: a stage-1 export imports" the exposure carries ecosystem plain and via [libz] 
+PASS S3-40 "Stage 2 Upgrades still holds: a stage-1 export imports" key r1 repeats its stage-1 answer exactly 
+PASS S3-40 "Stage 2 Upgrades still holds: a stage-1 export imports" key p1 repeats its stage-1 plan exactly 
+PASS S3-40 "Stage 2 Upgrades still holds: a stage-1 export imports" a new release shows requires [] 
+PASS S3-40 "Stage 2 Upgrades still holds: a stage-1 export imports (floor after a stage-1 import: DECISIONS, Lead)" as_of 2 -> 422, 3 -> 200 
+killed service pid 33012
+FAILS 0
