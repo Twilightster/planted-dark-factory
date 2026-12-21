@@ -223,5 +223,7 @@ Owed to me: the Reviewer's recheck of the PB6 test.
 - The driver notices faults planted in the model (../st-work/drive3_sens.py: requirement on an upgraded
   package forgotten, no sets, via cut short, the past one day off): a difference each time.
 - Three model readings in DECISIONS.md (past after an own import, several fewest sets, packages of a set).
-- Open: tests/stage-3 in full on the group-3 commit under both policies; the 4 baseline-only stage-2
-  tests against stage-3.
+- tests/stage-3 in full on af90960 (snapshot ../st-work/src3-af90960): 115 run, 115 pass under the
+  default policy and under PLAN_POLICY=baseline (outputs ../st-work/s3-all-af90960*.txt).
+- Open: the 4 baseline-only stage-2 tests against stage-3; a rerun of driver and tests if the product
+  code changes after af90960.
