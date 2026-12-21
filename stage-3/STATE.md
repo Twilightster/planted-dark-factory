@@ -67,7 +67,7 @@
   --network none: reset, plan, as_of read, export, import, reset answer.
 - Closed on my side; reported to the Reviewer and the Lead. The Reviewer rechecks.
 
-## Improvement step (not started: waits for the Lead's report of the gate)
+## Improvement step (started 21 Dec 02:24 on the Lead's go, box ends 03:54)
 
 - Plan written in NOTES-builder.md ("Stage 3, improvement step on the plan policy — the plan"): the breakdown
   of the baseline's loss first, then six ways (fit, bundle, bridge, whole, wager/guard on world_3, rides for
@@ -77,3 +77,6 @@
   slot taken, 3.5-5.8 % needs one upgrade and finds every slot taken, under 3 % nothing can close. The plan
   closes 0.1 % with sets against 1.7-2.3 % with single upgrades. Table in NOTES-builder.md ("where the starting
   policy's loss comes from"). Next: the improvement step when the Lead reports the gate, `bundle` first.
+- 02:27 work in progress: ways `fit` and `bundle` in app/policy_bundle.py behind PLAN_POLICY, default still
+  `ride`; not measured yet (checker running for wager, guard, bundle). Next: the numbers, then a bound on
+  bundle's set search (0.66 s for one plan at the largest size), then `whole`.

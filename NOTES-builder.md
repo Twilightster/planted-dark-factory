@@ -771,3 +771,18 @@ Read with the table above: the loss is a backlog that grows, of exposures on req
 upgrades do not close and that wait behind them until they are overdue. That points the same way: sets first,
 and among sets those that close overdue and exploited weight per slot; plain packages cannot share a slot, so
 rides help only the 32 %.
+
+## Stage 3, improvement step — the run (Lead's go c964fdc3; clock 21 Dec 02:24 at the start, box ends 03:54)
+
+Starting version: `PLAN_POLICY=baseline`, the stage-3 "A starting policy", as at 234c93a (code bc604da); it can
+be rebuilt from that commit. The default at the start is `ride` through `settle` (0.918 of the baseline).
+Measured with `python tools/check_candidate.py --src stage-3 --policy <way> --jobs 4` (tests/stage-3, the plan
+judge, tools/loss.py on seeds 1-3 of standard, shared, staggered, default size).
+
+- 02:24 ways 5 (`wager`, `guard`, as they stand since stage 2) put to the checker.
+- 02:26 ways 1 and 2 written in `app/policy_bundle.py`, behind `PLAN_POLICY=fit` and `PLAN_POLICY=bundle`; the
+  default is unchanged. `fit`: for a package a requirement ties to another, the version weighed is the allowed
+  one worth most. `bundle`: besides, a set of one deployment is one choice, weighed per slot against the single
+  ones. Both add every upgrade through the starting policy's Build and end with its walks and sets (rule 4).
+  First look on a saved largest state (day 108, 14 slots): baseline 16 upgrades in 0.06 s, ride 41 in 0.12 s,
+  fit 55 in 0.14 s, bundle 52 in 0.66 s — bundle's set search is too slow at that size and needs a bound.

@@ -13,8 +13,8 @@ the stage 3 rules by policy_start.settle.
 import bisect
 import os
 
-from . import (policy_ahead, policy_common, policy_fade, policy_gain, policy_group, policy_guard, policy_odds,
-               policy_ride, policy_spare, policy_start, versions)
+from . import (policy_ahead, policy_bundle, policy_common, policy_fade, policy_gain, policy_group, policy_guard,
+               policy_odds, policy_ride, policy_spare, policy_start, versions)
 
 DEFAULT = "ride"
 
@@ -88,6 +88,13 @@ def settled(policy):
     return plan
 
 
+def listed(policy):
+    """A way of stage 3: it keeps rules 3 and 4 itself and is handed the list of §14 for its finish."""
+    def plan(state, day, slots):
+        return policy(state, day, slots, lambda: ranked(state, day))
+    return plan
+
+
 POLICIES = {
     "baseline": baseline,
     "gain": settled(policy_gain.plan),
@@ -99,6 +106,8 @@ POLICIES = {
     "ride": settled(policy_ride.plan),
     "wager": settled(policy_ride.plan_odds),
     "guard": settled(policy_ride.plan_guard),
+    "fit": listed(policy_bundle.plan_fit),
+    "bundle": listed(policy_bundle.plan),
 }
 
 
