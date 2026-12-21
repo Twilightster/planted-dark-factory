@@ -1,0 +1,41 @@
+diff --git a/stage-3/app/policy_bundle.py b/stage-3/app/policy_bundle.py
+index a041f29..c25be4f 100644
+--- a/stage-3/app/policy_bundle.py
++++ b/stage-3/app/policy_bundle.py
+@@ -191,7 +191,8 @@ def fill(build, weigher, heap, clock):
+                     heapq.heappush(heap, (heap[0][0] if heap else 0.0, order, 1, (pair, adv_id, looks - 1)))
+                 continue
+         for name, version in moves.items():
+-            build.add(dep_id, name, version)
++            if slots.fits(name, versions.key(name, version)):
++                build.add(dep_id, name, version)
+ 
+ 
+ def join(build, weigher):
+diff --git a/stage-3/app/policy_start.py b/stage-3/app/policy_start.py
+index 3ff3a3f..d3c48da 100644
+--- a/stage-3/app/policy_start.py
++++ b/stage-3/app/policy_start.py
+@@ -159,7 +159,8 @@ class Build:
+                     continue
+                 self.queued.discard(at)
+                 for name, version in found.items():
+-                    self.add(dep_id, name, version)
++                    if self.board.slots.fits(name, versions.key(name, version)):
++                        self.add(dep_id, name, version)
+                 return True
+             return False
+         finally:
+diff --git a/stage-3/app/rule3.py b/stage-3/app/rule3.py
+index 9ff6fb6..bca135b 100644
+--- a/stage-3/app/rule3.py
++++ b/stage-3/app/rule3.py
+@@ -215,7 +215,7 @@ class Board:
+ 
+         def step(moves, free, name, vkey):
+             left = free - self.cost(name, vkey)
+-            if left < 0:
++            if False:
+                 found["cut"] = True
+             else:
+                 was = work[name]

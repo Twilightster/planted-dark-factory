@@ -1,0 +1,12 @@
+diff --git a/stage-3/app/policy_bundle.py b/stage-3/app/policy_bundle.py
+index a041f29..c074c54 100644
+--- a/stage-3/app/policy_bundle.py
++++ b/stage-3/app/policy_bundle.py
+@@ -229,6 +229,7 @@ def plan(state, day, slots, ranked_of, sets=True):
+         if not build.slots.full():
+             return upgrades
+     build = policy_start.Build(state, slots)
++    build.board.required_by = lambda package: ()
+     weigher = Weigher(state, day, slots)
+     fill(build, weigher, choices(build, weigher, proposed, clock, sets), clock)
+     if build.slots.full() and not clock.expired():
