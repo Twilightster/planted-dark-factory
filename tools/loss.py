@@ -1,4 +1,4 @@
-"""Play world_1, world_2 or world_3 quarters against an Exposure service and print the loss per seed and in total.
+"""Play world_1, world_2, world_3 or world_4 quarters against an Exposure service and print the loss per seed and in total.
 
 Run with the kickoff package's Python (it has httpx):
   <kickoff>\\.venv\\Scripts\\python.exe tools/loss.py --url http://127.0.0.1:18431 --seeds 1-3
@@ -7,6 +7,9 @@ Run with the kickoff package's Python (it has httpx):
         standard, shared or staggered (world_3.PROFILES); --size largest then takes
         world_3.largest(profile). --past all reads the past on every day at the audit
         (default: the simulator's own choice of days).
+  ... --world 4 --profile interrupted  play stage 4 quarters (world_4.py): profiles
+        standard, shared, staggered or interrupted (world_4.PROFILES); the end audit
+        also reads the days kept as known (world_4.audit).
   ... --size largest            the largest quarter inside spec §2's data volume
   ... --start "python stage-1/app.py" --port 18431
         starts the service from source with PORT=<port> and DATA_DIR=<fresh folder>
@@ -282,10 +285,10 @@ def main() -> int:
     ap.add_argument("--size", choices=("default", "largest"), default="default")
     ap.add_argument("--start", help="command that starts the service from source")
     ap.add_argument("--cwd", help="folder to run --start in (e.g. stage-1)")
-    ap.add_argument("--world", type=int, choices=(1, 2, 3), default=1,
-                    help="which stage's world to play: 1, 2 or 3 (world_<n>.py)")
-    ap.add_argument("--profile", help="world 3 only: standard, shared or staggered")
-    ap.add_argument("--past", choices=("all",), help="world 3 only: read the past on every day")
+    ap.add_argument("--world", type=int, choices=(1, 2, 3, 4), default=1,
+                    help="which stage's world to play: 1, 2, 3 or 4 (world_<n>.py)")
+    ap.add_argument("--profile", help="world 3 or 4: standard, shared, staggered (and interrupted on world 4)")
+    ap.add_argument("--past", choices=("all",), help="world 3 or 4: read the past on every day")
     ap.add_argument("--json", help="also write the per-seed results to this file")
     ap.add_argument("--breakdown", action="store_true",
                     help="split each quarter's loss (spec stage-1 §11) by day band, state, "
@@ -300,8 +303,8 @@ def main() -> int:
     import importlib  # pylint: disable=import-outside-toplevel
     sim = importlib.import_module(f"world_{args.world}")
     if args.world < 3 and (args.profile or args.past):
-        raise SystemExit("--profile and --past need --world 3")
-    if args.world == 3 and args.profile is None:
+        raise SystemExit("--profile and --past need --world 3 or 4")
+    if args.world >= 3 and args.profile is None:
         args.profile = "standard"
     if args.profile and args.profile not in sim.PROFILES:
         raise SystemExit(f"unknown profile {args.profile}; one of {sim.PROFILES}")

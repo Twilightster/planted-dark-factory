@@ -1,0 +1,13 @@
+$ loss.py --world 4 --profile nope --seeds 1
+unknown profile nope; one of ('standard', 'shared', 'staggered', 'interrupted')
+$ loss.py --world 2 --profile shared --seeds 1
+--profile and --past need --world 3 or 4
+$ loss.py --world 4 --profile interrupted --seeds 7 --port 18580 (no service on 18580)
+world 4 interrupted seed 7 [default] BROKE day None: ConnectError: [WinError 10061] Hedef makine etkin olarak reddettiðinden baðlantý kurulamadý  (calls 0, slowest 0.0 s)
+TOTAL loss 0 over 0 quarters; broken 1 [7]; slowest answer 0.0 s
+exit 0
+$ world_4 quarters, seed 7: profile days amendments withdrawals blocked-team-days largest.packages largest.advisories
+standard 90 74 11 0 100 600
+shared 90 74 11 0 85 595
+staggered 90 74 11 0 85 595
+interrupted 90 74 11 30 85 595
