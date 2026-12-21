@@ -1,0 +1,19 @@
+Mon Dec 21 05:27:17 BASS 2026
+$ docker build --network none -t rev-c10-s4:7c02c5f .
+
+#8 [4/4] RUN mkdir -p /data
+#8 DONE 0.2s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.4s done
+#9 exporting manifest sha256:782187478528d92c0b31e5c27af590a813e32cb3767cbfd467fa29d3926acb58 0.0s done
+#9 exporting config sha256:37b8bda063001fd60f6338d430c7ab35636f65a77664b53ef0c56c1cb39f8ec0 0.0s done
+#9 exporting attestation manifest sha256:4750ac176f0dc087e948d2001dbdf9f1603dc80f34c9bb74117243f06c84a58d
+#9 exporting attestation manifest sha256:4750ac176f0dc087e948d2001dbdf9f1603dc80f34c9bb74117243f06c84a58d 0.0s done
+#9 exporting manifest list sha256:5d025f86028238c0fa203dfe64629b801cb3d10fd92d9d3ed7bcf5a5885c774f 0.0s done
+#9 naming to docker.io/library/rev-c10-s4:7c02c5f done
+#9 unpacking to docker.io/library/rev-c10-s4:7c02c5f 0.1s done
+#9 DONE 0.8s
+exit 0
+sha256:5d025f86028238c0fa203dfe64629b801cb3d10fd92d9d3ed7bcf5a5885c774f
