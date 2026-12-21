@@ -1,0 +1,42 @@
+started pid 37068 18588
+PASS S4-25 known: 3 good forms 200 on both paths; 8 bad forms 422 on both paths 
+PASS S4-25 tok-t1 /summary?as_of=5&known=4 -> 403; /exposures?limit=0&as_of=5&known=5 -> 422 
+PASS S4-26 known cuts: as_of 6 known 11 row / known 12 [] / known 6 row; as_of 9 known 11 row; as_of 10 known 10 []; as_of 13 known 13,14 not exploited, 15 exploited 
+PASS S4-26 summaries: as_of 13 known 14 risk 475 exploited 0; known 15 risk 4750; as_of 6 known 11 risk 225; known 12 risk 0 
+PASS S4-27 known=16 is as_of alone; tok-t1 row, tok-t2 []; deployment_id=d2 []; tok-t2 + d1 -> 404; limit=1 has_more false 
+PASS S4-27 a 409 on day 40 does not move the cut: as_of=6&known=17 still 422 
+PASS S4-28 tok-t1 acceptance -> 201 exact; summary day 12; ops for d2 201; feed/scan 403; no token 401 
+PASS S4-29 fourteen bad acceptance bodies -> 422 and nothing accepted 
+PASS S4-29 until 12 on day 12 -> 201 from 12 until 12 
+PASS S4-30 404 / 409 not_exposed as RULES; the summary day does not rise (13) 
+PASS S4-31 replay after closing -> same 201; other body -> 409 reuse; no key 422; ops with the same key text is another key (409 not_exposed) 
+PASS S4-31 broken body from feed -> 403; day 11 after 13 -> 409 stale_time, also for an unknown deployment 
+PASS S4-32 accepted_until null,14,14,20; as_of 11/12/13 null,14,20; day 20 -> 20, day 21 -> null; as_of 14,20 -> 20; as_of 12 known 12 -> 14 
+PASS S4-33 summary day 12 risk 375; as_of 11 risk 600; day 34 d1 not overdue/exploited/40, d2 overdue, risk 18750; day 41 risk 30000 overdue 2 
+PASS S4-34 default: plan 12 holds d2 1.1.0 (d1 allowed); only d1: [] or [d1]; plan 21 holds d1 1.1.0 
+PASS S4-36 failed upgrade: plan 4 [d1 1.1.0]; d1 still 1.0.0 last 1; row 3/33; plan 5 again; summary day 5 risk 225 
+hard-killed pid 37068
+started pid 44432 18588
+PASS S4-40 after a hard kill: 17 V reads (S4-20/22/26 incl. known) identical 
+PASS S4-40 the five keys (ka ks kf kc kw) return their first answers 
+PASS S4-40 a second withdrawal of A2 -> 409 withdrawn; known=11 shows (d1,A1), known=12 not 
+PASS S4-41 export -> reset -> import 204; the same 17 reads and the keys' first answers 
+PASS S4-41 a foreign document -> 422 and nothing changes 
+PASS S4-42 50 at once (reads with known/as_of + late scans): all right, slowest 0.150 s (< 1 s) 
+PASS S4-42 20 acceptances with one key at once -> 20 identical 201s; accepted_until 30 
+PASS S4-42 amendment + 19 withdrawals at once: one withdrawal 200, eighteen 409 withdrawn; amended_day agrees with the amendment's answer 
+PASS P-f acceptance and a closing scan of day 12 at once: scan 200; acceptance 201 or 409 not_exposed; nothing open now 
+PASS P-g acceptance on day 3 until 3: as_of 3 accepted_until 3, weight 0 (risk 0); after a release on day 4 null and risk 225 
+PASS seat (a) /acceptances with Content-Length 50 MB, 1 byte sent -> refused in 0.00 s 
+started pid 35480 18589
+stopped pid 35480
+PASS S4-37 stage-3 export imports 204; A1 amended/withdrawn null; (d1,A1) 4/34 null; summary day 9 risk 225 
+PASS S4-37 A1 with ka -> the stage-3 201 exactly (no amended_day/withdrawn_day); plan 9 -> 409 already_planned 
+PASS S4-37 amendment on day 9 -> 200; release on day 8 -> 409 stale_time 
+PASS S4-38 after the import: scan 8 -> 409 stale_time, 9 -> 200; known 9 ok, known 8/5 -> 422; after day 30: scan 16 -> 200, 15 -> 409 
+PASS S4-38 fresh import + release day 12: scan 8 -> 409, 9 -> 200; as_of 5 known 8 -> 422, known 12 -> 200 
+stopped pid 44432
+started pid 39940 18590
+PASS S4-35 baseline: plan 12 exactly [d2]; only d1 -> []; plan 20 without d1; plan 21 {d1, d2} (d2 not scanned since) 
+stopped pid 39940
+FAILS 0 []
