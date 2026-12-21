@@ -69,3 +69,4 @@ Stages in job: 4. Finished: 1 (verdict 9363742), 2 (verdict 6c5820c), 3 (verdict
 
 - 04:33 Stage 4 spec opened (after verdict 91bd7f6). Done-when lines 1-13 in PLAN. Seats may open spec/stage-4.md and test/world_4.py. Builder: copy + G1. Spec Tester: rows + tests. Reviewer: prep (audit list, 8 PBs, loss.py world 4).
 - 04:46 ca919a3: R4-a..g accepted; G1 (34c9d3a) examples = ST rows S4-01..15, no differences. Out: ST tests/stage-4 slices + TEST_PLAN + S4-43 run; Builder G2 (lines 4-6); Reviewer early audit of G1 on 34c9d3a. Next: compare G2 examples, then G3 (lines 7-11 + 12); after tests in: ST model_s4/drive_s4.
+- 04:57 f648f6b: G2 (859b5d2/bc38613) = ST rows S4-16..24, Builder choices 1-5 accepted. Out: Builder G3 (lines 7-12); Reviewer early audit G2 on bc38613; ST slices 4b (S4-37..42), TEST_PLAN, S4-43. After G3: ST model_s4/drive_s4, then gate.
