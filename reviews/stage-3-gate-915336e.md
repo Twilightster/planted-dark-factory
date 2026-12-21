@@ -33,7 +33,31 @@ claimed stage: 3 on the shipped checks
 
 Every stage up to and including 3 reads pass on its own line, and the claimed stage is 3. The harness says its run holds only a part of the tests applied before judging.
 
+## 2. Team suite tests/stage-3 (`local.py --src stage-3`), on the clone
+`STAGE1_SRC` and `STAGE2_SRC` were set to the clone's `stage-1` and `stage-2`.
+
+| Policy | Result | Raw |
+|---|---|---|
+| default (PLAN_POLICY unset) | Ran 115 tests in 37.759s, OK | team-default*.txt |
+| PLAN_POLICY=baseline | Ran 115 tests in 38.963s, OK | team-baseline*.txt |
+
+## 3. Earlier stages' tests unchanged, from their own folders (`tools/earlier_on_s3.py`), from source
+Each tool run makes two passes over the same, unedited tests: first straight, then through a filter that takes out only the fields the stage-3 text adds.
+
+**tests/stage-2:**
+- `straight: ran 127, failed 13; filtered: ran 127, failed 1`. Exit code 0.
+- The remaining 1 is `Restart.test_every_stage_2_record_survives_a_hard_kill`. It starts its own service, and the only difference in it is `'via'`.
+- 0 fail for another reason.
+- The 13 match the count DECISIONS gives for S3-42 (13 tests). Raw: `s2-on-s3.txt`.
+
+**tests/stage-1:**
+- `straight: ran 177, failed 48; filtered: ran 177, failed 1`. Exit code 0.
+- The remaining 1 is the test that starts its own service.
+- 0 fail for another reason.
+- The 48 match S3-42 (177 run, 48 fail). Raw: `s1-on-s3.txt`.
+
+Under S3-42 and its DECISIONS lines, these failures come only from `via`, `requires` and `ecosystem`, the fields the later texts add. They are expected, not faults.
+
 **Still to come** in this file:
-- tests/stage-3 under both policies, and tests/stage-1 and tests/stage-2 unchanged;
 - the container with network none, with the tests inside it and a restart probe;
 - 50 in flight on the largest standard quarter against the 0.8 s line.
