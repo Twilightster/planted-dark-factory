@@ -1,0 +1,14 @@
+FAIL: test_the_deployment_of_each_day (test_04_as_of.Deployment.test_the_deployment_of_each_day) (as_of=1)
+FAIL: test_the_deployment_of_each_day (test_04_as_of.Deployment.test_the_deployment_of_each_day) (as_of=4)
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=4)
+FAIL: test_the_version_and_via_they_had_then (test_04_as_of.Rows.test_the_version_and_via_they_had_then)
+FAIL: test_50_reads_of_the_past_and_scans_at_once (test_05_restart_import_parallel.Parallel.test_50_reads_of_the_past_and_scans_at_once)
+FAIL: test_a_kill_in_the_middle_of_the_timeline (test_05_restart_import_parallel.Restart.test_a_kill_in_the_middle_of_the_timeline)
+FAIL: test_the_past_and_the_requirements_survive_a_hard_kill (test_05_restart_import_parallel.Restart.test_the_past_and_the_requirements_survive_a_hard_kill)
+FAIL: test_an_export_holds_what_came_after_an_import (test_05_restart_import_parallel.Transfer.test_an_export_holds_what_came_after_an_import)
+FAIL: test_an_import_restores_the_past_and_the_requirements (test_05_restart_import_parallel.Transfer.test_an_import_restores_the_past_and_the_requirements)
+----------------------------------------------------------------------
+Ran 127 tests in 35.294s
+
+FAILED (failures=9)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st3-lrgs_thw\tests.txt

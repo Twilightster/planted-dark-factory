@@ -1,0 +1,83 @@
+$ C:\Users\HP\Desktop\df26\starfield-buildathon-2026\.venv\Scripts\python.exe -m pytest C:\Users\HP\Desktop\df26\starfield-buildathon-2026\challenges\exposure\test\stage_3 --base-url http://127.0.0.1:57932 -p harness.plugin --rootdir C:\Users\HP\Desktop\df26\starfield-buildathon-2026\challenges\exposure\test -q --control-dir C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB4\control --previous-base-url http://127.0.0.1:51836 --implementation-stage 3 --harness-summary C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB4\stage-3.counts.json
+
+.....F                                                                                                                                                                                           [100%]
+============================================================================================== FAILURES ===============================================================================================
+___________________________________________________________________________ test_a_small_quarter_with_requirements_adds_up ____________________________________________________________________________
+
+service = <world_1.Http object at 0x000001F51450E7B0>
+
+    def test_a_small_quarter_with_requirements_adds_up(service):
+        """Two weeks: a fix outside what api accepts until api's next release."""
+        releases = [{"ecosystem": "wren", "package": p, "version": v, "day": 0,
+                     "requires": [{"package": "libz", "range": {"introduced": i, "fixed": f}}]
+                     if i else []} for p, v, i, f in (
+            ("libz", "1.0.0", None, None), ("libz", "1.1.0", None, None),
+            ("api", "1.0.0", "1.0.0", "1.2.0"), ("cli", "3.0.0", "1.0.0", None))]
+        days = {
+            0: {"releases": releases},
+            1: {"advisories": [{"advisory_id": "A1", "ecosystem": "wren", "package": "libz",
+                                "ranges": [{"introduced": None, "fixed": "1.2.0"}],
+                                "severity": 90, "likelihood": 300, "day": 1}]},
+            3: {"releases": [
+                {"ecosystem": "wren", "package": "libz", "version": "1.2.0", "day": 3,
+                 "requires": []},
+                {"ecosystem": "wren", "package": "api", "version": "1.1.0", "day": 3,
+                 "requires": [{"package": "libz", "range": {"introduced": "1.2.0",
+                                                             "fixed": None}}]}]},
+            6: {"exploited": ["A1"]},
+        }
+        initial = {"d1": {"wren/api": "1.0.0", "wren/libz": "1.0.0"},
+                   "d2": {"wren/cli": "3.0.0", "wren/libz": "1.1.0"},
+                   "d3": {"wren/api": "1.0.0", "wren/cli": "3.0.0", "wren/libz": "1.0.0+b1"}}
+        played = sim.World(fx.quarter(days, initial, length=14, slots=2), service, stage=3)
+        played.play()
+>       sim.audit(played)
+
+challenges\exposure\test\stage_3\test_sample.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+challenges\exposure\test\world_3.py:373: in audit
+    past(world, day)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+world = <world_3.World object at 0x000001F51450F770>, day = 0, known = None
+
+    def past(world: World, day: int, known: int | None = None) -> None:
+        """Compare the service's reads as of `day` with what it had been told by that day's end;
+        with `known` (stage 4), as it knew that day at the end of day `known`."""
+        want = world.rows_at(day) if known is None else world.knew[(known, day)]
+        params = {"as_of": day, **({} if known is None else {"known": known})}
+        seen = f"as of day {day}" + ("" if known is None else f" known on day {known}")
+        got = world.pages("/exposures", "exposures",
+                          lambda row: f"{row['deployment_id']}/{row['advisory_id']}", **params)
+        fields = list(want[0]) if want else []
+        got = [{name: row.get(name, "(missing)") for name in fields} for row in got]
+        if got != want:
+            extra = [r for r in got if r not in want][:3]
+            missing = [r for r in want if r not in got][:3]
+            raise WorldError(f"{seen}: exposures differ ({len(got)} listed, {len(want)} "
+                             f"open); listed but not open {extra}; open but not listed {missing}")
+        summary = world.service.get("/summary", world.ops, **params)
+        expected = {"day": day, "open_exposures": len(want),
+                    "overdue": sum(e["overdue"] for e in want),
+                    "exploited_open": sum(e["exploited"] for e in want),
+                    "risk": world.risk(day, [(e["deployment_id"], e["advisory_id"], e["fix_by"])
+                                             for e in want], flags={
+                                                 e["advisory_id"]: e["exploited"] for e in want})}
+        if not isinstance(summary, dict) or \
+                {k: summary.get(k, "(missing)") for k in expected} != expected:
+            raise WorldError(f"{seen}: the summary says {summary}, the world {expected}")
+        if known is None:
+            for deployment_id in sorted(world.deployments):
+                want = world.deployment_at(deployment_id, day)
+                got = world.service.get(f"/deployments/{deployment_id}", world.ops, as_of=day)
+                got = got.get("deployment") if isinstance(got, dict) else got
+                if world_1.named(got, want) != want:
+>                   raise WorldError(f"{seen}: deployment {deployment_id} is "
+                                     f"{world_1.named(got, want)}, the world says {want}")
+E                   world_1.WorldError: as of day 0: deployment d1 is {'deployment_id': 'd1', 'team_id': 't1', 'criticality': 3, 'windows': [0], 'packages': [], 'last_scan_day': None}, the world says {'deployment_id': 'd1', 'team_id': 't1', 'criticality': 3, 'windows': [0], 'packages': [{'ecosystem': 'wren', 'package': 'api', 'version': '1.0.0'}, {'ecosystem': 'wren', 'package': 'libz', 'version': '1.0.0'}], 'last_scan_day': 0}
+
+challenges\exposure\test\world_3.py:362: WorldError
+======================================================================================= short test summary info =======================================================================================
+FAILED challenges\exposure\test\stage_3\test_sample.py::test_a_small_quarter_with_requirements_adds_up - world_1.WorldError: as of day 0: deployment d1 is {'deployment_id': 'd1', 'team_id': 't1', '...
+1 failed, 5 passed in 23.38s
+

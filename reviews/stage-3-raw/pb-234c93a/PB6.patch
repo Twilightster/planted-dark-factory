@@ -1,0 +1,14 @@
+diff --git a/stage-3/app/state.py b/stage-3/app/state.py
+index 5bdc10c..3cb14c4 100644
+--- a/stage-3/app/state.py
++++ b/stage-3/app/state.py
+@@ -186,6 +186,9 @@ class State:
+     def replay(self, entry):
+         if entry.get("op") is not None:
+             self.apply(entry["op"])
++            if entry["op"]["t"] == "scan":
++                d = self.deployments[entry["op"]["deployment_id"]]
++                d["scans"] = [[d["last_scan_day"], dict(d["packages"])]]
+         i = entry.get("idem")
+         if i is not None:
+             self.remember(*i)

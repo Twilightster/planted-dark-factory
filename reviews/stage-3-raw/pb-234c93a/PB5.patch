@@ -1,0 +1,13 @@
+diff --git a/stage-3/app/past.py b/stage-3/app/past.py
+index 0649627..07b72e8 100644
+--- a/stage-3/app/past.py
++++ b/stage-3/app/past.py
+@@ -94,7 +94,7 @@ class Day:
+                 "version": packages[adv["package"]], "via": reach.via(adv["package"]),
+                 "opened_day": opened, "fix_by": due,
+                 "exploited": adv["exploited_day"] is not None and adv["exploited_day"] <= self.day,
+-                "overdue": self.day > due}
++                "overdue": self.state.day > due}
+ 
+     def deployment(self, dep_id):
+         """The deployment as it stood: the criticality and windows of the day, its latest scan up to it."""

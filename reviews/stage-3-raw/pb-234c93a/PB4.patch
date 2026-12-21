@@ -1,0 +1,13 @@
+diff --git a/stage-3/app/past.py b/stage-3/app/past.py
+index 0649627..78fd3da 100644
+--- a/stage-3/app/past.py
++++ b/stage-3/app/past.py
+@@ -54,7 +54,7 @@ class Day:
+         if got is None:
+             last, packages = None, {}
+             for day, changes in self.state.deployments[dep_id]["scans"]:
+-                if day > self.day:
++                if day >= self.day:
+                     break
+                 last = day
+                 for package, version in changes.items():

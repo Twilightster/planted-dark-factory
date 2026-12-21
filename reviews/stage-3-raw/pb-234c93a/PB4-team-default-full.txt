@@ -1,0 +1,259 @@
+....................................................................................FF............FF..........F.FFFF............
+======================================================================
+FAIL: test_the_deployment_of_each_day (test_04_as_of.Deployment.test_the_deployment_of_each_day) (as_of=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_04_as_of.py", line 298, in test_the_deployment_of_each_day
+    self.assertEqual(self.d1_at(as_of), record)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dep[96 chars]s': [], 'last_scan_day': None} != {'dep[96 chars]s': [{'ecosystem': 'wren', 'package': 'api', '[97 chars]': 1}
+  {'criticality': 3,
+   'deployment_id': 'd1',
+-  'last_scan_day': None,
+?                   ^^^^
+
++  'last_scan_day': 1,
+?                   ^
+
+-  'packages': [],
++  'packages': [{'ecosystem': 'wren', 'package': 'api', 'version': '1.0.0'},
++               {'ecosystem': 'wren', 'package': 'libz', 'version': '1.0.0'}],
+   'team_id': 't1',
+   'windows': [0, 1, 2, 3, 4, 5, 6]}
+
+======================================================================
+FAIL: test_the_deployment_of_each_day (test_04_as_of.Deployment.test_the_deployment_of_each_day) (as_of=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_04_as_of.py", line 298, in test_the_deployment_of_each_day
+    self.assertEqual(self.d1_at(as_of), record)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dep[150 chars]: '1.0.0'}, {'ecosystem': 'wren', 'package': '[43 chars]': 1} != {'dep[150 chars]: '1.1.0'}, {'ecosystem': 'wren', 'package': '[43 chars]': 4}
+  {'criticality': 3,
+   'deployment_id': 'd1',
+-  'last_scan_day': 1,
+?                   ^
+
++  'last_scan_day': 4,
+?                   ^
+
+-  'packages': [{'ecosystem': 'wren', 'package': 'api', 'version': '1.0.0'},
+?                                                                     ^
+
++  'packages': [{'ecosystem': 'wren', 'package': 'api', 'version': '1.1.0'},
+?                                                                     ^
+
+-               {'ecosystem': 'wren', 'package': 'libz', 'version': '1.0.0'}],
+?                                                                        ^
+
++               {'ecosystem': 'wren', 'package': 'libz', 'version': '1.0.5'}],
+?                                                                        ^
+
+   'team_id': 't1',
+   'windows': [0, 1, 2, 3, 4, 5, 6]}
+
+======================================================================
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_04_as_of.py", line 173, in test_the_exposures_open_at_the_end_of_that_day
+    self.assertEqual(self.at(as_of), {"exposures": rows, "has_more": False})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'exp[106 chars]'1.0.0', 'via': ['api'], 'opened_day': 2, 'fix[62 chars]alse} != {'exp[106 chars]'1.0.5', 'via': ['libz'], 'opened_day': 2, 'fi[63 chars]alse}
+  {'exposures': [{'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0.0',
+?                                 ^
+
++                 'version': '1.0.5',
+?                                 ^
+
+-                 'via': ['api']}],
+?                          ^^
+
++                 'via': ['libz']}],
+?                          ^ ++
+
+   'has_more': False}
+
+======================================================================
+FAIL: test_the_version_and_via_they_had_then (test_04_as_of.Rows.test_the_version_and_via_they_had_then)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_04_as_of.py", line 181, in test_the_version_and_via_they_had_then
+    self.assertEqual((later["version"], later["via"]), ("1.0.5", ["libz"]),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "the scan of day 4 counts at the end of day 4")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('1.0.0', ['api']) != ('1.0.5', ['libz'])
+
+First differing element 0:
+'1.0.0'
+'1.0.5'
+
+- ('1.0.0', ['api'])
+?       ^     ^^
+
++ ('1.0.5', ['libz'])
+?       ^     ^ ++
+ : the scan of day 4 counts at the end of day 4
+
+======================================================================
+FAIL: test_50_reads_of_the_past_and_scans_at_once (test_05_restart_import_parallel.Parallel.test_50_reads_of_the_past_and_scans_at_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 617, in test_50_reads_of_the_past_and_scans_at_once
+    self.assertEqual(got.json, {"exposures": rows, "has_more": False}, f"as_of={day}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'exp[106 chars]'1.0.0', 'via': ['api'], 'opened_day': 2, 'fix[62 chars]alse} != {'exp[106 chars]'1.0.5', 'via': ['libz'], 'opened_day': 2, 'fi[63 chars]alse}
+  {'exposures': [{'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0.0',
+?                                 ^
+
++                 'version': '1.0.5',
+?                                 ^
+
+-                 'via': ['api']}],
+?                          ^^
+
++                 'via': ['libz']}],
+?                          ^ ++
+
+   'has_more': False} : as_of=4
+
+======================================================================
+FAIL: test_a_kill_in_the_middle_of_the_timeline (test_05_restart_import_parallel.Restart.test_a_kill_in_the_middle_of_the_timeline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 305, in test_a_kill_in_the_middle_of_the_timeline
+    check_past(self, "a timeline written across three kills")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 202, in check_past
+    test.assertEqual(got.json, want[path], f"{where}: GET {path}?as_of={day}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dep[111 chars]s': [], 'last_scan_day': None}} != {'dep[111 chars]s': [{'ecosystem': 'wren', 'package': 'api', '[98 chars]: 1}}
+  {'deployment': {'criticality': 3,
+                  'deployment_id': 'd1',
+-                 'last_scan_day': None,
+?                                  ^^^^
+
++                 'last_scan_day': 1,
+?                                  ^
+
+-                 'packages': [],
++                 'packages': [{'ecosystem': 'wren',
++                               'package': 'api',
++                               'version': '1.0.0'},
++                              {'ecosystem': 'wren',
++                               'package': 'libz',
++                               'version': '1.0.0'}],
+                  'team_id': 't1',
+                  'windows': [0, 1, 2, 3, 4, 5, 6]}} : a timeline written across three kills: GET /deployments/d1?as_of=1
+
+======================================================================
+FAIL: test_the_past_and_the_requirements_survive_a_hard_kill (test_05_restart_import_parallel.Restart.test_the_past_and_the_requirements_survive_a_hard_kill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 275, in test_the_past_and_the_requirements_survive_a_hard_kill
+    check_past(self, "before the kill")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 202, in check_past
+    test.assertEqual(got.json, want[path], f"{where}: GET {path}?as_of={day}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dep[111 chars]s': [], 'last_scan_day': None}} != {'dep[111 chars]s': [{'ecosystem': 'wren', 'package': 'api', '[98 chars]: 1}}
+  {'deployment': {'criticality': 3,
+                  'deployment_id': 'd1',
+-                 'last_scan_day': None,
+?                                  ^^^^
+
++                 'last_scan_day': 1,
+?                                  ^
+
+-                 'packages': [],
++                 'packages': [{'ecosystem': 'wren',
++                               'package': 'api',
++                               'version': '1.0.0'},
++                              {'ecosystem': 'wren',
++                               'package': 'libz',
++                               'version': '1.0.0'}],
+                  'team_id': 't1',
+                  'windows': [0, 1, 2, 3, 4, 5, 6]}} : before the kill: GET /deployments/d1?as_of=1
+
+======================================================================
+FAIL: test_an_export_holds_what_came_after_an_import (test_05_restart_import_parallel.Transfer.test_an_export_holds_what_came_after_an_import)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 381, in test_an_export_holds_what_came_after_an_import
+    carry_on(self, "after the first import")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 243, in carry_on
+    check_past(test, f"{where}, day 13 accepted", highest=13)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 202, in check_past
+    test.assertEqual(got.json, want[path], f"{where}: GET {path}?as_of={day}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dep[111 chars]s': [], 'last_scan_day': None}} != {'dep[111 chars]s': [{'ecosystem': 'wren', 'package': 'api', '[98 chars]: 1}}
+  {'deployment': {'criticality': 3,
+                  'deployment_id': 'd1',
+-                 'last_scan_day': None,
+?                                  ^^^^
+
++                 'last_scan_day': 1,
+?                                  ^
+
+-                 'packages': [],
++                 'packages': [{'ecosystem': 'wren',
++                               'package': 'api',
++                               'version': '1.0.0'},
++                              {'ecosystem': 'wren',
++                               'package': 'libz',
++                               'version': '1.0.0'}],
+                  'team_id': 't1',
+                  'windows': [0, 1, 2, 3, 4, 5, 6]}} : after the first import, day 13 accepted: GET /deployments/d1?as_of=1
+
+======================================================================
+FAIL: test_an_import_restores_the_past_and_the_requirements (test_05_restart_import_parallel.Transfer.test_an_import_restores_the_past_and_the_requirements)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 372, in test_an_import_restores_the_past_and_the_requirements
+    check_past(self, "after the import")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 202, in check_past
+    test.assertEqual(got.json, want[path], f"{where}: GET {path}?as_of={day}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dep[111 chars]s': [], 'last_scan_day': None}} != {'dep[111 chars]s': [{'ecosystem': 'wren', 'package': 'api', '[98 chars]: 1}}
+  {'deployment': {'criticality': 3,
+                  'deployment_id': 'd1',
+-                 'last_scan_day': None,
+?                                  ^^^^
+
++                 'last_scan_day': 1,
+?                                  ^
+
+-                 'packages': [],
++                 'packages': [{'ecosystem': 'wren',
++                               'package': 'api',
++                               'version': '1.0.0'},
++                              {'ecosystem': 'wren',
++                               'package': 'libz',
++                               'version': '1.0.0'}],
+                  'team_id': 't1',
+                  'windows': [0, 1, 2, 3, 4, 5, 6]}} : after the import: GET /deployments/d1?as_of=1
+
+----------------------------------------------------------------------
+Ran 127 tests in 35.294s
+
+FAILED (failures=9)

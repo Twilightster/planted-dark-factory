@@ -75,3 +75,61 @@ FAIL: test_two_slots_move_only_what_rule_3_allows_alone (test_06_ways.Bridge.tes
 FAIL: test_a_set_is_not_copied_to_a_deployment_it_breaks (test_06_ways.Bundle.test_a_set_is_not_copied_to_a_deployment_it_breaks)
 FAIL: test_no_part_of_a_set_beside_a_single_upgrade (test_06_ways.Bundle.test_no_part_of_a_set_beside_a_single_upgrade)
 dirty after restore: 0
+planted PB4
+== PB4 harness 03:13:29
+harness exit=1
+  stage 1: pass  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB4\stage-1.log)
+  stage 2: pass  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB4\stage-2.log)
+  stage 3: fail  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB4\stage-3.log)
+  stage 4: fail  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB4\stage-4.log)
+highest contiguous stage: 2
+claimed stage: 3 on the shipped checks
+FAILED challenges\exposure\test\stage_3\test_sample.py::test_a_small_quarter_with_requirements_adds_up - world_1.WorldError: as of day 0: deployment d1 is {'deployment_id': 'd1', 'team_id': 't1', '...
+1 failed, 5 passed in 23.38s
+plant in place: PB4.patch
+== PB4 team default 03:15:41
+team exit=1
+
+FAILED (failures=9)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st3-lrgs_thw\tests.txt
+FAIL: test_the_deployment_of_each_day (test_04_as_of.Deployment.test_the_deployment_of_each_day) (as_of=1)
+FAIL: test_the_deployment_of_each_day (test_04_as_of.Deployment.test_the_deployment_of_each_day) (as_of=4)
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=4)
+FAIL: test_the_version_and_via_they_had_then (test_04_as_of.Rows.test_the_version_and_via_they_had_then)
+FAIL: test_50_reads_of_the_past_and_scans_at_once (test_05_restart_import_parallel.Parallel.test_50_reads_of_the_past_and_scans_at_once)
+FAIL: test_a_kill_in_the_middle_of_the_timeline (test_05_restart_import_parallel.Restart.test_a_kill_in_the_middle_of_the_timeline)
+FAIL: test_the_past_and_the_requirements_survive_a_hard_kill (test_05_restart_import_parallel.Restart.test_the_past_and_the_requirements_survive_a_hard_kill)
+FAIL: test_an_export_holds_what_came_after_an_import (test_05_restart_import_parallel.Transfer.test_an_export_holds_what_came_after_an_import)
+FAIL: test_an_import_restores_the_past_and_the_requirements (test_05_restart_import_parallel.Transfer.test_an_import_restores_the_past_and_the_requirements)
+dirty after restore: 0
+planted PB5
+== PB5 harness 03:16:24
+harness exit=1
+  stage 1: pass  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB5\stage-1.log)
+  stage 2: pass  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB5\stage-2.log)
+  stage 3: fail  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB5\stage-3.log)
+  stage 4: fail  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB5\stage-4.log)
+highest contiguous stage: 2
+claimed stage: 3 on the shipped checks
+FAILED challenges\exposure\test\stage_3\test_sample.py::test_a_small_quarter_with_requirements_adds_up - world_1.WorldError: as of day 7: exposures differ (1 listed, 1 open); listed but not open [{...
+1 failed, 5 passed in 22.60s
+plant in place: PB5.patch
+== PB5 team default 03:18:34
+team exit=1
+
+FAILED (failures=13)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st3-68v0rddv\tests.txt
+FAIL: test_a_team_reads_its_own_past (test_04_as_of.OtherParameters.test_a_team_reads_its_own_past)
+FAIL: test_deployment_limit_after_and_ecosystem (test_04_as_of.OtherParameters.test_deployment_limit_after_and_ecosystem)
+FAIL: test_overdue_is_judged_on_that_day (test_04_as_of.Rows.test_overdue_is_judged_on_that_day)
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=2)
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=3)
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=4)
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=5)
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=9)
+FAIL: test_50_reads_of_the_past_and_scans_at_once (test_05_restart_import_parallel.Parallel.test_50_reads_of_the_past_and_scans_at_once)
+FAIL: test_a_kill_in_the_middle_of_the_timeline (test_05_restart_import_parallel.Restart.test_a_kill_in_the_middle_of_the_timeline)
+FAIL: test_the_past_and_the_requirements_survive_a_hard_kill (test_05_restart_import_parallel.Restart.test_the_past_and_the_requirements_survive_a_hard_kill)
+FAIL: test_an_export_holds_what_came_after_an_import (test_05_restart_import_parallel.Transfer.test_an_export_holds_what_came_after_an_import)
+FAIL: test_an_import_restores_the_past_and_the_requirements (test_05_restart_import_parallel.Transfer.test_an_import_restores_the_past_and_the_requirements)
+dirty after restore: 0

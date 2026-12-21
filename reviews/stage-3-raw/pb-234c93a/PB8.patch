@@ -1,0 +1,13 @@
+diff --git a/stage-3/app/upgrade.py b/stage-3/app/upgrade.py
+index 4676c7b..00aa90e 100644
+--- a/stage-3/app/upgrade.py
++++ b/stage-3/app/upgrade.py
+@@ -48,7 +48,7 @@ def from_stage_2(doc):
+     new = dict(doc)
+     new["format"] = STAGE_3
+     new["requires"] = {}
+-    new["floor"] = doc["day"]
++    new["floor"] = 0
+     new["deployments"] = {
+         dep_id: dict(dep, scans=[] if dep["last_scan_day"] is None else [[dep["last_scan_day"], dict(dep["packages"])]])
+         for dep_id, dep in doc["deployments"].items()}

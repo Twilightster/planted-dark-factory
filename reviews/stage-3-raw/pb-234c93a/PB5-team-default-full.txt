@@ -1,0 +1,359 @@
+...........................................................................................FF...FFFFFF...........F.FFFF............
+======================================================================
+FAIL: test_a_team_reads_its_own_past (test_04_as_of.OtherParameters.test_a_team_reads_its_own_past)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_04_as_of.py", line 278, in test_a_team_reads_its_own_past
+    self.assertEqual(self.rows(3, T1), [row()])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[122 chars]ed_day': 2, 'fix_by': 9, 'exploited': False, 'overdue': True}] != [{'de[122 chars]ed_day': 2, 'fix_by': 9, 'exploited': False, 'overdue': False}]
+
+First differing element 0:
+{'dep[120 chars]ned_day': 2, 'fix_by': 9, 'exploited': False, 'overdue': True}
+{'dep[120 chars]ned_day': 2, 'fix_by': 9, 'exploited': False, 'overdue': False}
+
+  [{'advisory_id': 'L9',
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+    'fix_by': 9,
+    'opened_day': 2,
+-   'overdue': True,
+?              ^^^
+
++   'overdue': False,
+?              ^^^^
+
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['api']}]
+
+======================================================================
+FAIL: test_deployment_limit_after_and_ecosystem (test_04_as_of.OtherParameters.test_deployment_limit_after_and_ecosystem)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_04_as_of.py", line 257, in test_deployment_limit_after_and_ecosystem
+    self.assertEqual(self.at(3), {"exposures": both, "has_more": False})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'exp[187 chars]ue': True}, {'deployment_id': 'd2', 'advisory_[170 chars]alse} != {'exp[187 chars]ue': False}, {'deployment_id': 'd2', 'advisory[172 chars]alse}
+  {'exposures': [{'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+-                 'overdue': True,
+?                            ^^^
+
++                 'overdue': False,
+?                            ^^^^
+
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['api']},
+                 {'advisory_id': 'L9',
+                  'deployment_id': 'd2',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+-                 'overdue': True,
+?                            ^^^
+
++                 'overdue': False,
+?                            ^^^^
+
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['libz']}],
+   'has_more': False}
+
+======================================================================
+FAIL: test_overdue_is_judged_on_that_day (test_04_as_of.Rows.test_overdue_is_judged_on_that_day)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_04_as_of.py", line 197, in test_overdue_is_judged_on_that_day
+    self.assertEqual([self.the(day)["overdue"] for day in (3, 8, 9, 10, 11)],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [False, False, False, True, True],
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "fix_by is 9: overdue from day 10, whatever the highest day is")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [True, True, True, True, True] != [False, False, False, True, True]
+
+First differing element 0:
+True
+False
+
+- [True, True, True, True, True]
++ [False, False, False, True, True] : fix_by is 9: overdue from day 10, whatever the highest day is
+
+======================================================================
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_04_as_of.py", line 173, in test_the_exposures_open_at_the_end_of_that_day
+    self.assertEqual(self.at(as_of), {"exposures": rows, "has_more": False})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'exp[156 chars]: 9, 'exploited': False, 'overdue': True}], 'has_more': False} != {'exp[156 chars]: 9, 'exploited': False, 'overdue': False}], 'has_more': False}
+  {'exposures': [{'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+-                 'overdue': True,
+?                            ^^^
+
++                 'overdue': False,
+?                            ^^^^
+
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['api']}],
+   'has_more': False}
+
+======================================================================
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_04_as_of.py", line 173, in test_the_exposures_open_at_the_end_of_that_day
+    self.assertEqual(self.at(as_of), {"exposures": rows, "has_more": False})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'exp[156 chars]: 9, 'exploited': False, 'overdue': True}], 'has_more': False} != {'exp[156 chars]: 9, 'exploited': False, 'overdue': False}], 'has_more': False}
+  {'exposures': [{'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+-                 'overdue': True,
+?                            ^^^
+
++                 'overdue': False,
+?                            ^^^^
+
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['api']}],
+   'has_more': False}
+
+======================================================================
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_04_as_of.py", line 173, in test_the_exposures_open_at_the_end_of_that_day
+    self.assertEqual(self.at(as_of), {"exposures": rows, "has_more": False})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'exp[157 chars]: 9, 'exploited': False, 'overdue': True}], 'has_more': False} != {'exp[157 chars]: 9, 'exploited': False, 'overdue': False}], 'has_more': False}
+  {'exposures': [{'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+-                 'overdue': True,
+?                            ^^^
+
++                 'overdue': False,
+?                            ^^^^
+
+                  'package': 'libz',
+                  'version': '1.0.5',
+                  'via': ['libz']}],
+   'has_more': False}
+
+======================================================================
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_04_as_of.py", line 173, in test_the_exposures_open_at_the_end_of_that_day
+    self.assertEqual(self.at(as_of), {"exposures": rows, "has_more": False})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'exp[156 chars]': 9, 'exploited': True, 'overdue': True}], 'has_more': False} != {'exp[156 chars]': 9, 'exploited': True, 'overdue': False}], 'has_more': False}
+  {'exposures': [{'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': True,
+                  'fix_by': 9,
+                  'opened_day': 2,
+-                 'overdue': True,
+?                            ^^^
+
++                 'overdue': False,
+?                            ^^^^
+
+                  'package': 'libz',
+                  'version': '1.0.5',
+                  'via': ['libz']}],
+   'has_more': False}
+
+======================================================================
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=9)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_04_as_of.py", line 173, in test_the_exposures_open_at_the_end_of_that_day
+    self.assertEqual(self.at(as_of), {"exposures": rows, "has_more": False})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'exp[156 chars]': 9, 'exploited': True, 'overdue': True}], 'has_more': False} != {'exp[156 chars]': 9, 'exploited': True, 'overdue': False}], 'has_more': False}
+  {'exposures': [{'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': True,
+                  'fix_by': 9,
+                  'opened_day': 2,
+-                 'overdue': True,
+?                            ^^^
+
++                 'overdue': False,
+?                            ^^^^
+
+                  'package': 'libz',
+                  'version': '1.0.5',
+                  'via': ['libz']}],
+   'has_more': False}
+
+======================================================================
+FAIL: test_50_reads_of_the_past_and_scans_at_once (test_05_restart_import_parallel.Parallel.test_50_reads_of_the_past_and_scans_at_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 612, in test_50_reads_of_the_past_and_scans_at_once
+    self.assertEqual(got.json, want, "a read of the past while scans come in")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'exp[156 chars]: 9, 'exploited': False, 'overdue': True}], 'has_more': False} != {'exp[156 chars]: 9, 'exploited': False, 'overdue': False}], 'has_more': False}
+  {'exposures': [{'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+-                 'overdue': True,
+?                            ^^^
+
++                 'overdue': False,
+?                            ^^^^
+
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['api']}],
+   'has_more': False} : a read of the past while scans come in
+
+======================================================================
+FAIL: test_a_kill_in_the_middle_of_the_timeline (test_05_restart_import_parallel.Restart.test_a_kill_in_the_middle_of_the_timeline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 305, in test_a_kill_in_the_middle_of_the_timeline
+    check_past(self, "a timeline written across three kills")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 202, in check_past
+    test.assertEqual(got.json, want[path], f"{where}: GET {path}?as_of={day}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'exp[156 chars]: 9, 'exploited': False, 'overdue': True}], 'has_more': False} != {'exp[156 chars]: 9, 'exploited': False, 'overdue': False}], 'has_more': False}
+  {'exposures': [{'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+-                 'overdue': True,
+?                            ^^^
+
++                 'overdue': False,
+?                            ^^^^
+
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['api']}],
+   'has_more': False} : a timeline written across three kills: GET /exposures?as_of=2
+
+======================================================================
+FAIL: test_the_past_and_the_requirements_survive_a_hard_kill (test_05_restart_import_parallel.Restart.test_the_past_and_the_requirements_survive_a_hard_kill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 275, in test_the_past_and_the_requirements_survive_a_hard_kill
+    check_past(self, "before the kill")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 202, in check_past
+    test.assertEqual(got.json, want[path], f"{where}: GET {path}?as_of={day}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'exp[156 chars]: 9, 'exploited': False, 'overdue': True}], 'has_more': False} != {'exp[156 chars]: 9, 'exploited': False, 'overdue': False}], 'has_more': False}
+  {'exposures': [{'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+-                 'overdue': True,
+?                            ^^^
+
++                 'overdue': False,
+?                            ^^^^
+
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['api']}],
+   'has_more': False} : before the kill: GET /exposures?as_of=2
+
+======================================================================
+FAIL: test_an_export_holds_what_came_after_an_import (test_05_restart_import_parallel.Transfer.test_an_export_holds_what_came_after_an_import)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 381, in test_an_export_holds_what_came_after_an_import
+    carry_on(self, "after the first import")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 243, in carry_on
+    check_past(test, f"{where}, day 13 accepted", highest=13)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 202, in check_past
+    test.assertEqual(got.json, want[path], f"{where}: GET {path}?as_of={day}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'exp[156 chars]: 9, 'exploited': False, 'overdue': True}], 'has_more': False} != {'exp[156 chars]: 9, 'exploited': False, 'overdue': False}], 'has_more': False}
+  {'exposures': [{'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+-                 'overdue': True,
+?                            ^^^
+
++                 'overdue': False,
+?                            ^^^^
+
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['api']}],
+   'has_more': False} : after the first import, day 13 accepted: GET /exposures?as_of=2
+
+======================================================================
+FAIL: test_an_import_restores_the_past_and_the_requirements (test_05_restart_import_parallel.Transfer.test_an_import_restores_the_past_and_the_requirements)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 372, in test_an_import_restores_the_past_and_the_requirements
+    check_past(self, "after the import")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 202, in check_past
+    test.assertEqual(got.json, want[path], f"{where}: GET {path}?as_of={day}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'exp[156 chars]: 9, 'exploited': False, 'overdue': True}], 'has_more': False} != {'exp[156 chars]: 9, 'exploited': False, 'overdue': False}], 'has_more': False}
+  {'exposures': [{'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+-                 'overdue': True,
+?                            ^^^
+
++                 'overdue': False,
+?                            ^^^^
+
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['api']}],
+   'has_more': False} : after the import: GET /exposures?as_of=2
+
+----------------------------------------------------------------------
+Ran 127 tests in 31.485s
+
+FAILED (failures=13)
