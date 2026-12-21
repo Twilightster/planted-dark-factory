@@ -1,0 +1,18 @@
+run 1 02:28:07 other-python 48
+day 169 s1000 slots 1000 plan_max 0.441 all_max 0.493 ['GET /exposures 200', 'GET /summary 200', 'POST /plans 201', 'POST /plans 409']
+stopped service pid 22700
+run 2 02:28:17 other-python 49
+day 169 s1000 slots 1000 plan_max 0.419 all_max 0.433 ['GET /exposures 200', 'GET /summary 200', 'POST /plans 201', 'POST /plans 409']
+stopped service pid 14232
+run 3 02:28:27 other-python 48
+day 169 s1000 slots 1000 plan_max 0.626 all_max 0.803 ['GET /exposures 200', 'GET /summary 200', 'POST /plans 201', 'POST /plans 409']
+stopped service pid 39016
+run 4 02:28:38 other-python 46
+day 169 s1000 slots 1000 plan_max 0.440 all_max 0.513 ['GET /exposures 200', 'GET /summary 200', 'POST /plans 201', 'POST /plans 409']
+stopped service pid 39060
+run 5 02:28:49 other-python 46
+day 169 s1000 slots 1000 plan_max 0.417 all_max 0.438 ['GET /exposures 200', 'GET /summary 200', 'POST /plans 201', 'POST /plans 409']
+stopped service pid 19824
+run 6 02:28:58 other-python 44
+day 169 s1000 slots 1000 plan_max 0.349 all_max 0.395 ['GET /exposures 200', 'GET /summary 200', 'POST /plans 201', 'POST /plans 409']
+stopped service pid 23696
