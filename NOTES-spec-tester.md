@@ -225,5 +225,26 @@ Owed to me: the Reviewer's recheck of the PB6 test.
 - Three model readings in DECISIONS.md (past after an own import, several fewest sets, packages of a set).
 - tests/stage-3 in full on af90960 (snapshot ../st-work/src3-af90960): 115 run, 115 pass under the
   default policy and under PLAN_POLICY=baseline (outputs ../st-work/s3-all-af90960*.txt).
-- Open: the 4 baseline-only stage-2 tests against stage-3; a rerun of driver and tests if the product
-  code changes after af90960.
+- Open at 710a7fc, now done: see the next section.
+
+## Stage 3 — reruns on 8366ab3 and 915336e (21 Dec)
+- Product code of 8366ab3 and 915336e is the same in stage-1, stage-2 and stage-3 (git diff --stat:
+  only stage-3/STATE.md). All runs from snapshots of the commit (git archive), not the working tree.
+- tests/stage-2 unchanged against stage-3 at 8366ab3 under PLAN_POLICY=baseline
+  (`PLAN_POLICY=baseline python tools/earlier_on_s3.py --tests stage-2 --src <snapshot>/stage-3`):
+  127 run, 0 skipped, so the 4 baseline-only tests ran, and all 4 pass. 13 tests fail (16 entries with
+  the subtests), the same 13 names as on 30af77d: 12 only on the fields stage 3 adds (`via`,
+  `requires`), 1 the restart test that starts its own service; 0 for another reason. No DECISIONS line
+  needed: no baseline-only test fails because of the stage-3 text.
+- tests/stage-3 on 915336e (snapshot ../st-work/src3-915336e): 115 run, 115 pass under the default
+  policy (32.5 s) and 115 pass under PLAN_POLICY=baseline (29.8 s).
+- tools/drive_s3.py on 915336e, as_of on, stage-1 and stage-2 takeovers (2 + 2 per run), 16 sequences,
+  1920 steps each, no difference in either:
+  baseline seeds 700-715: as_of a past day x51, today x16; plans that add a set x30, set left open by
+  the text x16; via not its own package x95, two or more in via x95, empty via x1.
+  default policy (--policy unset) seeds 900-915: as_of a past day x64, today x17; plans that add a set
+  x32; via not its own package x94, two or more in via x93.
+  Outputs ../st-work/drive3-915-base-700.txt, drive3-915-unset-900.txt.
+- Open: nothing of mine. A rerun is owed again if the product code changes after 915336e (the working
+  tree held uncommitted changes to stage-3/app/policy_start.py and rule3.py during these runs; they
+  are not in the figures).
