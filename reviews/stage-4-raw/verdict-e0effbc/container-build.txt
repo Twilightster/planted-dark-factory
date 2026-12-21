@@ -1,0 +1,49 @@
+Mon Dec 21 08:10:44 BASS 2026
+$ docker build --network none -t rev-c10-s4:e0effbc .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 244B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#5 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 2.07kB done
+#4 DONE 0.0s
+
+#6 [2/4] WORKDIR /srv
+#6 CACHED
+
+#7 [3/4] COPY app/ ./app/
+#7 CACHED
+
+#8 [4/4] RUN mkdir -p /data
+#8 DONE 0.1s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.2s done
+#9 exporting manifest sha256:0979dcb8bcb8429ae8022f19b9a0ebbfdd288d889050f28fe9510558a8238e8d 0.0s done
+#9 exporting config sha256:88bf0b90c30f030923956e02dd9074476deb6e8c2cf40e0f1b702186730d8e67 0.0s done
+#9 exporting attestation manifest sha256:d3e808cde603247c59ba3dbdc831c669ad6757def876482b9a8c508ff2bb5d28
+#9 exporting attestation manifest sha256:d3e808cde603247c59ba3dbdc831c669ad6757def876482b9a8c508ff2bb5d28 0.1s done
+#9 exporting manifest list sha256:80670c5100767472ab722f3c68ec441520de14e5ea82ff7e2a57d6e3b45d1285 0.0s done
+#9 naming to docker.io/library/rev-c10-s4:e0effbc done
+#9 unpacking to docker.io/library/rev-c10-s4:e0effbc
+#9 unpacking to docker.io/library/rev-c10-s4:e0effbc 0.1s done
+#9 DONE 0.6s
+exit=0
+image sha256:80670c5100767472ab722f3c68ec441520de14e5ea82ff7e2a57d6e3b45d1285

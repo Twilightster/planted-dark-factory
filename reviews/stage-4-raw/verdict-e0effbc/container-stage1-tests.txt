@@ -1,0 +1,1359 @@
+...................................F.F...FF....F.....FF.........F....F.FFFF..FFF.........F..FFFFFFF..FFFFFFF........FF.FFFF.FFF...........F.........F...............FFF.FFsys:1: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 42550), raddr=('127.0.0.1', 8080)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+sys:1: ResourceWarning: unclosed <socket.socket fd=4, family=2, type=1, proto=6, laddr=('127.0.0.1', 42520), raddr=('127.0.0.1', 8080)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+sys:1: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=6, laddr=('127.0.0.1', 42504), raddr=('127.0.0.1', 8080)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+sys:1: ResourceWarning: unclosed <socket.socket fd=5, family=2, type=1, proto=6, laddr=('127.0.0.1', 42522), raddr=('127.0.0.1', 8080)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+sys:1: ResourceWarning: unclosed <socket.socket fd=10, family=2, type=1, proto=6, laddr=('127.0.0.1', 42582), raddr=('127.0.0.1', 8080)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+sys:1: ResourceWarning: unclosed <socket.socket fd=9, family=2, type=1, proto=6, laddr=('127.0.0.1', 42566), raddr=('127.0.0.1', 8080)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+sys:1: ResourceWarning: unclosed <socket.socket fd=7, family=2, type=1, proto=6, laddr=('127.0.0.1', 42536), raddr=('127.0.0.1', 8080)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+sys:1: ResourceWarning: unclosed <socket.socket fd=6, family=2, type=1, proto=6, laddr=('127.0.0.1', 42544), raddr=('127.0.0.1', 8080)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+sys:1: ResourceWarning: unclosed <socket.socket fd=9, family=2, type=1, proto=6, laddr=('127.0.0.1', 36614), raddr=('127.0.0.1', 8080)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+sys:1: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=6, laddr=('127.0.0.1', 36612), raddr=('127.0.0.1', 8080)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+sys:1: ResourceWarning: unclosed <socket.socket fd=6, family=2, type=1, proto=6, laddr=('127.0.0.1', 36594), raddr=('127.0.0.1', 8080)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+sys:1: ResourceWarning: unclosed <socket.socket fd=10, family=2, type=1, proto=6, laddr=('127.0.0.1', 36628), raddr=('127.0.0.1', 8080)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+sys:1: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=6, laddr=('127.0.0.1', 36580), raddr=('127.0.0.1', 8080)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+sys:1: ResourceWarning: unclosed <socket.socket fd=4, family=2, type=1, proto=6, laddr=('127.0.0.1', 36578), raddr=('127.0.0.1', 8080)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+sys:1: ResourceWarning: unclosed <socket.socket fd=5, family=2, type=1, proto=6, laddr=('127.0.0.1', 36588), raddr=('127.0.0.1', 8080)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+sys:1: ResourceWarning: unclosed <socket.socket fd=7, family=2, type=1, proto=6, laddr=('127.0.0.1', 36602), raddr=('127.0.0.1', 8080)>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.FF....
+======================================================================
+FAIL: test_a_known_advisory_id_already_exists (test_02_feed.Advisories.test_a_known_advisory_id_already_exists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_02_feed.py", line 137, in test_a_known_advisory_id_already_exists
+    self.assertEqual(self.status(get("/advisories/A1", OPS), 200).json, {"advisory": A1})
+AssertionError: {'adv[26 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[171 chars]one}} != {'adv[26 chars]1', 'package': 'libz', 'ranges': [{'introduced[105 chars]one}}
+  {'advisory': {'advisory_id': 'A1',
+-               'amended_day': None,
+-               'ecosystem': 'plain',
+                'exploited_day': None,
+                'likelihood': 120,
+                'package': 'libz',
+                'published_day': 3,
+                'ranges': [{'fixed': '1.2.0', 'introduced': '1.0.0'}],
+-               'severity': 75,
+?                             ^
+
++               'severity': 75}}
+?                             ^^
+
+-               'withdrawn_day': None}}
+
+======================================================================
+FAIL: test_an_advisory_is_answered_with_201_and_the_advisory (test_02_feed.Advisories.test_an_advisory_is_answered_with_201_and_the_advisory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_02_feed.py", line 115, in test_an_advisory_is_answered_with_201_and_the_advisory
+    self.assertEqual(got.json, {"advisory": A1})
+AssertionError: {'adv[26 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[171 chars]one}} != {'adv[26 chars]1', 'package': 'libz', 'ranges': [{'introduced[105 chars]one}}
+  {'advisory': {'advisory_id': 'A1',
+-               'amended_day': None,
+-               'ecosystem': 'plain',
+                'exploited_day': None,
+                'likelihood': 120,
+                'package': 'libz',
+                'published_day': 3,
+                'ranges': [{'fixed': '1.2.0', 'introduced': '1.0.0'}],
+-               'severity': 75,
+?                             ^
+
++               'severity': 75}}
+?                             ^^
+
+-               'withdrawn_day': None}}
+
+======================================================================
+FAIL: test_ops_reads_an_advisory (test_02_feed.Advisories.test_ops_reads_an_advisory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_02_feed.py", line 120, in test_ops_reads_an_advisory
+    self.assertEqual(got.json, {"advisory": A1})
+AssertionError: {'adv[26 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[171 chars]one}} != {'adv[26 chars]1', 'package': 'libz', 'ranges': [{'introduced[105 chars]one}}
+  {'advisory': {'advisory_id': 'A1',
+-               'amended_day': None,
+-               'ecosystem': 'plain',
+                'exploited_day': None,
+                'likelihood': 120,
+                'package': 'libz',
+                'published_day': 3,
+                'ranges': [{'fixed': '1.2.0', 'introduced': '1.0.0'}],
+-               'severity': 75,
+?                             ^
+
++               'severity': 75}}
+?                             ^^
+
+-               'withdrawn_day': None}}
+
+======================================================================
+FAIL: test_ranges_are_kept_as_given (test_02_feed.Advisories.test_ranges_are_kept_as_given)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_02_feed.py", line 130, in test_ranges_are_kept_as_given
+    self.assertEqual(got.json, {"advisory": want})
+AssertionError: {'adv[26 chars]2', 'ecosystem': 'plain', 'package': 'libz', '[248 chars]one}} != {'adv[26 chars]2', 'package': 'libz', 'ranges': [{'introduced[182 chars]one}}
+  {'advisory': {'advisory_id': 'A2',
+-               'amended_day': None,
+-               'ecosystem': 'plain',
+                'exploited_day': None,
+                'likelihood': 0,
+                'package': 'libz',
+                'published_day': 0,
+                'ranges': [{'fixed': '2.5.0', 'introduced': '2.0.0'},
+                           {'fixed': '1.0.0', 'introduced': None},
+                           {'fixed': None, 'introduced': '3.0.0'}],
+-               'severity': 0,
+?                            ^
+
++               'severity': 0}}
+?                            ^^
+
+-               'withdrawn_day': None}}
+
+======================================================================
+FAIL: test_a_flag_sets_exploited_day (test_02_feed.Exploited.test_a_flag_sets_exploited_day)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_02_feed.py", line 255, in test_a_flag_sets_exploited_day
+    self.assertEqual(got.json, {"advisory": {**A1, "exploited_day": 9}})
+AssertionError: {'adv[26 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[168 chars]one}} != {'adv[26 chars]1', 'package': 'libz', 'ranges': [{'introduced[102 chars]: 9}}
+  {'advisory': {'advisory_id': 'A1',
+-               'amended_day': None,
+-               'ecosystem': 'plain',
+                'exploited_day': 9,
+                'likelihood': 120,
+                'package': 'libz',
+                'published_day': 3,
+                'ranges': [{'fixed': '1.2.0', 'introduced': '1.0.0'}],
+-               'severity': 75,
+?                             ^
+
++               'severity': 75}}
+?                             ^^
+
+-               'withdrawn_day': None}}
+
+======================================================================
+FAIL: test_a_lower_day_is_stale (test_02_feed.Releases.test_a_lower_day_is_stale)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_02_feed.py", line 109, in test_a_lower_day_is_stale
+    self.assertEqual(got.json, {"release": {"package": "libz", "version": "1.1.0", "day": 5}})
+AssertionError: {'release': {'ecosystem': 'plain', 'package': 'libz', '[40 chars] []}} != {'release': {'package': 'libz', 'version': '1.1.0', 'day': 5}}
++ {'release': {'day': 5, 'package': 'libz', 'version': '1.1.0'}}
+- {'release': {'day': 5,
+-              'ecosystem': 'plain',
+-              'package': 'libz',
+-              'requires': [],
+-              'version': '1.1.0'}}
+
+======================================================================
+FAIL: test_a_release_is_answered_with_201_and_the_release (test_02_feed.Releases.test_a_release_is_answered_with_201_and_the_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_02_feed.py", line 36, in test_a_release_is_answered_with_201_and_the_release
+    self.assertEqual(got.json, {"release": {"package": "libz", "version": "1.2.0", "day": 0}})
+AssertionError: {'release': {'ecosystem': 'plain', 'package': 'libz', '[40 chars] []}} != {'release': {'package': 'libz', 'version': '1.2.0', 'day': 0}}
++ {'release': {'day': 0, 'package': 'libz', 'version': '1.2.0'}}
+- {'release': {'day': 0,
+-              'ecosystem': 'plain',
+-              'package': 'libz',
+-              'requires': [],
+-              'version': '1.2.0'}}
+
+======================================================================
+FAIL: test_a_change_keeps_what_the_deployment_runs (test_03_deployments.Changes.test_a_change_keeps_what_the_deployment_runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_03_deployments.py", line 179, in test_a_change_keeps_what_the_deployment_runs
+    self.assertEqual(got.json, {"deployment": {
+AssertionError: {'dep[98 chars]: [{'ecosystem': 'plain', 'package': 'libz', '[36 chars]: 2}} != {'dep[98 chars]: [{'package': 'libz', 'version': '1.0.0'}], '[14 chars]: 2}}
+  {'deployment': {'criticality': 4,
+                  'deployment_id': 'd1',
+                  'last_scan_day': 2,
++                 'packages': [{'package': 'libz', 'version': '1.0.0'}],
+-                 'packages': [{'ecosystem': 'plain',
+-                               'package': 'libz',
+-                               'version': '1.0.0'}],
+                  'team_id': 't1',
+                  'windows': [0, 3]}}
+
+======================================================================
+FAIL: test_a_package_listed_twice_is_refused (test_03_deployments.Scans.test_a_package_listed_twice_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_03_deployments.py", line 75, in test_a_package_listed_twice_is_refused
+    self.assertEqual(self.deployment("d1"),
+AssertionError: {'dep[83 chars]: [{'ecosystem': 'plain', 'package': 'libq', '[35 chars]': 4} != {'dep[83 chars]: [{'package': 'libq', 'version': '2.0.0'}], '[13 chars]': 4}
+  {'criticality': 3,
+   'deployment_id': 'd1',
+   'last_scan_day': 4,
+-  'packages': [{'ecosystem': 'plain', 'package': 'libq', 'version': '2.0.0'}],
+?                ----------------------
+
++  'packages': [{'package': 'libq', 'version': '2.0.0'}],
+   'team_id': 't1',
+   'windows': [0, 3]}
+
+======================================================================
+FAIL: test_a_scan_is_answered_with_the_deployment (test_03_deployments.Scans.test_a_scan_is_answered_with_the_deployment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_03_deployments.py", line 24, in test_a_scan_is_answered_with_the_deployment
+    self.assertEqual(got.json, {"deployment": want})
+AssertionError: {'dep[98 chars]: [{'ecosystem': 'plain', 'package': 'libz', '[36 chars]: 4}} != {'dep[98 chars]: [{'package': 'libz', 'version': '1.0.0'}], '[14 chars]: 4}}
+  {'deployment': {'criticality': 3,
+                  'deployment_id': 'd1',
+                  'last_scan_day': 4,
++                 'packages': [{'package': 'libz', 'version': '1.0.0'}],
+-                 'packages': [{'ecosystem': 'plain',
+-                               'package': 'libz',
+-                               'version': '1.0.0'}],
+                  'team_id': 't1',
+                  'windows': [0, 3]}}
+
+======================================================================
+FAIL: test_a_scan_replaces_everything_the_deployment_runs (test_03_deployments.Scans.test_a_scan_replaces_everything_the_deployment_runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_03_deployments.py", line 31, in test_a_scan_replaces_everything_the_deployment_runs
+    self.assertEqual(got.json["deployment"]["packages"], [entry("libq", "2.0.0")])
+AssertionError: Lists differ: [{'ecosystem': 'plain', 'package': 'libq', 'version': '2.0.0'}] != [{'package': 'libq', 'version': '2.0.0'}]
+
+First differing element 0:
+{'ecosystem': 'plain', 'package': 'libq', 'version': '2.0.0'}
+{'package': 'libq', 'version': '2.0.0'}
+
+- [{'ecosystem': 'plain', 'package': 'libq', 'version': '2.0.0'}]
+?   ----------------------
+
++ [{'package': 'libq', 'version': '2.0.0'}]
+
+======================================================================
+FAIL: test_a_scan_touches_one_deployment (test_03_deployments.Scans.test_a_scan_touches_one_deployment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_03_deployments.py", line 43, in test_a_scan_touches_one_deployment
+    self.assertEqual(self.deployment("d1")["packages"], [entry("libz", "1.0.0")])
+AssertionError: Lists differ: [{'ecosystem': 'plain', 'package': 'libz', 'version': '1.0.0'}] != [{'package': 'libz', 'version': '1.0.0'}]
+
+First differing element 0:
+{'ecosystem': 'plain', 'package': 'libz', 'version': '1.0.0'}
+{'package': 'libz', 'version': '1.0.0'}
+
+- [{'ecosystem': 'plain', 'package': 'libz', 'version': '1.0.0'}]
+?   ----------------------
+
++ [{'package': 'libz', 'version': '1.0.0'}]
+
+======================================================================
+FAIL: test_a_stale_scan_changes_nothing (test_03_deployments.Scans.test_a_stale_scan_changes_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_03_deployments.py", line 143, in test_a_stale_scan_changes_nothing
+    self.error(scan("d1", 3, {"libz": "1.0.0"}), 409, "stale_time")
+  File "/t/tests/stage-1/api.py", line 221, in error
+    self.assertEqual(got.status, status, f"{why} -> {got!r}")
+AssertionError: 200 != 409 :  -> <200 {"deployment":{"deployment_id":"d1","team_id":"t1","criticality":3,"windows":[0,3],"packages":[{"ecosystem":"plain","package":"libq","version":"2.0.0"}],"last_scan_day":4}}>
+
+======================================================================
+FAIL: test_the_body_of_a_scan (test_03_deployments.Scans.test_the_body_of_a_scan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_03_deployments.py", line 129, in test_the_body_of_a_scan
+    self.assertEqual(self.deployment("d1"),
+AssertionError: {'dep[83 chars]: [{'ecosystem': 'plain', 'package': 'libq', '[35 chars]': 4} != {'dep[83 chars]: [{'package': 'libq', 'version': '2.0.0'}], '[13 chars]': 4}
+  {'criticality': 3,
+   'deployment_id': 'd1',
+   'last_scan_day': 4,
+-  'packages': [{'ecosystem': 'plain', 'package': 'libq', 'version': '2.0.0'}],
+?                ----------------------
+
++  'packages': [{'package': 'libq', 'version': '2.0.0'}],
+   'team_id': 't1',
+   'windows': [0, 3]}
+
+======================================================================
+FAIL: test_thirty_packages (test_03_deployments.Scans.test_thirty_packages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_03_deployments.py", line 64, in test_thirty_packages
+    self.assertEqual(got.json["deployment"]["packages"],
+AssertionError: Lists differ: [{'ecosystem': 'plain', 'package': 'pkg-0', [1891 chars].1'}] != [{'package': 'pkg-0', 'version': '3.2.1'}, {[1231 chars].1'}]
+
+First differing element 0:
+{'ecosystem': 'plain', 'package': 'pkg-0', 'version': '3.2.1'}
+{'package': 'pkg-0', 'version': '3.2.1'}
+
+- [{'ecosystem': 'plain', 'package': 'pkg-0', 'version': '3.2.1'},
+?   ----------------------
+
++ [{'package': 'pkg-0', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-1', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-1', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-10', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-10', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-11', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-11', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-12', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-12', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-13', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-13', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-14', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-14', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-15', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-15', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-16', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-16', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-17', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-17', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-18', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-18', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-19', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-19', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-2', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-2', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-20', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-20', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-21', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-21', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-22', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-22', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-23', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-23', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-24', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-24', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-25', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-25', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-26', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-26', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-27', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-27', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-28', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-28', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-29', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-29', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-3', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-3', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-4', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-4', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-5', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-5', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-6', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-6', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-7', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-7', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-8', 'version': '3.2.1'},
+?   ----------------------
+
++  {'package': 'pkg-8', 'version': '3.2.1'},
+-  {'ecosystem': 'plain', 'package': 'pkg-9', 'version': '3.2.1'}]
+?   ----------------------
+
++  {'package': 'pkg-9', 'version': '3.2.1'}]
+
+======================================================================
+FAIL: test_what_was_not_released_is_unknown_release (test_03_deployments.Scans.test_what_was_not_released_is_unknown_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_03_deployments.py", line 88, in test_what_was_not_released_is_unknown_release
+    self.assertEqual(self.deployment("d1"),
+AssertionError: {'dep[83 chars]: [{'ecosystem': 'plain', 'package': 'libq', '[35 chars]': 4} != {'dep[83 chars]: [{'package': 'libq', 'version': '2.0.0'}], '[13 chars]': 4}
+  {'criticality': 3,
+   'deployment_id': 'd1',
+   'last_scan_day': 4,
+-  'packages': [{'ecosystem': 'plain', 'package': 'libq', 'version': '2.0.0'}],
+?                ----------------------
+
++  'packages': [{'package': 'libq', 'version': '2.0.0'}],
+   'team_id': 't1',
+   'windows': [0, 3]}
+
+======================================================================
+FAIL: test_ops_sees_all_in_order (test_04_exposures.Listing.test_ops_sees_all_in_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_04_exposures.py", line 236, in test_ops_sees_all_in_order
+    self.assertEqual(got.json, {"exposures": [exposure(d, a, "1.0.0", 0, 30) for d, a in self.ALL],
+AssertionError: {'exp[51 chars]0', 'ecosystem': 'plain', 'package': 'libz', '[1229 chars]alse} != {'exp[51 chars]0', 'package': 'libz', 'version': '1.0.0', 'op[851 chars]alse}
++ {'exposures': [{'advisory_id': 'A0',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'A0',
+                  'deployment_id': 'd1',
+-                 'ecosystem': 'plain',
+                  'exploited': False,
+                  'fix_by': 30,
+                  'opened_day': 0,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0.0',
++                 'version': '1.0.0'},
+?                                   +
+
+-                 'via': ['libz']},
+-                {'accepted_until': None,
+-                 'advisory_id': 'A1',
+?                ^
+
++                {'advisory_id': 'A1',
+?                ^
+
+                  'deployment_id': 'd1',
+-                 'ecosystem': 'plain',
+                  'exploited': False,
+                  'fix_by': 30,
+                  'opened_day': 0,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0.0',
++                 'version': '1.0.0'},
+?                                   +
+
+-                 'via': ['libz']},
+-                {'accepted_until': None,
+-                 'advisory_id': 'A0',
+?                ^
+
++                {'advisory_id': 'A0',
+?                ^
+
+                  'deployment_id': 'd2',
+-                 'ecosystem': 'plain',
+                  'exploited': False,
+                  'fix_by': 30,
+                  'opened_day': 0,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0.0',
++                 'version': '1.0.0'},
+?                                   +
+
+-                 'via': ['libz']},
+-                {'accepted_until': None,
+-                 'advisory_id': 'A1',
+?                ^
+
++                {'advisory_id': 'A1',
+?                ^
+
+                  'deployment_id': 'd2',
+-                 'ecosystem': 'plain',
+                  'exploited': False,
+                  'fix_by': 30,
+                  'opened_day': 0,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0.0',
++                 'version': '1.0.0'},
+?                                   +
+
+-                 'via': ['libz']},
+-                {'accepted_until': None,
+-                 'advisory_id': 'A0',
+?                ^
+
++                {'advisory_id': 'A0',
+?                ^
+
+                  'deployment_id': 'd3',
+-                 'ecosystem': 'plain',
+                  'exploited': False,
+                  'fix_by': 30,
+                  'opened_day': 0,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0.0',
++                 'version': '1.0.0'},
+?                                   +
+
+-                 'via': ['libz']},
+-                {'accepted_until': None,
+-                 'advisory_id': 'A1',
+?                ^
+
++                {'advisory_id': 'A1',
+?                ^
+
+                  'deployment_id': 'd3',
+-                 'ecosystem': 'plain',
+                  'exploited': False,
+                  'fix_by': 30,
+                  'opened_day': 0,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0.0',
++                 'version': '1.0.0'}],
+?                                   ++
+
+-                 'via': ['libz']}],
+   'has_more': False}
+
+======================================================================
+FAIL: test_a_publication_opens_an_exposure (test_04_exposures.Opening.test_a_publication_opens_an_exposure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_04_exposures.py", line 47, in test_a_publication_opens_an_exposure
+    self.assertEqual(self.listing(), [exposure("d1", "A1", "1.0.0", 6, 36)])
+AssertionError: Lists differ: [{'de[37 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[124 chars]one}] != [{'de[37 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[61 chars]lse}]
+
+First differing element 0:
+{'dep[36 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[123 chars]None}
+{'dep[36 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[60 chars]alse}
+
+- [{'accepted_until': None,
+-   'advisory_id': 'A1',
+? ^^
+
++ [{'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd1',
+-   'ecosystem': 'plain',
+    'exploited': False,
+    'fix_by': 36,
+    'opened_day': 6,
+    'overdue': False,
+    'package': 'libz',
+-   'version': '1.0.0',
+?                     ^
+
++   'version': '1.0.0'}]
+?                     ^^
+
+-   'via': ['libz']}]
+
+======================================================================
+FAIL: test_a_publication_opens_one_on_every_deployment_inside (test_04_exposures.Opening.test_a_publication_opens_one_on_every_deployment_inside)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_04_exposures.py", line 54, in test_a_publication_opens_one_on_every_deployment_inside
+    self.assertEqual(self.listing(), [exposure("d1", "A1", "1.0.0", 2, 32),
+AssertionError: Lists differ: [{'de[37 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[341 chars]one}] != [{'de[37 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[215 chars]lse}]
+
+First differing element 0:
+{'dep[36 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[123 chars]None}
+{'dep[36 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[60 chars]alse}
+
+- [{'accepted_until': None,
+-   'advisory_id': 'A1',
+? ^^
+
++ [{'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd1',
+-   'ecosystem': 'plain',
+    'exploited': False,
+    'fix_by': 32,
+    'opened_day': 2,
+    'overdue': False,
+    'package': 'libz',
+-   'version': '1.0.0',
++   'version': '1.0.0'},
+?                     +
+
+-   'via': ['libz']},
+-  {'accepted_until': None,
+-   'advisory_id': 'A1',
+?  ^
+
++  {'advisory_id': 'A1',
+?  ^
+
+    'deployment_id': 'd2',
+-   'ecosystem': 'plain',
+    'exploited': False,
+    'fix_by': 32,
+    'opened_day': 2,
+    'overdue': False,
+    'package': 'libz',
+-   'version': '1.1.0',
+?                     ^
+
++   'version': '1.1.0'}]
+?                     ^^
+
+-   'via': ['libz']}]
+
+======================================================================
+FAIL: test_a_scan_closes_only_its_own_deployment (test_04_exposures.Opening.test_a_scan_closes_only_its_own_deployment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_04_exposures.py", line 214, in test_a_scan_closes_only_its_own_deployment
+    self.assertEqual(self.listing(), [exposure("d2", "A1", "1.0.0", 1, 31)])
+AssertionError: Lists differ: [{'de[37 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[124 chars]one}] != [{'de[37 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[61 chars]lse}]
+
+First differing element 0:
+{'dep[36 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[123 chars]None}
+{'dep[36 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[60 chars]alse}
+
+- [{'accepted_until': None,
+-   'advisory_id': 'A1',
+? ^^
+
++ [{'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd2',
+-   'ecosystem': 'plain',
+    'exploited': False,
+    'fix_by': 31,
+    'opened_day': 1,
+    'overdue': False,
+    'package': 'libz',
+-   'version': '1.0.0',
+?                     ^
+
++   'version': '1.0.0'}]
+?                     ^^
+
+-   'via': ['libz']}]
+
+======================================================================
+FAIL: test_a_scan_opens_an_exposure (test_04_exposures.Opening.test_a_scan_opens_an_exposure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_04_exposures.py", line 40, in test_a_scan_opens_an_exposure
+    self.assertEqual(got.json, {"exposures": [exposure("d1", "A1", "1.0.0", 4, 34)],
+AssertionError: {'exp[51 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[144 chars]alse} != {'exp[51 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[81 chars]alse}
++ {'exposures': [{'advisory_id': 'A1',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'A1',
+                  'deployment_id': 'd1',
+-                 'ecosystem': 'plain',
+                  'exploited': False,
+                  'fix_by': 34,
+                  'opened_day': 4,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0.0',
++                 'version': '1.0.0'}],
+?                                   ++
+
+-                 'via': ['libz']}],
+   'has_more': False}
+
+======================================================================
+FAIL: test_another_package_is_not_exposed (test_04_exposures.Opening.test_another_package_is_not_exposed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_04_exposures.py", line 111, in test_another_package_is_not_exposed
+    self.assertEqual(self.listing(), [exposure("d1", "A1", "1.0.0", 2, 32)])
+AssertionError: Lists differ: [{'de[37 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[124 chars]one}] != [{'de[37 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[61 chars]lse}]
+
+First differing element 0:
+{'dep[36 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[123 chars]None}
+{'dep[36 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[60 chars]alse}
+
+- [{'accepted_until': None,
+-   'advisory_id': 'A1',
+? ^^
+
++ [{'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd1',
+-   'ecosystem': 'plain',
+    'exploited': False,
+    'fix_by': 32,
+    'opened_day': 2,
+    'overdue': False,
+    'package': 'libz',
+-   'version': '1.0.0',
+?                     ^
+
++   'version': '1.0.0'}]
+?                     ^^
+
+-   'via': ['libz']}]
+
+======================================================================
+FAIL: test_closed_and_open_again_is_a_new_exposure (test_04_exposures.Opening.test_closed_and_open_again_is_a_new_exposure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_04_exposures.py", line 140, in test_closed_and_open_again_is_a_new_exposure
+    self.assertEqual(self.listing(), [exposure("d1", "A1", "1.0.0", 4, 34)])
+AssertionError: Lists differ: [{'de[37 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[124 chars]one}] != [{'de[37 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[61 chars]lse}]
+
+First differing element 0:
+{'dep[36 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[123 chars]None}
+{'dep[36 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[60 chars]alse}
+
+- [{'accepted_until': None,
+-   'advisory_id': 'A1',
+? ^^
+
++ [{'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd1',
+-   'ecosystem': 'plain',
+    'exploited': False,
+    'fix_by': 34,
+    'opened_day': 4,
+    'overdue': False,
+    'package': 'libz',
+-   'version': '1.0.0',
+?                     ^
+
++   'version': '1.0.0'}]
+?                     ^^
+
+-   'via': ['libz']}]
+
+======================================================================
+FAIL: test_exploited_follows_the_advisory (test_04_exposures.Opening.test_exploited_follows_the_advisory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_04_exposures.py", line 183, in test_exploited_follows_the_advisory
+    self.assertEqual(self.listing(), [exposure("d1", "A1", "1.0.0", 1, 31),
+AssertionError: Lists differ: [{'de[37 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[341 chars]one}] != [{'de[37 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[215 chars]lse}]
+
+First differing element 0:
+{'dep[36 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[123 chars]None}
+{'dep[36 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[60 chars]alse}
+
+- [{'accepted_until': None,
+-   'advisory_id': 'A1',
+? ^^
+
++ [{'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd1',
+-   'ecosystem': 'plain',
+    'exploited': False,
+    'fix_by': 31,
+    'opened_day': 1,
+    'overdue': False,
+    'package': 'libz',
+-   'version': '1.0.0',
++   'version': '1.0.0'},
+?                     +
+
+-   'via': ['libz']},
+-  {'accepted_until': None,
+-   'advisory_id': 'A2',
+?  ^
+
++  {'advisory_id': 'A2',
+?  ^
+
+    'deployment_id': 'd1',
+-   'ecosystem': 'plain',
+    'exploited': False,
+    'fix_by': 31,
+    'opened_day': 1,
+    'overdue': False,
+    'package': 'libz',
+-   'version': '1.0.0',
+?                     ^
+
++   'version': '1.0.0'}]
+?                     ^^
+
+-   'via': ['libz']}]
+
+======================================================================
+FAIL: test_fix_by_never_moves (test_04_exposures.Opening.test_fix_by_never_moves)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_04_exposures.py", line 157, in test_fix_by_never_moves
+    self.assertEqual(self.listing(), [exposure("d1", "A1", "1.0.0", 4, 34)])
+AssertionError: Lists differ: [{'de[37 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[124 chars]one}] != [{'de[37 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[61 chars]lse}]
+
+First differing element 0:
+{'dep[36 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[123 chars]None}
+{'dep[36 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[60 chars]alse}
+
+- [{'accepted_until': None,
+-   'advisory_id': 'A1',
+? ^^
+
++ [{'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd1',
+-   'ecosystem': 'plain',
+    'exploited': False,
+    'fix_by': 34,
+    'opened_day': 4,
+    'overdue': False,
+    'package': 'libz',
+-   'version': '1.0.0',
+?                     ^
+
++   'version': '1.0.0'}]
+?                     ^^
+
+-   'via': ['libz']}]
+
+======================================================================
+FAIL: test_null_bounds (test_04_exposures.Opening.test_null_bounds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_04_exposures.py", line 77, in test_null_bounds
+    self.assertEqual(self.listing(), [exposure("d1", "AF", "0.9.9", 1, 31)])
+AssertionError: Lists differ: [{'de[37 chars]F', 'ecosystem': 'plain', 'package': 'libz', '[124 chars]one}] != [{'de[37 chars]F', 'package': 'libz', 'version': '0.9.9', 'op[61 chars]lse}]
+
+First differing element 0:
+{'dep[36 chars]F', 'ecosystem': 'plain', 'package': 'libz', '[123 chars]None}
+{'dep[36 chars]F', 'package': 'libz', 'version': '0.9.9', 'op[60 chars]alse}
+
+- [{'accepted_until': None,
+-   'advisory_id': 'AF',
+? ^^
+
++ [{'advisory_id': 'AF',
+? ^^
+
+    'deployment_id': 'd1',
+-   'ecosystem': 'plain',
+    'exploited': False,
+    'fix_by': 31,
+    'opened_day': 1,
+    'overdue': False,
+    'package': 'libz',
+-   'version': '0.9.9',
+?                     ^
+
++   'version': '0.9.9'}]
+?                     ^^
+
+-   'via': ['libz']}]
+
+======================================================================
+FAIL: test_overdue_is_later_than_fix_by (test_04_exposures.Opening.test_overdue_is_later_than_fix_by)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_04_exposures.py", line 197, in test_overdue_is_later_than_fix_by
+    self.assertEqual(self.listing(), [exposure("d1", "A9", "1.0.0", 0, 7)])
+AssertionError: Lists differ: [{'de[37 chars]9', 'ecosystem': 'plain', 'package': 'libz', '[123 chars]one}] != [{'de[37 chars]9', 'package': 'libz', 'version': '1.0.0', 'op[60 chars]lse}]
+
+First differing element 0:
+{'dep[36 chars]9', 'ecosystem': 'plain', 'package': 'libz', '[122 chars]None}
+{'dep[36 chars]9', 'package': 'libz', 'version': '1.0.0', 'op[59 chars]alse}
+
+- [{'accepted_until': None,
+-   'advisory_id': 'A9',
+? ^^
+
++ [{'advisory_id': 'A9',
+? ^^
+
+    'deployment_id': 'd1',
+-   'ecosystem': 'plain',
+    'exploited': False,
+    'fix_by': 7,
+    'opened_day': 0,
+    'overdue': False,
+    'package': 'libz',
+-   'version': '1.0.0',
+?                     ^
+
++   'version': '1.0.0'}]
+?                     ^^
+
+-   'via': ['libz']}]
+
+======================================================================
+FAIL: test_overlapping_ranges_give_one_exposure (test_04_exposures.Opening.test_overlapping_ranges_give_one_exposure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_04_exposures.py", line 103, in test_overlapping_ranges_give_one_exposure
+    self.assertEqual(self.listing(), [exposure("d1", "A4", "1.0.0", 1, 31)])
+AssertionError: Lists differ: [{'de[37 chars]4', 'ecosystem': 'plain', 'package': 'libz', '[124 chars]one}] != [{'de[37 chars]4', 'package': 'libz', 'version': '1.0.0', 'op[61 chars]lse}]
+
+First differing element 0:
+{'dep[36 chars]4', 'ecosystem': 'plain', 'package': 'libz', '[123 chars]None}
+{'dep[36 chars]4', 'package': 'libz', 'version': '1.0.0', 'op[60 chars]alse}
+
+- [{'accepted_until': None,
+-   'advisory_id': 'A4',
+? ^^
+
++ [{'advisory_id': 'A4',
+? ^^
+
+    'deployment_id': 'd1',
+-   'ecosystem': 'plain',
+    'exploited': False,
+    'fix_by': 31,
+    'opened_day': 1,
+    'overdue': False,
+    'package': 'libz',
+-   'version': '1.0.0',
+?                     ^
+
++   'version': '1.0.0'}]
+?                     ^^
+
+-   'via': ['libz']}]
+
+======================================================================
+FAIL: test_range_bounds (test_04_exposures.Opening.test_range_bounds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_04_exposures.py", line 62, in test_range_bounds
+    self.assertEqual(self.listing(), [exposure("d1", "A1", "1.0.0", 2, 32)],
+AssertionError: Lists differ: [{'de[37 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[124 chars]one}] != [{'de[37 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[61 chars]lse}]
+
+First differing element 0:
+{'dep[36 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[123 chars]None}
+{'dep[36 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[60 chars]alse}
+
+- [{'accepted_until': None,
+-   'advisory_id': 'A1',
+? ^^
+
++ [{'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd1',
+-   'ecosystem': 'plain',
+    'exploited': False,
+    'fix_by': 32,
+    'opened_day': 2,
+    'overdue': False,
+    'package': 'libz',
+-   'version': '1.0.0',
+?                     ^
+
++   'version': '1.0.0'}]
+?                     ^^
+
+-   'via': ['libz']}] : introduced itself is inside
+
+======================================================================
+FAIL: test_several_ranges (test_04_exposures.Opening.test_several_ranges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_04_exposures.py", line 90, in test_several_ranges
+    self.assertEqual(self.listing(), [exposure("d1", "A3", "1.0.0", 1, 31)])
+AssertionError: Lists differ: [{'de[37 chars]3', 'ecosystem': 'plain', 'package': 'libz', '[124 chars]one}] != [{'de[37 chars]3', 'package': 'libz', 'version': '1.0.0', 'op[61 chars]lse}]
+
+First differing element 0:
+{'dep[36 chars]3', 'ecosystem': 'plain', 'package': 'libz', '[123 chars]None}
+{'dep[36 chars]3', 'package': 'libz', 'version': '1.0.0', 'op[60 chars]alse}
+
+- [{'accepted_until': None,
+-   'advisory_id': 'A3',
+? ^^
+
++ [{'advisory_id': 'A3',
+? ^^
+
+    'deployment_id': 'd1',
+-   'ecosystem': 'plain',
+    'exploited': False,
+    'fix_by': 31,
+    'opened_day': 1,
+    'overdue': False,
+    'package': 'libz',
+-   'version': '1.0.0',
+?                     ^
+
++   'version': '1.0.0'}]
+?                     ^^
+
+-   'via': ['libz']}]
+
+======================================================================
+FAIL: test_versions_compare_as_numbers (test_04_exposures.Opening.test_versions_compare_as_numbers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_04_exposures.py", line 122, in test_versions_compare_as_numbers
+    self.assertEqual(self.listing(), [exposure("d1", "N1", "1.10.0", 1, 31, package="num"),
+AssertionError: Lists differ: [{'de[37 chars]1', 'ecosystem': 'plain', 'package': 'num', 'v[338 chars]one}] != [{'de[37 chars]1', 'package': 'num', 'version': '1.10.0', 'op[214 chars]lse}]
+
+First differing element 0:
+{'dep[36 chars]1', 'ecosystem': 'plain', 'package': 'num', 'v[122 chars]None}
+{'dep[36 chars]1', 'package': 'num', 'version': '1.10.0', 'op[60 chars]alse}
+
+- [{'accepted_until': None,
+-   'advisory_id': 'N1',
+? ^^
+
++ [{'advisory_id': 'N1',
+? ^^
+
+    'deployment_id': 'd1',
+-   'ecosystem': 'plain',
+    'exploited': False,
+    'fix_by': 31,
+    'opened_day': 1,
+    'overdue': False,
+    'package': 'num',
+-   'version': '1.10.0',
++   'version': '1.10.0'},
+?                      +
+
+-   'via': ['num']},
+-  {'accepted_until': None,
+-   'advisory_id': 'N2',
+?  ^
+
++  {'advisory_id': 'N2',
+?  ^
+
+    'deployment_id': 'd2',
+-   'ecosystem': 'plain',
+    'exploited': False,
+    'fix_by': 31,
+    'opened_day': 1,
+    'overdue': False,
+    'package': 'num',
+-   'version': '1.9.0',
+?                     ^
+
++   'version': '1.9.0'}]
+?                     ^^
+
+-   'via': ['num']}]
+
+======================================================================
+FAIL: test_a_change_moves_the_windows_of_later_plans (test_05_plans_summary.PlanRules.test_a_change_moves_the_windows_of_later_plans)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_05_plans_summary.py", line 301, in test_a_change_moves_the_windows_of_later_plans
+    self.assertEqual(self.upgrades(1, 1), [upgrade("d1", "libz", "1.2.0")], "1 is a window now")
+                     ^^^^^^^^^^^^^^^^^^^
+  File "/t/tests/stage-1/test_05_plans_summary.py", line 44, in upgrades
+    self.assertEqual(set(one), {"deployment_id", "package", "version"}, one)
+AssertionError: Items in the first set but not the second:
+'ecosystem' : {'deployment_id': 'd1', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.2.0'}
+
+======================================================================
+FAIL: test_a_plan_changes_nothing_a_deployment_runs (test_05_plans_summary.PlanRules.test_a_plan_changes_nothing_a_deployment_runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_05_plans_summary.py", line 166, in test_a_plan_changes_nothing_a_deployment_runs
+    self.assertEqual(self.upgrades(0, 1), [upgrade("d1", "libz", "1.2.0")])
+                     ^^^^^^^^^^^^^^^^^^^
+  File "/t/tests/stage-1/test_05_plans_summary.py", line 44, in upgrades
+    self.assertEqual(set(one), {"deployment_id", "package", "version"}, one)
+AssertionError: Items in the first set but not the second:
+'ecosystem' : {'deployment_id': 'd1', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.2.0'}
+
+======================================================================
+FAIL: test_an_upgrade_closes_when_no_range_holds_the_version (test_05_plans_summary.PlanRules.test_an_upgrade_closes_when_no_range_holds_the_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_05_plans_summary.py", line 271, in test_an_upgrade_closes_when_no_range_holds_the_version
+    listed = self.upgrades(1, 2)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/t/tests/stage-1/test_05_plans_summary.py", line 44, in upgrades
+    self.assertEqual(set(one), {"deployment_id", "package", "version"}, one)
+AssertionError: Items in the first set but not the second:
+'ecosystem' : {'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'mr', 'version': '1.5.0'}
+
+======================================================================
+FAIL: test_between_two_ranges_closes (test_05_plans_summary.PlanRules.test_between_two_ranges_closes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_05_plans_summary.py", line 283, in test_between_two_ranges_closes
+    self.assertEqual(self.upgrades(0, 2), [upgrade("d2", "mr", "1.2.0")])
+                     ^^^^^^^^^^^^^^^^^^^
+  File "/t/tests/stage-1/test_05_plans_summary.py", line 44, in upgrades
+    self.assertEqual(set(one), {"deployment_id", "package", "version"}, one)
+AssertionError: Items in the first set but not the second:
+'ecosystem' : {'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'mr', 'version': '1.2.0'}
+
+======================================================================
+FAIL: test_one_upgrade_for_a_deployment_and_package (test_05_plans_summary.PlanRules.test_one_upgrade_for_a_deployment_and_package)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_05_plans_summary.py", line 220, in test_one_upgrade_for_a_deployment_and_package
+    listed = self.upgrades(0, 2)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/t/tests/stage-1/test_05_plans_summary.py", line 44, in upgrades
+    self.assertEqual(set(one), {"deployment_id", "package", "version"}, one)
+AssertionError: Items in the first set but not the second:
+'ecosystem' : {'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.3.0'}
+
+======================================================================
+FAIL: test_only_inside_a_window (test_05_plans_summary.PlanRules.test_only_inside_a_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_05_plans_summary.py", line 183, in test_only_inside_a_window
+    self.assertEqual(self.upgrades(9, 5), [upgrade("d3", "libz", "1.2.0")], "9 mod 7 = 2")
+                     ^^^^^^^^^^^^^^^^^^^
+  File "/t/tests/stage-1/test_05_plans_summary.py", line 44, in upgrades
+    self.assertEqual(set(one), {"deployment_id", "package", "version"}, one)
+AssertionError: Items in the first set but not the second:
+'ecosystem' : {'deployment_id': 'd3', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.2.0'}
+
+======================================================================
+FAIL: test_slots_are_used_while_an_upgrade_closes_something (test_05_plans_summary.PlanRules.test_slots_are_used_while_an_upgrade_closes_something)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_05_plans_summary.py", line 231, in test_slots_are_used_while_an_upgrade_closes_something
+    listed = self.upgrades(0, 1)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/t/tests/stage-1/test_05_plans_summary.py", line 44, in upgrades
+    self.assertEqual(set(one), {"deployment_id", "package", "version"}, one)
+AssertionError: Items in the first set but not the second:
+'ecosystem' : {'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.2.0'}
+
+======================================================================
+FAIL: test_two_packages_on_one_deployment (test_05_plans_summary.PlanRules.test_two_packages_on_one_deployment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_05_plans_summary.py", line 251, in test_two_packages_on_one_deployment
+    listed = self.upgrades(0, 1)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/t/tests/stage-1/test_05_plans_summary.py", line 44, in upgrades
+    self.assertEqual(set(one), {"deployment_id", "package", "version"}, one)
+AssertionError: Items in the first set but not the second:
+'ecosystem' : {'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'libq', 'version': '2.0.0'}
+
+======================================================================
+FAIL: test_versions_are_compared_as_numbers (test_05_plans_summary.PlanRules.test_versions_are_compared_as_numbers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_05_plans_summary.py", line 212, in test_versions_are_compared_as_numbers
+    self.assertEqual(self.upgrades(0, 4), [upgrade("d2", "num", "2.0.0")])
+                     ^^^^^^^^^^^^^^^^^^^
+  File "/t/tests/stage-1/test_05_plans_summary.py", line 44, in upgrades
+    self.assertEqual(set(one), {"deployment_id", "package", "version"}, one)
+AssertionError: Items in the first set but not the second:
+'ecosystem' : {'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'num', 'version': '2.0.0'}
+
+======================================================================
+FAIL: test_stale_time_before_the_state (test_06_order_keys_parallel.CheckOrder.test_stale_time_before_the_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_06_order_keys_parallel.py", line 97, in test_stale_time_before_the_state
+    self.error(scan("d1", 3, {"libz": "9.9.9"}), 409, "stale_time", "not unknown_release")
+  File "/t/tests/stage-1/api.py", line 227, in error
+    self.assertEqual(inner["code"], code, f"{why} -> {got!r}")
+AssertionError: 'unknown_release' != 'stale_time'
+- unknown_release
++ stale_time
+ : not unknown_release -> <409 {"error":{"code":"unknown_release","message":"plain/libz 9.9.9 has not been released"}}>
+
+======================================================================
+FAIL: test_a_repeated_plan_is_the_first_plan (test_06_order_keys_parallel.Keys.test_a_repeated_plan_is_the_first_plan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_06_order_keys_parallel.py", line 204, in test_a_repeated_plan_is_the_first_plan
+    self.assertEqual(first.json["plan"]["upgrades"],
+AssertionError: Lists differ: [{'de[16 chars]2', 'ecosystem': 'plain', 'package': 'libz', '[14 chars].0'}] != [{'de[16 chars]2', 'package': 'libz', 'version': '1.2.0'}]
+
+First differing element 0:
+{'dep[15 chars]2', 'ecosystem': 'plain', 'package': 'libz', '[13 chars]2.0'}
+{'dep[15 chars]2', 'package': 'libz', 'version': '1.2.0'}
+
++ [{'deployment_id': 'd2', 'package': 'libz', 'version': '1.2.0'}]
+- [{'deployment_id': 'd2',
+-   'ecosystem': 'plain',
+-   'package': 'libz',
+-   'version': '1.2.0'}]
+
+======================================================================
+FAIL: test_every_record_survives_a_hard_kill (test_07_restart_transfer.Restart.test_every_record_survives_a_hard_kill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_07_restart_transfer.py", line 219, in test_every_record_survives_a_hard_kill
+    check(self, first, "after the first kill")
+  File "/t/tests/stage-1/test_07_restart_transfer.py", line 111, in check
+    test.assertEqual(got.json, want, f"{where}: GET {path}")
+AssertionError: {'dep[98 chars]: [{'ecosystem': 'plain', 'package': 'libz', '[36 chars]: 2}} != {'dep[98 chars]: [{'package': 'libz', 'version': '1.0.0'}], '[14 chars]: 2}}
+  {'deployment': {'criticality': 4,
+                  'deployment_id': 'd1',
+                  'last_scan_day': 2,
++                 'packages': [{'package': 'libz', 'version': '1.0.0'}],
+-                 'packages': [{'ecosystem': 'plain',
+-                               'package': 'libz',
+-                               'version': '1.0.0'}],
+                  'team_id': 't1',
+                  'windows': [1, 5]}} : after the first kill: GET /deployments/d1
+
+======================================================================
+FAIL: test_a_document_the_service_did_not_produce (test_07_restart_transfer.Transfer.test_a_document_the_service_did_not_produce)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_07_restart_transfer.py", line 356, in test_a_document_the_service_did_not_produce
+    check(self, first, "after the refused imports")
+  File "/t/tests/stage-1/test_07_restart_transfer.py", line 111, in check
+    test.assertEqual(got.json, want, f"{where}: GET {path}")
+AssertionError: {'dep[98 chars]: [{'ecosystem': 'plain', 'package': 'libz', '[36 chars]: 2}} != {'dep[98 chars]: [{'package': 'libz', 'version': '1.0.0'}], '[14 chars]: 2}}
+  {'deployment': {'criticality': 4,
+                  'deployment_id': 'd1',
+                  'last_scan_day': 2,
++                 'packages': [{'package': 'libz', 'version': '1.0.0'}],
+-                 'packages': [{'ecosystem': 'plain',
+-                               'package': 'libz',
+-                               'version': '1.0.0'}],
+                  'team_id': 't1',
+                  'windows': [1, 5]}} : after the refused imports: GET /deployments/d1
+
+======================================================================
+FAIL: test_an_export_changes_nothing (test_07_restart_transfer.Transfer.test_an_export_changes_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_07_restart_transfer.py", line 336, in test_an_export_changes_nothing
+    check(self, first, "after two exports")
+  File "/t/tests/stage-1/test_07_restart_transfer.py", line 111, in check
+    test.assertEqual(got.json, want, f"{where}: GET {path}")
+AssertionError: {'dep[98 chars]: [{'ecosystem': 'plain', 'package': 'libz', '[36 chars]: 2}} != {'dep[98 chars]: [{'package': 'libz', 'version': '1.0.0'}], '[14 chars]: 2}}
+  {'deployment': {'criticality': 4,
+                  'deployment_id': 'd1',
+                  'last_scan_day': 2,
++                 'packages': [{'package': 'libz', 'version': '1.0.0'}],
+-                 'packages': [{'ecosystem': 'plain',
+-                               'package': 'libz',
+-                               'version': '1.0.0'}],
+                  'team_id': 't1',
+                  'windows': [1, 5]}} : after two exports: GET /deployments/d1
+
+======================================================================
+FAIL: test_an_import_restores_the_exporting_service (test_07_restart_transfer.Transfer.test_an_import_restores_the_exporting_service)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_07_restart_transfer.py", line 307, in test_an_import_restores_the_exporting_service
+    check(self, first, "after the export")
+  File "/t/tests/stage-1/test_07_restart_transfer.py", line 111, in check
+    test.assertEqual(got.json, want, f"{where}: GET {path}")
+AssertionError: {'dep[98 chars]: [{'ecosystem': 'plain', 'package': 'libz', '[36 chars]: 2}} != {'dep[98 chars]: [{'package': 'libz', 'version': '1.0.0'}], '[14 chars]: 2}}
+  {'deployment': {'criticality': 4,
+                  'deployment_id': 'd1',
+                  'last_scan_day': 2,
++                 'packages': [{'package': 'libz', 'version': '1.0.0'}],
+-                 'packages': [{'ecosystem': 'plain',
+-                               'package': 'libz',
+-                               'version': '1.0.0'}],
+                  'team_id': 't1',
+                  'windows': [1, 5]}} : after the export: GET /deployments/d1
+
+======================================================================
+FAIL: test_its_own_export_with_one_part_altered (test_07_restart_transfer.Transfer.test_its_own_export_with_one_part_altered)
+An export that was changed on the way is not a document the service produced:
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_07_restart_transfer.py", line 390, in test_its_own_export_with_one_part_altered
+    check(self, first, "after the unaltered import")
+  File "/t/tests/stage-1/test_07_restart_transfer.py", line 111, in check
+    test.assertEqual(got.json, want, f"{where}: GET {path}")
+AssertionError: {'dep[98 chars]: [{'ecosystem': 'plain', 'package': 'libz', '[36 chars]: 2}} != {'dep[98 chars]: [{'package': 'libz', 'version': '1.0.0'}], '[14 chars]: 2}}
+  {'deployment': {'criticality': 4,
+                  'deployment_id': 'd1',
+                  'last_scan_day': 2,
++                 'packages': [{'package': 'libz', 'version': '1.0.0'}],
+-                 'packages': [{'ecosystem': 'plain',
+-                               'package': 'libz',
+-                               'version': '1.0.0'}],
+                  'team_id': 't1',
+                  'windows': [1, 5]}} : after the unaltered import: GET /deployments/d1
+
+======================================================================
+FAIL: test_2_the_full_volume_is_all_there (test_08_volume.Volume.test_2_the_full_volume_is_all_there)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_08_volume.py", line 173, in test_2_the_full_volume_is_all_there
+    self.assertEqual(page.json["exposures"][0],
+AssertionError: {'dep[45 chars]0', 'ecosystem': 'plain', 'package': 'pkg050',[128 chars]None} != {'dep[45 chars]0', 'package': 'pkg050', 'version': '1.0.0', '[63 chars]alse}
+- {'accepted_until': None,
+-  'advisory_id': 'A-050-0',
+? ^
+
++ {'advisory_id': 'A-050-0',
+? ^
+
+   'deployment_id': 'dep150',
+-  'ecosystem': 'plain',
+   'exploited': False,
+   'fix_by': 181,
+   'opened_day': 1,
+   'overdue': False,
+   'package': 'pkg050',
+-  'version': '1.0.0',
+?                    ^
+
++  'version': '1.0.0'}
+?                    ^
+
+-  'via': ['pkg050']}
+
+======================================================================
+FAIL: test_3_fifty_in_flight_each_within_1_s (test_08_volume.Volume.test_3_fifty_in_flight_each_within_1_s)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-1/test_08_volume.py", line 209, in test_3_fifty_in_flight_each_within_1_s
+    self.assertEqual(set(upgrade), {"deployment_id", "package", "version"})
+AssertionError: Items in the first set but not the second:
+'ecosystem'
+
+----------------------------------------------------------------------
+Ran 177 tests in 57.158s
+
+FAILED (failures=49)

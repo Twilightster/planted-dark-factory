@@ -1,0 +1,1 @@
+NetworkMode=none Running=true Env=[PORT=8080 PLAN_POLICY=baseline PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 GPG_KEY=7169605F62C751356D054A26A821E680

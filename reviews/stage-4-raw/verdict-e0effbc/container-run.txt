@@ -1,0 +1,61 @@
+Mon Dec 21 08:10:54 BASS 2026
+$ docker run -d --network none -e PORT=8080 --name rev-c10-s4-verdict-e0effbc rev-c10-s4:e0effbc
+0542f79dc5250991967e4cf5fbbeee8686423d415fe6fd5113e3bd3af6dd247b
+NetworkMode=none Running=true
+$ health
+200 {"status":"ok"}
+$ restart probe write
+reset [204, None]
+w1 /releases 201
+w2 /releases 201
+w3 /releases 201
+w4 /deployments/d1/scans 200
+w5 /deployments/d2/scans 200
+w6 /advisories 201
+w7 /advisories 201
+w8 /advisories/A1/amendments 200
+w9 /advisories/A2/withdrawal 200
+w10 /advisories/A1/exploited 200
+w11 /deployments/d1/scans 200
+w12 /deployments/d1/scans 200
+w13 /acceptances 201
+w14 /yanks 200
+w15 /freezes 201
+w16 /plans 201
+w17 /advisories/A1/amendments 200
+$ docker kill + start
+rev-c10-s4-verdict-e0effbc
+rev-c10-s4-verdict-e0effbc
+Running=true
+200 {"status":"ok"}
+$ restart probe read
+SAME /exposures?limit=500 
+SAME /exposures?limit=500&as_of=5 
+SAME /exposures?limit=500&as_of=8 
+SAME /exposures?limit=500&as_of=15&known=14 
+SAME /summary 
+SAME /summary?as_of=12 
+SAME /advisories/A1 
+SAME /advisories/A2 
+SAME /deployments/d1 
+SAME /deployments/d1?as_of=7 
+SAME /deployments/d2 
+SAME /deployments/d3 
+SAME replay w1 201 
+SAME replay w2 201 
+SAME replay w3 201 
+SAME replay w4 200 
+SAME replay w5 200 
+SAME replay w6 201 
+SAME replay w7 201 
+SAME replay w8 200 
+SAME replay w9 200 
+SAME replay w10 200 
+SAME replay w11 200 
+SAME replay w12 200 
+SAME replay w13 201 
+SAME replay w14 200 
+SAME replay w15 201 
+SAME replay w16 201 
+SAME replay w17 200 
+BAD 0

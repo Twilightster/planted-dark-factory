@@ -1,0 +1,525 @@
+....................................FFFF.........F............................................FFFF..FFFFFFF.....FFFF..F.FFFF............
+======================================================================
+FAIL: test_every_exposure_carries_via (test_02_via.EveryExposure.test_every_exposure_carries_via) (row={'deployment_id': 'd1', 'advisory_id': 'B1', 'ecosystem': 'wren', 'package': 'api', 'version': '1.0.0', 'via': ['api'], 'opened_day': 0, 'fix_by': 30, 'exploited': False, 'overdue': False, 'accepted_until': None})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_02_via.py", line 154, in test_every_exposure_carries_via
+    self.assertEqual(set(row), ROW_FIELDS)
+AssertionError: Items in the first set but not the second:
+'accepted_until'
+
+======================================================================
+FAIL: test_every_exposure_carries_via (test_02_via.EveryExposure.test_every_exposure_carries_via) (row={'deployment_id': 'd1', 'advisory_id': 'L1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.0.0', 'via': ['api'], 'opened_day': 0, 'fix_by': 30, 'exploited': False, 'overdue': False, 'accepted_until': None})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_02_via.py", line 154, in test_every_exposure_carries_via
+    self.assertEqual(set(row), ROW_FIELDS)
+AssertionError: Items in the first set but not the second:
+'accepted_until'
+
+======================================================================
+FAIL: test_every_exposure_carries_via (test_02_via.EveryExposure.test_every_exposure_carries_via) (row={'deployment_id': 'd2', 'advisory_id': 'L1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.0.0', 'via': ['libz'], 'opened_day': 0, 'fix_by': 30, 'exploited': False, 'overdue': False, 'accepted_until': None})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_02_via.py", line 154, in test_every_exposure_carries_via
+    self.assertEqual(set(row), ROW_FIELDS)
+AssertionError: Items in the first set but not the second:
+'accepted_until'
+
+======================================================================
+FAIL: test_every_exposure_carries_via (test_02_via.EveryExposure.test_every_exposure_carries_via) (row={'deployment_id': 'd3', 'advisory_id': 'P9', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.0.0', 'via': ['libz'], 'opened_day': 0, 'fix_by': 30, 'exploited': False, 'overdue': False, 'accepted_until': None})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_02_via.py", line 154, in test_every_exposure_carries_via
+    self.assertEqual(set(row), ROW_FIELDS)
+AssertionError: Items in the first set but not the second:
+'accepted_until'
+
+======================================================================
+FAIL: test_the_exposure_of_the_text (test_02_via.Via.test_the_exposure_of_the_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_02_via.py", line 35, in test_the_exposure_of_the_text
+    self.assertEqual(row, {"deployment_id": "d1", "advisory_id": "A1", "ecosystem": "wren",
+AssertionError: {'dep[155 chars], 'exploited': False, 'overdue': False, 'accepted_until': None} != {'dep[155 chars], 'exploited': False, 'overdue': False}
+- {'accepted_until': None,
+-  'advisory_id': 'A1',
+? ^
+
++ {'advisory_id': 'A1',
+? ^
+
+   'deployment_id': 'd1',
+   'ecosystem': 'wren',
+   'exploited': False,
+   'fix_by': 32,
+   'opened_day': 2,
+   'overdue': False,
+   'package': 'libz',
+   'version': '1.4.0',
+   'via': ['api', 'worker']}
+
+======================================================================
+FAIL: test_a_team_reads_its_own_past (test_04_as_of.OtherParameters.test_a_team_reads_its_own_past)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_04_as_of.py", line 278, in test_a_team_reads_its_own_past
+    self.assertEqual(self.rows(3, T1), [row()])
+AssertionError: Lists differ: [{'de[146 chars] 'exploited': False, 'overdue': False, 'accepted_until': None}] != [{'de[146 chars] 'exploited': False, 'overdue': False}]
+
+First differing element 0:
+{'dep[144 chars], 'exploited': False, 'overdue': False, 'accepted_until': None}
+{'dep[144 chars], 'exploited': False, 'overdue': False}
+
+- [{'accepted_until': None,
+-   'advisory_id': 'L9',
+? ^^
+
++ [{'advisory_id': 'L9',
+? ^^
+
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+    'fix_by': 9,
+    'opened_day': 2,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['api']}]
+
+======================================================================
+FAIL: test_deployment_limit_after_and_ecosystem (test_04_as_of.OtherParameters.test_deployment_limit_after_and_ecosystem)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_04_as_of.py", line 257, in test_deployment_limit_after_and_ecosystem
+    self.assertEqual(self.at(3), {"exposures": both, "has_more": False})
+AssertionError: {'exp[192 chars]False, 'accepted_until': None}, {'deployment_i[215 chars]alse} != {'exp[192 chars]False}, {'deployment_id': 'd2', 'advisory_id':[167 chars]alse}
++ {'exposures': [{'advisory_id': 'L9',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['api']},
+-                {'accepted_until': None,
+-                 'advisory_id': 'L9',
+?                ^
+
++                {'advisory_id': 'L9',
+?                ^
+
+                  'deployment_id': 'd2',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['libz']}],
+   'has_more': False}
+
+======================================================================
+FAIL: test_the_page_is_cut_from_the_exposures_of_that_day (test_04_as_of.OtherParameters.test_the_page_is_cut_from_the_exposures_of_that_day)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_04_as_of.py", line 270, in test_the_page_is_cut_from_the_exposures_of_that_day
+    self.assertEqual(self.at(12, limit=1), {"exposures": [late], "has_more": False},
+AssertionError: {'exp[179 chars], 'overdue': True, 'accepted_until': None}], 'has_more': False} != {'exp[179 chars], 'overdue': True}], 'has_more': False}
++ {'exposures': [{'advisory_id': 'L9',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'L9',
+                  'deployment_id': 'd2',
+                  'ecosystem': 'wren',
+                  'exploited': True,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': True,
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['libz']}],
+   'has_more': False} : on day 12 only (d2,L9) is open
+
+======================================================================
+FAIL: test_an_exposure_that_closed_and_a_new_one (test_04_as_of.Rows.test_an_exposure_that_closed_and_a_new_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_04_as_of.py", line 205, in test_an_exposure_that_closed_and_a_new_one
+    self.assertEqual(self.open_exposures(), [new], "a new exposure, opened on day 13")
+AssertionError: Lists differ: [{'de[148 chars], 'exploited': True, 'overdue': False, 'accepted_until': None}] != [{'de[148 chars], 'exploited': True, 'overdue': False}]
+
+First differing element 0:
+{'dep[146 chars]0, 'exploited': True, 'overdue': False, 'accepted_until': None}
+{'dep[146 chars]0, 'exploited': True, 'overdue': False}
+
+- [{'accepted_until': None,
+-   'advisory_id': 'L9',
+? ^^
+
++ [{'advisory_id': 'L9',
+? ^^
+
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': True,
+    'fix_by': 20,
+    'opened_day': 13,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.5',
+    'via': ['libz']}] : a new exposure, opened on day 13
+
+======================================================================
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_04_as_of.py", line 173, in test_the_exposures_open_at_the_end_of_that_day
+    self.assertEqual(self.at(as_of), {"exposures": rows, "has_more": False})
+AssertionError: {'exp[180 chars] 'overdue': False, 'accepted_until': None}], 'has_more': False} != {'exp[180 chars] 'overdue': False}], 'has_more': False}
++ {'exposures': [{'advisory_id': 'L9',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['api']}],
+   'has_more': False}
+
+======================================================================
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_04_as_of.py", line 173, in test_the_exposures_open_at_the_end_of_that_day
+    self.assertEqual(self.at(as_of), {"exposures": rows, "has_more": False})
+AssertionError: {'exp[180 chars] 'overdue': False, 'accepted_until': None}], 'has_more': False} != {'exp[180 chars] 'overdue': False}], 'has_more': False}
++ {'exposures': [{'advisory_id': 'L9',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['api']}],
+   'has_more': False}
+
+======================================================================
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_04_as_of.py", line 173, in test_the_exposures_open_at_the_end_of_that_day
+    self.assertEqual(self.at(as_of), {"exposures": rows, "has_more": False})
+AssertionError: {'exp[181 chars] 'overdue': False, 'accepted_until': None}], 'has_more': False} != {'exp[181 chars] 'overdue': False}], 'has_more': False}
++ {'exposures': [{'advisory_id': 'L9',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+                  'version': '1.0.5',
+                  'via': ['libz']}],
+   'has_more': False}
+
+======================================================================
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_04_as_of.py", line 173, in test_the_exposures_open_at_the_end_of_that_day
+    self.assertEqual(self.at(as_of), {"exposures": rows, "has_more": False})
+AssertionError: {'exp[180 chars] 'overdue': False, 'accepted_until': None}], 'has_more': False} != {'exp[180 chars] 'overdue': False}], 'has_more': False}
++ {'exposures': [{'advisory_id': 'L9',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': True,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+                  'version': '1.0.5',
+                  'via': ['libz']}],
+   'has_more': False}
+
+======================================================================
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=9)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_04_as_of.py", line 173, in test_the_exposures_open_at_the_end_of_that_day
+    self.assertEqual(self.at(as_of), {"exposures": rows, "has_more": False})
+AssertionError: {'exp[180 chars] 'overdue': False, 'accepted_until': None}], 'has_more': False} != {'exp[180 chars] 'overdue': False}], 'has_more': False}
++ {'exposures': [{'advisory_id': 'L9',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': True,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+                  'version': '1.0.5',
+                  'via': ['libz']}],
+   'has_more': False}
+
+======================================================================
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_04_as_of.py", line 173, in test_the_exposures_open_at_the_end_of_that_day
+    self.assertEqual(self.at(as_of), {"exposures": rows, "has_more": False})
+AssertionError: {'exp[179 chars], 'overdue': True, 'accepted_until': None}], 'has_more': False} != {'exp[179 chars], 'overdue': True}], 'has_more': False}
++ {'exposures': [{'advisory_id': 'L9',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': True,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': True,
+                  'package': 'libz',
+                  'version': '1.0.5',
+                  'via': ['libz']}],
+   'has_more': False}
+
+======================================================================
+FAIL: test_the_exposures_open_at_the_end_of_that_day (test_04_as_of.Rows.test_the_exposures_open_at_the_end_of_that_day) (as_of=11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_04_as_of.py", line 173, in test_the_exposures_open_at_the_end_of_that_day
+    self.assertEqual(self.at(as_of), {"exposures": rows, "has_more": False})
+AssertionError: {'exp[179 chars], 'overdue': True, 'accepted_until': None}], 'has_more': False} != {'exp[179 chars], 'overdue': True}], 'has_more': False}
++ {'exposures': [{'advisory_id': 'L9',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': True,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': True,
+                  'package': 'libz',
+                  'version': '1.0.5',
+                  'via': ['libz']}],
+   'has_more': False}
+
+======================================================================
+FAIL: test_a_stage_1_export_is_accepted (test_05_restart_import_parallel.FromStage1.test_a_stage_1_export_is_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_05_restart_import_parallel.py", line 537, in test_a_stage_1_export_is_accepted
+    self.assertEqual(got.json, {"exposures": [A1], "has_more": False},
+AssertionError: {'exp[183 chars] 'overdue': False, 'accepted_until': None}], 'has_more': False} != {'exp[183 chars] 'overdue': False}], 'has_more': False}
++ {'exposures': [{'advisory_id': 'A1',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'A1',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'plain',
+                  'exploited': False,
+                  'fix_by': 32,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['libz']}],
+   'has_more': False} : every package is plain and nothing requires it
+
+======================================================================
+FAIL: test_after_it_as_of_starts_at_the_highest_day_of_the_document (test_05_restart_import_parallel.FromStage1.test_after_it_as_of_starts_at_the_highest_day_of_the_document)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_05_restart_import_parallel.py", line 554, in test_after_it_as_of_starts_at_the_highest_day_of_the_document
+    self.assertEqual(got.json, {"exposures": [A1], "has_more": False})
+AssertionError: {'exp[183 chars] 'overdue': False, 'accepted_until': None}], 'has_more': False} != {'exp[183 chars] 'overdue': False}], 'has_more': False}
++ {'exposures': [{'advisory_id': 'A1',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'A1',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'plain',
+                  'exploited': False,
+                  'fix_by': 32,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['libz']}],
+   'has_more': False}
+
+======================================================================
+FAIL: test_a_stage_2_export_is_accepted (test_05_restart_import_parallel.FromStage2.test_a_stage_2_export_is_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_05_restart_import_parallel.py", line 447, in test_a_stage_2_export_is_accepted
+    self.assertEqual(got.json, {"exposures": [H1], "has_more": False},
+AssertionError: {'exp[181 chars] 'overdue': False, 'accepted_until': None}], 'has_more': False} != {'exp[181 chars] 'overdue': False}], 'has_more': False}
++ {'exposures': [{'advisory_id': 'H1',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'H1',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'heron',
+                  'exploited': False,
+                  'fix_by': 35,
+                  'opened_day': 5,
+                  'overdue': False,
+                  'package': 'libz',
+                  'version': '1.9',
+                  'via': ['libz']}],
+   'has_more': False} : the package keeps its ecosystem and nothing requires it
+
+======================================================================
+FAIL: test_after_it_as_of_starts_at_the_highest_day_of_the_document (test_05_restart_import_parallel.FromStage2.test_after_it_as_of_starts_at_the_highest_day_of_the_document)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_05_restart_import_parallel.py", line 471, in test_after_it_as_of_starts_at_the_highest_day_of_the_document
+    self.assertEqual(got.json, {"exposures": [H1], "has_more": False})
+AssertionError: {'exp[181 chars] 'overdue': False, 'accepted_until': None}], 'has_more': False} != {'exp[181 chars] 'overdue': False}], 'has_more': False}
++ {'exposures': [{'advisory_id': 'H1',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'H1',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'heron',
+                  'exploited': False,
+                  'fix_by': 35,
+                  'opened_day': 5,
+                  'overdue': False,
+                  'package': 'libz',
+                  'version': '1.9',
+                  'via': ['libz']}],
+   'has_more': False}
+
+======================================================================
+FAIL: test_50_reads_of_the_past_and_scans_at_once (test_05_restart_import_parallel.Parallel.test_50_reads_of_the_past_and_scans_at_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_05_restart_import_parallel.py", line 612, in test_50_reads_of_the_past_and_scans_at_once
+    self.assertEqual(got.json, want, "a read of the past while scans come in")
+AssertionError: {'exp[180 chars] 'overdue': False, 'accepted_until': None}], 'has_more': False} != {'exp[180 chars] 'overdue': False}], 'has_more': False}
++ {'exposures': [{'advisory_id': 'L9',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['api']}],
+   'has_more': False} : a read of the past while scans come in
+
+======================================================================
+FAIL: test_a_kill_in_the_middle_of_the_timeline (test_05_restart_import_parallel.Restart.test_a_kill_in_the_middle_of_the_timeline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_05_restart_import_parallel.py", line 305, in test_a_kill_in_the_middle_of_the_timeline
+    check_past(self, "a timeline written across three kills")
+  File "/t/tests/stage-3/test_05_restart_import_parallel.py", line 202, in check_past
+    test.assertEqual(got.json, want[path], f"{where}: GET {path}?as_of={day}")
+AssertionError: {'exp[180 chars] 'overdue': False, 'accepted_until': None}], 'has_more': False} != {'exp[180 chars] 'overdue': False}], 'has_more': False}
++ {'exposures': [{'advisory_id': 'L9',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['api']}],
+   'has_more': False} : a timeline written across three kills: GET /exposures?as_of=2
+
+======================================================================
+FAIL: test_the_past_and_the_requirements_survive_a_hard_kill (test_05_restart_import_parallel.Restart.test_the_past_and_the_requirements_survive_a_hard_kill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_05_restart_import_parallel.py", line 275, in test_the_past_and_the_requirements_survive_a_hard_kill
+    check_past(self, "before the kill")
+  File "/t/tests/stage-3/test_05_restart_import_parallel.py", line 202, in check_past
+    test.assertEqual(got.json, want[path], f"{where}: GET {path}?as_of={day}")
+AssertionError: {'exp[180 chars] 'overdue': False, 'accepted_until': None}], 'has_more': False} != {'exp[180 chars] 'overdue': False}], 'has_more': False}
++ {'exposures': [{'advisory_id': 'L9',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['api']}],
+   'has_more': False} : before the kill: GET /exposures?as_of=2
+
+======================================================================
+FAIL: test_an_export_holds_what_came_after_an_import (test_05_restart_import_parallel.Transfer.test_an_export_holds_what_came_after_an_import)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_05_restart_import_parallel.py", line 381, in test_an_export_holds_what_came_after_an_import
+    carry_on(self, "after the first import")
+  File "/t/tests/stage-3/test_05_restart_import_parallel.py", line 238, in carry_on
+    test.assertEqual(got.json, {"exposures": [K1], "has_more": False}, where)
+AssertionError: {'exp[183 chars] 'overdue': False, 'accepted_until': None}], 'has_more': False} != {'exp[183 chars] 'overdue': False}], 'has_more': False}
++ {'exposures': [{'advisory_id': 'K1',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'K1',
+                  'deployment_id': 'd3',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 103,
+                  'opened_day': 13,
+                  'overdue': False,
+                  'package': 'core',
+                  'version': '1.0.0',
+                  'via': ['web']}],
+   'has_more': False} : after the first import
+
+======================================================================
+FAIL: test_an_import_restores_the_past_and_the_requirements (test_05_restart_import_parallel.Transfer.test_an_import_restores_the_past_and_the_requirements)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-3/test_05_restart_import_parallel.py", line 372, in test_an_import_restores_the_past_and_the_requirements
+    check_past(self, "after the import")
+  File "/t/tests/stage-3/test_05_restart_import_parallel.py", line 202, in check_past
+    test.assertEqual(got.json, want[path], f"{where}: GET {path}?as_of={day}")
+AssertionError: {'exp[180 chars] 'overdue': False, 'accepted_until': None}], 'has_more': False} != {'exp[180 chars] 'overdue': False}], 'has_more': False}
++ {'exposures': [{'advisory_id': 'L9',
+- {'exposures': [{'accepted_until': None,
+-                 'advisory_id': 'L9',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['api']}],
+   'has_more': False} : after the import: GET /exposures?as_of=2
+
+----------------------------------------------------------------------
+Ran 127 tests in 15.177s
+
+FAILED (failures=25)
