@@ -1,0 +1,807 @@
+{
+ "export": {
+  "checksum": "d469bdf4b61669a19b2f9e10ea440971ba6272a0f3fc756234786419f43026d6",
+  "format": "exposure-export/3",
+  "state": {
+   "advisories": {
+    "A1": {
+     "advisory_id": "A1",
+     "exploited_day": 8,
+     "likelihood": 3,
+     "package": "plain/libz",
+     "published_day": 1,
+     "ranges": [
+      {
+       "fixed": "1.2.0",
+       "introduced": "1.0.0"
+      }
+     ],
+     "severity": 75
+    }
+   },
+   "change_log": [],
+   "closed": [
+    [
+     "d2",
+     "A1",
+     2,
+     32,
+     6
+    ]
+   ],
+   "day": 8,
+   "deployments": {
+    "d1": {
+     "criticality": 3,
+     "history": [
+      [
+       0,
+       3,
+       [
+        0,
+        3
+       ]
+      ]
+     ],
+     "last_scan_day": 2,
+     "packages": {
+      "plain/libz": "1.0.0"
+     },
+     "scans": [
+      [
+       2,
+       {
+        "plain/libz": "1.0.0"
+       }
+      ]
+     ],
+     "team_id": "t1",
+     "windows": [
+      0,
+      3
+     ]
+    },
+    "d2": {
+     "criticality": 5,
+     "history": [
+      [
+       0,
+       5,
+       [
+        1
+       ]
+      ]
+     ],
+     "last_scan_day": 6,
+     "packages": {
+      "plain/libz": "1.2.0"
+     },
+     "scans": [
+      [
+       2,
+       {
+        "plain/libz": "1.1.0"
+       }
+      ],
+      [
+       6,
+       {
+        "plain/libz": "1.2.0"
+       }
+      ]
+     ],
+     "team_id": "t2",
+     "windows": [
+      1
+     ]
+    }
+   },
+   "floor": 0,
+   "format": "exposure-state/3",
+   "freezes": [],
+   "held": [
+    "tok-feed",
+    "tok-ops",
+    "tok-scan",
+    "tok-t1",
+    "tok-t2"
+   ],
+   "idem": [
+    [
+     "feed",
+     "r1",
+     "/releases",
+     "821660ce9a851b6a53e9013db8bfaa43eaeb6521fd1154c0ecc7ce9d98473dc1",
+     201,
+     {
+      "release": {
+       "day": 0,
+       "ecosystem": "plain",
+       "package": "libz",
+       "requires": [],
+       "version": "1.0.0"
+      }
+     }
+    ],
+    [
+     "feed",
+     "r2",
+     "/releases",
+     "7f87ddedbbd46caf719b2f6973b2b1f4a1eb5f6953040c420fbf97df9adacde9",
+     201,
+     {
+      "release": {
+       "day": 0,
+       "ecosystem": "plain",
+       "package": "libz",
+       "requires": [],
+       "version": "1.1.0"
+      }
+     }
+    ],
+    [
+     "feed",
+     "r3",
+     "/releases",
+     "c6608d5a4ce63760fb95b0d6a73421e47cb11a0e2b0082bb79a6541c465f45c9",
+     201,
+     {
+      "release": {
+       "day": 0,
+       "ecosystem": "plain",
+       "package": "libz",
+       "requires": [],
+       "version": "1.2.0"
+      }
+     }
+    ],
+    [
+     "feed",
+     "a1",
+     "/advisories",
+     "bda3a07697dd9ede6b8edd702731098bd6c4d5c87ac1ccde71cc5d2bdc1076aa",
+     201,
+     {
+      "advisory": {
+       "advisory_id": "A1",
+       "ecosystem": "plain",
+       "exploited_day": null,
+       "likelihood": 3,
+       "package": "libz",
+       "published_day": 1,
+       "ranges": [
+        {
+         "fixed": "1.2.0",
+         "introduced": "1.0.0"
+        }
+       ],
+       "severity": 75
+      }
+     }
+    ],
+    [
+     "scanner",
+     "s1",
+     "/deployments/d1/scans",
+     "9bb0f9b3c628ea39ad5fabf8252195b05bbbf1c1e54535c6400cc897baea969f",
+     200,
+     {
+      "deployment": {
+       "criticality": 3,
+       "deployment_id": "d1",
+       "last_scan_day": 2,
+       "packages": [
+        {
+         "ecosystem": "plain",
+         "package": "libz",
+         "version": "1.0.0"
+        }
+       ],
+       "team_id": "t1",
+       "windows": [
+        0,
+        3
+       ]
+      }
+     }
+    ],
+    [
+     "scanner",
+     "s2",
+     "/deployments/d2/scans",
+     "684b04c9a1cf0e284943374e648a8f2bcc44fa4e8b2cdfe763d59e79ed7cf2e1",
+     200,
+     {
+      "deployment": {
+       "criticality": 5,
+       "deployment_id": "d2",
+       "last_scan_day": 2,
+       "packages": [
+        {
+         "ecosystem": "plain",
+         "package": "libz",
+         "version": "1.1.0"
+        }
+       ],
+       "team_id": "t2",
+       "windows": [
+        1
+       ]
+      }
+     }
+    ],
+    [
+     "ops",
+     "p1",
+     "/plans",
+     "4b927517b1de8fe7933b6e41f2757c48c6c5b86e7eed0435d4627fbf4bd80d54",
+     201,
+     {
+      "plan": {
+       "day": 5,
+       "slots": 1,
+       "upgrades": []
+      }
+     }
+    ],
+    [
+     "scanner",
+     "s3",
+     "/deployments/d2/scans",
+     "c975bc0cddedb97001fdd338f5b9981bb39785746f19263955d287e28d6e27cc",
+     200,
+     {
+      "deployment": {
+       "criticality": 5,
+       "deployment_id": "d2",
+       "last_scan_day": 6,
+       "packages": [
+        {
+         "ecosystem": "plain",
+         "package": "libz",
+         "version": "1.2.0"
+        }
+       ],
+       "team_id": "t2",
+       "windows": [
+        1
+       ]
+      }
+     }
+    ],
+    [
+     "feed",
+     "e1",
+     "/advisories/A1/exploited",
+     "61efb51fb99a9e1373969e609450cdcb18055db6fe07e735bb2382ee86790a06",
+     200,
+     {
+      "advisory": {
+       "advisory_id": "A1",
+       "ecosystem": "plain",
+       "exploited_day": 8,
+       "likelihood": 3,
+       "package": "libz",
+       "published_day": 1,
+       "ranges": [
+        {
+         "fixed": "1.2.0",
+         "introduced": "1.0.0"
+        }
+       ],
+       "severity": 75
+      }
+     }
+    ],
+    [
+     "feed",
+     "r4",
+     "/releases",
+     "d1835859a1752fe8186e9a7fe0d4a53e4a7572a3d33302a98021851b0f810710",
+     409,
+     {
+      "error": {
+       "code": "already_released",
+       "message": "this package and version are already released"
+      }
+     }
+    ]
+   ],
+   "open": {
+    "d1": {
+     "A1": [
+      2,
+      32
+     ]
+    },
+    "d2": {}
+   },
+   "plans": [
+    {
+     "day": 5,
+     "slots": 1,
+     "upgrades": []
+    }
+   ],
+   "releases": {
+    "plain/libz": {
+     "1.0.0": 0,
+     "1.1.0": 0,
+     "1.2.0": 0
+    }
+   },
+   "requires": {},
+   "reset": {
+    "deployments": [
+     {
+      "criticality": 3,
+      "deployment_id": "d1",
+      "team_id": "t1",
+      "windows": [
+       0,
+       3
+      ]
+     },
+     {
+      "criticality": 5,
+      "deployment_id": "d2",
+      "team_id": "t2",
+      "windows": [
+       1
+      ]
+     }
+    ],
+    "feed_token": "tok-feed",
+    "ops_token": "tok-ops",
+    "scanner_token": "tok-scan",
+    "teams": [
+     {
+      "team_id": "t1",
+      "token": "tok-t1"
+     },
+     {
+      "team_id": "t2",
+      "token": "tok-t2"
+     }
+    ]
+   },
+   "token_log": [],
+   "tokens": {
+    "tok-feed": "feed",
+    "tok-ops": "ops",
+    "tok-scan": "scanner",
+    "tok-t1": "team:t1",
+    "tok-t2": "team:t2"
+   },
+   "yanks": []
+  }
+ },
+ "made_by": "the stage-3 service (folder stage-3/), see tests/test_s4_import.py",
+ "reads": {
+  "/advisories/A1": {
+   "advisory": {
+    "advisory_id": "A1",
+    "ecosystem": "plain",
+    "exploited_day": 8,
+    "likelihood": 3,
+    "package": "libz",
+    "published_day": 1,
+    "ranges": [
+     {
+      "fixed": "1.2.0",
+      "introduced": "1.0.0"
+     }
+    ],
+    "severity": 75
+   }
+  },
+  "/deployments/d1": {
+   "deployment": {
+    "criticality": 3,
+    "deployment_id": "d1",
+    "last_scan_day": 2,
+    "packages": [
+     {
+      "ecosystem": "plain",
+      "package": "libz",
+      "version": "1.0.0"
+     }
+    ],
+    "team_id": "t1",
+    "windows": [
+     0,
+     3
+    ]
+   }
+  },
+  "/deployments/d2": {
+   "deployment": {
+    "criticality": 5,
+    "deployment_id": "d2",
+    "last_scan_day": 6,
+    "packages": [
+     {
+      "ecosystem": "plain",
+      "package": "libz",
+      "version": "1.2.0"
+     }
+    ],
+    "team_id": "t2",
+    "windows": [
+     1
+    ]
+   }
+  },
+  "/deployments/d2?as_of=4": {
+   "deployment": {
+    "criticality": 5,
+    "deployment_id": "d2",
+    "last_scan_day": 2,
+    "packages": [
+     {
+      "ecosystem": "plain",
+      "package": "libz",
+      "version": "1.1.0"
+     }
+    ],
+    "team_id": "t2",
+    "windows": [
+     1
+    ]
+   }
+  },
+  "/exposures": {
+   "exposures": [
+    {
+     "advisory_id": "A1",
+     "deployment_id": "d1",
+     "ecosystem": "plain",
+     "exploited": true,
+     "fix_by": 32,
+     "opened_day": 2,
+     "overdue": false,
+     "package": "libz",
+     "version": "1.0.0",
+     "via": [
+      "libz"
+     ]
+    }
+   ],
+   "has_more": false
+  },
+  "/exposures?as_of=4": {
+   "exposures": [
+    {
+     "advisory_id": "A1",
+     "deployment_id": "d1",
+     "ecosystem": "plain",
+     "exploited": false,
+     "fix_by": 32,
+     "opened_day": 2,
+     "overdue": false,
+     "package": "libz",
+     "version": "1.0.0",
+     "via": [
+      "libz"
+     ]
+    },
+    {
+     "advisory_id": "A1",
+     "deployment_id": "d2",
+     "ecosystem": "plain",
+     "exploited": false,
+     "fix_by": 32,
+     "opened_day": 2,
+     "overdue": false,
+     "package": "libz",
+     "version": "1.1.0",
+     "via": [
+      "libz"
+     ]
+    }
+   ],
+   "has_more": false
+  },
+  "/exposures?as_of=7": {
+   "exposures": [
+    {
+     "advisory_id": "A1",
+     "deployment_id": "d1",
+     "ecosystem": "plain",
+     "exploited": false,
+     "fix_by": 32,
+     "opened_day": 2,
+     "overdue": false,
+     "package": "libz",
+     "version": "1.0.0",
+     "via": [
+      "libz"
+     ]
+    }
+   ],
+   "has_more": false
+  },
+  "/summary": {
+   "day": 8,
+   "exploited_open": 1,
+   "open_exposures": 1,
+   "overdue": 0,
+   "risk": 2250
+  },
+  "/summary?as_of=4": {
+   "day": 4,
+   "exploited_open": 0,
+   "open_exposures": 2,
+   "overdue": 0,
+   "risk": 600
+  },
+  "/summary?as_of=7": {
+   "day": 7,
+   "exploited_open": 0,
+   "open_exposures": 1,
+   "overdue": 0,
+   "risk": 225
+  }
+ },
+ "replies": [
+  {
+   "body": {
+    "day": 0,
+    "package": "libz",
+    "version": "1.0.0"
+   },
+   "key": "r1",
+   "path": "/releases",
+   "response": {
+    "release": {
+     "day": 0,
+     "ecosystem": "plain",
+     "package": "libz",
+     "requires": [],
+     "version": "1.0.0"
+    }
+   },
+   "status": 201,
+   "token": "tok-feed"
+  },
+  {
+   "body": {
+    "day": 0,
+    "package": "libz",
+    "version": "1.1.0"
+   },
+   "key": "r2",
+   "path": "/releases",
+   "response": {
+    "release": {
+     "day": 0,
+     "ecosystem": "plain",
+     "package": "libz",
+     "requires": [],
+     "version": "1.1.0"
+    }
+   },
+   "status": 201,
+   "token": "tok-feed"
+  },
+  {
+   "body": {
+    "day": 0,
+    "package": "libz",
+    "version": "1.2.0"
+   },
+   "key": "r3",
+   "path": "/releases",
+   "response": {
+    "release": {
+     "day": 0,
+     "ecosystem": "plain",
+     "package": "libz",
+     "requires": [],
+     "version": "1.2.0"
+    }
+   },
+   "status": 201,
+   "token": "tok-feed"
+  },
+  {
+   "body": {
+    "advisory_id": "A1",
+    "day": 1,
+    "likelihood": 3,
+    "package": "libz",
+    "ranges": [
+     {
+      "fixed": "1.2.0",
+      "introduced": "1.0.0"
+     }
+    ],
+    "severity": 75
+   },
+   "key": "a1",
+   "path": "/advisories",
+   "response": {
+    "advisory": {
+     "advisory_id": "A1",
+     "ecosystem": "plain",
+     "exploited_day": null,
+     "likelihood": 3,
+     "package": "libz",
+     "published_day": 1,
+     "ranges": [
+      {
+       "fixed": "1.2.0",
+       "introduced": "1.0.0"
+      }
+     ],
+     "severity": 75
+    }
+   },
+   "status": 201,
+   "token": "tok-feed"
+  },
+  {
+   "body": {
+    "day": 2,
+    "packages": [
+     {
+      "ecosystem": "plain",
+      "package": "libz",
+      "version": "1.0.0"
+     }
+    ]
+   },
+   "key": "s1",
+   "path": "/deployments/d1/scans",
+   "response": {
+    "deployment": {
+     "criticality": 3,
+     "deployment_id": "d1",
+     "last_scan_day": 2,
+     "packages": [
+      {
+       "ecosystem": "plain",
+       "package": "libz",
+       "version": "1.0.0"
+      }
+     ],
+     "team_id": "t1",
+     "windows": [
+      0,
+      3
+     ]
+    }
+   },
+   "status": 200,
+   "token": "tok-scan"
+  },
+  {
+   "body": {
+    "day": 2,
+    "packages": [
+     {
+      "ecosystem": "plain",
+      "package": "libz",
+      "version": "1.1.0"
+     }
+    ]
+   },
+   "key": "s2",
+   "path": "/deployments/d2/scans",
+   "response": {
+    "deployment": {
+     "criticality": 5,
+     "deployment_id": "d2",
+     "last_scan_day": 2,
+     "packages": [
+      {
+       "ecosystem": "plain",
+       "package": "libz",
+       "version": "1.1.0"
+      }
+     ],
+     "team_id": "t2",
+     "windows": [
+      1
+     ]
+    }
+   },
+   "status": 200,
+   "token": "tok-scan"
+  },
+  {
+   "body": {
+    "day": 5,
+    "slots": 1
+   },
+   "key": "p1",
+   "path": "/plans",
+   "response": {
+    "plan": {
+     "day": 5,
+     "slots": 1,
+     "upgrades": []
+    }
+   },
+   "status": 201,
+   "token": "tok-ops"
+  },
+  {
+   "body": {
+    "day": 6,
+    "packages": [
+     {
+      "ecosystem": "plain",
+      "package": "libz",
+      "version": "1.2.0"
+     }
+    ]
+   },
+   "key": "s3",
+   "path": "/deployments/d2/scans",
+   "response": {
+    "deployment": {
+     "criticality": 5,
+     "deployment_id": "d2",
+     "last_scan_day": 6,
+     "packages": [
+      {
+       "ecosystem": "plain",
+       "package": "libz",
+       "version": "1.2.0"
+      }
+     ],
+     "team_id": "t2",
+     "windows": [
+      1
+     ]
+    }
+   },
+   "status": 200,
+   "token": "tok-scan"
+  },
+  {
+   "body": {
+    "day": 8
+   },
+   "key": "e1",
+   "path": "/advisories/A1/exploited",
+   "response": {
+    "advisory": {
+     "advisory_id": "A1",
+     "ecosystem": "plain",
+     "exploited_day": 8,
+     "likelihood": 3,
+     "package": "libz",
+     "published_day": 1,
+     "ranges": [
+      {
+       "fixed": "1.2.0",
+       "introduced": "1.0.0"
+      }
+     ],
+     "severity": 75
+    }
+   },
+   "status": 200,
+   "token": "tok-feed"
+  },
+  {
+   "body": {
+    "day": 8,
+    "package": "libz",
+    "version": "1.0.0"
+   },
+   "key": "r4",
+   "path": "/releases",
+   "response": {
+    "error": {
+     "code": "already_released",
+     "message": "this package and version are already released"
+    }
+   },
+   "status": 409,
+   "token": "tok-feed"
+  }
+ ]
+}

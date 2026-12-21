@@ -19,4 +19,5 @@
 
 - Slice 1 (65c6ffa): `POST /acceptances`, `accepted_until`, accepted is not overdue and weighs 0, plans leave it off.
 - Slice 2: `known` with `as_of` on `GET /exposures` and `GET /summary` (app/moments.py, app/known.py); 198 unit tests OK.
-- Next: stage-3 import (own formats become /4, a /3 document is a stage-3 export, base day), then notes, DECISIONS, README, acceptance runs.
+- Slice 3: stage-3 import (own formats are /4, a /3 document is a stage-3 export; state.base: scans before it are stale, `known` starts there); fixture tests/fixtures/stage3-export.json made by the stage-3 service; 206 unit tests OK.
+- Next: acceptance runs (tests/stage-4, then stage-1..3 against stage-4), notes, DECISIONS, README.

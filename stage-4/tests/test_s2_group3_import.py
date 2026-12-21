@@ -63,7 +63,7 @@ class Stage1Import(unittest.TestCase):
         r = self.s.post("/releases", {"ecosystem": "heron", "package": "liba", "version": "1.1", "day": 3}, token=FEED)
         self.assertEqual(r[0], 201)                                   # stage 2 goes on: another ecosystem, same name
         out = self.s.call("GET", "/_test/export")[1]
-        self.assertEqual(out["format"], "exposure-export/3")
+        self.assertEqual(out["format"], "exposure-export/4")
         before = self.s.call("GET", "/exposures", token=OPS)
         self.assertEqual(self.s.reset()[0], 204)
         self.assertEqual(self.s.call("POST", "/_test/import", body=out)[0], 204)

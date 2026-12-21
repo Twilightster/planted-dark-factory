@@ -9,7 +9,7 @@ import json
 
 from . import accepted, advisory_log, exposures, late, moments, requires, versions
 
-FORMAT = "exposure-state/3"
+FORMAT = "exposure-state/4"
 
 
 def body_hash(body):

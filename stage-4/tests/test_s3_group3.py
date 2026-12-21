@@ -255,7 +255,7 @@ class Stage2Import(unittest.TestCase):
                 self.assertEqual(self.as_stage_2(at(path, day)), want, (path, day))
         self.assertEqual(self.get("/summary?as_of=3")[0], 422)
         out = self.s.call("GET", "/_test/export")[1]                    # the floor travels with this service's export
-        self.assertEqual(out["format"], "exposure-export/3")
+        self.assertEqual(out["format"], "exposure-export/4")
         self.assertEqual(self.s.reset()[0], 204)
         self.assertEqual(self.s.call("POST", "/_test/import", body=out)[0], 204)
         self.s.restart()
