@@ -256,6 +256,21 @@ Owed to me: the Reviewer's recheck of the PB6 test.
   22 are exactly the 22 "S3-42 stage-1 test" lines. All 48 have their S2 line; the restart test is
   named in the S3-42 header line. DECISIONS unchanged: 37 S3-42 lines, none missing, none to add.
   Outputs ../st-work/on-s3-t2-915.txt, on-s3-t1-915.txt, on-s3-t1-915-eco.txt.
+- tools/judge_w3.py (f11661b, then the final commit): plays a world_3 quarter (job's simulator, imported
+  read-only; httpx stubbed when absent) against a service and judges every plan with model_s3's judge.
+  `python tools/judge_w3.py --src stage-3 --profile standard|shared|staggered --seed N [--policy ..]
+  [--deployments --packages --advisories --days] [--cross] [--limit 240]`. Exit 0 no breach, 1 breach
+  or model and service parted or the world stopped the quarter, 3 time limit.
+  The model gets every POST the world sends (not the plans, not the reads) and keeps no `as_of` copies.
+  Rule 4's "does a set exist" is answered by an exact quick search (mend a broken requirement by moving
+  the required package into its range or the requiring one to a newer release); --cross compares it
+  with the model's try-every-one search.
+  On 915336e, default policy, full quarters, seed 1: standard 90 plans / 4851 upgrades / 2 plans below
+  their slots; shared 90 / 4747 / 9; staggered 90 / 4468 / 3. No breach, no search cut off, model and
+  service never parted; about 95 s a quarter. Small shared quarter (seed 3, 20 deployments, 30 days)
+  with --cross: 30 plans, 758 cross checks, 0 different.
+  It reports planted faults (../st-work/judge3_sens.py, in the model only): rule 3 made too strict gives
+  13 breaches, rule 4 made too strict 27.
 - Open: nothing of mine. A rerun is owed again if the product code changes after 915336e (the working
   tree held uncommitted changes to stage-3/app/policy_start.py and rule3.py during these runs; they
   are not in the figures).

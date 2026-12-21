@@ -209,13 +209,14 @@ class Tap:
         day, slots = asked["day"], asked["slots"]
         self.plans += 1
         wrong = self.model.judge(answer, day, slots)
-        upgrades = answer["plan"]["upgrades"] if not wrong or isinstance(answer.get("plan"), dict) else []
+        plan = answer.get("plan") if isinstance(answer, dict) else None
+        upgrades = plan.get("upgrades") if isinstance(plan, dict) else None
         if isinstance(upgrades, list):
             self.upgrades += len(upgrades)
             try:
                 self.below += self.model.slots_of(upgrades) < slots
             except (KeyError, TypeError):
-                pass
+                pass                                     # a misshapen upgrade: the judge has said so
         if wrong:
             self.breaches += 1
             for line in wrong[:3]:
