@@ -445,3 +445,19 @@ is on exposures open over 30 days. On shared, wren alone is 34-35 %. Outputs ../
 - Outputs ../st-work/s3-all-234c93a.txt, s3-all-234c93a-base.txt, drive3-234-base-1100.txt,
   drive3-234-unset-1300.txt.
 - Open: nothing of mine. A rerun is owed again if the product code changes after 234c93a.
+
+## Stage 3 — tools/check_candidate.py (21 Dec)
+
+- `python tools/check_candidate.py --src <stage-3 folder> [--policy unset] [--seeds 1-3] [--parts
+  tests,judge,loss] [--jobs 14] [--limit 270] [--python <exe with httpx>] [--keep <folder>]`: one
+  candidate through (1) tests/stage-3 under the policy and under baseline, (2) judge_w3 on the three
+  profiles at seed 1, (3) tools/loss.py --world 3 on the three profiles over the seeds, total against
+  the bc604da figures of bc92c2b (starting policy and that commit's default). One screen, PASS or FAIL
+  per part; exit 0 all pass, 1 a part failed, 3 the time limit stopped a run. The loss part fails when
+  a quarter broke or the total is above the starting policy's.
+- Tried on the 234c93a snapshot, default policy, seeds 1-3: 14 runs side by side in 127 s, PASS on all
+  three parts. Tests 115 and 115; judge 90 plans per profile, 2, 9 and 3 below their slots, no breach;
+  loss 2117304680 = 0.9181 of the starting policy's, each quarter equal to the bc92c2b figure;
+  slowest answer 0.405 s under that load. Screen: ../st-work/cand-234c93a-screen.txt.
+- With --limit 25 it ends with exit 3, every part FAIL, and the three services loss.py had started
+  are gone (checked by their process numbers).
