@@ -1076,3 +1076,58 @@ dated and the lowest `known` (`app/upgrade.py`). Tests: `tests/test_s4_acceptanc
 Not covered by a test of mine: `known` with a late scan of a deployment whose packages come in through
 requirements (`via` on that day), and "Upgrades that fail" beyond the Spec Tester's S4-36 (no code of its own:
 what a deployment runs comes from its scans only).
+
+## Stage 4 — improvement (Lead's go 74925430; clock 21 Dec 05:37 at the start, box ends 07:07)
+
+The number: the plan loss of `world_4` quarters (profiles standard, shared, staggered, interrupted), measured
+with the job's tool (`tools/loss.py --world 4`; my runs call its `play` on one quarter each, one service per
+quarter, a fresh data folder, ports 18801 on). The starting version is `PLAN_POLICY=baseline` as it stands at
+7c02c5f ("The policy of stage 3 applies, with every open exposure accepted on the plan's day left off the
+list"); the default at the start of the step is `bundle`, the way stage 3 kept, with accepted exposures left
+off.
+
+### Where the loss comes from (seed 1, default size, one quarter of every profile, 05:39–05:42)
+
+| profile | loss, baseline | loss, `bundle` | `bundle` / baseline |
+|---|---|---|---|
+| standard | 266019955 | 135711670 | 0.510 |
+| shared | 359249288 | (below) | |
+| staggered | 342080249 | (below) | |
+| interrupted | 379239963 | 187584598 | 0.495 |
+
+What became of the upgrades the plans offered (counted by wrapping the tool's own step that carries a plan
+out; nothing of this is in the product):
+
+| profile, policy | upgrades offered | carried out | already carried out, its scan still to come | the team failed it | the team carried out nothing that day |
+|---|---|---|---|---|---|
+| standard, baseline | 3261 | 78.0 % | 13.8 % | 8.2 % | 0 |
+| shared, baseline | 3232 | 81.9 % | 7.9 % | 10.1 % | 0 |
+| staggered, baseline | 3396 | 82.0 % | 8.2 % | 9.8 % | 0 |
+| interrupted, baseline | 3379 | 69.2 % | 4.3 % | 8.7 % | 17.7 % |
+| standard, `bundle` | 5672 | 79.3 % | 11.8 % | 8.9 % | 0 |
+| interrupted, `bundle` | 6446 | 70.0 % | 3.4 % | 7.7 % | 19.0 % |
+
+Other shares: the loss counted with the flags as the service was told them is 0.96–0.98 of the true loss, so
+exploits found late cost 2–4 %; 99.6 % of the pairs that truly weigh were told to the service; 13–15 % of the
+pairs held are accepted and weigh 0.
+
+The situations, larger share first:
+1. A slot spent on an upgrade that was already carried out, because its scan is late: 8–14 % of the offers,
+   3–4 % on interrupted. The service sees the exposure still open and offers the same upgrade again.
+2. A slot spent on a team that carries out nothing for days: 18–19 % of the offers on interrupted.
+3. An upgrade the team failed: 8–10 % everywhere; one cannot know it before, only offer again after.
+4. Exploits found late: 2–4 % of the loss.
+5. Acceptances that end, amendments, withdrawals: small.
+
+### The ways (each rests on a sentence of the stage text)
+
+| way | kind | sentence | idea |
+|---|---|---|---|
+| `doubt` | counts what is likely to come | "A team may fail to carry out an upgrade of a plan. The deployment then runs what it ran before, and the scanner reports a change only when there is one (§8)." with "A scan's `day` may be up to 14 lower than the highest accepted `day`." | an upgrade offered before and not yet followed by a scan of its deployment either failed or waits for a late scan; it is weighed by the share of such earlier offers that turned out carried out, counted from the service's own plans and scans |
+| `hold` | holds a choice back | the same two sentences | such an upgrade is not chosen at all while a scan dated the day after its offer may still come (15 days); the starting policy's finish still adds it when a slot would stay free |
+| `crew` | weighs gain against what it uses up | "A team may fail to carry out an upgrade of a plan." | an upgrade is weighed by its team's share of offers carried out on the last days, the day before counting twice the day before that, from the service's records |
+| `sure` | chooses together | both | `doubt` and `crew` together |
+
+No figure comes from the tool: the shares are counted while the service runs (`app/trust.py`), the 15 days are
+the 14 of "Late scans" and one for the day after the plan. All four finish the starting policy's way, so
+rules 3 and 4 hold as under `bundle`.

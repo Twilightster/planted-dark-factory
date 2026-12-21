@@ -16,7 +16,7 @@ import bisect
 import os
 
 from . import (accepted, policy_ahead, policy_bundle, policy_common, policy_fade, policy_gain, policy_group, policy_guard,
-               policy_odds, policy_ride, policy_spare, policy_start, versions)
+               policy_odds, policy_ride, policy_spare, policy_start, trust, versions)
 
 DEFAULT = "bundle"
 
@@ -100,6 +100,19 @@ def listed(policy):
     return plan
 
 
+def trusting(mode):
+    """A way of stage 4: "bundle" with each upgrade weighed by what the records say of such offers (trust)."""
+    inner = listed(policy_bundle.plan)
+
+    def plan(state, day, slots):
+        trust.begin(mode)
+        try:
+            return inner(state, day, slots)
+        finally:
+            trust.end()
+    return plan
+
+
 POLICIES = {
     "baseline": baseline,
     "gain": settled(policy_gain.plan),
@@ -113,6 +126,10 @@ POLICIES = {
     "guard": settled(policy_ride.plan_guard),
     "fit": listed(policy_bundle.plan_fit),
     "bundle": listed(policy_bundle.plan),
+    "doubt": trusting("doubt"),
+    "hold": trusting("hold"),
+    "crew": trusting("crew"),
+    "sure": trusting("sure"),
 }
 
 

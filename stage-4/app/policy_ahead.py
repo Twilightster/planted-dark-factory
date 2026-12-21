@@ -16,6 +16,7 @@ the same and leaves out the windows on days the deployment is frozen; 0 adds not
 import os
 
 from . import policy_common as common
+from . import trust
 
 DAYS = 7
 
@@ -148,6 +149,7 @@ def kept_value(state, day, horizon, chance_of=None):
     is the daily chance it becomes exploited, when a way counts that in (see policy_odds).
     """
     kept = {}
+    factor = trust.factors(state, day)   # stage 4: how likely the upgrade is carried out and still owed
 
     def value(pair, left):
         if pair.same is None:
@@ -160,7 +162,9 @@ def kept_value(state, day, horizon, chance_of=None):
                 unit = kept[key] = value_over(state, pair, left, day, pair.same[3], chance_of)
             finally:
                 pair.crit = crit
-        return pair.crit * unit
+        if factor is None:
+            return pair.crit * unit
+        return pair.crit * unit * factor(pair.dep_id, pair.package)
     return value
 
 

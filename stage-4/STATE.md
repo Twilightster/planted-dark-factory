@@ -25,3 +25,10 @@
 - Slice 5: the dashboard shows an accepted exposure ("accepted to day N" beside the fix-by day, in place of the days late; the state word stays as the stage-2 text fixes it). Opened in headless Chrome at 390 and 1280 px with long ids: the narrow row was up to 409 px tall (the middle column collapsed to one letter per line); it is now two lines per row (61 px), no sideways scroll; desktop rows 39 px as before. Dashboard unit tests 3 OK.
 - Group 3 is reported to the Lead. Not yet run for stage 4: container build with the network off, world_4 (they belong to the stage-ready report).
 - Next: what the Lead hands over (review fixes, the improvement step, the stage-ready report).
+
+## Improvement step (Lead's go 74925430, started 05:37, box ends 07:07)
+
+- Slice 1: where the loss of the starting version comes from (NOTES-builder.md, "Stage 4 — improvement") and the
+  code of four ways, not measured yet: `app/trust.py` (`doubt`, `hold`, `crew`, `sure`), a factor in
+  `policy_ahead.kept_value`, names in `planner.POLICIES`. The default is still `bundle`; baseline untouched.
+- Next: measure the four ways and `bundle` on all four profiles with seed 1, then more seeds for the better ones.
