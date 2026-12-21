@@ -1,0 +1,18 @@
+$ git diff --stat 234c93a e5cd156 -- stage-3/app
+ stage-3/app/load.py          |  59 ++++++++++
+ stage-3/app/planner.py       |  19 +++-
+ stage-3/app/policy_bundle.py | 254 +++++++++++++++++++++++++++++++++++++++++++
+ stage-3/app/policy_common.py |  16 ++-
+ stage-3/app/rule3.py         |   9 +-
+ stage-3/app/service.py       |  17 ++-
+ 6 files changed, 360 insertions(+), 14 deletions(-)
+$ git diff 234c93a e5cd156 -- stage-3/app/requires.py | wc -l
+0
+$ git diff 234c93a e5cd156 -- stage-3/app/past.py | wc -l
+0
+$ git diff 234c93a e5cd156 -- stage-3/app/state.py | wc -l
+0
+$ git diff 234c93a e5cd156 -- stage-3/app/upgrade.py | wc -l
+0
+$ git diff --stat e5cd156 848e929 -- tests/stage-3 (tests in clone vs e5cd156)
+status: 0 dirty
