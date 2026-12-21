@@ -1,4 +1,4 @@
-Stages in job: 4. Finished: 1 (verdict 9363742), 2 (verdict 6c5820c). Current: stage 3.
+Stages in job: 4. Finished: 1 (verdict 9363742), 2 (verdict 6c5820c), 3 (verdict 91bd7f6). Current: stage 4.
 
 # Lead notes
 - Run started 2026-12-20. Seats: builder-c10, spec-tester-c10, reviewer-c10, timekeeper (watch program).
@@ -64,3 +64,5 @@ Stages in job: 4. Finished: 1 (verdict 9363742), 2 (verdict 6c5820c). Current: s
 - 04:12 Spec Tester recheck e5cd156 PASS (4da7392): tests 127 both, judge 810 plans 0 breaches, 9/9 played out, slowest 0.363 s, loss 0.3874 of baseline (std 0.4895, shared 0.3660, stag 0.3417), seed-1 spread 0.05-0.34 %, drive_s3 0 differences. Reviewer tagged to start the measure (seeds 7-9).
 
 - 04:18 Reviewer measure (d5052d3): seeds 7-9, all profiles, improved/starting = 0.3332 (std 0.4150, shared 0.3078, stag 0.3011), lower on 9/9, 0 broken, slowest 0.398 s. Totals: starting 2,484,042,457, improved 827,676,738. Verdict step sent on 61e9abc (stage-3 final; only STATE.md since e5cd156).
+
+- 04:29 STAGE 3 PASSED: verdict 91bd7f6 on b6502d8 (stage-3 = 61e9abc). RULES S3 42/42 done. PB: team 8/8, harness 3/8. Loss: starting 2,306,178,349 vs improved 893,517,052 seeds 1-3 (0.3874); seeds 7-9 0.3332. Opening stage 4.
