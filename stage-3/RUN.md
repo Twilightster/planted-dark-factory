@@ -44,7 +44,9 @@ sets are left to the starting policy's finish), `PLAN_SET_GUESS` (unset: sets ar
 any single choice is taken; a number g: a set is looked for when g times its exposure's own
 weight comes up), `PLAN_CLOCK_SHARE` (default 0.25: the share of the answer time after which a
 plan stops improving and finishes the quick way; 0 stops at once and gives the starting
-policy's plan), `PLAN_TIME_LIMIT` (default 1.0 seconds).
+policy's plan), `PLAN_ANSWER_SHARE` (default 0.5: the share of the answer time a plan's answer
+aims at; the time the uncut part of the last five plans took is taken off it),
+`PLAN_TIME_LIMIT` (default 1.0 seconds).
 
 The starting policy for comparison:
 

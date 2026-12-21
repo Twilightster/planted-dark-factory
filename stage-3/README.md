@@ -113,8 +113,10 @@ default of before the stage 3 improvement step, `fit` is `bundle` without the se
 works against a clock: looking for sets stops once a quarter of the one second an answer may
 take has passed since the call came in (`PLAN_CLOCK_SHARE`, default 0.25); the time the calls
 waiting behind the plan are expected to take, from the service's own running mean of a read's
-time, counts against it. What is left is filled the quick way, and with no time left at all the
-plan is the starting policy's. Such an answer keeps every rule but can differ from one run to
+time, counts against it. So does the part of a plan the clock cannot cut (its tables before, the
+starting policy's finish after), as timed in the last five plans: the answer aims at half the
+answer time (`PLAN_ANSWER_SHARE`), so a slow machine gets less improving work. What is left is
+filled the quick way, and with no time left at all the plan is the starting policy's. Such an answer keeps every rule but can differ from one run to
 the next.
 
 ## Durability

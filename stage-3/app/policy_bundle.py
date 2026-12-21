@@ -224,16 +224,18 @@ def plan(state, day, slots, ranked_of, sets=True):
     proposed = policy_ride.plan(state, day, slots)
     if not state.req_keys:
         return proposed   # no release requires anything: the stage 2 rules are all there is
+    began = time.monotonic()
     if slots_mod.count(proposed, versions.key) < slots:
         # The day's slots are not scarce: finished the starting policy's way, a plan that still
         # has a slot free leaves out nothing rule 4 could add, so there is no order to improve.
+        # With the clock out it is the answer in any case: a full plan that keeps every rule.
         build = policy_start.Build(state, slots)
         build.offer(proposed)
         build.rank(ranked_of())
         upgrades = build.run()
-        if not build.slots.full():
+        if not build.slots.full() or clock.expired():
+            load.plan_rest(time.monotonic() - began)
             return upgrades
-    began = time.monotonic()
     build = policy_start.Build(state, slots)
     weigher = Weigher(state, day, slots)
     rest = time.monotonic() - began   # the tables before and the finish after: what the clock does not cut
