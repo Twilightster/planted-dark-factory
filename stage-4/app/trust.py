@@ -44,7 +44,9 @@ LEVELS = 4     # levels 0, 1, 2 and "3 or more"
 SPAN = 4       # days between two days with offers of one team: 1, 2, 3 and "4 or more"
 MODES = {"doubt": {"doubt"}, "hold": {"hold"}, "crew": {"crew"}, "sure": {"doubt", "crew"},
          "late": {"late"}, "both": {"late", "crew"}, "calm": {"hold", "crew"},
-         "spell": {"spell"}, "wait": {"hold", "spell"}, "chance": {"late", "spell"}}
+         "spell": {"spell"}, "wait": {"hold", "spell"}, "chance": {"late", "spell"},
+         "even": {"hold", "even"}, "clear": {"hold", "clear"}, "quick": {"hold", "quick"},
+         "fresh": {"hold", "fresh"}}
 
 _mode = [None]   # the way of the plan being made (one plan at a time: the service holds one lock)
 
@@ -138,6 +140,9 @@ def factors(state, today):
         return None
     doubt, hold, crew, late = "doubt" in mode, "hold" in mode, "crew" in mode, "late" in mode
     spell = "spell" in mode
+    even, clear, quick, fresh = "even" in mode, "clear" in mode, "quick" in mode, "fresh" in mode
+    crew = crew or even or clear or quick or fresh
+    fade = 0.0 if fresh else 0.25 if quick else 0.5
     by_team = {}                  # team -> {day: [offers, shown by the next day, shown]}
     waits = [0] * (WAIT + 1)      # waits[k]: offers carried out whose scan came k days after its own day
     day_of = _arrivals(state)
@@ -148,7 +153,7 @@ def factors(state, today):
     deployments = state.deployments
     for day in sorted(d for d in state.plans if d < today):
         age = today - day
-        share = 0.5 ** (age - 1) if crew and age <= 10 else 0.0
+        share = fade ** (age - 1) if crew and age <= 10 else 0.0
         for up in state.plans[day]["upgrades"]:
             dep_id, package = up["deployment_id"], up["package"]
             dep = deployments.get(dep_id)
@@ -185,6 +190,13 @@ def factors(state, today):
     rate = [min(1.0, (carried[lv] + 1.0) / (offered[lv] + 1.0) / first) for lv in range(LEVELS)]
     rate[0] = 1.0
     crews = {team: (team_c[team] + 1.0) / (n + 1.0) for team, n in team_n.items()}
+    if (even or clear or quick or fresh) and sum(team_c.values()):
+        usual = sum(team_c.values()) / sum(team_n.values())     # the share of all teams, weighted alike
+        crews = {}
+        for team, n in team_n.items():
+            if clear and team_c[team] / n >= usual - 2.0 * (usual * (1.0 - usual) / n) ** 0.5:
+                continue                                         # within what chance alone gives
+            crews[team] = min(1.0, (team_c[team] + usual) / (n + 1.0) / usual)
     if spell:
         crews = _spells(by_team, today)
 

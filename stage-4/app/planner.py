@@ -16,7 +16,7 @@ import bisect
 import os
 
 from . import (accepted, policy_ahead, policy_bundle, policy_common, policy_fade, policy_gain, policy_group, policy_guard,
-               policy_odds, policy_ride, policy_spare, policy_start, trust, versions)
+               policy_odds, policy_ride, policy_spare, policy_start, policy_waived, trust, versions)
 
 DEFAULT = "bundle"
 
@@ -47,8 +47,11 @@ def in_window(state, dep_id, day):
     return day % 7 in state.values_on(dep_id, day)[1]
 
 
-def candidates(state, day):
-    """Every open exposure a plan for this day may close: [(weight, dep_id, adv_id, version)]."""
+def candidates(state, day, waived_only=False):
+    """Every open exposure a plan for this day may close: [(weight, dep_id, adv_id, version)].
+
+    With waived_only, the ones left off instead: those accepted on the plan's day (policy_waived).
+    """
     found = []
     advisories = state.advisories
     for dep_id, mine in state.open.items():
@@ -60,7 +63,7 @@ def candidates(state, day):
         running = state.deployments[dep_id]["packages"]
         waived = accepted.of_day(state, dep_id, day)   # stage 4: accepted on the plan's day, left off the list
         for adv_id, (opened, due) in mine.items():
-            if adv_id in waived:
+            if (adv_id in waived) != waived_only:
                 continue
             adv = advisories[adv_id]
             package = adv["package"]
@@ -113,6 +116,14 @@ def trusting(mode):
     return plan
 
 
+def sparing(inner):
+    """A way of stage 4: what the plan leaves free goes to exposures accepted on the day (policy_waived)."""
+    def plan(state, day, slots):
+        clock = policy_common.Clock()
+        return policy_waived.extend(state, day, slots, inner(state, day, slots), clock, candidates)
+    return plan
+
+
 POLICIES = {
     "baseline": baseline,
     "gain": settled(policy_gain.plan),
@@ -136,6 +147,13 @@ POLICIES = {
     "spell": trusting("spell"),
     "wait": trusting("wait"),
     "chance": trusting("chance"),
+    "even": trusting("even"),
+    "mend": sparing(trusting("hold")),
+    "mind": sparing(trusting("quick")),
+    "quick": trusting("quick"),
+    "fresh": trusting("fresh"),
+    "clear": trusting("clear"),
+    "quick": trusting("quick"),
 }
 
 
