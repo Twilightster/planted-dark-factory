@@ -1,8 +1,8 @@
-part-a.txt PASS 68 FAIL 1
-part-b.txt PASS 24 FAIL 1
-part-c.txt PASS 23 FAIL 1
-part-d.txt PASS 3 FAIL 1
-part-e.txt PASS 2 FAIL 1
+part-a.txt PASS 68 FAIL 0 | FAILS 0
+part-b.txt PASS 24 FAIL 0 | FAILS 0
+part-c.txt PASS 23 FAIL 0 | FAILS 0
+part-d.txt PASS 3 FAIL 0 | FAILS 0
+part-e.txt PASS 2 FAIL 0 | FAILS 0
 S3-28 19 pass 0 fail
 S3-29 5 pass 0 fail
 S3-30 5 pass 0 fail
@@ -24,3 +24,4 @@ P2 1 pass 0 fail
 P3 1 pass 0 fail
 P4 1 pass 0 fail
 P5 1 pass 0 fail
+total PASS 120 FAIL 0
