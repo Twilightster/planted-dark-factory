@@ -72,3 +72,8 @@
 - Plan written in NOTES-builder.md ("Stage 3, improvement step on the plan policy — the plan"): the breakdown
   of the baseline's loss first, then six ways (fit, bundle, bridge, whole, wager/guard on world_3, rides for
   sets), measuring and answer-time checks. No code change until the gate passes.
+- Breakdown of the baseline's loss measured 21 Dec 01:53-01:57 on 234c93a (scratch script, no change here):
+  of the weight a plan leaves open, 65-71 % is outside its windows that day, 24-27 % needs a set and finds every
+  slot taken, 3.5-5.8 % needs one upgrade and finds every slot taken, under 3 % nothing can close. The plan
+  closes 0.1 % with sets against 1.7-2.3 % with single upgrades. Table in NOTES-builder.md ("where the starting
+  policy's loss comes from"). Next: the improvement step when the Lead reports the gate, `bundle` first.

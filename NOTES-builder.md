@@ -704,3 +704,59 @@ as `closing_set` has and is measured at the largest size before anything else is
 
 **Not in the product:** no figure from the tool's code; a quantity the text does not give (how often a set is
 needed, what a window's slots usually are) comes only from the service's own records while it runs.
+
+### Stage 3 — where the starting policy's loss comes from (measured 21 Dec, 01:53 to 01:57; on 234c93a, no code change)
+
+How: `scratch-builder/breakdown_s3.py <port> <profile> <seed> <out.json>` (outside the repo) plays one quarter
+with `tools/loss.py`'s play on the service started with `PLAN_POLICY=baseline`. Before each `POST /plans` of the
+tool it takes `GET /_test/export`, restores it in its own process with the product's modules (read only) and puts
+every open exposure's weight of that day (stage-1 §11) into one situation. "One upgrade" = a version that closes
+it and that rule 3 allows on an empty plan; "a set" = none alone, `closing_set` on an empty plan finds one.
+Default size, seed 1, one quarter per profile, 90 plans each. The loss of each play is the baseline's known one
+(standard 226395759, shared 323625810, staggered 316092810).
+
+| situation of an open exposure on the day of a plan | standard | shared | staggered |
+|---|---|---|---|
+| **share of the weight that stays open after the plan** | | | |
+| deployment outside its windows that day, a release closes it | 65.1 % | 70.6 % | 69.5 % |
+| in a window, only a set would close it, every slot taken | 26.5 % | 23.6 % | 25.2 % |
+| — of that: set of 2 / 3 / 4 / 5 upgrades | 11.9 / 9.2 / 4.6 / 0.7 | 7.3 / 13.7 / 2.1 / 0.5 | 7.5 / 14.8 / 2.5 / 0.5 |
+| in a window, one upgrade would close it, every slot taken | 5.8 % | 3.9 % | 3.5 % |
+| outside its windows, no release closes it | 1.2 % | 0.9 % | 0.9 % |
+| in a window, no release closes it | 0.7 % | 0.4 % | 0.4 % |
+| in a window, a release closes it, rule 3 allows no upgrade and no set | 0.6 % | 0.4 % | 0.4 % |
+| frozen that day | 0.2 % | 0.2 % | 0.1 % |
+| in a window, closable, a slot free (rule 4 would be broken) | 0.0 % (3 rows) | 0.0 % (47 rows) | 0.0 % (7 rows) |
+| **share of all open weight at plan time** | | | |
+| closed by the plan with one upgrade | 2.3 % | 1.7 % | 1.7 % |
+| closed by the plan with a set | 0.1 % | 0.1 % | 0.1 % |
+| **slots over the quarter** | | | |
+| slots given / taken; plans with every slot taken | 1320 / 1299; 88 of 90 | 1320 / 1252; 80 of 90 | 1320 / 1296; 87 of 90 |
+| upgrades; of them plain (a slot each) | 3269; 933 | 3184; 915 | 3335; 963 |
+
+What it says:
+
+- A plan can touch about a third of the open weight on its day; the rest waits for its deployment's window.
+  That part is not lost to the policy on that day, but it is the weight that arrives at each window, so what a
+  window's plan leaves is paid for seven or more days. The slots are the scarce thing: 80 to 88 of 90 plans end
+  with every slot taken.
+- **Of what a plan could have closed and left, four fifths to seven eighths need a set** (23.6 to 26.5 points
+  against 3.5 to 5.8 for single upgrades), and the plan closes almost none of it: 0.1 % of the weight is closed
+  with a set against 1.7 to 2.3 % with single upgrades. The text's policy adds a set only "when a walk adds
+  nothing", and with slots short the walks take every slot first. An exposure that waits for a set weighs about
+  five times one that waits for a single upgrade (same number of rows, 61 224 against 61 820 on standard). Sets
+  are small: two or three upgrades hold 21 of the 26.5 points on standard, 21 of 23.6 on shared.
+- The single upgrades left for want of a slot are 3.5 to 5.8 %; what no plan can close (no release, rule 3
+  allows nothing, frozen) is under 3 % together.
+- The rows "a slot free" are too few to weigh (under 0.05 %); they sit in plans the tool asked for with slots
+  left over and were not looked at one by one.
+
+So the ways aim in this order: `bundle` (a set weighed by the weight it closes per slot against single
+upgrades, sets of two and three first), then `whole` and rides for sets (a set whose upgrades share slots already
+taken costs less), then `fit` for the single upgrades; `bridge` and the ways for what is outside the windows
+come after. The guess in the plan above is confirmed in its second half (sets wait behind single upgrades).
+
+Not checked: the script's row-by-row comparison of its plan with the service's answer reported "differs" on
+every day, because the answer's rows carry more fields than the planner's (`shown(u)` in handlers/plans.py); the
+equal loss figures are the evidence that the play was the baseline. One seed per profile only. The Spec
+Tester's `--breakdown` of `tools/loss.py` (not committed yet at 01:57) has not been run beside this.
