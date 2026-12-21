@@ -1180,3 +1180,36 @@ What the measurements say:
 - Weighing a team helps only where teams differ (interrupted: 0.491 -> 0.438 with `quick`); against 1 it
   costs on the other profiles (`calm` 0.461 on standard), against the usual share it does not.
 - The two that measured best on seed 1: `quick` (0.4223) and `sharp` (0.4277).
+
+### The two best on inputs not used before (seeds 4, 5, 6, default size, all four profiles; 06:05–06:25)
+
+| way, seed | standard | shared | staggered | interrupted | all four | slowest (six runs at once) |
+|---|---|---|---|---|---|---|
+| `quick`, 4 | 55713941 | 76276612 | 67563517 | 91751865 | 291305935 | 0.35 |
+| `sharp`, 4 | 55584570 | 74938811 | 67637699 | 90003367 | 288164447 | 0.34 |
+| `quick`, 5 | 102354988 | 117557157 | 102059335 | 140263999 | 462235479 | 0.62 |
+| `sharp`, 5 | 99836219 | 116816472 | 99904312 | 131281983 | 447838986 | 0.58 |
+| `quick`, 6 | 68138299 | 74357919 | 68972696 | 85276444 | 296745358 | 0.40 |
+| `sharp`, 6 | 68479181 | 72784100 | 69742380 | 86395493 | 297401154 | 0.34 |
+| `quick`, 4–6 | 226207228 | 268191688 | 238595548 | 317292308 | **1050286772** | 0.62 |
+| `sharp`, 4–6 | 223899970 | 264539383 | 237284391 | 307680843 | **1033404587** | 0.58 |
+
+`sharp` has the lower total on the twelve unseen inputs (0.984 of `quick`; lower on 8 of the 12), so `sharp` is
+kept and is `planner.DEFAULT`. On seed 1 `quick` was the lower one (0.4223 against 0.4277), by the interrupted
+quarter alone; the number that counts is the one on inputs not seen before. `bundle`, the default of before the
+step, on seed 6: standard 76553001 and interrupted 96285846, so `sharp` is 0.895 and 0.897 of it there (seed 1:
+0.912 on all four). Baseline was not run on seeds 4–6.
+
+The starting version is `PLAN_POLICY=baseline`, unchanged by this step; it can be rebuilt from 7c02c5f, where
+the step began (the default there was `bundle`, still reachable as `PLAN_POLICY=bundle`).
+
+Kept only because the tests hold (06:26–06:28, on 73c4386): `python -m unittest discover -s tests` in `stage-4/`
+263 tests OK; `python tests/stage-4/local.py --src stage-4` 62 run, OK (1 skipped) with no settings and 62 OK
+with `PLAN_POLICY=baseline`.
+
+Left untried: exploits found late ("a flag with `since` makes past days exploited": an advisory weighed by the
+share of earlier advisories of its kind that were flagged later, 2–4 % of the loss); amendments ("moves severity
+and fix_by from its day on") beyond what the weight of the day already gives; an acceptance about to end weighed
+ahead of its `until` (only free slots were tried, `mend`/`mind`); `sure`, `chance`, `mend` unmeasured; baseline
+and `bundle` on all of seeds 4–6; the weights of `sharp` (the ten days, the four-to-one fading, the two standard
+deviations) were not tuned one at a time.
