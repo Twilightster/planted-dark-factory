@@ -1,0 +1,5 @@
+started pid 29916 on port 18572, data C:\Users\HP\AppData\Local\Temp\loss-data-e6gikf04
+world 3 shared seed 7 [default] loss 333264823  (calls 9626, slowest 0.106 s, wall 87.3 s)
+stopped pid 29916
+TOTAL loss 333264823 over 1 quarters; broken 0 []; slowest answer 0.106 s
+exit 0

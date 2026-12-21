@@ -1,0 +1,5 @@
+started pid 32384 on port 18574, data C:\Users\HP\AppData\Local\Temp\loss-data-8nmuaw8l
+world 3 shared seed 8 [default] loss 276140365  (calls 9761, slowest 0.128 s, wall 87.7 s)
+stopped pid 32384
+TOTAL loss 276140365 over 1 quarters; broken 0 []; slowest answer 0.128 s
+exit 0

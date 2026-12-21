@@ -1,0 +1,11 @@
+[
+ {
+  "seed": 7,
+  "size": "default",
+  "profile": "standard",
+  "loss": 234418135,
+  "calls": 9412,
+  "slowest_s": 0.242,
+  "wall_s": 86.8
+ }
+]

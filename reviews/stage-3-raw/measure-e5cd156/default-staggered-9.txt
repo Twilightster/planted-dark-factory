@@ -1,0 +1,5 @@
+started pid 32616 on port 18570, data C:\Users\HP\AppData\Local\Temp\loss-data-n5_8rk02
+world 3 staggered seed 9 [default] loss 69143164  (calls 10438, slowest 0.139 s, wall 92.6 s)
+stopped pid 32616
+TOTAL loss 69143164 over 1 quarters; broken 0 []; slowest answer 0.139 s
+exit 0

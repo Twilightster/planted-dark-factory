@@ -1,0 +1,5 @@
+started pid 43568 on port 18568, data C:\Users\HP\AppData\Local\Temp\loss-data-espchpdq
+world 3 staggered seed 8 [default] loss 109755161  (calls 10238, slowest 0.325 s, wall 105.1 s)
+stopped pid 43568
+TOTAL loss 109755161 over 1 quarters; broken 0 []; slowest answer 0.325 s
+exit 0

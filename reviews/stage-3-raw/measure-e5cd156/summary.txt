@@ -1,0 +1,14 @@
+standard 7 baseline 234418135 default 92364273 ratio 0.3940
+standard 8 baseline 190695313 default 102111856 ratio 0.5355
+standard 9 baseline 220458581 default 73422349 ratio 0.3330
+standard TOTAL baseline 645572029 default 267898478 ratio 0.4150
+shared 7 baseline 333264823 default 105115213 ratio 0.3154
+shared 8 baseline 276140365 default 110040813 ratio 0.3985
+shared 9 baseline 322655524 default 71744523 ratio 0.2224
+shared TOTAL baseline 932060712 default 286900549 ratio 0.3078
+staggered 7 baseline 335887076 default 93979386 ratio 0.2798
+staggered 8 baseline 254508535 default 109755161 ratio 0.4312
+staggered 9 baseline 316014105 default 69143164 ratio 0.2188
+staggered TOTAL baseline 906409716 default 272877711 ratio 0.3011
+ALL baseline 2484042457 default 827676738 ratio 0.3332
+slowest 0.398 default-shared-7.txt

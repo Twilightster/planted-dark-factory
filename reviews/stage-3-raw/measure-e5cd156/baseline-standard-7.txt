@@ -1,0 +1,5 @@
+started pid 44732 on port 18567, data C:\Users\HP\AppData\Local\Temp\loss-data-eylsu1n1
+world 3 standard seed 7 [default] loss 234418135  (calls 9412, slowest 0.242 s, wall 86.8 s)
+stopped pid 44732
+TOTAL loss 234418135 over 1 quarters; broken 0 []; slowest answer 0.242 s
+exit 0

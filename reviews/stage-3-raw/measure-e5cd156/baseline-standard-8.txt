@@ -1,0 +1,5 @@
+started pid 45016 on port 18569, data C:\Users\HP\AppData\Local\Temp\loss-data-2g5rkpbp
+world 3 standard seed 8 [default] loss 190695313  (calls 9563, slowest 0.164 s, wall 87.1 s)
+stopped pid 45016
+TOTAL loss 190695313 over 1 quarters; broken 0 []; slowest answer 0.164 s
+exit 0
