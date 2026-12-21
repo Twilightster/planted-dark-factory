@@ -1,0 +1,21 @@
+PASS [default] C13 example slots 5: checker LAWFUL; plan [('d1', 'wren', 'api', '2.0.0'), ('d1', 'wren', 'libz', '1.1.0'), ('d1', 'wren', 'worker', '2.0.0')]; expected [('d1', 'wren', 'api', '2.0.0'), ('d1', 'wren', 'libz', '1.1.0'), ('d1', 'wren', 'worker', '2.0.0')]
+PASS [default] C13 example slots 3: checker LAWFUL; plan [('d1', 'wren', 'api', '2.0.0'), ('d1', 'wren', 'libz', '1.1.0'), ('d1', 'wren', 'worker', '2.0.0')]; expected [('d1', 'wren', 'api', '2.0.0'), ('d1', 'wren', 'libz', '1.1.0'), ('d1', 'wren', 'worker', '2.0.0')]
+PASS [default] C13 example slots 2: checker LAWFUL; plan []; expected []
+PASS [default] C13 example slots 1: checker LAWFUL; plan []; expected []
+PASS [default] C13 example slots 0: checker LAWFUL; plan []; expected []
+PASS [default] C14 two deployments slots 3: checker LAWFUL; plan [('d1', 'wren', 'api', '2.0.0'), ('d1', 'wren', 'libz', '1.1.0'), ('d1', 'wren', 'worker', '2.0.0'), ('d2', 'wren', 'api', '2.0.0'), ('d2', 'wren', 'libz', '1.1.0'), ('d2', 'wren', 'worker', '2.0.0')]
+PASS [default] C14 two deployments slots 6: checker LAWFUL; plan [('d1', 'wren', 'api', '2.0.0'), ('d1', 'wren', 'libz', '1.1.0'), ('d1', 'wren', 'worker', '2.0.0'), ('d2', 'wren', 'api', '2.0.0'), ('d2', 'wren', 'libz', '1.1.0'), ('d2', 'wren', 'worker', '2.0.0')]; expected [('d1', 'wren', 'api', '2.0.0'), ('d1', 'wren', 'libz', '1.1.0'), ('d1', 'wren', 'worker', '2.0.0'), ('d2', 'wren', 'api', '2.0.0'), ('d2', 'wren', 'libz', '1.1.0'), ('d2', 'wren', 'worker', '2.0.0')]
+PASS [default] C14 two deployments slots 2: checker LAWFUL; plan []; expected []
+PASS [default] C25 fewest-upgrade set slots 5: checker LAWFUL; plan [('d1', 'wren', 'api', '2.0.0'), ('d1', 'wren', 'libz', '1.1.0')]
+PASS [default] C25 fewest-upgrade set slots 2: checker LAWFUL; plan [('d1', 'wren', 'api', '2.0.0'), ('d1', 'wren', 'libz', '1.1.0')]; expected [('d1', 'wren', 'api', '2.0.0'), ('d1', 'wren', 'libz', '1.1.0')]
+PASS [default] C25 walk again after a set slots 4: checker LAWFUL; plan [('d1', 'wren', 'api', '2.0.0'), ('d1', 'wren', 'libz', '1.1.0'), ('d1', 'wren', 'worker', '2.0.0'), ('d2', 'plain', 'zz', '1.1.0')]; expected [('d1', 'wren', 'api', '2.0.0'), ('d1', 'wren', 'libz', '1.1.0'), ('d1', 'wren', 'worker', '2.0.0'), ('d2', 'plain', 'zz', '1.1.0')]
+PASS [default] C25 single before set slots 3: checker LAWFUL; plan [('d2', 'plain', 'zz', '1.1.0')]
+PASS [default] C25 a single that fits only after the set slots 4: checker LAWFUL; plan [('d1', 'wren', 'api', '2.0.0'), ('d1', 'wren', 'libz', '1.1.0'), ('d1', 'wren', 'tool', '2.0.0'), ('d1', 'wren', 'worker', '2.0.0')]
+PASS [default] C25 a single that fits only after the set slots 3: checker LAWFUL; plan [('d1', 'wren', 'api', '2.0.0'), ('d1', 'wren', 'libz', '1.1.0'), ('d1', 'wren', 'worker', '2.0.0')]
+PASS [default] C11 reading 1 (ghost) slots 1: checker LAWFUL; plan [('d1', 'wren', 'libz', '1.2.0')]; expected [('d1', 'wren', 'libz', '1.2.0')]
+PASS [default] C11 example with libz 1.1.0 yanked slots 3: checker LAWFUL; plan []; expected []
+PASS [default] C11 example frozen slots 3: checker LAWFUL; plan []; expected []
+PASS [default] C11 example day after the freeze slots 3: checker LAWFUL; plan [('d1', 'wren', 'api', '2.0.0'), ('d1', 'wren', 'libz', '1.1.0'), ('d1', 'wren', 'worker', '2.0.0')]; expected [('d1', 'wren', 'api', '2.0.0'), ('d1', 'wren', 'libz', '1.1.0'), ('d1', 'wren', 'worker', '2.0.0')]
+stopped service pid 11788
+FAILED 0
+exit 0

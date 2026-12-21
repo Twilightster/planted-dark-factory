@@ -1,0 +1,44 @@
+started pid 13080
+PASS S3-01 example release -> 201 with requires as sent; replay identical 
+PASS S3-02 10 entries -> 201, all ten shown 
+PASS S3-02 11 entries on day 7 -> 422 validation_failed 
+PASS S3-02 after the 422: app 1.0.1 with 10 on day 1 -> 201 (nothing released, day did not rise to 7) 
+PASS S3-03 no requires -> record requires [] 
+PASS S3-03 heron requires [] -> 201 requires [] 
+PASS S3-04/C1/C2 26 bad requires shapes (incl. ecosystem field, wren 1.0.0 = 1.0.0+b) -> each 422 
+PASS S3-04 nothing released after the 422s: app 1.0.0 then -> 201 
+PASS S3-05 heron ranges in heron order (2.0rc1<2.0 ok; 2.0/2.0.0, post1/2.0, wren text -> 422) 
+PASS S3-05 bounds shown as sent (1.0, 2.0.0.0) 
+PASS S3-05 plain release with bound 2.0 -> 422 
+PASS C2 crane range 1:0.1 .. 2.0~rc1 -> 422 (epoch 1 is newer than 2.0~rc1) 
+PASS C2 crane range 2.0~rc1 .. 2.0 -> 201 
+PASS S3-06 requiring its own package -> 422 
+PASS S3-07 same package twice -> 422 
+PASS S3-07 three different -> 201; reading 2: shown in the order sent (zz, libz2, libz) 
+PASS S3-08 ghost not released -> 201; scan 200; deployment shows app only 
+PASS S3-09 bad requires with team token -> 403 
+PASS S3-09 bad requires for an already released version -> 422 
+PASS S3-09 api 1.0.0 again with requires -> 409 already_released 
+PASS S3-09 the first record stands: (d1,L1) via [libz] 
+PASS S3-09 release with requires on a stale day -> 409 stale_time 
+PASS S3-10 api 1.0.0 (= 1.0) requires libz -> via [api]; api 2.0 requires nothing -> via [libz] 
+PASS C7 a scan of an unreleased api 3.0 -> 409 unknown_release (stage-1 rule), via stays [libz] 
+PASS S3-11 spec example: (d1,A1) via [api, worker], version 1.4.0, ecosystem wren 
+PASS S3-11 advisory on top-level api -> via [api] 
+PASS S3-12 diamond: L1, M1, P1 each via [app] (named once, mid not named) 
+PASS S3-13 mid not run -> (d1,L1) via [libz]; non-holding requirement counts -> (d2,L1) via [api] 
+PASS S3-14 cycle aa<->bb -> via []; with cc -> via [cc] 
+PASS S3-15 via in string order: a, a-b, a10, a9, ab, b 
+PASS S3-16 wren api->libz: (d1,L1) via [api]; heron libz top-level: (d1,H1) via [libz] 
+PASS S3-17 after the day-4 scan: version 1.0.5, via [libz], opened_day 2 and fix_by unchanged 
+PASS S3-18 via [libz] on plain, with deployment_id, ecosystem, team token, limit=1 
+PASS OWN1 api in / out / in / moved to 1.1.0: via [api], [libz], [api], [libz]; the same exposure throughout (opened_day 0) 
+PASS OWN2 20 parallel releases of race 1.0.0 (different keys) -> one 201, nineteen 409 
+PASS OWN2 10 parallel same key and body -> 10 identical 201 
+PASS ALWAYS over-limit /releases (3 MiB+1 declared, nothing sent) refused within 3 s 
+hard-killed pid 13080
+started pid 36464
+PASS ALWAYS restart: key rk1 replays its 201 with requires; exposures with via equal; api 1.0.0 still released (409) 
+stopped pid 36464
+FAILED 0 []
+exit 0
