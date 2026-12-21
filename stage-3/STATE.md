@@ -90,3 +90,5 @@
 - 03:26 notes: table of ways with seeds 4-6 (bundle 0.3094, fit 0.7388 of the starting policy), run-to-run movement, answer times. Spec Tester's check of f1d17c5: one plan over 1 s under 14+18 runs at once. Next: the clock counts the part of a plan it cannot cut, from the service's own records.
 
 - 03:40 e5cd156: clock takes the uncut part of the last plans off the time left; with the clock out after the first finish that plan is the answer. Loss part seeds 1-3, six at once: 0.3877 of the starting policy, 0 broke, slowest 0.376 s (5e7fbe7 before it: 0.3898 but 0.978 s on standard seed 2). Own tests 150 pass. Open: tests and judge parts on e5cd156 (running), bursts on day 169, largest quarter, container.
+
+- 03:44 handed in: e5cd156, default `bundle`. Checker parts tests, judge, loss all PASS on it (0.3877 of the starting policy on seeds 1-3, 0 broke, slowest 0.376 s six at once); seeds 4-6 on f1d17c5 0.3094; day 169 bursts worst 0.365 s of 8; clock 0 gives the starting policy's figure. Open after the step: largest quarter with the tool, bursts on the other profiles' largest quarter, container build, then the stage-ready report.

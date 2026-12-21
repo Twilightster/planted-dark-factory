@@ -923,3 +923,19 @@ Not measured on e5cd156 in this step: a largest quarter with the tool; a default
 PLAN_CLOCK_SHARE=0 with the tool (own test covers the plan being full); bursts of 50 on day 169
 (measured on f1d17c5: worst 0.484 s of 8 under load; that day's plan takes the same path in
 e5cd156); the container build; seeds 4-6 on e5cd156 (measured on f1d17c5: 0.3094).
+
+### 03:44 — the version handed in: e5cd156 (default `bundle`), measured
+
+- `python tools/check_candidate.py --src <copy of e5cd156> --parts tests,judge --jobs 6`: PASS.
+  tests/stage-3 127 of 127 with no setting and 127 of 127 under PLAN_POLICY=baseline; judge_w3
+  seed 1: 3 full quarters, 270 plans, 0 breaches; 12 small quarters, 405 plans, 0 breaches.
+- Same with `--parts loss --jobs 6`: PASS, 0.3877 of the starting policy, 0 broke, slowest 0.376 s.
+- Bursts of 50 on the Reviewer's staggered day 169 state, slots 1000, nothing else of mine
+  running: 0.336, 0.283, 0.364, 0.320, 0.365, 0.304, 0.348, 0.348 s (worst 0.365 of 8).
+  Under a nine-run checker on f1d17c5: worst 0.484 of 8.
+- Clock set to stop at once (`PLAN_CLOCK_SHARE=0`), tools/loss.py standard seed 1 default size:
+  loss 226395759, the starting policy's own figure for that quarter; slowest answer 0.076 s; no
+  broken rule.
+- Own tests: 150 pass. The time box ended at 03:50: no new way after this.
+- Left unmeasured: a largest quarter with the tool; bursts on the largest quarter of the standard
+  and shared profiles on e5cd156; seeds 4-6 on e5cd156; the container build of this commit.
