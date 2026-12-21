@@ -28,7 +28,9 @@ which upgrades to make each day. HTTP API only; Python standard library, no depe
 | `app/rule3.py` | stage 3: rule 3's requirements for a plan in the making, and the fewest upgrades of one deployment that close an exposure together (rule 4) |
 | `app/policy_start.py` | stage 3: the starting policy (walks, then sets) and `settle`, which makes every other way keep rules 3 and 4 |
 | `app/policy_group.py`, `policy_ride.py`, `policy_guard.py` | the stage 2 ways: upgrades that share a slot chosen together, free rides on slots taken (the kept policy of stage 2), exposures kept from opening |
-| `app/policy_bundle.py` | stage 3: the ways `fit` and `bundle` (the kept policy): a set of one deployment's upgrades weighed as one choice |
+| `app/policy_bundle.py` | stage 3: the ways `fit` and `bundle` (the kept policy of stage 3): a set of one deployment's upgrades weighed as one choice |
+| `app/trust.py` | stage 4: the ways that weigh an upgrade by what the service's own plans and scans say it is likely to do (`sharp` is the kept policy) |
+| `app/policy_waived.py` | stage 4: the ways `mend` and `mind`: a slot left free goes to an upgrade that closes an accepted exposure |
 | `app/load.py` | the calls waiting behind the one in hand, counted for the planning clock |
 | `app/policy_trace.py`, `policy_boot.py` | a diagnostic line per plan (`PLAN_TRACE`), not used in normal running |
 | `app/transfer.py` | export and import with a checksum (§13); reads a stage-1, a stage-2 and a stage-3 export as well |
@@ -141,7 +143,7 @@ the document's day is `422 validation_failed`. This service's own export is `exp
 ## Plans
 
 `POST /plans` keeps rules 3 and 4 of §1 with every policy. Started with no settings the service
-plans with `bundle`. An upgrade is scored by all the weight it closes minus what it opens over
+plans with `sharp`, which is `bundle` as described here with one more weight (next paragraph but one). An upgrade is scored by all the weight it closes minus what it opens over
 the days ahead (the x5 after fix_by on the days it applies; the span is longer for a deployment
 whose next window is far off or falls on a day with few slots). For a package no requirement
 touches the choice is that of the stage 2 way `ride`: the newest version among those that leave
@@ -157,8 +159,19 @@ deployments ride on the slots taken where rule 3 allows it. The plan is then fin
 starting policy's way, so a slot stays free only when rule 4 lets it. On a day whose slots are
 not scarce (the way `ride`, finished that way, still leaves a slot free) that plan is the answer.
 
-`PLAN_POLICY=baseline` is the starting policy of the text as written; `PLAN_POLICY=ride` is the
-default of before the stage 3 improvement step, `fit` is `bundle` without the sets. A plan
+Stage 4 (`sharp`, the kept policy): a team may fail an upgrade, and a scan may come up to 14 days late, so an
+upgrade of an earlier plan that no scan of its deployment has followed either failed or was carried out with
+its scan still to come. Such an upgrade is held back: it is not chosen while a scan dated the day after its
+offer may still come (15 days), unless a slot would stay free, where the starting policy's finish adds it as
+rule 4 asks. Every other upgrade is weighed by its team: the share of the team's offers of the last ten days
+that a scan showed carried out, the day before counting four times the day before that, against that share
+for all teams; a team at or above the usual share counts in full. A team is weighed only when its share lies further below the usual one than chance alone gives (two standard deviations of a share counted from that many offers); `quick` is the same without that test.
+All of it is counted from the plans the service gave and the scans it accepted, while it runs; with no
+records yet every upgrade counts in full and the plan is that of `bundle`. An accepted exposure is left off
+the list by every policy until its acceptance ends.
+
+`PLAN_POLICY=baseline` is the starting policy of the text as written; `PLAN_POLICY=bundle` is the
+default of before the stage 4 improvement step, `ride` that of before stage 3's, `fit` is `bundle` without the sets. A plan
 works against a clock: looking for sets stops once a quarter of the one second an answer may
 take has passed since the call came in (`PLAN_CLOCK_SHARE`, default 0.25); the time the calls
 waiting behind the plan are expected to take, from the service's own running mean of a read's

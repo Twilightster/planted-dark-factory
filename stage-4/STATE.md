@@ -31,4 +31,7 @@
 - Slice 1: where the loss of the starting version comes from (NOTES-builder.md, "Stage 4 — improvement") and the
   code of four ways, not measured yet: `app/trust.py` (`doubt`, `hold`, `crew`, `sure`), a factor in
   `policy_ahead.kept_value`, names in `planner.POLICIES`. The default is still `bundle`; baseline untouched.
-- Next: measure the four ways and `bundle` on all four profiles with seed 1, then more seeds for the better ones.
+- Slices 2-3 (96d3908, 1aaebc2): `doubt`, `hold`, `crew`, `late`, `both`, `calm` measured on seed 1; tests `tests/test_s4_trust.py`.
+- Slice 4 (110acdd): `spell`, `wait`, `chance`, `even`, `clear`, `quick`, `fresh`; `app/policy_waived.py` (`mend`, `mind`).
+- Slice 5 (dadff9b): tests `tests/test_s4_waived.py`; seed 1 on four profiles: quick 0.422, calm 0.430, hold 0.434, bundle 0.469 of baseline.
+- Slice 6 (533646d, 522854e): `sharp`; the table of ways in NOTES-builder.md.

@@ -33,8 +33,10 @@ Answer time under many connections, both optional: `WORKERS` (default 64: the th
 for a connection from the start; more are started when more connections are open) and
 `SWITCH_INTERVAL` (default 0.0005: the seconds a thread runs before another may take its turn).
 
-Plan settings, all optional: `PLAN_POLICY` (default `bundle`, the kept policy; `baseline` is the
-starting policy of the text; `ride` was the default before the stage 3 improvement step; `fit`,
+Plan settings, all optional: `PLAN_POLICY` (default `sharp`, the kept policy; `baseline` is the
+starting policy of the text; `bundle` was the default before the stage 4 improvement step, `ride` before
+that of stage 3; `quick`, `hold`, `doubt`, `late`, `crew`, `calm`, `even`, `clear`, `fresh`, `spell`, `mend`,
+`mind` are the other ways of stage 4 (`NOTES-builder.md`); `fit`,
 `ahead`, `group`, `wager`, `guard`, `gain`, `odds`, `spare`, `fade` are the other measured ways),
 `PLAN_AHEAD_DAYS` (default 7), `PLAN_AHEAD_GAP` (default 2; 3 also looks at freezes ahead),
 `PLAN_RIDE` (default `full`: free rides only in a plan that has no slot left; `always`: in every plan),

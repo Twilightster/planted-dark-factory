@@ -10,7 +10,10 @@ together the upgrades that share a slot, then let every other deployment ride on
 taken) measured the lowest loss in the stage 2 improvement step. Each of them is made to keep
 the stage 3 rules by policy_start.settle. "bundle" (policy_bundle: a set of one deployment's
 upgrades weighed as one choice) measured the lowest loss in the stage 3 improvement step and
-is the default; "fit" is the same without the sets.
+was the default up to the stage 4 improvement step; "fit" is the same without the sets. The stage 4 ways
+(trust: "bundle" with every upgrade weighed by what the service's own plans and scans say it is
+likely to do; policy_waived: accepted exposures on slots left free) were measured in the stage 4
+improvement step; "sharp" measured the lowest loss there and is the default.
 """
 import bisect
 import os
@@ -18,7 +21,7 @@ import os
 from . import (accepted, policy_ahead, policy_bundle, policy_common, policy_fade, policy_gain, policy_group, policy_guard,
                policy_odds, policy_ride, policy_spare, policy_start, policy_waived, trust, versions)
 
-DEFAULT = "bundle"
+DEFAULT = "sharp"
 
 
 def policy_name():

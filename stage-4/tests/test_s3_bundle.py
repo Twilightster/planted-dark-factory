@@ -48,8 +48,9 @@ class Bundle(Plans):
             got = self.way("bundle", 1, 2)
         self.assertEqual(len(got), 2)   # rule 4: the plan is full all the same
 
-    def test_the_default_is_bundle_and_baseline_is_the_starting_policy(self):
-        self.assertEqual(planner.DEFAULT, "bundle")
+    def test_the_default_is_the_kept_way_of_stage_4_and_baseline_is_the_starting_policy(self):
+        self.assertEqual(planner.DEFAULT, "sharp")
+        self.assertIn("bundle", planner.POLICIES)
         self.assertIs(planner.POLICIES["baseline"], planner.baseline)
 
 
