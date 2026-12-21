@@ -562,3 +562,15 @@ now accepted. Then model_s4 / drive_s4 when the Lead sends it.
   | 8 (driver at 1b4337b) | unset | every 2nd | 501-550 | 6000 | 0 |
   330 sequences, 39 600 steps, no difference. The same driver on the stage-3 service differs at step 3 (no amended_day).
 - Open: S4-43 (earlier tests on stage-4, tools/earlier_on_s4.py) waits for the Lead's word that the build is complete.
+
+### Stage 4: S4-43 and the Reviewer's P-f, P-g (21 Dec, Lead's messages 3552d9e7 and cc0cab9d)
+
+- stage-4 at 7c02c5f taken with `git archive` into ../st-work/s4-at-7c02c5f (outside the repo; the working folder holds the
+  Builder's improvement step). `python tools/earlier_on_s4.py --tests stage-N --src ../st-work/s4-at-7c02c5f/stage-4`:
+  stage-1 49/177 fail, stage-2 13/127, stage-3 16/127; the same under PLAN_POLICY=baseline for stage-2 and stage-3.
+  Outputs ../st-work/s4-43-stageN.txt. Four kinds, DECISIONS.md "S4-43" lines (ea484f7); none unexplained.
+  Against stage-3 the stage-1 tests failed 48 and the stage-2 tests 13: stage 4 adds one failing test
+  (stage-1 CheckOrder.test_stale_time_before_the_state, a scan six days late).
+- tests/stage-4/test_10_acceptance_edges.py (6077772), 62 tests: an acceptance of the opening day alone; four acceptances
+  at once with the closing scans of their day. Both pass on 7c02c5f under both policies.
+- Open: the Lead will tag me to rerun drive_s4 with the same seeds on the Builder's improvement commit.
