@@ -1,0 +1,5 @@
+started pid 30632 on port 18564, data C:\Users\HP\AppData\Local\Temp\loss-data-08bvqye9
+world 3 shared seed 8 [default] loss 110040813  (calls 10334, slowest 0.357 s, wall 101.0 s)
+stopped pid 30632
+TOTAL loss 110040813 over 1 quarters; broken 0 []; slowest answer 0.357 s
+exit 0
