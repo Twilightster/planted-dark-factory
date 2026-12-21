@@ -892,3 +892,34 @@ improving work, and none when that part alone uses half the answer time.
 
 Not tried: keeping the sets found from one day to the next; answering reads while a plan is
 worked out; a largest quarter under bundle with the tool (not run: one takes several minutes).
+
+### 03:40 — the late plan under load (send-back of f1d17c5, DECISIONS 2dfe35c), and the version handed in
+
+- 5e7fbe7: the clock takes the part of a plan it cannot cut (tables before, the starting policy's
+  finish after), as timed in the last five plans (app/load.py), off the time left; the answer aims
+  at half the answer time (PLAN_ANSWER_SHARE). Loss part, seeds 1-3, six runs at once: total
+  898885614 = **0.3898** of the starting policy, 0 broke, but slowest answer **0.978 s** (standard
+  seed 2) and 0.717 s (standard seed 1) while another seat's work also ran; the other seven
+  quarters 0.185-0.432 s. The same quarter alone (tools/loss.py, standard seed 2): slowest
+  0.365 s, loss 105539853. So the repair was not enough.
+- Where the time went: on the standard profile the day's slots are often nearly not scarce. The
+  plan was then finished the starting policy's way once to see whether a slot stays free, and when
+  none did, thrown away and built again with a second finish. Neither finish is cut by the clock.
+- e5cd156: when the clock is out after that first finish, that plan is the answer (a full plan,
+  the way `ride`, every rule kept); its time counts as the uncut part. Loss part, seeds 1-3, six
+  runs at once: total 894070258 = **0.3877** of the starting policy (0.4223 of the default before
+  the step), 0 broke, slowest answer **0.376 s**; standard 0.4863, shared 0.3656, staggered 0.3449;
+  by quarter the slowest answers were standard 0.322 / 0.357 / 0.221, shared 0.376 / 0.330 / 0.291,
+  staggered 0.359 / 0.295 / 0.190 s.
+- Run-to-run on seeds 1-3 between 5e7fbe7 and e5cd156 (same plans unless the clock cuts
+  differently): total 0.5 %, by quarter 0 % (staggered 3, identical) to 1.6 % (shared 1).
+- The plan still depends on the clock and so on the machine's speed (DECISIONS, Builder line):
+  the seat's rules ask for a clock, and a clock-bound answer is not one fixed result. What was
+  done about it: the cut now follows the service's own records, so a slow machine falls back in
+  steps (less improving work, then the way `ride`, then the starting policy) instead of answering
+  late.
+
+Not measured on e5cd156 in this step: a largest quarter with the tool; a default-size quarter with
+PLAN_CLOCK_SHARE=0 with the tool (own test covers the plan being full); bursts of 50 on day 169
+(measured on f1d17c5: worst 0.484 s of 8 under load; that day's plan takes the same path in
+e5cd156); the container build; seeds 4-6 on e5cd156 (measured on f1d17c5: 0.3094).

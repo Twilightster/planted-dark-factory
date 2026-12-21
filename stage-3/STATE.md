@@ -88,3 +88,5 @@
 - 02:56 candidate: DEFAULT `bundle` (sets weighed first, clock share 0.25, clock counts waiting calls); loss part 0.3872 of the starting policy at clock 0.3; own tests 137 pass. Next: full checker on this commit, bursts on day 169, seeds 4-6 for bundle and fit, documents, container.
 
 - 03:26 notes: table of ways with seeds 4-6 (bundle 0.3094, fit 0.7388 of the starting policy), run-to-run movement, answer times. Spec Tester's check of f1d17c5: one plan over 1 s under 14+18 runs at once. Next: the clock counts the part of a plan it cannot cut, from the service's own records.
+
+- 03:40 e5cd156: clock takes the uncut part of the last plans off the time left; with the clock out after the first finish that plan is the answer. Loss part seeds 1-3, six at once: 0.3877 of the starting policy, 0 broke, slowest 0.376 s (5e7fbe7 before it: 0.3898 but 0.978 s on standard seed 2). Own tests 150 pass. Open: tests and judge parts on e5cd156 (running), bursts on day 169, largest quarter, container.
