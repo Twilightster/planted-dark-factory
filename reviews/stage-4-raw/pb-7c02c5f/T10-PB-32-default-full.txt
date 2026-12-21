@@ -1,0 +1,35 @@
+.F
+======================================================================
+FAIL: test_s4_32_s4_33_an_acceptance_of_the_opening_day_alone (test_10_acceptance_edges.OneDay.test_s4_32_s4_33_an_acceptance_of_the_opening_day_alone)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\Desktop\df26\c10\result-c10\tests\stage-4\test_10_acceptance_edges.py", line 27, in test_s4_32_s4_33_an_acceptance_of_the_opening_day_alone
+    self.assertEqual(self.listed(), [accepted], "day 3: from 3 and until 3 cover it")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[148 chars] 'exploited': False, 'overdue': False, 'accepted_until': None}] != [{'de[148 chars] 'exploited': False, 'overdue': False, 'accepted_until': 3}]
+
+First differing element 0:
+{'dep[146 chars], 'exploited': False, 'overdue': False, 'accepted_until': None}
+{'dep[146 chars], 'exploited': False, 'overdue': False, 'accepted_until': 3}
+
+- [{'accepted_until': None,
+?                     ^^^^
+
++ [{'accepted_until': 3,
+?                     ^
+
+    'advisory_id': 'A1',
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+    'fix_by': 33,
+    'opened_day': 3,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}] : day 3: from 3 and until 3 cover it
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.708s
+
+FAILED (failures=1)

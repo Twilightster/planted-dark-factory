@@ -1,0 +1,6 @@
+FAIL: test_s4_32_s4_33_an_acceptance_of_the_opening_day_alone (test_10_acceptance_edges.OneDay.test_s4_32_s4_33_an_acceptance_of_the_opening_day_alone)
+----------------------------------------------------------------------
+Ran 2 tests in 0.631s
+
+FAILED (failures=1)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp/rev-t10-PB-32-baseline.txt
