@@ -461,3 +461,32 @@ is on exposures open over 30 days. On shared, wren alone is 34-35 %. Outputs ../
   slowest answer 0.405 s under that load. Screen: ../st-work/cand-234c93a-screen.txt.
 - With --limit 25 it ends with exit 3, every part FAIL, and the three services loss.py had started
   are gone (checked by their process numbers).
+
+## Stage 3 — traps for the improvement step's ways (21 Dec)
+
+Asked by the Lead: for each way of the Builder's plan (NOTES-builder.md, last section), the
+sentences it could break and a small case a careless version breaks. Twelve tests in
+tests/stage-3/test_06_ways.py (df7a99e), every expected plan forced by rules 3 and 4 alone, so
+they hold under any policy; 12/12 on 234c93a under the default policy and under baseline.
+
+| way | sentence it could break | the careless version | the case (test) |
+|---|---|---|---|
+| fit | rule 3, third sentence | asks rule 3 about each upgrade against the fleet, not against the plan's other upgrades of that deployment | api 2.0.0 (requires libz below 1.1.0) and libz 1.1.0 are each allowed alone, never together (Fit.test_two_upgrades_each_allowed_alone_but_not_together) |
+| fit, wager | rule 3, third sentence | takes the newest release | libz 2.0.0 and 3.0.0 break api's requirement, 1.1.0 and 1.2.0 do not (Fit.test_the_newest_release_is_not_always_allowed) |
+| bundle, rides | rule 3, third sentence; "only deployments whose windows include the plan's day"; "On a day it is frozen, a plan has no upgrade of it" | copies a set's versions to every deployment that runs the package | d2 runs tool 1.0.0 requiring libz below 1.1.0, d3 runs api without libz; d2 outside its windows; d2 frozen (Bundle, three tests) |
+| bundle | rule 3; rule 4 | leaves part of a set when a single upgrade took a slot | plain, three and four slots, the set of d1 beside libz on d2 (Bundle.test_no_part_of_a_set_beside_a_single_upgrade) |
+| bridge | rule 3, third sentence; "With two slots no set fits, and the exposure may stay open" | moves a part of the set that is allowed only with the rest | with api 1.5.0 and worker 1.5.0 (libz below 2.0.0) released, two slots may move only those; three slots must close; after the bridge one slot closes (Bridge, three tests) |
+| whole | rule 4 | holds a single upgrade back for a heavier set that does not fit the slots | libz 1.1.0 alone closes L1; api 2.0.0 with libz 2.0.0 closes both and takes two slots; one slot must give libz 1.1.0 (Whole, two tests) |
+| guard, rides | rule 4 | keeps a slot back, or leaves a deployment out, while a set can be added | the example on d1, d2, d3: four slots or more must hold all three sets, three slots whole sets only (Guard) |
+
+What a plain test cannot reach (a careless way that breaks a rule only on a large fleet) goes
+to the judge: tools/check_candidate.py part 2b plays twelve small quarters (8 deployments, 10
+packages, 40 advisories, 30 days with --cross at seeds 1-3; 20 deployments, 20 packages, 80
+advisories, 45 days at seed 1; each profile). On 234c93a: 405 plans, 355 of them below their
+slots, so rule 4 is searched on nearly every plan (a full quarter: 2, 9 and 3 of 90), no
+breach. `--parts tests,judge` on 234c93a: 17 runs in 92 s, PASS; tests 127 and 127.
+
+One reading the traps rest on, as the judge and the model have had it since group 2: a set
+"added to the plan" holds no package the plan already moves, and it must fit the slots that
+are left. So a single upgrade in the plan can lawfully shut out a set (Whole, two slots: both
+plans accepted).

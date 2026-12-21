@@ -13,6 +13,9 @@
 
 It runs the candidate through
  1. tests/stage-3 (tests/stage-3/local.py) under the given policy and under PLAN_POLICY=baseline;
+ 2b. the same judge on twelve small quarters (8 deployments at seeds 1-3 with --cross, 20
+    deployments at seed 1, each profile): there nearly every plan takes fewer than its slots,
+    so rule 4 is searched on every plan; a full quarter searches it on a handful.
  2. tools/judge_w3.py on the three profiles at seed 1 under the given policy: every plan of a
     world_3 quarter judged by the stage-3 reference model (rules 3 and 4 and the earlier ones);
  3. tools/loss.py --world 3 on the three profiles over the seeds under the given policy, with
@@ -125,6 +128,10 @@ def tests_line(job, code):
     return code == 0, line
 
 
+SMALL = {"tiny": ["--deployments", "8", "--packages", "10", "--advisories", "40", "--days", "30", "--cross"],
+         "small": ["--deployments", "20", "--packages", "20", "--advisories", "80", "--days", "45"]}
+
+
 def judge_line(job, code):
     text = text_of(job["out"])
     found = re.search(r"(\d+) of (\d+) days played.*?plans checked (\d+).*?\(rule 4 searched\) (\d+), "
@@ -182,6 +189,14 @@ def main():  # pylint: disable=too-many-locals,too-many-branches,too-many-statem
                          "argv": [sys.executable, "tools/judge_w3.py", "--src", str(src), "--profile", profile,
                                   "--seed", "1", "--policy", args.policy,
                                   "--limit", str(max(10, int(args.limit - 20)))]})
+    if "judge" in parts:                     # small quarters: nearly every plan is below its slots
+        for profile in PROFILES:
+            for label, seed, size in [("tiny", seed, SMALL["tiny"]) for seed in (1, 2, 3)] + [("small", 1, SMALL["small"])]:
+                jobs.append({"part": "small", "policy": args.policy, "profile": f"{label} {profile} seed {seed}",
+                             "out": str(keep / f"judge-{label}-{profile}-{seed}.txt"),
+                             "argv": [sys.executable, "tools/judge_w3.py", "--src", str(src), "--profile", profile,
+                                      "--seed", str(seed), "--policy", args.policy,
+                                      "--limit", str(max(10, int(args.limit - 20)))] + size})
     if "tests" in parts:
         for policy in dict.fromkeys((args.policy, "baseline")):
             jobs.append({"part": "tests", "policy": policy, "out": str(keep / f"tests-{policy}.txt"),
@@ -209,6 +224,20 @@ def main():  # pylint: disable=too-many-locals,too-many-branches,too-many-statem
         for job, code in done:
             if job["part"] == "judge" and code != 0:
                 for line in text_of(job["out"]).splitlines()[:3]:
+                    print(f"     {job['profile']}: {line[:200]}")
+        lines = [judge_line(job, code) for job, code in done if job["part"] == "small"]
+        verdicts.append(all(ok for ok, _ in lines))
+        counts = [re.search(r"(\d+) plans \((\d+) below", text) for _, text in lines]
+        print(f"2b judge_w3, small    {'PASS' if verdicts[-1] else 'FAIL'}   {len(lines)} small quarters "
+              f"(8 and 20 deployments, the 8s with --cross): {sum(int(c.group(1)) for c in counts if c)} plans, "
+              f"{sum(int(c.group(2)) for c in counts if c)} below their slots, "
+              f"{sum(not ok for ok, _ in lines)} quarters with a breach or not played out")
+        for ok, line in lines:
+            if not ok:
+                print(f"     {line[:200]}")
+        for job, code in done:
+            if job["part"] == "small" and code != 0:
+                for line in text_of(job["out"]).splitlines()[:2]:
                     print(f"     {job['profile']}: {line[:200]}")
     if "loss" in parts:
         rows, broke, slowest = [], [], 0.0
