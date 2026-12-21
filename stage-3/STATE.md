@@ -66,3 +66,9 @@
   loss 212667055 as before, slowest answer 0.091 s, broken 0; container built and run with
   --network none: reset, plan, as_of read, export, import, reset answer.
 - Closed on my side; reported to the Reviewer and the Lead. The Reviewer rechecks.
+
+## Improvement step (not started: waits for the Lead's report of the gate)
+
+- Plan written in NOTES-builder.md ("Stage 3, improvement step on the plan policy — the plan"): the breakdown
+  of the baseline's loss first, then six ways (fit, bundle, bridge, whole, wager/guard on world_3, rides for
+  sets), measuring and answer-time checks. No code change until the gate passes.

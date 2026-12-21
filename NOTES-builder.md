@@ -656,3 +656,51 @@ import and a second reset answer.
 Not done, and why: no memo of identical reads. The burst sends 22 equal reads of each kind, so a memo
 would shorten it, but the text names no such pattern and the gain would be the burst's own shape.
 The clock share stays at a half: with the finish now at 0.23 s a plan that is cut short still ends in time.
+
+## Stage 3, improvement step on the plan policy — the plan (written 21 Dec 01:50, before the gate; no code yet)
+
+The step starts when the Lead reports the gate (90 minutes; I write down the clock then and before each way).
+
+**Where it starts.** The starting version is the stage-3 "A starting policy", `PLAN_POLICY=baseline`, as at
+234c93a (code bc604da); it stays behind that setting. The default today is stage 2's `ride` passed through
+`policy_start.settle`. Starting figures (Spec Tester, bc92c2b, tools/loss.py, world_3, default size, seeds 1-3):
+default 2,117,304,680 against baseline 2,306,178,349, 0.918 over all (standard 0.881, shared 0.916, staggered
+0.945). In world_2 the same way stood at 0.37 of its baseline, so most of what it gained is not reached under the
+new rules 3 and 4. My guess, to be checked first and not yet a finding: what `ride` proposes and rule 3 refuses is
+left to the finish, which works in the starting policy's order, and sets take several slots for one exposure
+in list order.
+
+**First, where the loss comes from** (before any way): the baseline played with tools/loss.py on one quarter of
+each kind (standard, shared, staggered), the open weight at each plan sorted by my own script outside the repo
+into: outside its windows; in a window and closable by one upgrade, no slot left; closable only by a set (how many
+upgrades, and whether the day's slots could hold it); a version closes it but rule 3 allows none and no set
+exists; no release closes it; frozen; closed by the plan. The shares go into these notes; the ways aim at the
+larger ones first, so their order below can change.
+
+**The ways** (different in kind; each keeps rules 3 and 4 because it only proposes, and `settle` adds what rule 3
+allows and then walks and adds sets until none is left, as the starting policy does):
+
+| way | kind | what it does | rests on (stage-3 text) |
+|---|---|---|---|
+| 1 `fit` | weighs each choice by what it gains against what it uses | the gain-per-slot choice of stage 2 looks only at versions rule 3 allows for that deployment, so a refused proposal is replaced by the best allowed one, not by the oldest in list order | "an upgrade is added only when rule 3 allows it to be added to the plan"; rule 3 "every requirement of an upgraded package holds, and so does every requirement on an upgraded package" |
+| 2 `bundle` | chooses together what only works together | a set of one deployment competes for slots as one choice: all the weight it closes against the slots it takes; the same versions for every deployment the set fits, since a shared package version takes one slot together; among the sets that close an exposure, the one that gains most per slot, not only the one with the fewest upgrades | rule 4 "set of upgrades of one deployment, which rule 3 allows to be added to the plan together"; the example "moving both clients to `2.0.0` and `libz` to `1.1.0` together closes the exposure" |
+| 3 `bridge` | looks further ahead than the step in hand | where a set does not fit the slots of the day, move today the part rule 3 allows alone (a client to a release that works with both the old and the fixed version), so the rest fits a later window; and among allowed versions prefer one that keeps the deployment's other exposures closable | "With two slots no set fits, and the exposure may stay open"; "Moving to the also released `libz 2.0.0` would break the worker's requirement"; "A deployment's upgrades on one day are carried out at the same time" |
+| 4 `whole` | holds a choice back when waiting gains more | a deployment's upgrades of the day are decided together: a single upgrade is held back when it would shut out a heavier set of the same deployment in this plan (a set holds no package the plan already moves) | rule 4 "added to the plan"; my group 2 example with d3 moved to `libz 2.0.0` |
+| 5 `wager`, `guard` on world_3 | counts what is likely to come; what a scarce thing is worth later | the two stage-2 ways as they are, measured under the new rules (they exist behind `PLAN_POLICY`) | stage 1 §11 "10 if the advisory is exploited"; stage 2 "take one slot together" |
+| 6 rides for sets | puts to use what the starting version leaves unused | deployments with nothing open ride on versions a set already pays for, when rule 3 allows it and it opens nothing | "take one slot together, on however many deployments"; rule 3 |
+
+**Measuring.** Each way: `tools/loss.py --world 3`, profiles standard, shared, staggered, seeds 1-3, default
+size, beside the baseline and the default of today; lawful by `tools/judge_w3.py` (no breach) and tests/stage-3
+under both policies. After three ways I go on from the best, one change at a time. Before the box ends the two
+best are measured on seeds 4-6 of every profile, not used before, and the better total is kept. A way is kept only
+when its number is lower and every test passes; if none is, the default stays, with at least three ways measured.
+
+**Time.** Every way plans against the clock that exists (`PLAN_CLOCK_SHARE`, a half): the improving work stops
+there and `settle` finishes quickly. Before handing in: answer times with the tool at default size on two
+quarters of each profile, on one largest quarter of the slowest profile, once with the clock at 0, and the
+50-in-flight burst at slots 1000; a fifth of the second stays spare (today: 0.643 s at worst in the burst, plan
+alone 0.20 s on day 156). A set search for many deployments is the part that can cost time; it gets a count limit
+as `closing_set` has and is measured at the largest size before anything else is added to it.
+
+**Not in the product:** no figure from the tool's code; a quantity the text does not give (how often a set is
+needed, what a window's slots usually are) comes only from the service's own records while it runs.
