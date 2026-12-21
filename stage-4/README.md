@@ -31,12 +31,16 @@ which upgrades to make each day. HTTP API only; Python standard library, no depe
 | `app/policy_bundle.py` | stage 3: the ways `fit` and `bundle` (the kept policy): a set of one deployment's upgrades weighed as one choice |
 | `app/load.py` | the calls waiting behind the one in hand, counted for the planning clock |
 | `app/policy_trace.py`, `policy_boot.py` | a diagnostic line per plan (`PLAN_TRACE`), not used in normal running |
-| `app/transfer.py` | export and import with a checksum (§13); reads a stage-1 and a stage-2 export as well |
-| `app/upgrade.py` | stage 2 and 3 "Upgrades": a state document of an earlier service brought to this one's form |
+| `app/transfer.py` | export and import with a checksum (§13); reads a stage-1, a stage-2 and a stage-3 export as well |
+| `app/upgrade.py` | stage 2, 3 and 4 "Upgrades": a state document of an earlier service brought to this one's form |
 | `app/past.py` | stage 3: `as_of`, the fleet as it stood at the end of an earlier day |
 | `app/handlers/amend.py` | stage 4: `POST /advisories/{id}/amendments` and `/withdrawal` |
 | `app/advisory_log.py` | stage 4: what an advisory said at each moment (publication, amendments, withdrawal) |
 | `app/late.py` | stage 4: a scan dated before the highest accepted day, put in its place among the deployment's scans |
+| `app/handlers/acceptances.py` | stage 4: `POST /acceptances` |
+| `app/accepted.py` | stage 4: the acceptances of a deployment and advisory, and whether a day is covered |
+| `app/moments.py` | stage 4: the order of acceptance: when the highest day rose, which scans came late, when a flag came |
+| `app/known.py` | stage 4: `known`, a day as the service knew it at the end of a later day |
 | `app/dashboard/` | `GET /dashboard`: `page.html` (markup), `page.css` (design system and layout), `page.js` (behaviour), put into one document |
 | `tests/` | unit tests |
 
@@ -96,6 +100,20 @@ shows the deployment as it is now. The deployment's exposures are worked out aga
 late scan's moment, against what each advisory said at each moment, so `?as_of=` shows every day
 as it is known now. An exposure's `fix_by`, and its weight in a summary, follow the advisory's
 severity on the day read.
+
+## Accepted risk, what was known, and a stage-3 export (stage 4, group 3)
+
+- `POST /acceptances` (a team for its own deployments, ops) accepts the risk of one open exposure from the
+  request's `day` to `until`. Every exposure record carries `accepted_until`. On a day it is accepted an
+  exposure is not `overdue`, adds nothing to `risk`, and no plan counts it (both policies).
+- `GET /exposures` and `GET /summary` take `known` together with `as_of`: the day `as_of` as the service knew
+  it at the end of day `known`. Late scans and flags with `since` that arrived after the first request of a
+  higher day are left out; nothing else can change an earlier day.
+- `POST /_test/import` takes a stage-3 export (`exposure-export/3`); this service's own export is
+  `exposure-export/4`. After the import of an earlier service's document a scan dated before the document's
+  highest day is `409 stale_time` and `known` starts at that day: the document does not say in which order
+  its requests came.
+- An upgrade a team did not carry out needs nothing: what a deployment runs comes from its scans only.
 
 ## Reading the past and upgrades (stage 3)
 

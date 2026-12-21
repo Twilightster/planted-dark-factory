@@ -1026,3 +1026,53 @@ from the severity of the day read (`app/past.py`). Tests: `tests/test_s4_group2.
 
 Not covered by a test of mine: a late scan together with a freeze or yank, and a late scan that changes
 `via` of a package brought in by a requirement on a past day (the same code path as an ordinary scan).
+
+## Stage 4 — group 3, "Reading what was known", "Accepted risk", "Upgrades that fail", "Upgrades", the starting policy (handed over 21 Dec 04:56)
+
+My own examples, from the text alone. A1 on libz covers [1.0.0, 1.2.0), severity 75, published on day 3;
+d1 (team t1) scans libz 1.0.0 on day 4, so A1 is open on d1 from day 4 with `fix_by` 34.
+
+| Sentence of the text | Example | What I expect |
+|---|---|---|
+| "`POST /acceptances` ... → 201 {"acceptance": {"deployment_id","advisory_id","from","until"}}" | ops, d1, A1, `until` 20, `day` 9 | 201, `from` 9, `until` 20 |
+| "`until` is a day, at least `day`" | `until` 8 with `day` 9; `until` 9; `"20"`, 20.0, null, true, -1 | 422; 201; 422 each |
+| "team (own deployments), ops" | t1 for d1; t1 for d2; feed, scanner | 201; 404 `not_found`; 403 |
+| "An unknown deployment, or another team's to a team, is `404 not_found`" | deployment `nope`, as ops | 404 |
+| "An advisory to which the deployment has no open exposure, including an unknown one, is `409 not_exposed`" | d2 (runs 1.2.0) and A1; d1 and `A-none` | 409 `not_exposed` each |
+| R4-c | a bad body for an unknown deployment; a lower `day` for one; unknown deployment and unknown advisory | 422; 409 `stale_time`; 404 |
+| "An acceptance is idempotent as in §12" | the same key and body twice; the same key, `until` 21 | the same 201, one acceptance; 409 `idempotency_key_reuse` |
+| "`accepted_until`: the highest `until` among the acceptances covering the day read, or `null`" | acceptances 9..12 and 10..20; read now on day 11, at `as_of=9`, `as_of=8`, later on day 13 | 20; 12; null; 20 |
+| "On a day it is accepted, an exposure is not `overdue` and its weight (§11) is 0" | day 40 (past `fix_by` 34), accepted 40..45; then day 46 | day 40: `overdue` false, summary `overdue` 0 and `risk` 0 (1875 before); day 46: overdue again, 1875 |
+| R4-d | accepted 9..30; a scan closes it on day 12, a scan opens it again on day 15 | the new exposure has `accepted_until` 30 |
+| "Rule 4 does not count an exposure accepted on the plan's day"; "The policy of stage 3 applies, with every open exposure accepted on the plan's day left off the list" | d1 and d2 both open on A1, d1 accepted over day 9; plan of day 9 with slots to spare, baseline and default | only d2 is upgraded |
+| "`known` together with `as_of`: a day from `as_of` up to the highest accepted `day`. Anything else, or `known` without `as_of`, is `422`, checked after `as_of`" | highest day 20: `as_of=10&known=10`, `&known=20`; `&known=9`, `&known=21`, `known=10` alone, `&known=x`; `as_of=21&known=21` | 200, 200; 422 each |
+| "as if the only requests made were those it accepted before it first accepted a request with a `day` greater than `known`" | highest day 12, then a scan of day 7 with 1.3.0 arrives | `as_of=8`: nothing; `as_of=8&known=11`: A1 with `opened_day` 4, version 1.0.0; `&known=12`: nothing, also after a day 13 comes |
+| the same, two late scans | scan of day 7 (1.3.0) while the highest day is 12, scan of day 8 (1.1.0) while it is 13 | `as_of=9`: A1 from day 8; `&known=12`: nothing; `&known=11`: A1 from day 4 |
+| the same, an exposure only a late scan opened | d1 ran 1.2.0; a scan of day 6 with 1.0.0 arrives on day 12 | `as_of=8`: A1 from day 6; `&known=11`: no A1; the summaries differ |
+| the same, a flag with `since` (R4-e) | on day 30 A1 is flagged `since` 24 | `as_of=25`: exploited; `as_of=25&known=29`: not, `risk` a tenth; `&known=30`: exploited |
+| R4-e, the other fields | an amendment to 95 and an acceptance on day 12; `as_of=8` with `known` 8, 11, 12 | the same record each time: `fix_by` 34, `accepted_until` null |
+| "A team may fail to carry out an upgrade of a plan. The deployment then runs what it ran before" | a plan upgrades d1; no scan follows, or a scan reports the old version | the exposure stays open with its `opened_day`; the next plan offers the upgrade again |
+| "`POST /_test/import` also accepts a document exported by the stage-3 service" | the fixture made by the stage-3 service, highest day 8 | 204; every read shows what stage 3 showed, with `accepted_until`, `amended_day`, `withdrawn_day` null |
+| "A response completed before the export is repeated exactly as it was" | each of its ten keyed requests again, also after a restart | the same status and body, without the stage-4 fields |
+| "the quarter continues from where the export left it" | a release of day 7; an amendment, an acceptance and a withdrawal from day 9 on | 409 `stale_time`; accepted, and `as_of=7` still shows what stage 3 showed |
+| "a scan dated before the highest `day` the document records is `409 stale_time`" | scans of day 7 and day 8; with the highest day at 20, scans of day 7 and day 9 | 409, 200; 409, 200 |
+| "`known` must also be at least that day; earlier is `422`" | `as_of=4&known=7`; `as_of=4&known=8` | 422; the same as `as_of=4` |
+
+Choices the text leaves open are the "(Builder) S4 G3" lines in DECISIONS.md.
+
+How it is built. An acceptance is kept as `[from, until, number]` per deployment and advisory
+(`app/accepted.py`); every exposure record, the summary and both plan policies ask it for the day in hand.
+`known` (`app/moments.py`, `app/known.py`): each time the highest accepted day rises, the day and the
+request's number are kept. The cut of a day `known` is the number of the first request with a higher day.
+After that request only two kinds of request can still say something about a day up to `known`: a late scan
+and a flag with `since`; every other request carries a higher day and counts from its day on. So a day read
+with `known` is the day as known now, minus the flags and late scans numbered at or after the cut. A
+deployment with such a late scan is worked out again from the start of that scan's day, through the scans the
+service had then and what each advisory said at each moment. Nothing is replayed and no day is stored twice.
+An earlier service's document has no numbers: `state.base` is its highest day, the lowest day a scan may be
+dated and the lowest `known` (`app/upgrade.py`). Tests: `tests/test_s4_acceptances.py` 12, `test_s4_known.py` 7,
+`test_s4_import.py` 8.
+
+Not covered by a test of mine: `known` with a late scan of a deployment whose packages come in through
+requirements (`via` on that day), and "Upgrades that fail" beyond the Spec Tester's S4-36 (no code of its own:
+what a deployment runs comes from its scans only).

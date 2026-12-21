@@ -20,4 +20,6 @@
 - Slice 1 (65c6ffa): `POST /acceptances`, `accepted_until`, accepted is not overdue and weighs 0, plans leave it off.
 - Slice 2: `known` with `as_of` on `GET /exposures` and `GET /summary` (app/moments.py, app/known.py); 198 unit tests OK.
 - Slice 3: stage-3 import (own formats are /4, a /3 document is a stage-3 export; state.base: scans before it are stale, `known` starts there); fixture tests/fixtures/stage3-export.json made by the stage-3 service; 206 unit tests OK.
-- Next: acceptance runs (tests/stage-4, then stage-1..3 against stage-4), notes, DECISIONS, README.
+- Acceptance, run once on 74c6330: tests/stage-4 60 run, OK (1 skipped) by default and 60 OK with PLAN_POLICY=baseline; tests/stage-1 49 of 177, stage-2 16 of 127, stage-3 25 of 127 differ, all on fields or rules later stages changed (DECISIONS).
+- Slice 4: notes (NOTES-builder.md, group 3), DECISIONS lines, README section.
+- Next: the dashboard shows an accepted exposure; then the group report. Not yet run for stage 4: container build, world_4.
