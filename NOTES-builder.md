@@ -804,3 +804,19 @@ judge, tools/loss.py on seeds 1-3 of standard, shared, staggered, default size).
     together"); larger sets stay with the starting policy's finish. Alone: day 169 slots 1000
     0.278 s (was 1.229), slots 18 0.153 s; standard day 108 slots 14 0.118 s (was 0.66), day 156 0.144 s.
     rule3.Board.closing_set got the optional bound `most`; without it the search is the old one.
+
+- 02:48 checker results (tools/check_candidate.py, seeds 1-3, all 9 quarters, one checker at a time, from a copy):
+  - way `bundle` second version (6c42ab4, first guess for a set half of its exposure's own weight):
+    tests/stage-3 127 pass under bundle and baseline; judge_w3 seed 1 0 breaches; 12 small quarters 0
+    breaches; loss total 1036185980 = **0.4493** of the starting policy, 0.4894 of bc604da's default;
+    standard 0.5746, shared 0.4123, staggered 0.4044; slowest answer 0.353 s.
+  - way `fit` (allowed versions only, no sets): all parts pass; loss total 1818338138 = **0.7885** of the
+    starting policy, 0.8588 of the default; standard 0.7131, shared 0.7967, staggered 0.8302; slowest 0.180 s.
+  - The bound on the set size changes nothing (PLAN_SET_MOST 3, 4, 5, 9 give the same plans on the saved
+    days); the order does. `bundle` with the first guess equal to the exposure's own weight
+    (PLAN_SET_GUESS=1), loss part only: total 965214665 = **0.4185** of the starting policy; standard
+    0.5303, shared 0.3906, staggered 0.3731; slowest answer 0.619 s with 9 quarters at once.
+  - Shortcut added: when the way `ride` leaves a slot free and the starting policy's finish still leaves
+    one, that plan is returned (slots are not scarce, nothing to order). Day 169 slots 1000: 0.110 s alone,
+    the same plan as `ride` (0.090 s). Burst of 50 on that state while a checker ran: before the shortcut
+    0.390-0.458 s over 5 bursts, `ride` 0.250-0.296 s over 3.

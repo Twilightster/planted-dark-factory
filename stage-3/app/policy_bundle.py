@@ -26,7 +26,7 @@ is looked for and what is left goes to that finish.
 import heapq
 import os
 
-from . import policy_ahead as ahead, policy_common as common, policy_ride, policy_start, versions
+from . import policy_ahead as ahead, policy_common as common, policy_ride, policy_start, slots as slots_mod, versions
 
 
 def set_most():
@@ -34,6 +34,13 @@ def set_most():
         return max(2, int(os.environ.get("PLAN_SET_MOST", "3")))
     except ValueError:
         return 3
+
+
+def set_guess():
+    try:
+        return max(0.0, float(os.environ.get("PLAN_SET_GUESS", "0.5")))
+    except ValueError:
+        return 0.5
 
 
 class Weigher:
@@ -92,7 +99,7 @@ def choices(build, weigher, proposed, clock, sets):
     its worth per slot is a first guess, half of what closing it alone removes (a set has two
     upgrades or more), until its set is looked for.
     """
-    board = build.board
+    board, guess = build.board, set_guess()
     slot = {}   # what shares a slot -> [worth, upgrades]
 
     def put(dep_id, package, vkey, version, worth):
@@ -126,7 +133,7 @@ def choices(build, weigher, proposed, clock, sets):
                 continue   # no release closes it
             own = weigher.value(pair, frozenset(other for other in pair.open if other != adv_id))
             if own > 0:
-                heap.append((-own / 2.0, len(heap), 1, (pair, adv_id, 2)))
+                heap.append((-own * guess, len(heap), 1, (pair, adv_id, 2)))
     for key in sorted(slot, key=str):
         worth, upgrades = slot[key]
         if worth > 0:
@@ -200,6 +207,15 @@ def plan(state, day, slots, ranked_of, sets=True):
     if not state.req_keys:
         return proposed   # no release requires anything: the stage 2 rules are all there is
     clock = common.Clock()
+    if slots_mod.count(proposed, versions.key) < slots:
+        # The day's slots are not scarce: finished the starting policy's way, a plan that still
+        # has a slot free leaves out nothing rule 4 could add, so there is no order to improve.
+        build = policy_start.Build(state, slots)
+        build.offer(proposed)
+        build.rank(ranked_of())
+        upgrades = build.run()
+        if not build.slots.full():
+            return upgrades
     build = policy_start.Build(state, slots)
     weigher = Weigher(state, day, slots)
     fill(build, weigher, choices(build, weigher, proposed, clock, sets), clock)

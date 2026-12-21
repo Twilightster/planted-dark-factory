@@ -82,3 +82,5 @@
   bundle's set search (0.66 s for one plan at the largest size), then `whole`.
 
 - 02:38 work in progress: `bundle` second version (lazy search for sets, at most 3 upgrades); alone 0.278 s on staggered day 169 slots 1000. `wager` 0.9967 and `guard` 1.0029 of the default: dropped. Next: checker on `bundle` and `fit` from a copy, burst on day 169. Default is still `ride`.
+
+- 02:48 work in progress: `bundle` 0.4493 of the starting policy (all checker parts pass), `fit` 0.7885; with PLAN_SET_GUESS=1 bundle 0.4185 (loss part). Shortcut for days whose slots are not scarce. Next: guess 2 and 5, clock share, seeds 4-6, then the default.
