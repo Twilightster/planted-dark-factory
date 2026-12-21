@@ -9,7 +9,7 @@ import os
 import threading
 import time
 
-from . import exposures, versions
+from . import exposures, load, versions
 from .slots import Slots
 
 _CACHE = {"state": None, "cover": {}, "options": {}}
@@ -153,10 +153,13 @@ def note_call():
     _CALL.at = time.monotonic()
 
 
+CLOCK_SHARE = "0.25"   # measured: a plan that uses its clock up then answers in about 0.3 s alone
+
+
 class Clock:
     """The planning clock: improving work stops once a share of the answer time has passed.
 
-    PLAN_CLOCK_SHARE is that share (half when unset), PLAN_TIME_LIMIT the answer time in seconds.
+    PLAN_CLOCK_SHARE is that share (a quarter when unset), PLAN_TIME_LIMIT the answer time in seconds.
     """
 
     def __init__(self):
@@ -164,9 +167,9 @@ class Clock:
         came_in = getattr(_CALL, "at", None)
         self.started = came_in if came_in is not None and now - came_in < 60.0 else now
         try:
-            share = float(os.environ.get("PLAN_CLOCK_SHARE", "0.5"))
+            share = float(os.environ.get("PLAN_CLOCK_SHARE", CLOCK_SHARE))
         except ValueError:
-            share = 0.5
+            share = float(CLOCK_SHARE)
         try:
             limit = float(os.environ.get("PLAN_TIME_LIMIT", "1.0"))  # §2: 1 s per request
         except ValueError:
@@ -175,7 +178,8 @@ class Clock:
         self.cut = False
 
     def expired(self):
-        if not self.cut and time.monotonic() >= self.deadline:
+        """True once the share has passed, counting in the time the calls waiting behind are expected to take."""
+        if not self.cut and time.monotonic() + load.behind() >= self.deadline:
             self.cut = True
         return self.cut
 

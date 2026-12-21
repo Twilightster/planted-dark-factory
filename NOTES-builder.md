@@ -820,3 +820,17 @@ judge, tools/loss.py on seeds 1-3 of standard, shared, staggered, default size).
     one, that plan is returned (slots are not scarce, nothing to order). Day 169 slots 1000: 0.110 s alone,
     the same plan as `ride` (0.090 s). Burst of 50 on that state while a checker ran: before the shortcut
     0.390-0.458 s over 5 bursts, `ride` 0.250-0.296 s over 3.
+
+- 02:55 the order of sets, loss part of the checker (seeds 1-3, 9 quarters at once):
+  - first guess 3 times the exposure's own weight, clock 0.3: total 924393044 = **0.4008** of the starting policy; slowest 0.517 s.
+  - every set looked for before any single choice is taken, heaviest exposure first, as long as the
+    clock allows, each then weighed exactly; clock 0.3: total 892918530 = **0.3872** of the starting
+    policy (0.4217 of the default); standard 0.4882, shared 0.3649, staggered 0.3431; slowest 0.555 s.
+    Kept as the form of `bundle` (PLAN_SET_GUESS unset).
+  - Alone, a plan that uses its clock up answers in the clock's share plus about 0.05 s: 0.28-0.30 s
+    at share 0.25, 0.53-0.55 s at share 0.5 (days 108, 156 standard largest, day 169 staggered
+    largest with 18 slots). The default share is now 0.25 (the lowest the seat's rules allow).
+  - The clock now counts the calls waiting behind the plan (app/load.py): their number times the
+    running mean of a read's time, both from the service's own running, is taken off the time
+    left. With the clock out before the way starts the plan is the starting policy's.
+  - DEFAULT is now `bundle`. Own tests: 137 pass (tests/test_s3_bundle.py new).

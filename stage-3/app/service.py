@@ -5,8 +5,9 @@ a repeated key, stale_time, then the state the request needs.
 """
 import gc
 import threading
+import time
 
-from . import planner, policy_common, routes, validate
+from . import load, planner, policy_common, routes, validate
 from .errors import ApiError, conflict
 from .state import body_hash
 
@@ -30,6 +31,14 @@ class Service:
     def handle(self, req):
         """Return (status, body object or None)."""
         policy_common.note_call()
+        load.came_in()
+        took = []
+        try:
+            return self._handle(req, took)
+        finally:
+            load.answered(took[0] if took else None)
+
+    def _handle(self, req, took):
         route, params = routes.find(req.method, req.path)
         if route is None:
             if params:
@@ -48,7 +57,11 @@ class Service:
                 if hasattr(mod, "path_check"):
                     mod.path_check(self.state, caller, params)
                 if route.kind == "read":
-                    return mod.run(self.state, caller, params, req.query)
+                    began = time.monotonic()
+                    try:
+                        return mod.run(self.state, caller, params, req.query)
+                    finally:
+                        took.append(time.monotonic() - began)
                 return self._write(mod, req, caller, params)
         except ApiError as e:
             return e.status, e.body()

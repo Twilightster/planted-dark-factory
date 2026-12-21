@@ -84,3 +84,5 @@
 - 02:38 work in progress: `bundle` second version (lazy search for sets, at most 3 upgrades); alone 0.278 s on staggered day 169 slots 1000. `wager` 0.9967 and `guard` 1.0029 of the default: dropped. Next: checker on `bundle` and `fit` from a copy, burst on day 169. Default is still `ride`.
 
 - 02:48 work in progress: `bundle` 0.4493 of the starting policy (all checker parts pass), `fit` 0.7885; with PLAN_SET_GUESS=1 bundle 0.4185 (loss part). Shortcut for days whose slots are not scarce. Next: guess 2 and 5, clock share, seeds 4-6, then the default.
+
+- 02:56 candidate: DEFAULT `bundle` (sets weighed first, clock share 0.25, clock counts waiting calls); loss part 0.3872 of the starting policy at clock 0.3; own tests 137 pass. Next: full checker on this commit, bursts on day 169, seeds 4-6 for bundle and fit, documents, container.

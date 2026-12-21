@@ -15,13 +15,20 @@ the choice of the way "ride".
 deployment that closes it, the whole set as one choice, by what all its upgrades remove
 against the slots they take. Sets and single choices stand in one order, the most removed per
 slot first, so a heavy exposure behind a requirement no longer waits until single upgrades
-have taken every slot. A set is looked for when its exposure's turn comes, as the plan stands
-then, and only up to PLAN_SET_MOST upgrades (3 when unset, the size of the text's example).
+have taken every slot. The sets are looked for before any single choice is taken, the heaviest
+exposure first, for as long as the clock allows; each is then weighed exactly and waits for
+its turn in the one order. A set has at most PLAN_SET_MOST upgrades (3 when unset, the size of
+the text's example); with PLAN_SET_GUESS=g a set is looked for only when g times its
+exposure's own weight comes up in the order.
+
+When the day's slots are not scarce (the way "ride", finished the starting policy's way, still
+leaves a slot free) that plan is the answer: there is no order to improve.
 
 Both only choose; every upgrade is added through the starting policy's Build when rule 3
 allows it, and the plan is finished the starting policy's way (walks, then sets of any size),
 so it ends with a slot free only when rule 4 lets it. When the clock runs out no further set
-is looked for and what is left goes to that finish.
+is looked for and what is left goes to that finish; when it has run out before the way starts
+(calls waiting behind the plan count against it, see load), the plan is the starting policy's.
 """
 import heapq
 import os
@@ -36,11 +43,14 @@ def set_most():
         return 3
 
 
+SETS_FIRST = 1e9   # no single choice is taken before the sets are weighed
+
+
 def set_guess():
     try:
-        return max(0.0, float(os.environ.get("PLAN_SET_GUESS", "0.5")))
+        return max(0.0, float(os.environ.get("PLAN_SET_GUESS", "")))
     except ValueError:
-        return 0.5
+        return SETS_FIRST
 
 
 class Weigher:
@@ -96,8 +106,8 @@ def choices(build, weigher, proposed, clock, sets):
 
     kind 0: upgrades that take one slot together, item [(deployment_id, package, version)].
     kind 1: an exposure no single allowed version closes, item (pair, advisory_id, looks left);
-    its worth per slot is a first guess, half of what closing it alone removes (a set has two
-    upgrades or more), until its set is looked for.
+    it stands in the order by what closing it alone removes, times the guess, until its set
+    is looked for.
     """
     board, guess = build.board, set_guess()
     slot = {}   # what shares a slot -> [worth, upgrades]
@@ -155,12 +165,12 @@ def fill(build, weigher, heap, clock):
                 if board.allows(dep_id, package, version):
                     build.add(dep_id, package, version)
             continue
-        if slots.full() or clock.expired():
+        if slots.full():
             continue
         pair, adv_id, looks = item[:3]
         dep_id = pair.dep_id
         if kind == 1:
-            if pair.package in board.moved.get(dep_id, ()):
+            if clock.expired() or pair.package in board.moved.get(dep_id, ()):
                 continue
             moves, _ = board.closing_set(dep_id, pair.package, adv_id, most)
             if moves is None:
@@ -203,10 +213,12 @@ def join(build, weigher):
 
 
 def plan(state, day, slots, ranked_of, sets=True):
+    clock = common.Clock()
+    if state.req_keys and clock.expired():
+        return policy_start.plan(state, slots, ranked_of())   # no time to improve on it
     proposed = policy_ride.plan(state, day, slots)
     if not state.req_keys:
         return proposed   # no release requires anything: the stage 2 rules are all there is
-    clock = common.Clock()
     if slots_mod.count(proposed, versions.key) < slots:
         # The day's slots are not scarce: finished the starting policy's way, a plan that still
         # has a slot free leaves out nothing rule 4 could add, so there is no order to improve.

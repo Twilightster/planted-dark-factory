@@ -16,7 +16,7 @@ import os
 from . import (policy_ahead, policy_bundle, policy_common, policy_fade, policy_gain, policy_group, policy_guard,
                policy_odds, policy_ride, policy_spare, policy_start, versions)
 
-DEFAULT = "ride"
+DEFAULT = "bundle"
 
 
 def policy_name():
