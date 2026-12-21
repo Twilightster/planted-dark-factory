@@ -1,0 +1,9 @@
+FAIL: test_a_chain_and_two_paths_name_the_top_once (test_02_via.Via.test_a_chain_and_two_paths_name_the_top_once)
+FAIL: test_a_cycle_has_no_top_level_package (test_02_via.Via.test_a_cycle_has_no_top_level_package)
+FAIL: test_a_long_chain (test_02_via.Via.test_a_long_chain)
+FAIL: test_only_packages_the_deployment_runs_carry_a_path (test_02_via.Via.test_only_packages_the_deployment_runs_carry_a_path)
+----------------------------------------------------------------------
+Ran 127 tests in 69.414s
+
+FAILED (failures=4)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st3-uv8um38n\tests.txt

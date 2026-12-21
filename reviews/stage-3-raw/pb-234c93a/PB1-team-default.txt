@@ -1,0 +1,6 @@
+FAIL: test_eleven_requirements_are_refused_and_nothing_is_released (test_01_requirements.UpToTen.test_eleven_requirements_are_refused_and_nothing_is_released)
+----------------------------------------------------------------------
+Ran 127 tests in 42.997s
+
+FAILED (failures=1)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st3-b6m5leal\tests.txt
