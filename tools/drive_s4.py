@@ -7,6 +7,12 @@ its seed, its step and a short sequence of calls that shows it.
         fresh data folder and PLAN_POLICY=<--policy>, restarts it in the middle of sequences
         (a hard kill) and stops it by its own process handle at the end.
     python tools/drive_s4.py --url http://127.0.0.1:<port> --seed 1 --sequences 20
+    ... --src3 stage-3 --src2 stage-2 --src1 stage-1
+        also starts the services of the earlier stages (PLAN_POLICY=baseline); every third
+        sequence then begins with calls played against one of them and its own model, its export
+        is imported into the stage-4 service, and the sequence goes on from that state (stage 4,
+        "Upgrades": never amended or withdrawn, no acceptances, earlier answers repeated as they
+        were, a scan dated before the document's highest day is stale, `known` starts there).
 
   --policy baseline   (default) every plan must equal the model's plan under the starting
                       policy ("The policy of stage 3 applies, with every open exposure accepted
@@ -40,8 +46,7 @@ moves the day on, a late scan in between that closes the exposure, an amendment,
 `since`, an acceptance, two plans, a withdrawal, with reads of then and now after each.
 
 Every answer is compared, and so is every GET of exposures, summary and deployments, with and
-without `as_of` and `known`. Not here yet: sequences that begin from the export of an earlier
-stage ("Upgrades"). Standard library only; written by the Spec Tester from the spec text; it
+without `as_of` and `known`. Standard library only; written by the Spec Tester from the spec text; it
 never reads or runs product code other than starting it. Exit status: 0 no difference,
 1 differences, 3 time limit reached.
 """
@@ -55,8 +60,11 @@ import time
 import urllib.parse
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import drive_s1 as base  # noqa: E402
+import drive_s2 as two  # noqa: E402
 import drive_s3 as three  # noqa: E402
-from drive_s1 import TALLY, Owned, Service, parsed  # noqa: E402
+import model_s3  # noqa: E402
+from drive_s1 import TALLY, Owned, Service, parsed, text  # noqa: E402
 from drive_s3 import asked_plan, show  # noqa: E402
 from model_s4 import LATE, Model  # noqa: E402
 
@@ -73,9 +81,34 @@ def day_of(step):
 
 
 class Run(three.Run):
-    def __init__(self, service, exact, owned=None):
-        super().__init__(service, exact, owned, None)
+    def __init__(self, service, exact, owned=None, olds=None):
+        super().__init__(service, exact, owned, olds)
         self.model = Model()
+
+    def play_takeover(self, step):
+        stage = step["stage"]
+        owned = self.olds.get(stage)
+        if owned is None:
+            return []
+        old = {1: lambda: base.Run(Service(owned.url), True, None),
+               2: lambda: two.Run(Service(owned.url), True, None),
+               3: lambda: three.Run(Service(owned.url), True, None, None)}[stage]()
+        shown = {1: base.show, 2: two.show, 3: three.show}[stage]
+        for number, one in enumerate(step["steps"], 1):
+            out = old.play(one)
+            if out:
+                return [f"stage-{stage} service and stage-{stage} model differ at call {number} of the "
+                        f"takeover: {shown(one)}"] + out
+        status, raw = old.service.send("GET", "/_test/export", limit=10.0)
+        if status != 200:
+            return [f"GET /_test/export of the stage-{stage} service: {status} {text(raw)}"]
+        status, answer = self.service.send("POST", "/_test/import", raw=raw, limit=10.0)
+        if status != 204:
+            return [f"POST /_test/import of a stage-{stage} export: service {status} {text(answer)}, wanted 204"]
+        self.model = {1: Model.from_stage_1, 2: Model.from_stage_2, 3: Model.from_stage_3}[stage](old.model)
+        self.first = dict(old.first)
+        TALLY[f"s4 takeovers of a stage-{stage} state"] += 1
+        return []
 
     def play_call(self, step):
         model, asked, before = self.model, asked_plan(step), self.model.day
@@ -225,8 +258,8 @@ class Maker(three.Maker):
         if not (isinstance(as_of, str) and as_of.isdigit() and len(as_of) < 9):
             return model.day
         day, roll = int(as_of), self.rng.random()
-        if roll < 0.55:
-            return self.rng.randint(day, model.day) if day <= model.day else day
+        if roll < 0.55:                                            # after an import: from the document's day
+            return self.rng.randint(max(day, model.start), model.day) if day <= model.day else day
         if roll < 0.7:
             return day
         if roll < 0.8:
@@ -264,7 +297,7 @@ class Maker(three.Maker):
             else model.day
         path += ("&" if "?" in path else "?") + f"as_of={as_of}"
         if not path.startswith("/deployments") and self.chance(0.75):
-            path += f"&known={self.rng.randint(as_of, model.day)}"
+            path += f"&known={self.rng.randint(max(as_of, model.start), model.day)}"
         return self.call(model, "GET", path, "ops", plain=True)
 
     # ---- "Exposures over time", with whatever exposure there is ----------------------------------------
@@ -359,6 +392,26 @@ class Maker(three.Maker):
             return self.read(model)
         return {"kind": "batch", "calls": calls}
 
+    def takeover(self, stage, many=45):
+        """Calls of an earlier stage, made on a model of that stage; their keys are k100001 and up."""
+        if stage != 3:
+            return super().takeover(stage, many)
+        old, scratch = three.Maker(self.rng.randrange(10 ** 9), True, None), model_s3.Model()
+        old.count = 100000
+        steps = [old.reset()]
+        starts = [lambda: old.batch(scratch, "releases")] + [lambda: old.plain_advisory(scratch)] * 3 \
+            + [lambda: old.batch(scratch, "scans"), lambda: old.chain(scratch)]
+        while len(steps) < many:
+            last = steps[-1]
+            for call in last["calls"] if last["kind"] == "batch" else [last]:
+                scratch.handle(call["method"], call["path"], call["token"], call["key"], call["raw"])
+            step = starts.pop(0)() if starts else old.step(scratch)
+            while step["kind"] not in ("call", "batch"):
+                step = old.step(scratch)
+            steps.append(step)
+        self.keyed += old.keyed
+        return {"kind": "takeover", "stage": 3, "steps": steps}
+
     def step(self, model):
         if not self.queue:
             roll = self.rng.random()
@@ -371,31 +424,34 @@ class Maker(three.Maker):
 
 
 # ---- sequences, differences and the shortest sequence that shows one ---------------------------
-def differs(service, exact, owned, steps):
-    run, out = Run(service, exact, owned), []
+def differs(service, exact, owned, olds, steps):
+    run, out = Run(service, exact, owned, olds), []
     for step in steps:
         out = run.play(step)
     return out
 
 
-def shorten(service, exact, owned, steps, seconds=25.0):
+def shorten(service, exact, owned, olds, steps, seconds=25.0):
     """Drops steps one at a time while the last one still differs."""
     deadline, kept = time.monotonic() + seconds, list(steps)
     at = len(kept) - 2
     while at >= 1 and time.monotonic() < deadline:
         trial = kept[:at] + kept[at + 1:]
-        if differs(service, exact, owned, trial):
+        if differs(service, exact, owned, olds, trial):
             kept = trial
         at -= 1
     return kept
 
 
-def sequence(service, exact, owned, seed, steps, deadline, as_of):
-    maker, run = Maker(seed, exact, owned, as_of), Run(service, exact, owned)
+def sequence(service, exact, owned, olds, seed, steps, deadline, every, as_of):
+    maker, run = Maker(seed, exact, owned, as_of), Run(service, exact, owned, olds)
     played = [maker.reset()]
     out = run.play(played[0])
     starts = [lambda: maker.batch(run.model, "releases")] + [lambda: maker.plain_advisory(run.model)] * 6 \
         + [lambda: maker.batch(run.model, "scans"), lambda: maker.restate(run.model)]
+    if olds and every and seed % every == 0:
+        stage = sorted(olds)[(seed // every) % len(olds)]
+        starts.insert(0, lambda: maker.takeover(stage))
     for start in starts:
         if not out:
             played.append(start())
@@ -408,8 +464,8 @@ def sequence(service, exact, owned, seed, steps, deadline, as_of):
     print(f"DIFFERENCE seed={seed} step={len(played)}: {show(played[-1])}")
     for line in out:
         print(f"    {line}")
-    short = shorten(service, exact, owned, played)
-    again = differs(service, exact, owned, short)
+    short = shorten(service, exact, owned, olds, played)
+    again = differs(service, exact, owned, olds, short)
     print(f"  shortest sequence found ({len(short)} steps)"
           + ("" if again else " - it did not differ when played again: order or timing") + ":")
     for number, step in enumerate(short, 1):
@@ -422,6 +478,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--url")
     parser.add_argument("--src")
+    for stage in (1, 2, 3):
+        parser.add_argument(f"--src{stage}", help=f"the stage-{stage} source folder, for takeovers of its state")
+    parser.add_argument("--takeover-every", type=int, default=3)
     parser.add_argument("--no-as-of", action="store_true", help="send no as_of and no known")
     parser.add_argument("--policy", default="baseline")
     parser.add_argument("--module", default="app")
@@ -433,19 +492,24 @@ def main():
     if bool(args.url) == bool(args.src):
         parser.error("give --url of a running service, or --src to start one")
     deadline, exact = time.monotonic() + args.limit, args.policy == "baseline"
-    owned = None
+    owned, olds = None, {}
     done = calls = found = 0
     try:
         owned = Owned(args.src, args.policy, args.module) if args.src else None
+        for stage, src in ((1, args.src1), (2, args.src2), (3, args.src3)):
+            if src:
+                olds[stage] = Owned(src, "baseline")
         service = Service(owned.url if owned else args.url)
         for seed in range(args.seed, args.seed + args.sequences):
             if time.monotonic() >= deadline:
                 break
-            count, differed = sequence(service, exact, owned, seed, args.steps, deadline, not args.no_as_of)
+            count, differed = sequence(service, exact, owned, olds, seed, args.steps, deadline,
+                                       args.takeover_every, not args.no_as_of)
             done, calls, found = done + 1, calls + count, found + differed
     finally:
-        if owned is not None:
-            owned.kill()
+        for one in [owned] + list(olds.values()):
+            if one is not None:
+                one.kill()
     late = done < args.sequences or time.monotonic() >= deadline
     print(f"{done} of {args.sequences} sequences from seed {args.seed}, {calls} steps, "
           f"{found} with a difference; as_of and known {'not sent' if args.no_as_of else 'sent'}; plans compared "
