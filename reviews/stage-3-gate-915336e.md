@@ -58,6 +58,54 @@ Each tool run makes two passes over the same, unedited tests: first straight, th
 
 Under S3-42 and its DECISIONS lines, these failures come only from `via`, `requires` and `ecosystem`, the fields the later texts add. They are expected, not faults.
 
+## 4. Container, network off
+- **Build:** one build from the clone's `stage-3/` with `docker build --network none -t rev-c10-s3:915336e .`, in 13 s. Image sha256:48e4ecb96e9b… (`container-build.txt`).
+- **Start:** `docker run -d --name rev-c10-s3-gate --network none rev-c10-s3:915336e`. `NetworkMode=none`, `Running=true`, and `/health` answered 200 from inside the container (`container-run.txt`).
+  - With network none, no port can be published, so every test ran inside the container against its own service.
+  - The settings were `BASE_URL=http://127.0.0.1:8080`, `SERVICE_SRC=/srv`, `STAGE1_SRC=/t/stage-1` and `STAGE2_SRC=/t/stage-2`, with the clone's `tests/`, `stage-1/` and `stage-2/` copied in under `/t`.
+
+**Stage 3 tests, inside the container:**
+- `python -m unittest discover` in `/t/tests/stage-3`: **Ran 115 tests in 18.203s, OK**.
+- Raw: `container-stage3-tests.txt`.
+
+**Earlier stages' tests, unchanged, each from its own folder inside the container:**
+- **tests/stage-2:**
+  - Result: Ran 127 tests, FAILED (failures=23, skipped=4), which is 20 test names (`container-stage2-failnames.txt`).
+  - 13 of the 20 are the same 13 that `earlier_on_s3.py` lists from source in section 3, with the added `via` / `requires` fields.
+  - The other 7 are `test_05_dashboard`. Each says "the dashboard tests need Playwright with Chromium", which the image does not hold. This is the same as at the stage-2 gate. They are not a product failure.
+- **tests/stage-1:**
+  - Result: Ran 177 tests, FAILED (failures=48).
+  - These are the same 48 names as from source in section 3 (`diff` empty). All 48 come from the added fields.
+
+**Restart probe** (`restart_probe_s3.py`, raw `container-restart-probe.txt`):
+- **Before:** 21 keyed POSTs covering every kind of record stage 3 keeps:
+  - wren releases with requires;
+  - a release refused for requiring its own package (422);
+  - a refused duplicate (409 already_released);
+  - heron and plain releases, one with `requires: []`;
+  - advisories in wren and heron;
+  - scans on days 2, 3 and 4, so the past has history;
+  - exploited;
+  - a change;
+  - a token;
+  - a freeze;
+  - a yank;
+  - a plan.
+  Plus 30 reads: 6 of the present and 24 of the past (`as_of` 0..5 on `/exposures`, `/summary`, `/deployments/d1` and `/deployments/d2`).
+- Then `docker kill` and `docker start`. Health was 200 again.
+- **After the restart:**
+  - All 21 keys repeat their first answer byte for byte, including both refusals.
+  - All 30 reads are equal.
+  - `as_of=6` (above the highest day) is still 422.
+  - The old token gives 401 and the new one 200.
+  - A stale day gets stale_time.
+  - The day-6 plan upgrades api to 2.0.0 on d1 only together with libz 2.0.0, which is api's requirement, and leaves the frozen d2 alone.
+  - **BAD 0.**
+- **The floor:**
+  - A stage-2 service was started inside the container from `/t/stage-2`, on its own port with its own data. It took requests up to day 9, was exported and then stopped by its handle.
+  - The import into the stage-3 service gave 204. `as_of` 0 and 8 then gave 422 on all three reads, and 9 gave 200.
+  - After `docker kill` and `docker start`, the answers are the same. **BAD 0.**
+- The container was removed afterwards. The image is kept for later steps.
+
 **Still to come** in this file:
-- the container with network none, with the tests inside it and a restart probe;
 - 50 in flight on the largest standard quarter against the 0.8 s line.

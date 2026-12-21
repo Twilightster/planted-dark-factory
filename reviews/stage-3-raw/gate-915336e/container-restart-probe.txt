@@ -1,0 +1,135 @@
+== before
+reset 204
+rz1 201 {"release": {"ecosystem": "wren", "package": "libz", "version": "1.0.0", "day": 1, "requires": []}}
+rz2 201 {"release": {"ecosystem": "wren", "package": "libz", "version": "2.0.0", "day": 1, "requires": []}}
+ra1 201 {"release": {"ecosystem": "wren", "package": "api", "version": "1.0.0", "day": 1, "requires": [{"package": "libz", "range": {"introduced": "1.0.0", "f
+ra2 201 {"release": {"ecosystem": "wren", "package": "api", "version": "2.0.0", "day": 1, "requires": [{"package": "libz", "range": {"introduced": "2.0.0", "f
+rself 422 {"error": {"code": "validation_failed", "message": "a release cannot require its own package"}}
+rh1 201 {"release": {"ecosystem": "heron", "package": "hz", "version": "1.0", "day": 1, "requires": []}}
+rh2 201 {"release": {"ecosystem": "heron", "package": "hz", "version": "2.0", "day": 1, "requires": []}}
+rp1 201 {"release": {"ecosystem": "plain", "package": "libp", "version": "1.0.0", "day": 1, "requires": []}}
+dup 409 {"error": {"code": "already_released", "message": "this package and version are already released"}}
+aw 201 {"advisory": {"advisory_id": "W1", "ecosystem": "wren", "package": "api", "ranges": [{"introduced": null, "fixed": "2.0.0"}], "severity": 80, "likelih
+ah 201 {"advisory": {"advisory_id": "H1", "ecosystem": "heron", "package": "hz", "ranges": [{"introduced": "1.0", "fixed": "2.0"}], "severity": 60, "likeliho
+s1 200 {"deployment": {"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": [0, 1, 2, 3, 4, 5, 6], "packages": [{"ecosystem": "wren", "packag
+s2 200 {"deployment": {"deployment_id": "d2", "team_id": "t2", "criticality": 2, "windows": [0, 1, 2, 3, 4, 5, 6], "packages": [{"ecosystem": "heron", "packa
+x1 200 {"advisory": {"advisory_id": "W1", "ecosystem": "wren", "package": "api", "ranges": [{"introduced": null, "fixed": "2.0.0"}], "severity": 80, "likelih
+c1 200 {"deployment": {"deployment_id": "d2", "team_id": "t2", "criticality": 5, "windows": [0, 1, 2, 3, 4, 5, 6], "packages": [{"ecosystem": "heron", "packa
+t1 200 {"token": {"team_id": "t1", "day": 3}}
+s3 200 {"deployment": {"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": [0, 1, 2, 3, 4, 5, 6], "packages": [{"ecosystem": "heron", "packa
+f1 201 {"freeze": {"deployment_id": "d2", "from": 5, "until": 9, "day": 4}}
+y1 200 {"yank": {"ecosystem": "heron", "package": "hz", "version": "2.0", "day": 4}}
+s4 200 {"deployment": {"deployment_id": "d2", "team_id": "t2", "criticality": 5, "windows": [0, 1, 2, 3, 4, 5, 6], "packages": [{"ecosystem": "heron", "packa
+p1 201 {"plan": {"day": 5, "slots": 3, "upgrades": [{"deployment_id": "d1", "ecosystem": "wren", "package": "api", "version": "2.0.0"}, {"deployment_id": "d1
+read /deployments/d1 200 {"deployment": {"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": [0, 1, 2, 3, 4, 5, 6], "p
+read /deployments/d2 200 {"deployment": {"deployment_id": "d2", "team_id": "t2", "criticality": 5, "windows": [0, 1, 2, 3, 4, 5, 6], "p
+read /exposures 200 {"exposures": [{"deployment_id": "d1", "advisory_id": "H1", "ecosystem": "heron", "package": "hz", "version": 
+read /summary 200 {"day": 5, "open_exposures": 3, "overdue": 0, "exploited_open": 1, "risk": 2880}
+read /advisories/W1 200 {"advisory": {"advisory_id": "W1", "ecosystem": "wren", "package": "api", "ranges": [{"introduced": null, "fix
+read /releases/wren/api/2.0.0 404 {"error": {"code": "not_found", "message": "no such path"}}
+read /exposures?as_of=0 200 {"exposures": [], "has_more": false}
+read /summary?as_of=0 200 {"day": 0, "open_exposures": 0, "overdue": 0, "exploited_open": 0, "risk": 0}
+read /deployments/d1?as_of=0 200 {"deployment": {"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": [0, 1, 2, 3, 4, 5, 6], "p
+read /deployments/d2?as_of=0 200 {"deployment": {"deployment_id": "d2", "team_id": "t2", "criticality": 2, "windows": [0, 1, 2, 3, 4, 5, 6], "p
+read /exposures?as_of=1 200 {"exposures": [], "has_more": false}
+read /summary?as_of=1 200 {"day": 1, "open_exposures": 0, "overdue": 0, "exploited_open": 0, "risk": 0}
+read /deployments/d1?as_of=1 200 {"deployment": {"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": [0, 1, 2, 3, 4, 5, 6], "p
+read /deployments/d2?as_of=1 200 {"deployment": {"deployment_id": "d2", "team_id": "t2", "criticality": 2, "windows": [0, 1, 2, 3, 4, 5, 6], "p
+read /exposures?as_of=2 200 {"exposures": [{"deployment_id": "d1", "advisory_id": "W1", "ecosystem": "wren", "package": "api", "version": 
+read /summary?as_of=2 200 {"day": 2, "open_exposures": 2, "overdue": 0, "exploited_open": 0, "risk": 360}
+read /deployments/d1?as_of=2 200 {"deployment": {"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": [0, 1, 2, 3, 4, 5, 6], "p
+read /deployments/d2?as_of=2 200 {"deployment": {"deployment_id": "d2", "team_id": "t2", "criticality": 2, "windows": [0, 1, 2, 3, 4, 5, 6], "p
+read /exposures?as_of=3 200 {"exposures": [{"deployment_id": "d1", "advisory_id": "H1", "ecosystem": "heron", "package": "hz", "version": 
+read /summary?as_of=3 200 {"day": 3, "open_exposures": 3, "overdue": 0, "exploited_open": 1, "risk": 2880}
+read /deployments/d1?as_of=3 200 {"deployment": {"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": [0, 1, 2, 3, 4, 5, 6], "p
+read /deployments/d2?as_of=3 200 {"deployment": {"deployment_id": "d2", "team_id": "t2", "criticality": 5, "windows": [0, 1, 2, 3, 4, 5, 6], "p
+read /exposures?as_of=4 200 {"exposures": [{"deployment_id": "d1", "advisory_id": "H1", "ecosystem": "heron", "package": "hz", "version": 
+read /summary?as_of=4 200 {"day": 4, "open_exposures": 3, "overdue": 0, "exploited_open": 1, "risk": 2880}
+read /deployments/d1?as_of=4 200 {"deployment": {"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": [0, 1, 2, 3, 4, 5, 6], "p
+read /deployments/d2?as_of=4 200 {"deployment": {"deployment_id": "d2", "team_id": "t2", "criticality": 5, "windows": [0, 1, 2, 3, 4, 5, 6], "p
+read /exposures?as_of=5 200 {"exposures": [{"deployment_id": "d1", "advisory_id": "H1", "ecosystem": "heron", "package": "hz", "version": 
+read /summary?as_of=5 200 {"day": 5, "open_exposures": 3, "overdue": 0, "exploited_open": 1, "risk": 2880}
+read /deployments/d1?as_of=5 200 {"deployment": {"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": [0, 1, 2, 3, 4, 5, 6], "p
+read /deployments/d2?as_of=5 200 {"deployment": {"deployment_id": "d2", "team_id": "t2", "criticality": 5, "windows": [0, 1, 2, 3, 4, 5, 6], "p
+== docker kill / docker start
+rev-c10-s3-gate
+rev-c10-s3-gate
+health 200 after restart
+== after
+rz1 replay-same
+rz2 replay-same
+ra1 replay-same
+ra2 replay-same
+rself replay-same
+rh1 replay-same
+rh2 replay-same
+rp1 replay-same
+dup replay-same
+aw replay-same
+ah replay-same
+s1 replay-same
+s2 replay-same
+x1 replay-same
+c1 replay-same
+t1 replay-same
+s3 replay-same
+f1 replay-same
+y1 replay-same
+s4 replay-same
+p1 replay-same
+read /deployments/d1 same
+read /deployments/d2 same
+read /exposures same
+read /summary same
+read /advisories/W1 same
+read /releases/wren/api/2.0.0 same
+read /exposures?as_of=0 same
+read /summary?as_of=0 same
+read /deployments/d1?as_of=0 same
+read /deployments/d2?as_of=0 same
+read /exposures?as_of=1 same
+read /summary?as_of=1 same
+read /deployments/d1?as_of=1 same
+read /deployments/d2?as_of=1 same
+read /exposures?as_of=2 same
+read /summary?as_of=2 same
+read /deployments/d1?as_of=2 same
+read /deployments/d2?as_of=2 same
+read /exposures?as_of=3 same
+read /summary?as_of=3 same
+read /deployments/d1?as_of=3 same
+read /deployments/d2?as_of=3 same
+read /exposures?as_of=4 same
+read /summary?as_of=4 same
+read /deployments/d1?as_of=4 same
+read /deployments/d2?as_of=4 same
+read /exposures?as_of=5 same
+read /summary?as_of=5 same
+read /deployments/d1?as_of=5 same
+read /deployments/d2?as_of=5 same
+state as_of 6 (above the highest day 5) still 422 ok
+state old team token 401 ok
+state new team token 200 ok
+state stale day refused ok
+state plan day 6: 201, api 2.0.0 on d1 only together with libz 2.0.0, nothing on frozen d2 ok
+plan day 6: [201, {"plan": {"day": 6, "slots": 5, "upgrades": [{"deployment_id": "d1", "ecosystem": "wren", "package": "api", "version": "2.0.0"}, {"deployment_id": "d1", "ecosystem": "wren", "package": "libz", "version": "2.0.0"}]}}]
+BAD 0
+== before-floor
+s2 reset 204
+s2 release 201
+s2 advisory 201
+s2 scan 200
+stopped stage-2 service pid 90
+import 204
+as_of 0 [422, 422, 422]
+as_of 8 [422, 422, 422]
+as_of 9 [200, 200, 200]
+== docker kill / docker start
+rev-c10-s3-gate
+rev-c10-s3-gate
+health 200 after restart
+== after-floor
+as_of 0 [422, 422, 422] ok
+as_of 8 [422, 422, 422] ok
+as_of 9 [200, 200, 200] ok
+BAD 0

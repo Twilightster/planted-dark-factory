@@ -1,0 +1,577 @@
+.....FF...FFFF.F...........................F..F........................ss.................ss...................F.F...FFF.FFFFFFFFF
+======================================================================
+FAIL: test_a_plain_package_shows_plain_in_the_same_places (test_01_ecosystems.Records.test_a_plain_package_shows_plain_in_the_same_places)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_01_ecosystems.py", line 148, in test_a_plain_package_shows_plain_in_the_same_places
+    self.assertEqual(self.open_exposures(), [
+AssertionError: Lists differ: [{'de[98 chars]0', 'via': ['libz'], 'opened_day': 0, 'fix_by'[39 chars]lse}] != [{'de[98 chars]0', 'opened_day': 0, 'fix_by': 30, 'exploited'[22 chars]lse}]
+
+First differing element 0:
+{'dep[97 chars]0', 'via': ['libz'], 'opened_day': 0, 'fix_by'[38 chars]alse}
+{'dep[97 chars]0', 'opened_day': 0, 'fix_by': 30, 'exploited'[21 chars]alse}
+
+  [{'advisory_id': 'A1',
+    'deployment_id': 'd1',
+    'ecosystem': 'plain',
+    'exploited': False,
+    'fix_by': 30,
+    'opened_day': 0,
+    'overdue': False,
+    'package': 'libz',
+-   'version': '1.0.0',
+?                     ^
+
++   'version': '1.0.0'}]
+?                     ^^
+
+-   'via': ['libz']}]
+
+======================================================================
+FAIL: test_every_record_that_names_a_package_carries_its_ecosystem (test_01_ecosystems.Records.test_every_record_that_names_a_package_carries_its_ecosystem)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_01_ecosystems.py", line 117, in test_every_record_that_names_a_package_carries_its_ecosystem
+    self.assertEqual(got.json, {"release": {"ecosystem": "heron", "package": "libz",
+AssertionError: {'rel[30 chars]'package': 'libz', 'version': '1.9', 'day': 0, 'requires': []}} != {'rel[30 chars]'package': 'libz', 'version': '1.9', 'day': 0}}
+  {'release': {'day': 0,
+               'ecosystem': 'heron',
+               'package': 'libz',
+-              'requires': [],
+               'version': '1.9'}}
+
+======================================================================
+FAIL: test_each_of_the_four_is_accepted (test_01_ecosystems.TheField.test_each_of_the_four_is_accepted) (ecosystem='plain')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_01_ecosystems.py", line 82, in test_each_of_the_four_is_accepted
+    self.assertEqual(got.json, {"release": {"ecosystem": ecosystem,
+AssertionError: {'rel[32 chars]ackage': 'libz', 'version': '1.0.0', 'day': 0, 'requires': []}} != {'rel[32 chars]ackage': 'libz', 'version': '1.0.0', 'day': 0}}
+  {'release': {'day': 0,
+               'ecosystem': 'plain',
+               'package': 'libz',
+-              'requires': [],
+               'version': '1.0.0'}}
+
+======================================================================
+FAIL: test_each_of_the_four_is_accepted (test_01_ecosystems.TheField.test_each_of_the_four_is_accepted) (ecosystem='wren')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_01_ecosystems.py", line 82, in test_each_of_the_four_is_accepted
+    self.assertEqual(got.json, {"release": {"ecosystem": ecosystem,
+AssertionError: {'rel[31 chars]ackage': 'libz', 'version': '1.0.0', 'day': 0, 'requires': []}} != {'rel[31 chars]ackage': 'libz', 'version': '1.0.0', 'day': 0}}
+  {'release': {'day': 0,
+               'ecosystem': 'wren',
+               'package': 'libz',
+-              'requires': [],
+               'version': '1.0.0'}}
+
+======================================================================
+FAIL: test_each_of_the_four_is_accepted (test_01_ecosystems.TheField.test_each_of_the_four_is_accepted) (ecosystem='heron')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_01_ecosystems.py", line 82, in test_each_of_the_four_is_accepted
+    self.assertEqual(got.json, {"release": {"ecosystem": ecosystem,
+AssertionError: {'rel[30 chars]'package': 'libz', 'version': '1.0', 'day': 0, 'requires': []}} != {'rel[30 chars]'package': 'libz', 'version': '1.0', 'day': 0}}
+  {'release': {'day': 0,
+               'ecosystem': 'heron',
+               'package': 'libz',
+-              'requires': [],
+               'version': '1.0'}}
+
+======================================================================
+FAIL: test_each_of_the_four_is_accepted (test_01_ecosystems.TheField.test_each_of_the_four_is_accepted) (ecosystem='crane')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_01_ecosystems.py", line 82, in test_each_of_the_four_is_accepted
+    self.assertEqual(got.json, {"release": {"ecosystem": ecosystem,
+AssertionError: {'rel[30 chars]'package': 'libz', 'version': '1.0', 'day': 0, 'requires': []}} != {'rel[30 chars]'package': 'libz', 'version': '1.0', 'day': 0}}
+  {'release': {'day': 0,
+               'ecosystem': 'crane',
+               'package': 'libz',
+-              'requires': [],
+               'version': '1.0'}}
+
+======================================================================
+FAIL: test_without_the_field_the_package_is_plain (test_01_ecosystems.TheField.test_without_the_field_the_package_is_plain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_01_ecosystems.py", line 66, in test_without_the_field_the_package_is_plain
+    self.assertEqual(got.json, {"release": {"ecosystem": "plain", "package": "libz",
+AssertionError: {'rel[32 chars]ackage': 'libz', 'version': '1.0.0', 'day': 0, 'requires': []}} != {'rel[32 chars]ackage': 'libz', 'version': '1.0.0', 'day': 0}}
+  {'release': {'day': 0,
+               'ecosystem': 'plain',
+               'package': 'libz',
+-              'requires': [],
+               'version': '1.0.0'}}
+
+======================================================================
+FAIL: test_a_range_holds_the_same_version_however_written (test_02_versions.SameVersion.test_a_range_holds_the_same_version_however_written)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_02_versions.py", line 406, in test_a_range_holds_the_same_version_however_written
+    self.assertEqual(self.open_exposures(), [
+AssertionError: Lists differ: [{'de[96 chars]0', 'via': ['libz'], 'opened_day': 0, 'fix_by'[39 chars]lse}] != [{'de[96 chars]0', 'opened_day': 0, 'fix_by': 30, 'exploited'[22 chars]lse}]
+
+First differing element 0:
+{'dep[95 chars]0', 'via': ['libz'], 'opened_day': 0, 'fix_by'[38 chars]alse}
+{'dep[95 chars]0', 'opened_day': 0, 'fix_by': 30, 'exploited'[21 chars]alse}
+
+  [{'advisory_id': 'H3',
+    'deployment_id': 'd2',
+    'ecosystem': 'heron',
+    'exploited': False,
+    'fix_by': 30,
+    'opened_day': 0,
+    'overdue': False,
+    'package': 'libz',
+-   'version': '2.0',
+?                   ^
+
++   'version': '2.0'}]
+?                   ^^
+
+-   'via': ['libz']}]
+
+======================================================================
+FAIL: test_a_scan_that_rewrites_the_version_keeps_the_exposure (test_02_versions.SameVersion.test_a_scan_that_rewrites_the_version_keeps_the_exposure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_02_versions.py", line 420, in test_a_scan_that_rewrites_the_version_keeps_the_exposure
+    self.assertEqual(self.open_exposures(), [
+AssertionError: Lists differ: [{'de[98 chars]0', 'via': ['libz'], 'opened_day': 0, 'fix_by'[39 chars]lse}] != [{'de[98 chars]0', 'opened_day': 0, 'fix_by': 30, 'exploited'[22 chars]lse}]
+
+First differing element 0:
+{'dep[97 chars]0', 'via': ['libz'], 'opened_day': 0, 'fix_by'[38 chars]alse}
+{'dep[97 chars]0', 'opened_day': 0, 'fix_by': 30, 'exploited'[21 chars]alse}
+
+  [{'advisory_id': 'H1',
+    'deployment_id': 'd1',
+    'ecosystem': 'heron',
+    'exploited': False,
+    'fix_by': 30,
+    'opened_day': 0,
+    'overdue': False,
+    'package': 'libz',
+-   'version': '1.9.0',
+?                     ^
+
++   'version': '1.9.0'}]
+?                     ^^
+
+-   'via': ['libz']}]
+
+======================================================================
+FAIL: test_a_stage_1_export_is_accepted (test_04_restart_transfer_parallel.FromStage1.test_a_stage_1_export_is_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_04_restart_transfer_parallel.py", line 602, in test_a_stage_1_export_is_accepted
+    check_1(self, first, "after the import")
+  File "/t/tests/stage-2/test_04_restart_transfer_parallel.py", line 520, in check_1
+    test.assertEqual(got.json, want, f"{where}: GET {path}")
+AssertionError: {'exp[112 chars]0', 'via': ['libz'], 'opened_day': 2, 'fix_by'[634 chars]alse} != {'exp[112 chars]0', 'opened_day': 2, 'fix_by': 32, 'exploited'[566 chars]alse}
+  {'exposures': [{'advisory_id': 'A1',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'plain',
+                  'exploited': True,
+                  'fix_by': 32,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0.0',
++                 'version': '1.0.0'},
+?                                   +
+
+-                 'via': ['libz']},
+                 {'advisory_id': 'A2',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'plain',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0.0',
++                 'version': '1.0.0'},
+?                                   +
+
+-                 'via': ['libz']},
+                 {'advisory_id': 'A1',
+                  'deployment_id': 'd2',
+                  'ecosystem': 'plain',
+                  'exploited': True,
+                  'fix_by': 32,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0.0',
++                 'version': '1.0.0'},
+?                                   +
+
+-                 'via': ['libz']},
+                 {'advisory_id': 'A2',
+                  'deployment_id': 'd2',
+                  'ecosystem': 'plain',
+                  'exploited': False,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0.0',
++                 'version': '1.0.0'}],
+?                                   ++
+
+-                 'via': ['libz']}],
+   'has_more': False} : after the import: GET /exposures
+
+======================================================================
+FAIL: test_a_stage_1_export_twice_and_on (test_04_restart_transfer_parallel.FromStage1.test_a_stage_1_export_twice_and_on)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_04_restart_transfer_parallel.py", line 613, in test_a_stage_1_export_twice_and_on
+    carry_on_1(self, "after the import")
+  File "/t/tests/stage-2/test_04_restart_transfer_parallel.py", line 556, in carry_on_1
+    test.assertEqual(got.json, {"release": libz("wren", "1.0.0") | {"day": 9}},
+AssertionError: {'rel[31 chars]ackage': 'libz', 'version': '1.0.0', 'day': 9, 'requires': []}} != {'rel[31 chars]ackage': 'libz', 'version': '1.0.0', 'day': 9}}
+  {'release': {'day': 9,
+               'ecosystem': 'wren',
+               'package': 'libz',
+-              'requires': [],
+               'version': '1.0.0'}} : after the import: wren libz is another package than the imported libz
+
+======================================================================
+FAIL: test_50_yanks_freezes_releases_and_reads_at_once (test_04_restart_transfer_parallel.Parallel.test_50_yanks_freezes_releases_and_reads_at_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_04_restart_transfer_parallel.py", line 764, in test_50_yanks_freezes_releases_and_reads_at_once
+    self.assertEqual(got.json, {"exposures": [exposure("d1", "H1", "heron", "1.0", 0, 30)],
+AssertionError: {'exp[110 chars]0', 'via': ['libz'], 'opened_day': 0, 'fix_by'[59 chars]alse} != {'exp[110 chars]0', 'opened_day': 0, 'fix_by': 30, 'exploited'[42 chars]alse}
+  {'exposures': [{'advisory_id': 'H1',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'heron',
+                  'exploited': False,
+                  'fix_by': 30,
+                  'opened_day': 0,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0',
++                 'version': '1.0'}],
+?                                 ++
+
+-                 'via': ['libz']}],
+   'has_more': False}
+
+======================================================================
+FAIL: test_two_writings_of_one_version_at_once (test_04_restart_transfer_parallel.Parallel.test_two_writings_of_one_version_at_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_04_restart_transfer_parallel.py", line 702, in test_two_writings_of_one_version_at_once
+    self.assertEqual(got.json, {"release": {
+AssertionError: {'rel[32 chars]ckage': 'race0', 'version': '1.4.0', 'day': 0, 'requires': []}} != {'rel[32 chars]ckage': 'race0', 'version': '1.4.0', 'day': 0}}
+  {'release': {'day': 0,
+               'ecosystem': 'wren',
+               'package': 'race0',
+-              'requires': [],
+               'version': '1.4.0'}}
+
+======================================================================
+FAIL: test_every_stage_2_record_survives_a_hard_kill (test_04_restart_transfer_parallel.Restart.test_every_stage_2_record_survives_a_hard_kill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_04_restart_transfer_parallel.py", line 303, in test_every_stage_2_record_survives_a_hard_kill
+    check(self, first, "after the first kill")
+  File "/t/tests/stage-2/test_04_restart_transfer_parallel.py", line 218, in check
+    test.assertEqual(got.json, want, f"{where}: GET {path}")
+AssertionError: {'exp[112 chars]0', 'via': ['libz'], 'opened_day': 2, 'fix_by'[825 chars]alse} != {'exp[112 chars]0', 'opened_day': 2, 'fix_by': 32, 'exploited'[740 chars]alse}
+  {'exposures': [{'advisory_id': 'A1',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'plain',
+                  'exploited': False,
+                  'fix_by': 32,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0.0',
++                 'version': '1.0.0'},
+?                                   +
+
+-                 'via': ['libz']},
+                 {'advisory_id': 'C1',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'crane',
+                  'exploited': False,
+                  'fix_by': 182,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1:1.0-1',
++                 'version': '1:1.0-1'},
+?                                     +
+
+-                 'via': ['libz']},
+                 {'advisory_id': 'H1',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'heron',
+                  'exploited': True,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0',
++                 'version': '1.0'},
+?                                 +
+
+-                 'via': ['libz']},
+                 {'advisory_id': 'W1',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 92,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0.0',
++                 'version': '1.0.0'},
+?                                   +
+
+-                 'via': ['libz']},
+                 {'advisory_id': 'H1',
+                  'deployment_id': 'd2',
+                  'ecosystem': 'heron',
+                  'exploited': True,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0',
++                 'version': '1.0'}],
+?                                 ++
+
+-                 'via': ['libz']}],
+   'has_more': False} : after the first kill: GET /exposures
+
+======================================================================
+FAIL: test_an_export_holds_what_came_after_an_import (test_04_restart_transfer_parallel.Transfer.test_an_export_holds_what_came_after_an_import)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_04_restart_transfer_parallel.py", line 421, in test_an_export_holds_what_came_after_an_import
+    carry_on(self, "after the import")
+  File "/t/tests/stage-2/test_04_restart_transfer_parallel.py", line 261, in carry_on
+    test.assertEqual(test.status(exposures(OPS), 200).json, {"exposures": AFTER, "has_more": False},
+AssertionError: {'exp[112 chars]0', 'via': ['libz'], 'opened_day': 2, 'fix_by'[1015 chars]alse} != {'exp[112 chars]0', 'opened_day': 2, 'fix_by': 32, 'exploited'[913 chars]alse}
+  {'exposures': [{'advisory_id': 'A1',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'plain',
+                  'exploited': False,
+                  'fix_by': 32,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0.0',
++                 'version': '1.0.0'},
+?                                   +
+
+-                 'via': ['libz']},
+                 {'advisory_id': 'C1',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'crane',
+                  'exploited': False,
+                  'fix_by': 182,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1:1.0-1',
++                 'version': '1:1.0-1'},
+?                                     +
+
+-                 'via': ['libz']},
+                 {'advisory_id': 'H1',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'heron',
+                  'exploited': True,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0',
++                 'version': '1.0'},
+?                                 +
+
+-                 'via': ['libz']},
+                 {'advisory_id': 'W1',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 92,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0.0',
++                 'version': '1.0.0'},
+?                                   +
+
+-                 'via': ['libz']},
+                 {'advisory_id': 'H1',
+                  'deployment_id': 'd2',
+                  'ecosystem': 'heron',
+                  'exploited': True,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0',
++                 'version': '1.0'},
+?                                 +
+
+-                 'via': ['libz']},
+                 {'advisory_id': 'H1',
+                  'deployment_id': 'd3',
+                  'ecosystem': 'heron',
+                  'exploited': True,
+                  'fix_by': 16,
+                  'opened_day': 9,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0',
++                 'version': '1.0'}],
+?                                 ++
+
+-                 'via': ['libz']}],
+   'has_more': False} : after the import: d3 opens a new exposure on day 9; fix_by 9 is not overdue on day 9
+
+======================================================================
+FAIL: test_an_import_restores_a_stage_2_service (test_04_restart_transfer_parallel.Transfer.test_an_import_restores_a_stage_2_service)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_04_restart_transfer_parallel.py", line 403, in test_an_import_restores_a_stage_2_service
+    check(self, first, "after the export")
+  File "/t/tests/stage-2/test_04_restart_transfer_parallel.py", line 218, in check
+    test.assertEqual(got.json, want, f"{where}: GET {path}")
+AssertionError: {'exp[112 chars]0', 'via': ['libz'], 'opened_day': 2, 'fix_by'[825 chars]alse} != {'exp[112 chars]0', 'opened_day': 2, 'fix_by': 32, 'exploited'[740 chars]alse}
+  {'exposures': [{'advisory_id': 'A1',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'plain',
+                  'exploited': False,
+                  'fix_by': 32,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0.0',
++                 'version': '1.0.0'},
+?                                   +
+
+-                 'via': ['libz']},
+                 {'advisory_id': 'C1',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'crane',
+                  'exploited': False,
+                  'fix_by': 182,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1:1.0-1',
++                 'version': '1:1.0-1'},
+?                                     +
+
+-                 'via': ['libz']},
+                 {'advisory_id': 'H1',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'heron',
+                  'exploited': True,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0',
++                 'version': '1.0'},
+?                                 +
+
+-                 'via': ['libz']},
+                 {'advisory_id': 'W1',
+                  'deployment_id': 'd1',
+                  'ecosystem': 'wren',
+                  'exploited': False,
+                  'fix_by': 92,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0.0',
++                 'version': '1.0.0'},
+?                                   +
+
+-                 'via': ['libz']},
+                 {'advisory_id': 'H1',
+                  'deployment_id': 'd2',
+                  'ecosystem': 'heron',
+                  'exploited': True,
+                  'fix_by': 9,
+                  'opened_day': 2,
+                  'overdue': False,
+                  'package': 'libz',
+-                 'version': '1.0',
++                 'version': '1.0'}],
+?                                 ++
+
+-                 'via': ['libz']}],
+   'has_more': False} : after the export: GET /exposures
+
+======================================================================
+FAIL: test_another_token_shows_the_error_and_nothing_of_the_fleet (test_05_dashboard.Dashboard.test_another_token_shows_the_error_and_nothing_of_the_fleet)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_05_dashboard.py", line 63, in setUp
+    self.assertIsNotNone(BROWSER, "the dashboard tests need Playwright with Chromium: "
+AssertionError: unexpectedly None : the dashboard tests need Playwright with Chromium: python -m pip install playwright; python -m playwright install chromium
+
+======================================================================
+FAIL: test_choosing_an_ecosystem_shows_its_exposures (test_05_dashboard.Dashboard.test_choosing_an_ecosystem_shows_its_exposures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_05_dashboard.py", line 63, in setUp
+    self.assertIsNotNone(BROWSER, "the dashboard tests need Playwright with Chromium: "
+AssertionError: unexpectedly None : the dashboard tests need Playwright with Chromium: python -m pip install playwright; python -m playwright install chromium
+
+======================================================================
+FAIL: test_open_with_the_ops_token_shows_the_fleet (test_05_dashboard.Dashboard.test_open_with_the_ops_token_shows_the_fleet)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_05_dashboard.py", line 63, in setUp
+    self.assertIsNotNone(BROWSER, "the dashboard tests need Playwright with Chromium: "
+AssertionError: unexpectedly None : the dashboard tests need Playwright with Chromium: python -m pip install playwright; python -m playwright install chromium
+
+======================================================================
+FAIL: test_refresh_reads_again_and_keeps_token_and_filter (test_05_dashboard.Dashboard.test_refresh_reads_again_and_keeps_token_and_filter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_05_dashboard.py", line 63, in setUp
+    self.assertIsNotNone(BROWSER, "the dashboard tests need Playwright with Chromium: "
+AssertionError: unexpectedly None : the dashboard tests need Playwright with Chromium: python -m pip install playwright; python -m playwright install chromium
+
+======================================================================
+FAIL: test_the_controls_are_there_and_nothing_of_the_fleet_before_open (test_05_dashboard.Dashboard.test_the_controls_are_there_and_nothing_of_the_fleet_before_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_05_dashboard.py", line 63, in setUp
+    self.assertIsNotNone(BROWSER, "the dashboard tests need Playwright with Chromium: "
+AssertionError: unexpectedly None : the dashboard tests need Playwright with Chromium: python -m pip install playwright; python -m playwright install chromium
+
+======================================================================
+FAIL: test_the_first_50_exposures_of_the_chosen_ecosystem_in_order (test_05_dashboard.Dashboard.test_the_first_50_exposures_of_the_chosen_ecosystem_in_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_05_dashboard.py", line 63, in setUp
+    self.assertIsNotNone(BROWSER, "the dashboard tests need Playwright with Chromium: "
+AssertionError: unexpectedly None : the dashboard tests need Playwright with Chromium: python -m pip install playwright; python -m playwright install chromium
+
+======================================================================
+FAIL: test_the_page_needs_no_token_and_names_no_other_host (test_05_dashboard.Dashboard.test_the_page_needs_no_token_and_names_no_other_host)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/t/tests/stage-2/test_05_dashboard.py", line 63, in setUp
+    self.assertIsNotNone(BROWSER, "the dashboard tests need Playwright with Chromium: "
+AssertionError: unexpectedly None : the dashboard tests need Playwright with Chromium: python -m pip install playwright; python -m playwright install chromium
+
+----------------------------------------------------------------------
+Ran 127 tests in 24.133s
+
+FAILED (failures=23, skipped=4)
