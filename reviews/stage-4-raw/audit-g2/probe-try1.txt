@@ -1,0 +1,42 @@
+started pid 37916
+PASS S4-16 late scan of day 10 is the later of the two: d1 runs 1.0.0, last 10; (d1,A1) 1.0.0 opened 10 fix_by 40 
+PASS S4-16 late scan of day 9 changes nothing now; as_of 9 -> 1.2.0, last 9 
+PASS S4-17 late scan before publication: (d1,A1) opened 5 fix_by 35; as_of 4 []; as_of 5 the row 
+PASS S4-17 late scan d2 day 6 -> (d2,A1) opened 6 fix_by 36 
+PASS S4-18 opened 3 / still 3 / after late scan day 6: opened 10 fix_by 40 
+PASS S4-18 as_of 5 opened 3; 6 and 9 []; 10 opened 10 
+PASS S4-19 fix_by 33, then severity 95 on day 12: fix_by 10 overdue true; summary risk 1425 
+PASS S4-19 as_of 11: fix_by 33 overdue false, risk 225; as_of 12: fix_by 10 overdue true 
+PASS S4-19 severity 30/40/70/90 -> fix_by 183/93/33/10 
+PASS S4-19 severity 30 on day 13: risk 90 (as_of 13) 
+PASS S4-19/R4-g past days keep their severity: as_of 11 still fix_by 33, as_of 13 fix_by 183 
+PASS S4-20 V as_of 5 -> (d1,A1) 1.0.0 3 33 
+PASS S4-20 V as_of 6, 7, 9 -> [] (the late scan) 
+PASS S4-20 V as_of 13 -> (d2,A1) 1.0.0 13 20 exploited true 
+PASS S4-20 V summary as_of 5 risk 225 / 9 risk 0 / 13 and 15 risk 4750 exploited_open 1 
+PASS S4-20 V now (no acceptance, day 15): only (d2,A1) 1.0.0 13 20 true 
+PASS S4-22 V d1 now 1.1.0 last 10; as_of 5 1.0.0/1; 6 and 9 1.2.0/6; 10 1.1.0/10 
+PASS S4-23/R4-a 200 of the late scan shows d1 as now (1.1.0, last 10) 
+PASS S4-22 late scan of never-scanned d3 day 6: runs 1.0.0 now, last 6, (d3,A1) opened 6 
+PASS S4-23 d4 scans 16, 4, 9 -> last_scan_day 16 after each 
+hard-killed pid 37916
+started pid 1900
+PASS seat (b) after a hard kill: V with late scans, exposures now and past, deployments now and past, summaries identical 
+PASS S4-21 highest 20: scan day 6 -> 200; day 5 -> 409 stale_time; as_of 5 packages [] last null 
+PASS S4-21 scans day 19 and 20 -> 200 
+PASS S4-21 on day 19 every other request -> 409 stale_time (10 kinds; acceptance is group 3) 
+PASS S4-21 summary day still 20 
+PASS S4-24 late scan day 10 -> 200, summary day stays 20, release day 19 still 409 stale_time 
+PASS S4-24 late scan 9.9.9 -> 409 unknown_release; package twice -> 422; feed-tok -> 403 
+PASS S4-24 replay -> same 200; key other body -> 409 reuse; in-time key replayed after it became stale -> the first 200 
+PASS U1a yank of 1.1.0 on day 8, then late scans of day 6 naming 1.1.0 (yanked) and 1.0.0 -> 200 (a scan may report a yanked release) 
+PASS U1a as_of 6: (d3,A1) opened 6, no (d2,A1) (1.1.0 outside the range) 
+PASS U1a plan day 10 upgrades nothing to the yanked 1.1.0, and d1/d3 move to 1.2.0 
+PASS U1b freeze d1 9..12 made day 8, late scan d1 day 7 [1.0.0] -> 200; d1 runs 1.0.0 now, (d1,A1) opened 7 
+FAIL U1b plan day 10 (frozen) has no d1 upgrade; plan day 13 upgrades d1 libz to 1.1.0 ((201, {'plan': {'day': 10, 'slots': 10, 'upgrades': []}}), (201, {'plan': {'day': 13, 'slots': 10, 'upgrades': [{'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.2.0'}]}}))
+PASS U2 via: before the late scan [app]; late scan of day 6 runs libz alone -> as_of 6 and 9 via [libz]; as_of 5, 10 and now via [app]; opened_day 3 throughout 
+PASS P-d two late scans of day 6 at once: both 200, as_of 6 shows one of them, last 6; now unchanged (1.0.0, 12) 
+PASS P-e highest day 20 set by a plan: scan day 6 -> 200, day 5 -> 409 stale_time 
+FAIL seat (a) scan with Content-Length 50 MB, 1 byte sent -> refused in 0.00 s (0.0009162425994873047, b'HTTP/1.1 422 Unprocessable Content\r\nServer: BaseHTTP/0.6 Python/3.13.1\r\nDate: Mon, 21 Dec 2026 03:59:12 GMT\r\nContent-Typ')
+stopped pid 1900
+FAILS 2 ['U1b plan day 10 (frozen) has no d1 upgrade; plan day 13 upgrades d1 libz to 1.1.0', 'seat (a) scan with Content-Length 50 MB, 1 byte sent -> refused in 0.00 s']

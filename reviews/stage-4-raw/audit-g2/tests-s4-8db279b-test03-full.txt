@@ -1,0 +1,204 @@
+FFF.FFFFF
+======================================================================
+FAIL: test_s4_21_a_scan_may_be_up_to_14_days_late_and_nothing_else (test_03_moments_late_scans.LateScans.test_s4_21_a_scan_may_be_up_to_14_days_late_and_nothing_else) (request='an acceptance')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-4\test_03_moments_late_scans.py", line 172, in test_s4_21_a_scan_may_be_up_to_14_days_late_and_nothing_else
+    self.error(send(), 409, "stale_time", f"{why} on day 19 after day 20")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-1\api.py", line 221, in error
+    self.assertEqual(got.status, status, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 404 != 409 : an acceptance on day 19 after day 20 -> <404 {"error":{"code":"not_found","message":"no such path"}}>
+
+======================================================================
+FAIL: test_s4_22_a_late_scan_holds_only_until_the_later_scan (test_03_moments_late_scans.LateScans.test_s4_22_a_late_scan_holds_only_until_the_later_scan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-4\test_03_moments_late_scans.py", line 180, in test_s4_22_a_late_scan_holds_only_until_the_later_scan
+    self.timeline_v()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-4\api.py", line 141, in timeline_v
+    out["accept"] = self.ok(accept("d2", "A1", 18, 16, token=T2,
+                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   key=keys.get("accept", AUTO)), 201,
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            "V9: acceptance of (d2,A1) until 18 on day 16")  # 9 day 16
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-2\api.py", line 110, in ok
+    return self.status(got, want, why)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 404 != 201 : V9: acceptance of (d2,A1) until 18 on day 16 -> <404 {"error":{"code":"not_found","message":"no such path"}}>
+
+======================================================================
+FAIL: test_s4_23_last_scan_day_is_the_highest_day_among_the_scans (test_03_moments_late_scans.LateScans.test_s4_23_last_scan_day_is_the_highest_day_among_the_scans)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-4\test_03_moments_late_scans.py", line 202, in test_s4_23_last_scan_day_is_the_highest_day_among_the_scans
+    out = self.timeline_v()
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-4\api.py", line 141, in timeline_v
+    out["accept"] = self.ok(accept("d2", "A1", 18, 16, token=T2,
+                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   key=keys.get("accept", AUTO)), 201,
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            "V9: acceptance of (d2,A1) until 18 on day 16")  # 9 day 16
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-2\api.py", line 110, in ok
+    return self.status(got, want, why)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 404 != 201 : V9: acceptance of (d2,A1) until 18 on day 16 -> <404 {"error":{"code":"not_found","message":"no such path"}}>
+
+======================================================================
+FAIL: test_s4_16_same_day_requests_in_the_order_they_were_accepted (test_03_moments_late_scans.Moments.test_s4_16_same_day_requests_in_the_order_they_were_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-4\test_03_moments_late_scans.py", line 26, in test_s4_16_same_day_requests_in_the_order_they_were_accepted
+    self.assertEqual(self.listed(), [xrow("d1", "1.0.0", 10, 40)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[149 chars] 'exploited': False, 'overdue': False}] != [{'de[149 chars] 'exploited': False, 'overdue': False, 'accepted_until': None}]
+
+First differing element 0:
+{'dep[147 chars], 'exploited': False, 'overdue': False}
+{'dep[147 chars], 'exploited': False, 'overdue': False, 'accepted_until': None}
+
++ [{'accepted_until': None,
+- [{'advisory_id': 'A1',
+? ^^
+
++   'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+    'fix_by': 40,
+    'opened_day': 10,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}]
+
+======================================================================
+FAIL: test_s4_17_an_advisory_covers_nothing_before_its_publication (test_03_moments_late_scans.Moments.test_s4_17_an_advisory_covers_nothing_before_its_publication)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-4\test_03_moments_late_scans.py", line 43, in test_s4_17_an_advisory_covers_nothing_before_its_publication
+    self.assertEqual(self.listed(), [xrow("d1", "1.0.0", 5, 35)],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "the exposure starts with the advisory, on day 5")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[148 chars] 'exploited': False, 'overdue': False}] != [{'de[148 chars] 'exploited': False, 'overdue': False, 'accepted_until': None}]
+
+First differing element 0:
+{'dep[146 chars], 'exploited': False, 'overdue': False}
+{'dep[146 chars], 'exploited': False, 'overdue': False, 'accepted_until': None}
+
++ [{'accepted_until': None,
+- [{'advisory_id': 'A1',
+? ^^
+
++   'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+    'fix_by': 35,
+    'opened_day': 5,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}] : the exposure starts with the advisory, on day 5
+
+======================================================================
+FAIL: test_s4_18_opened_day_is_the_day_of_the_first_moment (test_03_moments_late_scans.Moments.test_s4_18_opened_day_is_the_day_of_the_first_moment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-4\test_03_moments_late_scans.py", line 60, in test_s4_18_opened_day_is_the_day_of_the_first_moment
+    self.assertEqual(self.listed(), [xrow("d1", "1.0.0", 3, 33)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[148 chars] 'exploited': False, 'overdue': False}] != [{'de[148 chars] 'exploited': False, 'overdue': False, 'accepted_until': None}]
+
+First differing element 0:
+{'dep[146 chars], 'exploited': False, 'overdue': False}
+{'dep[146 chars], 'exploited': False, 'overdue': False, 'accepted_until': None}
+
++ [{'accepted_until': None,
+- [{'advisory_id': 'A1',
+? ^^
+
++   'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+    'fix_by': 33,
+    'opened_day': 3,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}]
+
+======================================================================
+FAIL: test_s4_19_fix_by_follows_the_severity_on_the_day_read (test_03_moments_late_scans.Moments.test_s4_19_fix_by_follows_the_severity_on_the_day_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-4\test_03_moments_late_scans.py", line 86, in test_s4_19_fix_by_follows_the_severity_on_the_day_read
+    self.assertEqual(self.listed(), [xrow("d1", "1.0.0", 3, 33)], "3 + 30")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[148 chars] 'exploited': False, 'overdue': False}] != [{'de[148 chars] 'exploited': False, 'overdue': False, 'accepted_until': None}]
+
+First differing element 0:
+{'dep[146 chars], 'exploited': False, 'overdue': False}
+{'dep[146 chars], 'exploited': False, 'overdue': False, 'accepted_until': None}
+
++ [{'accepted_until': None,
+- [{'advisory_id': 'A1',
+? ^^
+
++   'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+    'fix_by': 33,
+    'opened_day': 3,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}] : 3 + 30
+
+======================================================================
+FAIL: test_s4_20_the_past_as_it_is_known_now (test_03_moments_late_scans.Moments.test_s4_20_the_past_as_it_is_known_now)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-4\test_03_moments_late_scans.py", line 109, in test_s4_20_the_past_as_it_is_known_now
+    self.timeline_v()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-4\api.py", line 141, in timeline_v
+    out["accept"] = self.ok(accept("d2", "A1", 18, 16, token=T2,
+                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   key=keys.get("accept", AUTO)), 201,
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            "V9: acceptance of (d2,A1) until 18 on day 16")  # 9 day 16
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-2\api.py", line 110, in ok
+    return self.status(got, want, why)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 404 != 201 : V9: acceptance of (d2,A1) until 18 on day 16 -> <404 {"error":{"code":"not_found","message":"no such path"}}>
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.270s
+
+FAILED (failures=8)
