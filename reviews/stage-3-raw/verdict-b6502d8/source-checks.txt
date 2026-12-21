@@ -1,0 +1,9 @@
+$ grep -rn -E "world_[123]|import world|starfield|challenges" stage-3/app | wc -l
+0
+$ wc -l stage-3/app/*.py | sort -n | tail -6
+   194 stage-3/app/policy_start.py
+   246 stage-3/app/rule3.py
+   254 stage-3/app/policy_bundle.py
+   266 stage-3/app/state.py
+   295 stage-3/app/policy_common.py
+  3533 total

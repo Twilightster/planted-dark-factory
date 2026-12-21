@@ -1,0 +1,120 @@
+{
+  "revision": "b6502d81bff835479e1c0f3d3e59871bcd666f8c",
+  "track": "exposure",
+  "stages": {
+    "1": "pass",
+    "2": "pass",
+    "3": "pass"
+  },
+  "highest_contiguous": 3,
+  "started_at": "2026-12-21T03:18:01.587086+00:00",
+  "finished_at": "2026-12-21T03:20:06.235398+00:00",
+  "schema_version": 2,
+  "run_id": "a1e3ef9201fd49e185442e1c9dc10707",
+  "mode": "host",
+  "provenance": "working-tree",
+  "state": "completed",
+  "pytest_args": [],
+  "suite_digest": "04568c80dd5f86a0e557efc4f66850f1b04f2e24e9d897306489309a30c79679",
+  "suite_digests": {
+    "1": "21c6cb8f01208e35efdc7c33ca7d00b3e118113655f9b5b7c962590964ec60cb",
+    "2": "7685f3d0c2e530323dd47da0c77c47a1c99bd19e1e33e80b899ecba5ae01f0c6",
+    "3": "a204dff6694610516fa52390b208f3aa514cf06c6dc026cca7f274085422af82"
+  },
+  "checks": {
+    "1": {
+      "collected": 8,
+      "passed": 8,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "deselected": 0,
+      "xfailed": 0,
+      "leaks": 0,
+      "fabrications": 0,
+      "economy": null,
+      "files": {
+        "stage_1/test_sample.py": {
+          "passed": 8,
+          "total": 8
+        }
+      }
+    },
+    "2": {
+      "collected": 12,
+      "passed": 12,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "deselected": 0,
+      "xfailed": 0,
+      "leaks": 0,
+      "fabrications": 0,
+      "economy": null,
+      "files": {
+        "stage_2/test_sample.py": {
+          "passed": 12,
+          "total": 12
+        }
+      }
+    },
+    "3": {
+      "collected": 6,
+      "passed": 6,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "deselected": 0,
+      "xfailed": 0,
+      "leaks": 0,
+      "fabrications": 0,
+      "economy": null,
+      "files": {
+        "stage_3/test_sample.py": {
+          "passed": 6,
+          "total": 6
+        }
+      }
+    }
+  },
+  "implementation_stage": "3",
+  "overshoot": null,
+  "claimed_stage": "3",
+  "share": 1.0,
+  "upgrade_sources": {
+    "2": {
+      "folder": "C:\\Users\\HP\\AppData\\Local\\Temp\\rev-c10-verdict-s3-b6502d8\\stage-1",
+      "revision": "b6502d81bff835479e1c0f3d3e59871bcd666f8c"
+    },
+    "3": {
+      "folder": "C:\\Users\\HP\\AppData\\Local\\Temp\\rev-c10-verdict-s3-b6502d8\\stage-2",
+      "revision": "b6502d81bff835479e1c0f3d3e59871bcd666f8c"
+    },
+    "4": {
+      "folder": "C:\\Users\\HP\\AppData\\Local\\Temp\\rev-c10-verdict-s3-b6502d8\\stage-3",
+      "revision": "b6502d81bff835479e1c0f3d3e59871bcd666f8c"
+    }
+  },
+  "probe": {
+    "suite": "4",
+    "status": "fail",
+    "checks": {
+      "collected": 6,
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "deselected": 0,
+      "xfailed": 0,
+      "leaks": 0,
+      "fabrications": 0,
+      "economy": null,
+      "files": {
+        "stage_4/test_sample.py": {
+          "passed": 0,
+          "total": 6
+        }
+      }
+    }
+  }
+}

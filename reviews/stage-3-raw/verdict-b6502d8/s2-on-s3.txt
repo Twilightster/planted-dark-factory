@@ -1,0 +1,80 @@
+tests/stage-2 on stage-3: straight: ran 127, failed 13; filtered: ran 127, failed 1; outputs in C:\Users\HP\AppData\Local\Temp\c10-on-s3-rt8co0vp
+
+12 fail only on the fields stage 3 adds:
+  test_01_ecosystems.py::Records.test_a_plain_package_shows_plain_in_the_same_places
+      AssertionError: Lists differ: [{'de[98 chars]0', 'via': ['libz'], 'opened_day': 0, 'fix_by'[39 chars]lse}] != [{'de[98 chars]0', 'opened_day': 0, 'fix_by': 30, 'exploited'[22 chars]lse}]
+      
+      First differing element 0:
+      {'dep[97 chars]0', 'via': ['libz'], 'opened_day': 0, 'fix_by'[38 ch
+  test_01_ecosystems.py::Records.test_every_record_that_names_a_package_carries_its_ecosystem
+      AssertionError: {'rel[30 chars]'package': 'libz', 'version': '1.9', 'day': 0, 'requires': []}} != {'rel[30 chars]'package': 'libz', 'version': '1.9', 'day': 0}}
+        {'release': {'day': 0,
+                     'ecosystem': 'heron',
+                     'package': 'libz',
+      -              'req
+  test_01_ecosystems.py::TheField.test_each_of_the_four_is_accepted
+      AssertionError: {'rel[32 chars]ackage': 'libz', 'version': '1.0.0', 'day': 0, 'requires': []}} != {'rel[32 chars]ackage': 'libz', 'version': '1.0.0', 'day': 0}}
+        {'release': {'day': 0,
+                     'ecosystem': 'plain',
+                     'package': 'libz',
+      -              'req
+  test_01_ecosystems.py::TheField.test_without_the_field_the_package_is_plain
+      AssertionError: {'rel[32 chars]ackage': 'libz', 'version': '1.0.0', 'day': 0, 'requires': []}} != {'rel[32 chars]ackage': 'libz', 'version': '1.0.0', 'day': 0}}
+        {'release': {'day': 0,
+                     'ecosystem': 'plain',
+                     'package': 'libz',
+      -              'req
+  test_02_versions.py::SameVersion.test_a_range_holds_the_same_version_however_written
+      AssertionError: Lists differ: [{'de[96 chars]0', 'via': ['libz'], 'opened_day': 0, 'fix_by'[39 chars]lse}] != [{'de[96 chars]0', 'opened_day': 0, 'fix_by': 30, 'exploited'[22 chars]lse}]
+      
+      First differing element 0:
+      {'dep[95 chars]0', 'via': ['libz'], 'opened_day': 0, 'fix_by'[38 ch
+  test_02_versions.py::SameVersion.test_a_scan_that_rewrites_the_version_keeps_the_exposure
+      AssertionError: Lists differ: [{'de[98 chars]0', 'via': ['libz'], 'opened_day': 0, 'fix_by'[39 chars]lse}] != [{'de[98 chars]0', 'opened_day': 0, 'fix_by': 30, 'exploited'[22 chars]lse}]
+      
+      First differing element 0:
+      {'dep[97 chars]0', 'via': ['libz'], 'opened_day': 0, 'fix_by'[38 ch
+  test_04_restart_transfer_parallel.py::FromStage1.test_a_stage_1_export_is_accepted
+      AssertionError: {'exp[112 chars]0', 'via': ['libz'], 'opened_day': 2, 'fix_by'[634 chars]alse} != {'exp[112 chars]0', 'opened_day': 2, 'fix_by': 32, 'exploited'[566 chars]alse}
+        {'exposures': [{'advisory_id': 'A1',
+                        'deployment_id': 'd1',
+                        'ecosys
+  test_04_restart_transfer_parallel.py::FromStage1.test_a_stage_1_export_twice_and_on
+      AssertionError: {'rel[31 chars]ackage': 'libz', 'version': '1.0.0', 'day': 9, 'requires': []}} != {'rel[31 chars]ackage': 'libz', 'version': '1.0.0', 'day': 9}}
+        {'release': {'day': 9,
+                     'ecosystem': 'wren',
+                     'package': 'libz',
+      -              'requ
+  test_04_restart_transfer_parallel.py::Parallel.test_50_yanks_freezes_releases_and_reads_at_once
+      AssertionError: {'exp[110 chars]0', 'via': ['libz'], 'opened_day': 0, 'fix_by'[59 chars]alse} != {'exp[110 chars]0', 'opened_day': 0, 'fix_by': 30, 'exploited'[42 chars]alse}
+        {'exposures': [{'advisory_id': 'H1',
+                        'deployment_id': 'd1',
+                        'ecosyste
+  test_04_restart_transfer_parallel.py::Parallel.test_two_writings_of_one_version_at_once
+      AssertionError: {'rel[38 chars]: 'race0', 'version': '1.4.0+exp.7', 'day': 0, 'requires': []}} != {'rel[38 chars]: 'race0', 'version': '1.4.0+exp.7', 'day': 0}}
+        {'release': {'day': 0,
+                     'ecosystem': 'wren',
+                     'package': 'race0',
+      -              'req
+  test_04_restart_transfer_parallel.py::Transfer.test_an_export_holds_what_came_after_an_import
+      AssertionError: {'exp[112 chars]0', 'via': ['libz'], 'opened_day': 2, 'fix_by'[1015 chars]alse} != {'exp[112 chars]0', 'opened_day': 2, 'fix_by': 32, 'exploited'[913 chars]alse}
+        {'exposures': [{'advisory_id': 'A1',
+                        'deployment_id': 'd1',
+                        'ecosy
+  test_04_restart_transfer_parallel.py::Transfer.test_an_import_restores_a_stage_2_service
+      AssertionError: {'exp[112 chars]0', 'via': ['libz'], 'opened_day': 2, 'fix_by'[825 chars]alse} != {'exp[112 chars]0', 'opened_day': 2, 'fix_by': 32, 'exploited'[740 chars]alse}
+        {'exposures': [{'advisory_id': 'A1',
+                        'deployment_id': 'd1',
+                        'ecosys
+
+1 start their own service (not filtered):
+  test_04_restart_transfer_parallel.py::Restart.test_every_stage_2_record_survives_a_hard_kill
+      AssertionError: {'exp[112 chars]0', 'via': ['libz'], 'opened_day': 2, 'fix_by'[825 chars]alse} != {'exp[112 chars]0', 'opened_day': 2, 'fix_by': 32, 'exploited'[740 chars]alse}
+        {'exposures': [{'advisory_id': 'A1',
+                        'deployment_id': 'd1',
+                        'ecosystem': 'plain',
+                        'exploited': False,
+                        'fix_by': 32,
+                        'opened_day':
+
+0 fail for another reason:

@@ -1,0 +1,13 @@
+stage-1 tree at b6502d8: 39842354e223c5dae7421ccfd7136a63d05775f5  files: 37  own .git: 0
+stage-2 tree at b6502d8: 34c8ea4a09888c8bdb0f2c5691aeef12c57d9e57  files: 55  own .git: 0
+stage-3 tree at b6502d8: 8d3d742fb446dd67179ff603fbecf0dc8b82e3f3  files: 68  own .git: 0
+stage-2 tree at 1e0bd11: 34c8ea4a09888c8bdb0f2c5691aeef12c57d9e57
+stage-1 tree at 90a0d3c: 39842354e223c5dae7421ccfd7136a63d05775f5
+$ git diff --stat 90a0d3c b6502d8 -- stage-1 | wc -l: 0
+$ git diff --stat 1e0bd11 b6502d8 -- stage-2 | wc -l: 0
+$ git diff --stat e5cd156 b6502d8 -- stage-3
+ stage-3/STATE.md | 4 ++++
+ 1 file changed, 4 insertions(+)
+$ git diff --stat e5cd156 b6502d8 -- tests
+/usr/bin/bash: line 1: bc: command not found
+tests/stage-3 test count: 
