@@ -175,11 +175,13 @@ class Clock:
         except ValueError:
             limit = 1.0
         self.deadline = self.started + max(0.0, share) * limit
+        self.by = self.started + load.answer_share() * limit   # the answer itself aims at this
         self.cut = False
 
     def expired(self):
-        """True once the share has passed, counting in the time the calls waiting behind are expected to take."""
-        if not self.cut and time.monotonic() + load.behind() >= self.deadline:
+        """True once the share has passed, counting in the calls waiting behind and the plan's uncut rest (load)."""
+        now = time.monotonic() + load.behind()
+        if not self.cut and (now >= self.deadline or now + load.rest() >= self.by):
             self.cut = True
         return self.cut
 

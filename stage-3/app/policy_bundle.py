@@ -28,12 +28,14 @@ Both only choose; every upgrade is added through the starting policy's Build whe
 allows it, and the plan is finished the starting policy's way (walks, then sets of any size),
 so it ends with a slot free only when rule 4 lets it. When the clock runs out no further set
 is looked for and what is left goes to that finish; when it has run out before the way starts
-(calls waiting behind the plan count against it, see load), the plan is the starting policy's.
+(calls waiting behind the plan and the time the uncut rest of the last plans took count against
+it, see load), the plan is the starting policy's.
 """
 import heapq
 import os
+import time
 
-from . import policy_ahead as ahead, policy_common as common, policy_ride, policy_start, slots as slots_mod, versions
+from . import load, policy_ahead as ahead, policy_common as common, policy_ride, policy_start, slots as slots_mod, versions
 
 
 def set_most():
@@ -215,7 +217,10 @@ def join(build, weigher):
 def plan(state, day, slots, ranked_of, sets=True):
     clock = common.Clock()
     if state.req_keys and clock.expired():
-        return policy_start.plan(state, slots, ranked_of())   # no time to improve on it
+        began = time.monotonic()
+        upgrades = policy_start.plan(state, slots, ranked_of())   # no time to improve on it
+        load.plan_rest(time.monotonic() - began)
+        return upgrades
     proposed = policy_ride.plan(state, day, slots)
     if not state.req_keys:
         return proposed   # no release requires anything: the stage 2 rules are all there is
@@ -228,14 +233,19 @@ def plan(state, day, slots, ranked_of, sets=True):
         upgrades = build.run()
         if not build.slots.full():
             return upgrades
+    began = time.monotonic()
     build = policy_start.Build(state, slots)
     weigher = Weigher(state, day, slots)
+    rest = time.monotonic() - began   # the tables before and the finish after: what the clock does not cut
     fill(build, weigher, choices(build, weigher, proposed, clock, sets), clock)
     if build.slots.full() and not clock.expired():
         join(build, weigher)
         build.offer(policy_ride.riders(state, day, build.upgrades, clock))
+    began = time.monotonic()
     build.rank(ranked_of())
-    return build.run()
+    upgrades = build.run()
+    load.plan_rest(rest + time.monotonic() - began)
+    return upgrades
 
 
 def plan_fit(state, day, slots, ranked_of):

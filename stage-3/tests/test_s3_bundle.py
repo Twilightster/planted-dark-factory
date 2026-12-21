@@ -6,7 +6,7 @@ from unittest import mock
 from test_s3_group1 import req
 from test_s3_group2 import Plans, W
 
-from app import planner
+from app import load, planner
 
 
 class Bundle(Plans):
@@ -51,6 +51,33 @@ class Bundle(Plans):
     def test_the_default_is_bundle_and_baseline_is_the_starting_policy(self):
         self.assertEqual(planner.DEFAULT, "bundle")
         self.assertIs(planner.POLICIES["baseline"], planner.baseline)
+
+
+class SlowMachine(Plans):
+    """The part of a plan the clock does not cut is taken off the time left (app/load.py)."""
+
+    heavy_behind_a_requirement = Bundle.heavy_behind_a_requirement
+
+    def tearDown(self):
+        load.forget()
+        super().tearDown()
+
+    def test_a_slow_rest_of_the_last_plans_leaves_no_improving_work(self):
+        self.heavy_behind_a_requirement()
+        load.plan_rest(0.6)   # more than half the answer time: the plan is the starting policy's
+        self.assertEqual(self.way("bundle", 1, 2), [("d2", "liba", "1.1.0"), ("d3", "liba", "1.1.0")])
+
+    def test_a_quick_rest_changes_nothing(self):
+        self.heavy_behind_a_requirement()
+        load.plan_rest(0.05)
+        self.assertEqual(sorted(self.way("bundle", 1, 2)), [("d1", "app", "2.0.0"), ("d1", "libz", "2.0.0")])
+        self.assertLess(load.rest(), 0.4)
+
+    def test_only_the_last_five_plans_count(self):
+        load.plan_rest(0.9)
+        for _ in range(5):
+            load.plan_rest(0.01)
+        self.assertEqual(load.rest(), 0.01)
 
 
 if __name__ == "__main__":
