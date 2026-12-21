@@ -760,3 +760,14 @@ Not checked: the script's row-by-row comparison of its plan with the service's a
 every day, because the answer's rows carry more fields than the planner's (`shown(u)` in handlers/plans.py); the
 equal loss figures are the evidence that the play was the baseline. One seed per profile only. The Spec
 Tester's `--breakdown` of `tools/loss.py` (not committed yet at 01:57) has not been run beside this.
+
+**Beside it, the Spec Tester's `tools/loss.py --breakdown` (4a833a1)** on the same play, run 21 Dec 01:58
+(`PLAN_POLICY=baseline`, standard, seed 1, default size; loss 226395759, parts add up, nothing broken, slowest
+answer 0.134 s): 86.5 % of the loss is on packages required by another package, 13.4 % on top-level ones;
+68.0 % is on plain packages (a slot each), 32 % on wren, heron and crane together; 69.0 % is overdue (36.1 %
+exploited and overdue, 32.9 % overdue alone), 23.4 % plain open; 61.4 % is severity 90 to 100; 48.7 % has been
+open over 30 days and 40.5 % for 8 to 30 days; the loss per 15 days grows from 1.8 % to 27.1 % of the quarter.
+Read with the table above: the loss is a backlog that grows, of exposures on required packages that single
+upgrades do not close and that wait behind them until they are overdue. That points the same way: sets first,
+and among sets those that close overdue and exploited weight per slot; plain packages cannot share a slot, so
+rides help only the 32 %.
