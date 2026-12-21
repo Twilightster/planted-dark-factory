@@ -56,3 +56,5 @@ Stages in job: 4. Finished: 1 (verdict 9363742), 2 (verdict 6c5820c). Current: s
 - 03:28 Reviewer PB5-8 on 234c93a (c9011ab): team 4/4, harness 2/4; all 8: team 8/8, harness 3/8. RULES rows marked. Builder 7768fee: table of 7+ ways (bundle 0.3094 seeds 4-6, fit 0.7388), late-plan fix in progress (uncommitted). Reviewer next: prepare PB7/PB7-alt for the bundle planner (no heavy runs).
 
 - 03:46 Builder hand-in e5cd156 (notes 61e9abc): table of 10+ measured ways; bundle 0.3877 of baseline on seeds 1-3 (f1d17c5: 0.3094 on seeds 4-6); fit 0.7885/0.7388. Clock accepted (DECISIONS). Reviewer: gate on e5cd156 (harness, answer times on the largest quarter of each profile, container). Then Spec Tester recheck (judge to last day, determinism, drive_s3), PB7/PB7-alt on e5cd156, measure both versions, verdict.
+
+- 03:56 Reviewer gate on e5cd156 PASS (70965f8): harness s1/s2/s3 pass, claimed 3; container ok network none; 50 in flight slots 1000 slowest std 0.569 / shared 0.452 / stag 0.433 s. Next in parallel: Spec Tester recheck of e5cd156 (jobs 6), Reviewer PB7-alt/PB7 on e5cd156.
