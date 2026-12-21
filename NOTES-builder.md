@@ -1131,3 +1131,52 @@ The situations, larger share first:
 No figure comes from the tool: the shares are counted while the service runs (`app/trust.py`), the 15 days are
 the 14 of "Late scans" and one for the day after the plan. All four finish the starting policy's way, so
 rules 3 and 4 hold as under `bundle`.
+
+The ways added after the first four, each on the same sentences unless another is named:
+
+| way | kind | sentence | idea |
+|---|---|---|---|
+| `late` | counts what is likely to come, with chances | "Upgrades that fail" and "Late scans" as above | the chance an offered upgrade is still owed, from two shares of the records: how often a first offer was carried out, and how many of the carried ones had their scan come as late as this offer has waited |
+| `both` | chooses together | the same | `late` and `crew` |
+| `calm` | chooses together | the same | `hold` and `crew` |
+| `spell` | looks further ahead | "A team may fail to carry out an upgrade of a plan." | a team's days with offers read in pairs: how the next day went after a day that looked like its last one; `wait` is `hold` with it, `chance` is `late` with it |
+| `even`, `quick`, `fresh` | weigh gain against what it uses up | the same | `hold`, and a team weighed against the share of all teams, not against 1: a team at or above the usual share counts in full. The day before counts twice (`even`), four times (`quick`) the day before that, or alone (`fresh`) |
+| `clear`, `sharp` | the same, held back when the records do not tell | the same | `even` and `quick` for those teams only whose share lies further below the usual one than chance alone gives (two standard deviations of a share counted from that many offers) |
+| `mend`, `mind` | put to use what is left unused | "Accepted risk": "An accepted exposure stays in the list with its state" and rule 3, which does not ask an upgrade to close an exposure | after the plan of `hold` or `quick`, a slot that would stay free goes to an upgrade that closes an accepted exposure (`app/policy_waived.py`) |
+
+### Measured (seed 1, default size, one quarter of every profile; loss and its share of baseline; the last column is the slowest answer in seconds, six runs at once)
+
+| way | standard | shared | staggered | interrupted | all four | slowest |
+|---|---|---|---|---|---|---|
+| `baseline` | 266019955 (1.000) | 359249288 (1.000) | 342080249 (1.000) | 379239963 (1.000) | 1346589455 (1.0000) | 0.30 |
+| `bundle` | 135711670 (0.510) | 160317518 (0.446) | 147968799 (0.433) | 187584598 (0.495) | 631582585 (0.4690) | 0.39 |
+| `doubt` | 119122006 (0.448) | 149573106 (0.416) | 135436104 (0.396) | 186840847 (0.493) | 590972063 (0.4389) | 0.39 |
+| `late` | 126318196 (0.475) | 155526158 (0.433) | 141860694 (0.415) | 188589599 (0.497) | 612294647 (0.4547) | 0.38 |
+| `hold` | 120102990 (0.451) | 145489988 (0.405) | 132919191 (0.389) | 186360705 (0.491) | 584872874 (0.4343) | 0.38 |
+| `crew` | 132746863 (0.499) | not run | not run | 177438436 (0.468) | - | 0.35 |
+| `both` | 127641434 (0.480) | not run | not run | 177681088 (0.469) | - | 0.38 |
+| `calm` | 122676490 (0.461) | 149716925 (0.417) | 135154191 (0.395) | 171792185 (0.453) | 579339791 (0.4302) | 0.34 |
+| `spell` | not run | not run | not run | 189749009 (0.500) | - | 0.35 |
+| `wait` | not run | not run | not run | 181999102 (0.480) | - | 0.36 |
+| `even` | 119634816 (0.450) | not run | not run | 173005144 (0.456) | - | 0.35 |
+| `clear` | 118414797 (0.445) | not run | not run | 173706257 (0.458) | - | 0.37 |
+| `quick` | 120164957 (0.452) | 148077849 (0.412) | 134402512 (0.393) | 166068076 (0.438) | 568713394 (0.4223) | 0.34 |
+| `fresh` | 118058198 (0.444) | not run | not run | 169661582 (0.447) | - | 0.38 |
+| `mind` | 120301367 (0.452) | not run | not run | 166374617 (0.439) | - | 0.38 |
+| `sharp` | 119783893 (0.450) | 147454366 (0.410) | 133241927 (0.390) | 175471538 (0.463) | 575951724 (0.4277) | 0.37 |
+
+Every run finished, so the tool reported no broken rule in any of them (a broken rule stops the tool with an
+error). `sure`, `chance`, `mend` were not measured: their parts did no better alone (`doubt` and `crew` are both
+below `hold` and `calm`; `late` is below `doubt`; `mind`, the same addition on the better base, gained nothing:
+the free slots are too few). `spell` and `wait` were run on interrupted only, the profile they aim at, and
+did worse there than `crew`.
+
+What the measurements say:
+- Holding a standing offer back is the largest single gain (bundle 0.469 -> `hold` 0.434): the offers that
+  were "already carried out, scan to come" fall from 11.8 % to 8.7 % on standard, 6.0 to 3.4 on shared, 5.4 to
+  3.0 on staggered, 3.4 to 1.7 on interrupted.
+- Weighing by the share of earlier second offers (`doubt`) or by a worked-out chance (`late`) does less than
+  not choosing them at all: the finish offers them anyway when a slot is free.
+- Weighing a team helps only where teams differ (interrupted: 0.491 -> 0.438 with `quick`); against 1 it
+  costs on the other profiles (`calm` 0.461 on standard), against the usual share it does not.
+- The two that measured best on seed 1: `quick` (0.4223) and `sharp` (0.4277).
