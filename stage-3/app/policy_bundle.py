@@ -15,14 +15,25 @@ the choice of the way "ride".
 deployment that closes it, the whole set as one choice, by what all its upgrades remove
 against the slots they take. Sets and single choices stand in one order, the most removed per
 slot first, so a heavy exposure behind a requirement no longer waits until single upgrades
-have taken every slot.
+have taken every slot. A set is looked for when its exposure's turn comes, as the plan stands
+then, and only up to PLAN_SET_MOST upgrades (3 when unset, the size of the text's example).
 
 Both only choose; every upgrade is added through the starting policy's Build when rule 3
-allows it, and the plan is finished the starting policy's way (walks, then sets), so it ends
-with a slot free only when rule 4 lets it. When the clock runs out no further set is looked
-for and what is left goes to that finish.
+allows it, and the plan is finished the starting policy's way (walks, then sets of any size),
+so it ends with a slot free only when rule 4 lets it. When the clock runs out no further set
+is looked for and what is left goes to that finish.
 """
+import heapq
+import os
+
 from . import policy_ahead as ahead, policy_common as common, policy_ride, policy_start, versions
+
+
+def set_most():
+    try:
+        return max(2, int(os.environ.get("PLAN_SET_MOST", "3")))
+    except ValueError:
+        return 3
 
 
 class Weigher:
@@ -52,6 +63,15 @@ class Weigher:
             return 0.0
         return self.value(self.pair(dep_id, package), left)
 
+    def of_set(self, board, dep_id, moves):
+        """(what the set's upgrades remove together, the slots they take as the plan stands)."""
+        worth, cost = 0.0, 0
+        for name, version in moves.items():
+            vkey = versions.key(name, version)
+            worth += self.worth(dep_id, name, vkey)
+            cost += board.cost(name, vkey)
+        return worth, cost
+
 
 def single(board, weigher, pair):
     """(worth, version key, version) of the allowed version worth most to this pair, the newest of equals; or None."""
@@ -64,11 +84,13 @@ def single(board, weigher, pair):
     return best
 
 
-def choices(state, build, weigher, proposed, clock, sets):
-    """The things a slot can go to: [(worth per slot, order, kind, item)], not yet sorted.
+def choices(build, weigher, proposed, clock, sets):
+    """The things a slot can go to, as a heap of (-worth per slot, order, kind, item).
 
     kind 0: upgrades that take one slot together, item [(deployment_id, package, version)].
-    kind 1: a set of one deployment, item (deployment_id, package, advisory_id) of the exposure it closes.
+    kind 1: an exposure no single allowed version closes, item (pair, advisory_id, looks left);
+    its worth per slot is a first guess, half of what closing it alone removes (a set has two
+    upgrades or more), until its set is looked for.
     """
     board = build.board
     slot = {}   # what shares a slot -> [worth, upgrades]
@@ -84,11 +106,12 @@ def choices(state, build, weigher, proposed, clock, sets):
         if not board.involved(package):
             vkey = versions.key(package, up["version"])
             put(dep_id, package, vkey, up["version"], weigher.worth(dep_id, package, vkey))
-    found = []
-    seen = set()
+    heap = []
     for pair in list(weigher.pairs.values()):
         if not pair.open or not board.involved(pair.package):
             continue
+        if clock.expired():
+            break   # the rest goes to the finish
         best = single(board, weigher, pair)
         stays = None   # the advisories the single upgrade leaves the pair in
         if best is not None and best[0] > 0:
@@ -99,29 +122,59 @@ def choices(state, build, weigher, proposed, clock, sets):
         for adv_id in pair.open:
             if stays is not None and adv_id not in stays:
                 continue   # the single upgrade closes it
-            if clock.expired():
-                break
             if all(adv_id in left for _, _, left in pair.choices):
                 continue   # no release closes it
-            moves, _ = board.closing_set(pair.dep_id, pair.package, adv_id)
-            if moves is None or len(moves) < 2:
-                continue
-            mark = (pair.dep_id, frozenset(moves.items()))
-            if mark in seen:
-                continue
-            seen.add(mark)
-            worth, cost = 0.0, 0
-            for name, version in moves.items():
-                vkey = versions.key(name, version)
-                worth += weigher.worth(pair.dep_id, name, vkey)
-                cost += board.cost(name, vkey)
-            if worth > 0:
-                found.append((worth / max(1, cost), len(found), 1, (pair.dep_id, pair.package, adv_id)))
+            own = weigher.value(pair, frozenset(other for other in pair.open if other != adv_id))
+            if own > 0:
+                heap.append((-own / 2.0, len(heap), 1, (pair, adv_id, 2)))
     for key in sorted(slot, key=str):
         worth, upgrades = slot[key]
         if worth > 0:
-            found.append((worth, len(found), 0, upgrades))
-    return found
+            heap.append((-worth, len(heap), 0, upgrades))
+    heapq.heapify(heap)
+    return heap
+
+
+def fill(build, weigher, heap, clock):
+    """Take the choices best first; a set is looked for when its exposure comes up, as the plan stands then."""
+    board, slots, most = build.board, build.slots, set_most()
+    order = len(heap)
+    while heap:
+        if slots.full() and not slots.shared:
+            return
+        _, _, kind, item = heapq.heappop(heap)
+        if kind == 0:
+            for dep_id, package, version in item:
+                if board.allows(dep_id, package, version):
+                    build.add(dep_id, package, version)
+            continue
+        if slots.full() or clock.expired():
+            continue
+        pair, adv_id, looks = item[:3]
+        dep_id = pair.dep_id
+        if kind == 1:
+            if pair.package in board.moved.get(dep_id, ()):
+                continue
+            moves, _ = board.closing_set(dep_id, pair.package, adv_id, most)
+            if moves is None:
+                continue
+            worth, cost = weigher.of_set(board, dep_id, moves)
+            if worth <= 0:
+                continue
+            score = worth / max(1, cost)
+            if heap and score < -heap[0][0]:   # something else is worth more per slot: its turn comes later
+                order += 1
+                heapq.heappush(heap, (-score, order, 2, (pair, adv_id, looks, moves, board.dep_at.get(dep_id))))
+                continue
+        else:
+            moves, stamp = item[3:]
+            if board.dep_at.get(dep_id) != stamp or weigher.of_set(board, dep_id, moves)[1] > slots.limit - slots.used:
+                if looks > 0:   # the plan has changed under it: look once more
+                    order += 1
+                    heapq.heappush(heap, (heap[0][0] if heap else 0.0, order, 1, (pair, adv_id, looks - 1)))
+                continue
+        for name, version in moves.items():
+            build.add(dep_id, name, version)
 
 
 def join(build, weigher):
@@ -139,11 +192,7 @@ def join(build, weigher):
                 if worth > 0 and (best is None or worth >= best[0]):
                     best = (worth, vkey)
         if best is not None:
-            build.add(dep_id, package, state_text(build.state, package, best[1]))
-
-
-def state_text(state, package, vkey):
-    return state.rel_text[package][vkey]
+            build.add(dep_id, package, build.state.rel_text[package][best[1]])
 
 
 def plan(state, day, slots, ranked_of, sets=True):
@@ -152,25 +201,9 @@ def plan(state, day, slots, ranked_of, sets=True):
         return proposed   # no release requires anything: the stage 2 rules are all there is
     clock = common.Clock()
     build = policy_start.Build(state, slots)
-    board = build.board
     weigher = Weigher(state, day, slots)
-    order = sorted(choices(state, build, weigher, proposed, clock, sets), key=lambda c: (-c[0], c[1]))
-    for _, _, kind, item in order:
-        if build.slots.full() and not build.slots.shared:
-            break
-        if kind == 0:
-            for dep_id, package, version in item:
-                if board.allows(dep_id, package, version):
-                    build.add(dep_id, package, version)
-            continue
-        if build.slots.full() or clock.expired():
-            continue
-        dep_id, package, adv_id = item
-        moves, _ = board.closing_set(dep_id, package, adv_id)   # as the plan stands now, and within its slots
-        if moves is not None:
-            for name, version in moves.items():
-                build.add(dep_id, name, version)
-    if build.slots.full():
+    fill(build, weigher, choices(build, weigher, proposed, clock, sets), clock)
+    if build.slots.full() and not clock.expired():
         join(build, weigher)
         build.offer(policy_ride.riders(state, day, build.upgrades, clock))
     build.rank(ranked_of())

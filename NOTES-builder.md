@@ -786,3 +786,21 @@ judge, tools/loss.py on seeds 1-3 of standard, shared, staggered, default size).
   ones. Both add every upgrade through the starting policy's Build and end with its walks and sets (rule 4).
   First look on a saved largest state (day 108, 14 slots): baseline 16 upgrades in 0.06 s, ride 41 in 0.12 s,
   fit 55 in 0.14 s, bundle 52 in 0.66 s — bundle's set search is too slow at that size and needs a bound.
+
+- 02:37 measured so far (tools/check_candidate.py, seeds 1-3, default size, 8 quarters each because
+  staggered 3 did not finish under load; three checkers ran at once, so parts 1/2/2b were stopped
+  by the checker's own time limit and are not results):
+  - way `wager` (counts what is likely to come): total 1912630109 = 0.9967 of the default `ride`. Dropped: no real gain.
+  - way `guard` (holds a choice back): total 1924558208 = 1.0029 of the default. Dropped: worse.
+  - way `bundle`, first version (every set looked for up front on the empty board): on the 5 quarters
+    that finished 0.32 to 0.53 of the starting policy (standard 2 99982625, standard 3 63401961,
+    shared 2 116132944, shared 3 79032753, staggered 1 103617620), but 3 quarters broke on plan
+    answers over 1 s and the Reviewer's state (staggered largest day 169, slots 1000) took 1.229 s
+    alone against 0.100 s for the starting policy. Profile: 421 calls of closing_set on the empty
+    board, 11 ms each. Dropped in that form.
+  - `bundle`, second version (this commit): a set is looked for only when its exposure's turn comes
+    in the order of weight per slot, on the plan as it stands, and only up to PLAN_SET_MOST = 3
+    upgrades (the size of the text's example "moving both clients to `2.0.0` and `libz` to `1.1.0`
+    together"); larger sets stay with the starting policy's finish. Alone: day 169 slots 1000
+    0.278 s (was 1.229), slots 18 0.153 s; standard day 108 slots 14 0.118 s (was 0.66), day 156 0.144 s.
+    rule3.Board.closing_set got the optional bound `most`; without it the search is the old one.

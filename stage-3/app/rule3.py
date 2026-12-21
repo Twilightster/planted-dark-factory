@@ -151,7 +151,7 @@ class Board:
         """The slots one more upgrade takes: none when its package and version have one in the plan."""
         return 0 if not package.startswith("plain/") and self.slots.has(package, vkey) else 1
 
-    def closing_set(self, dep_id, package, adv_id):
+    def closing_set(self, dep_id, package, adv_id, most=None):
         """The fewest upgrades of one deployment that close this exposure and that rule 3 allows together.
 
         Returns ({package: version} or None, limited). Each start is a version of the package
@@ -159,7 +159,8 @@ class Board:
         moving the required package into its range or the requiring one to a newer release, each
         package once; any set that works holds such a choice, so nothing is missed. Of two sets
         with equally few upgrades the one found first stays. limited says that the slots cut the
-        search somewhere: more shared slots in the plan could change a "none".
+        search somewhere: more shared slots in the plan could change a "none". With most, only
+        sets of that many upgrades or fewer are looked for (a way's own, shorter search).
         """
         state = self.state
         base = self.running(dep_id)
@@ -185,6 +186,8 @@ class Board:
             bad = self.faults(work, moves)
             if not bad:
                 found["best"] = moves
+                return
+            if most is not None and len(moves) >= most:
                 return
             if best is not None and len(moves) + 1 >= len(best):
                 return
@@ -233,7 +236,7 @@ class Board:
             before, found["cut"] = found["best"], False
             step({}, free, package, vkey)
             limited = limited or found["cut"]
-            if before is None and found["best"] is None:
+            if before is None and found["best"] is None and most is None:
                 self.dead[(dep_id, package, vkey)] = (self.count, found["cut"])
         mend = step = None   # each names the other: left so, the two would hold this board, and
         #                      through it the state, until the collector came by

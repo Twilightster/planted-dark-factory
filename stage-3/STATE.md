@@ -80,3 +80,5 @@
 - 02:27 work in progress: ways `fit` and `bundle` in app/policy_bundle.py behind PLAN_POLICY, default still
   `ride`; not measured yet (checker running for wager, guard, bundle). Next: the numbers, then a bound on
   bundle's set search (0.66 s for one plan at the largest size), then `whole`.
+
+- 02:38 work in progress: `bundle` second version (lazy search for sets, at most 3 upgrades); alone 0.278 s on staggered day 169 slots 1000. `wager` 0.9967 and `guard` 1.0029 of the default: dropped. Next: checker on `bundle` and `fit` from a copy, burst on day 169. Default is still `ride`.
