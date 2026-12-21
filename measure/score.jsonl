@@ -1,0 +1,13 @@
+{"stage": 1, "seed": 9101, "profile": null, "loss": 29782648, "slowest": 0.046, "calls": 5039, "starting_loss": 68712241, "score": 56.7}
+{"stage": 1, "seed": 9202, "profile": null, "loss": 27060937, "slowest": 0.012, "calls": 5111, "starting_loss": 54834040, "score": 50.6}
+{"stage": 1, "seed": 9303, "profile": null, "loss": 29140265, "slowest": 0.011, "calls": 4946, "starting_loss": 64733229, "score": 55.0}
+{"stage": 2, "seed": 9101, "profile": null, "loss": 16555681, "slowest": 0.008, "calls": 6297, "starting_loss": 69021749, "score": 76.0}
+{"stage": 2, "seed": 9202, "profile": null, "loss": 24290708, "slowest": 0.009, "calls": 6691, "starting_loss": 52842154, "score": 54.0}
+{"stage": 2, "seed": 9303, "profile": null, "loss": 22960236, "slowest": 0.008, "calls": 6120, "starting_loss": 71045750, "score": 67.7}
+{"stage": 3, "seed": 9101, "profile": "standard", "loss": 85706345, "slowest": 0.087, "calls": 9555, "starting_loss": 304353306, "score": 71.8}
+{"stage": 3, "seed": 9202, "profile": "shared", "loss": 86591661, "slowest": 0.269, "calls": 9974, "starting_loss": 233790102, "score": 63.0}
+{"stage": 3, "seed": 9303, "profile": "staggered", "loss": 89713274, "slowest": 0.192, "calls": 10069, "starting_loss": 263268430, "score": 65.9}
+{"stage": 4, "seed": 9101, "profile": "standard", "loss": 94072483, "slowest": 0.186, "calls": 10706, "starting_loss": 309616094, "score": 69.6}
+{"stage": 4, "seed": 9202, "profile": "shared", "loss": 96163703, "slowest": 0.298, "calls": 11859, "starting_loss": 241803015, "score": 60.2}
+{"stage": 4, "seed": 9303, "profile": "staggered", "loss": 124318830, "slowest": 0.27, "calls": 11172, "starting_loss": 338607692, "score": 63.3}
+{"stage": 4, "seed": 9404, "profile": "interrupted", "loss": 162940245, "slowest": 0.281, "calls": 12269, "starting_loss": 504669914, "score": 67.7}

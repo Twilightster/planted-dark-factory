@@ -1,0 +1,12 @@
+=== Paz 20.12.2026 19:04:11,32 
+NEW=3b83359b-dc01-4f91-a3b3-744a140d58eb 
+renamed 3b83359b-dc01-4f91-a3b3-744a140d58eb -> Exposure c10
+yaman.aydogan/builder-c10 [member] Builder — jam-managed agent for \\?\C:\Users\HP\Desktop\df26\c10\result-c10 (Agent; id=32c430a5-2d7f-4813-bf94-5b50c251ea9b)
+yaman.aydogan/reviewer-c10 [member] Reviewer — jam-managed agent for \\?\C:\Users\HP\Desktop\df26\c10\result-c10 (Agent; id=3f05ef5b-97de-4830-8b3d-7df244187d4e)
+yaman.aydogan/lead-c10 [member] Lead — jam-managed agent for \\?\C:\Users\HP\Desktop\df26\c10\result-c10 (Agent; id=88b5940c-f976-4e4b-81c9-88711c93462a)
+yaman.aydogan/timekeeper [member] Timekeeper — Watches the shared folder and wakes stalled seats so the run needs no person (Agent; id=8a32ef48-b770-4bdd-b26d-4bef07d6c66a)
+yaman.aydogan [owner] Yaman Aydogan (User; id=dd361966-738c-43f8-a309-613d65b3d33c)
+yaman.aydogan/spec-tester-c10 [member] Spec Tester — jam-managed agent for \\?\C:\Users\HP\Desktop\df26\c10\result-c10 (Agent; id=fa401df0-0cd2-4e82-aa1c-fda336658fd5)
+--- leftover processes 
+--- docker ps 
+done 

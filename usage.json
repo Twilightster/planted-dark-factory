@@ -1,0 +1,24 @@
+{
+  "workspace": "C:\\Users\\HP\\Desktop\\df26\\c10\\result-c10",
+  "sessions": 4,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 4472,
+      "cache_write": 3626430,
+      "cache_read": 221795053,
+      "output": 1297416,
+      "first": "2026-12-20T18:07:29.224Z",
+      "last": "2026-12-21T07:16:33.305Z",
+      "sessions": 2
+    },
+    "claude-fable-5-2": {
+      "input": 3754,
+      "cache_write": 6431185,
+      "cache_read": 205503059,
+      "output": 2665934,
+      "first": "2026-12-20T18:09:19.027Z",
+      "last": "2026-12-21T06:17:42.672Z",
+      "sessions": 2
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{"stage": 1, "seed": 9101, "profile": null, "starting_policy_loss": 68712241}
+{"stage": 1, "seed": 9202, "profile": null, "starting_policy_loss": 54834040}
+{"stage": 1, "seed": 9303, "profile": null, "starting_policy_loss": 64733229}
+{"stage": 2, "seed": 9101, "profile": null, "starting_policy_loss": 69021749}
+{"stage": 2, "seed": 9202, "profile": null, "starting_policy_loss": 52842154}
+{"stage": 2, "seed": 9303, "profile": null, "starting_policy_loss": 71045750}
+{"stage": 3, "seed": 9101, "profile": "standard", "starting_policy_loss": 304353306}
+{"stage": 3, "seed": 9202, "profile": "shared", "starting_policy_loss": 233790102}
+{"stage": 3, "seed": 9303, "profile": "staggered", "starting_policy_loss": 263268430}
+{"stage": 4, "seed": 9101, "profile": "standard", "starting_policy_loss": 309616094}
+{"stage": 4, "seed": 9202, "profile": "shared", "starting_policy_loss": 241803015}
+{"stage": 4, "seed": 9303, "profile": "staggered", "starting_policy_loss": 338607692}
+{"stage": 4, "seed": 9404, "profile": "interrupted", "starting_policy_loss": 504669914}

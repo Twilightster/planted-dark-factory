@@ -1,0 +1,10 @@
+scan utc 2026-12-21T11:24:02 | api ok: calls=True results=True errors=True | pages 1/1/1
+covered up to (utc): calls 2026-12-21T07:16:27, results 2026-12-21T07:16:27
+new this scan: tool calls 66, tool results 67, error messages 0
+tool calls per seat (cumulative): Builder 1143, Lead 536, Reviewer 1268, Spec Tester 1046
+permission requests (cumulative): 1
+  2026-12-20T18:54:50 Builder: {"args":{"action":"Bash","description":"$ cd /c/Users/HP/Desktop/df26/c10/scratch-builder && mkdir -p tr/dbg2 && S=c10-builder-s1-svc-dbg2 && MSYS_NO_PATHCONV=1 timeout 60 docker run -d --name $S --network none -e PORT=18640 -e PLAN_POLICY=gain -e PLAN_TRACE=/trace/t.jsonl -v \"C:\\\\Users\\\\HP\\\\Desktop\\\\df26\\\\c10\\\\scratch-builder\\\\tr\\\\dbg2:/trace\" -v 'C:\\Users\\HP\\Desktop\\df26\\c10\\result-c10\\stage-1\\app:/srv/app:ro' c10-builder-s1 python -m app.policy_boot >/dev/null; sleep 2; MSYS_NO_PATHCONV=1 timeout 60 docker exec $S python -c \"\nimport urllib.request, json, os\nprin
+permission results (cumulative): 1
+  2026-12-20T18:59:50 Builder: {"is_error":true,"name":"Bash","output":"<band-notice kind=\"permission\" room=\"3b83359b-dc01-4f91-a3b3-744a140d58eb\" request-id=\"claude-permission:claudecode:251f6368-0e24-4fce-b96b-ace77f0190c9:1797792392316:1\">\npermission request timed out\n</band-notice>","tool_call_id":"toolu_013RFXUZPeQuJ
+error messages (cumulative): 0
+text messages per sender since 2026-12-20T17:40:00 (cumulative, api ok=True): Builder 52, Lead 157, Reviewer 113, Spec Tester 70, Yaman Aydogan 1
