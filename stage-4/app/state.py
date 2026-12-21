@@ -7,7 +7,7 @@ import bisect
 import hashlib
 import json
 
-from . import exposures, requires, versions
+from . import advisory_log, exposures, late, requires, versions
 
 FORMAT = "exposure-state/3"
 
@@ -39,6 +39,9 @@ class State:
         self.range_keys = {}     # advisory_id -> ranges in comparable form, derived
         self.close_cache = {}    # package -> {(advisory_id, running): closing version}, derived
         self.range_mark = {}     # package -> times an advisory on it was amended or withdrawn, derived
+        self.ever_by_package = {}  # package -> [advisory_id], the withdrawn ones too, derived
+        self.adv_log = {}        # advisory_id -> [[day, number, ranges, severity]], see advisory_log
+        self.seq = 0             # the requests that changed the state, counted: the order of acceptance
         self.live_rel = {}       # package -> [(version key, version)] oldest first, yanked ones left out, derived
         self.yanks = []          # [package key, version as released, day], in the order they came
         self.yanked = {}         # package key -> {version key of a yanked release}, derived
@@ -85,6 +88,7 @@ class State:
 
     # ---- ops ---------------------------------------------------------------------
     def apply(self, op):
+        self.seq += 1
         getattr(self, "_op_" + op["t"])(op)
         if op["day"] > self.day:
             self.day = op["day"]
@@ -116,40 +120,13 @@ class State:
         exposures.after_advisory(self, adv["advisory_id"], op["day"])
 
     def _index_advisory(self, adv):
-        """A withdrawn advisory covers nothing: it is on no package's list and has no ranges to lie in."""
-        adv.setdefault("amended_day", None)   # a record written before stage 4
-        adv.setdefault("withdrawn_day", None)
-        listed = self.by_package.setdefault(adv["package"], [])
-        if adv["withdrawn_day"] is None:
-            if adv["advisory_id"] not in listed:
-                listed.append(adv["advisory_id"])
-            self.range_keys[adv["advisory_id"]] = versions.range_keys(adv["package"], adv["ranges"])
-        else:
-            if adv["advisory_id"] in listed:
-                listed.remove(adv["advisory_id"])
-            self.range_keys[adv["advisory_id"]] = []
+        advisory_log.index(self, adv)
 
     def _op_amendment(self, op):
-        adv = self.advisories[op["advisory_id"]]
-        if "ranges" in op:
-            adv["ranges"] = op["ranges"]
-        if "severity" in op:
-            adv["severity"] = op["severity"]
-        adv["amended_day"] = op["day"]
-        self._covers_anew(adv, op["day"])
+        advisory_log.amend(self, op)
 
     def _op_withdrawal(self, op):
-        adv = self.advisories[op["advisory_id"]]
-        adv["withdrawn_day"] = op["day"]
-        self._covers_anew(adv, op["day"])
-
-    def _covers_anew(self, adv, day):
-        """What an advisory covers or weighs changed: everything worked out from it goes."""
-        self._index_advisory(adv)
-        self.close_cache.pop(adv["package"], None)
-        self.range_mark[adv["package"]] = self.range_mark.get(adv["package"], 0) + 1
-        self.figures += 1
-        exposures.after_amendment(self, adv["advisory_id"], day)
+        advisory_log.withdraw(self, op)
 
     def released_as(self, package, version):
         """The text this version of the package was released under, or None: the same version, however written."""
@@ -185,13 +162,13 @@ class State:
             self.sums.clear()
 
     def _op_scan(self, op):
+        if op["day"] < self.day:
+            return late.scan(self, op)   # stage 4: it changes days already past
         d = self.deployments[op["deployment_id"]]
         before = d["packages"]
         now = d["packages"] = dict(op["packages"])
         d["last_scan_day"] = op["day"]
-        changes = {package: version for package, version in now.items() if before.get(package) != version}
-        changes.update((package, None) for package in before if package not in now)
-        d["scans"].append([op["day"], changes])
+        d["scans"].append([op["day"], late.delta(before, now), self.seq])
         self.reach_at.pop(op["deployment_id"], None)
         exposures.after_scan(self, op["deployment_id"], before, op["day"])
 
@@ -245,9 +222,11 @@ class State:
             "releases": self.releases,
             "requires": self.requires,
             "advisories": self.advisories,
+            "adv_log": self.adv_log,
+            "seq": self.seq,
             "change_log": self.change_log,
             "open": self.open,
-            "closed": self.closed,
+            "closed": [entry for entry in self.closed if entry[4] != exposures.GONE],
             "plans": [self.plans[d] for d in sorted(self.plans)],
             "yanks": self.yanks,
             "freezes": self.freezes,
@@ -276,6 +255,8 @@ class State:
         s.token_log = list(doc["token_log"])
         s.releases = dict(doc["releases"])
         s.advisories = dict(doc["advisories"])
+        s.seq = doc.get("seq", 0)
+        s.adv_log = {adv_id: list(log) for adv_id, log in doc.get("adv_log", {}).items()}
         for adv in s.advisories.values():
             s._index_advisory(adv)
         for package, released in s.releases.items():

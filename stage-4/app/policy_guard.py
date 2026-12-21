@@ -57,7 +57,7 @@ class Outlook:
             kept["per_package"][package] = kept["per_package"].get(package, 0) + 1
         kept["advisories"] = len(ids)
         for _, _, opened, _, closed in state.closed[kept["closed"]:]:
-            kept["days"] += closed - opened
+            kept["days"] += max(0, closed - opened)   # a closing day below 0: taken back by a late scan
         kept["closed"] = len(state.closed)
         self.state = state
         self.share = [kept["inside"][r] / kept["total"][r] if kept["total"][r] >= ENOUGH else None

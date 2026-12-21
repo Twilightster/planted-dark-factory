@@ -1,5 +1,5 @@
 """Deployments: the scanner's reports, the record, and ops' changes."""
-from .. import past, validate, versions
+from .. import late, past, validate, versions
 from ..errors import conflict, invalid, not_found
 
 
@@ -26,6 +26,7 @@ def _visible(state, caller, params):
 
 class Scans:
     ROLES = ("scanner",)
+    LATE = late.DAYS   # stage 4, "Late scans"
     path_check = staticmethod(_known)
 
     @staticmethod

@@ -10,7 +10,7 @@ above the highest accepted one, so the end of an earlier day never changes again
 has worked out stays true: the days read lately are kept (state.past), and the five figures of
 a day's summary are kept for good (state.sums).
 """
-from . import requires, validate, versions
+from . import advisory_log, exposures, requires, validate, versions
 from .errors import invalid
 
 KEPT = 8   # the days read lately that stay worked out
@@ -53,7 +53,7 @@ class Day:
         got = self.ran.get(dep_id)
         if got is None:
             last, packages = None, {}
-            for day, changes in self.state.deployments[dep_id]["scans"]:
+            for day, changes in (entry[:2] for entry in self.state.deployments[dep_id]["scans"]):
                 if day > self.day:
                     break
                 last = day
@@ -74,13 +74,17 @@ class Day:
         got = self.opened.get(dep_id)
         if got is None:
             day = self.day
-            got = [(adv_id, opened, due) for adv_id, (opened, due) in self.state.open.get(dep_id, {}).items()
+            got = [(adv_id, opened, self.fix_by(adv_id, opened)) for adv_id, (opened, _) in self.state.open.get(dep_id, {}).items()
                    if opened <= day]
-            got += [(adv_id, opened, due) for _, adv_id, opened, due, closed in self.state.closed_of.get(dep_id, ())
-                    if opened <= day < closed]
+            got += [(adv_id, opened, self.fix_by(adv_id, opened))
+                    for _, adv_id, opened, _, closed in self.state.closed_of.get(dep_id, ()) if opened <= day < closed]
             got.sort()
             self.opened[dep_id] = got
         return got
+
+    def fix_by(self, adv_id, opened):
+        """Stage 4, rule 5: by the severity the advisory had on the day read."""
+        return exposures.fix_by(opened, advisory_log.severity_on(self.state, adv_id, self.day))
 
     def view(self, dep_id, adv_id, opened, due):
         """The exposure with the version and via it had then, exploited and overdue as on the day."""
@@ -119,7 +123,7 @@ class Day:
                 crit = state.values_on(dep_id, day)[0]
                 for adv_id, _, due in mine:
                     adv = state.advisories[adv_id]
-                    w = crit * adv["severity"]
+                    w = crit * advisory_log.severity_on(state, adv_id, day)   # the severity it had then
                     count += 1
                     if adv["exploited_day"] is not None and adv["exploited_day"] <= day:
                         exploited += 1

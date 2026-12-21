@@ -34,6 +34,8 @@ def daily_rate(state, day):
     closings = 0
     days = 0
     for dep_id, adv_id, opened, _, closed_day in state.closed:
+        if closed_day < 0:
+            continue   # taken back by a late scan
         days += max(0, closed_day - opened)
         if only_self and (closed_day, dep_id, state.advisories[adv_id]["package"]) in planned:
             continue

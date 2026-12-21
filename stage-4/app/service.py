@@ -79,8 +79,8 @@ class Service:
             return seen[2], seen[3]
         op = None
         try:
-            if clean["day"] < state.day:
-                raise conflict("stale_time", "day is lower than the highest accepted day")
+            if clean["day"] < state.day - getattr(mod, "LATE", 0):   # stage 4: a scan may be dated up to 14 days back
+                raise conflict("stale_time", "day is lower than the highest accepted day allows")
             status, resp, op = mod.run(state, caller, params, clean)
         except ApiError as e:
             status, resp = e.status, e.body()

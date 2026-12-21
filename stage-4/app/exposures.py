@@ -33,11 +33,19 @@ def _settle(state, dep_id, adv_id, day):
         mine[adv_id] = [day, fix_by(day, adv["severity"])]
         state.figures += 1
     elif not now and adv_id in mine:
-        opened, due = mine.pop(adv_id)
+        opened, _ = mine.pop(adv_id)
         state.figures += 1
-        entry = [dep_id, adv_id, opened, due, day]
-        state.closed.append(entry)
-        state.closed_of.setdefault(dep_id, []).append(entry)
+        record_closed(state, dep_id, adv_id, opened, adv["severity"], day)
+
+
+GONE = -1   # the closing day of a closed exposure that a late scan showed never to have run that way
+
+
+def record_closed(state, dep_id, adv_id, opened, severity, day):
+    """Keep an exposure that stopped holding: [deployment, advisory, opened_day, fix_by as it closed, closed_day]."""
+    entry = [dep_id, adv_id, opened, fix_by(opened, severity), day]
+    state.closed.append(entry)
+    state.closed_of.setdefault(dep_id, []).append(entry)
 
 
 def after_scan(state, dep_id, before, day):
