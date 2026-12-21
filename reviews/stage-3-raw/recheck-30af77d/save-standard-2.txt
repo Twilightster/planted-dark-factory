@@ -1,0 +1,8 @@
+saved day 174 slots 6
+saved day 175 slots 18
+saved day 176 slots 18
+saved day 177 slots 18
+saved day 178 slots 18
+saved day 179 slots 18
+standard seed 1 {"seed": 1, "size": "largest", "profile": "standard", "loss": null, "broke": "WorldError: as of day 0: exposures differ (10149 listed, 148 open); listed but not open [{'deployment_id': 'd001', 'advisory_id': 'ADV-0030', 'ecosystem': 'plain', 'package': 'lib021', 'version': '1.2.0', 'opened_day': 7, 'fix_by': 97, 'exploited': False, 'overdue': True, 'via': ['lib021']}, {'deployment_id': 'd001', 'advisory_id': 'ADV-0198', 'ecosystem': 'plain', 'package': 'lib021', 'version': ", "day": 180, "calls"
+stopped service pid 17480

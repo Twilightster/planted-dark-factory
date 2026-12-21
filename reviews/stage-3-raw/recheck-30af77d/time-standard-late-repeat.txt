@@ -1,0 +1,11 @@
+day 175 s1000 slots 1000 plan_max 0.408 all_max 0.415 ['GET /exposures 200', 'GET /summary 200', 'POST /plans 201', 'POST /plans 409']
+day 175 sim slots 18 plan_max 0.314 all_max 0.314 ['GET /exposures 200', 'GET /summary 200', 'POST /plans 201', 'POST /plans 409']
+day 176 s1000 slots 1000 plan_max 0.425 all_max 0.439 ['GET /exposures 200', 'GET /summary 200', 'POST /plans 201', 'POST /plans 409']
+day 176 sim slots 18 plan_max 0.259 all_max 0.296 ['GET /exposures 200', 'GET /summary 200', 'POST /plans 201', 'POST /plans 409']
+day 177 s1000 slots 1000 plan_max 0.530 all_max 0.578 ['GET /exposures 200', 'GET /summary 200', 'POST /plans 201', 'POST /plans 409']
+day 177 sim slots 18 plan_max 0.330 all_max 0.340 ['GET /exposures 200', 'GET /summary 200', 'POST /plans 201', 'POST /plans 409']
+day 178 s1000 slots 1000 plan_max 0.422 all_max 0.447 ['GET /exposures 200', 'GET /summary 200', 'POST /plans 201', 'POST /plans 409']
+day 178 sim slots 18 plan_max 0.344 all_max 0.365 ['GET /exposures 200', 'GET /summary 200', 'POST /plans 201', 'POST /plans 409']
+day 179 s1000 slots 1000 plan_max 0.545 all_max 0.576 ['GET /exposures 200', 'GET /summary 200', 'POST /plans 201', 'POST /plans 409']
+day 179 sim slots 18 plan_max 0.302 all_max 0.372 ['GET /exposures 200', 'GET /summary 200', 'POST /plans 201', 'POST /plans 409']
+stopped service pid 16876

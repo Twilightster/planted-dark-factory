@@ -1,0 +1,8 @@
+time-standard-late.jsonl bursts 48 days 156 .. 179
+  s1000 bursts 24 slowest plan 1.273 (day 179, slots 1000) slowest of all 1.273 (day 179) days over 0.8 s: [175, 177, 179]
+  sim bursts 24 slowest plan 0.588 (day 165, slots 18) slowest of all 0.598 (day 165) days over 0.8 s: []
+  statuses ['GET /exposures 200', 'GET /summary 200', 'POST /plans 201', 'POST /plans 409']
+time-standard-late-repeat.jsonl bursts 10 days 175 .. 179
+  s1000 bursts 5 slowest plan 0.545 (day 179, slots 1000) slowest of all 0.578 (day 177) days over 0.8 s: []
+  sim bursts 5 slowest plan 0.344 (day 178, slots 18) slowest of all 0.372 (day 179) days over 0.8 s: []
+  statuses ['GET /exposures 200', 'GET /summary 200', 'POST /plans 201', 'POST /plans 409']
