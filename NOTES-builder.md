@@ -834,3 +834,61 @@ judge, tools/loss.py on seeds 1-3 of standard, shared, staggered, default size).
     running mean of a read's time, both from the service's own running, is taken off the time
     left. With the clock out before the way starts the plan is the starting policy's.
   - DEFAULT is now `bundle`. Own tests: 137 pass (tests/test_s3_bundle.py new).
+
+### 03:26 — the table of ways (loss as a share of the starting policy, world 3, default size)
+
+Starting policy: `PLAN_POLICY=baseline` (figures bc92c2b). Tool: `tools/check_candidate.py --parts loss`
+(seeds 1-3) and the same with `--seeds 4-6`, inputs no seat had used.
+
+| way | rests on (stage 3 "Plans") | seeds 1-3 | seeds 4-6 | kept |
+|---|---|---|---|---|
+| baseline, the starting policy | "A starting policy" | 1.000 (2306178349) | 1.000 (1970897181) | behind PLAN_POLICY=baseline |
+| ride (default until f1d17c5) | stage 2 ways, finished the starting policy's way | 0.918 (2117304680) | not run | behind PLAN_POLICY=ride |
+| wager (count what is likely to come) | rule 4 "no further upgrade ... can be added" | 0.9967 of ride on 8 quarters | - | dropped |
+| guard (hold a slot back) | rule 4 | 1.0029 of ride on 8 quarters | - | dropped: rule 4 leaves no slot to hold |
+| fit (weigh the version rule 3 allows) | rule 3 "every requirement of an upgraded package holds" | 0.7885 (1818338138), slowest 0.180 s | 0.7388 (1456156183) | second best, PLAN_POLICY=fit |
+| bundle v1 (all sets up front on the empty board) | rule 4 "set of upgrades of one deployment" | 0.32-0.53 on 5 quarters, 3 quarters late (1.229 s on day 169) | - | dropped in that form |
+| bundle lazy, first guess own/2 (6c42ab4) | same | 0.4493 (1036185980), slowest 0.353 s | - | superseded |
+| bundle, first guess 1 | same | 0.4185 (965214665) | - | superseded |
+| bundle, first guess 3, clock 0.3 | same | 0.4008 (924393044) | - | superseded |
+| bundle, sets first, clock 0.3 | same | 0.3872 (892918530) | - | superseded by the clock change only |
+| **bundle, sets first, clock 0.25, waiting calls counted (f1d17c5)** | same | Spec Tester under load: 0.4149 (one quarter late, see below) | **0.3094** (609803820), slowest 0.379 s | **default** |
+
+Seeds 4-6 by profile, bundle / starting policy: standard 188932524 / 484382615 = 0.3900; shared
+220692594 / 754981825 = 0.2923; staggered 200178702 / 731532341 = 0.2736. By quarter
+(baseline / fit / bundle): standard 4: 169989770 / 93334036 / 41284494; 5: 183021218 / 127529821 /
+90815944; 6: 131371627 / 87142900 / 56832086; shared 4: 284214587 / 202233332 / 50468388; 5:
+258996195 / 204737256 / 110961097; 6: 211771043 / 163021550 / 59263109; staggered 4: 278341599 /
+206866861 / 47633798; 5: 250955275 / 207738704 / 96902425; 6: 202235467 / 163551323 / 55642479.
+The two that measured best, bundle and fit, on the three unseen seeds of every profile: bundle
+wins every one of the nine quarters.
+
+**How much the loss moves from run to run.** The plan depends on the clock, so a quarter's loss is
+not one number. Two runs of seeds 4-6 on the six quarters both finished: 0 % (standard 4, shared 4
+identical), 0.2 % (standard 5: 90635407 / 90815944; shared 5: 111199654 / 110961097), 1.5-1.6 %
+(standard 6: 55977070 / 56832086; staggered 4: 48411495 / 47633798). Under heavy machine load the
+clock cuts earlier and the loss rises: seeds 1-3 at clock 0.3 against clock 0.25 under load:
+standard +1.9 %, shared +5.2 %, one quarter (shared 2) +10 %; the Spec Tester's loaded run of
+f1d17c5 gave 0.4149 of the starting policy against 0.3872 here. In every run measured the worst
+quarter of bundle stays far below fit and the starting policy.
+
+**Answer times of f1d17c5.** tools/loss.py, default size, one run at a time, nothing else of mine
+running: standard seed 1 slowest 0.317 s (loss 108862606, 9276 calls); shared seed 1 0.345 s
+(128758409); staggered seed 1 0.328 s (114855918, 9665 calls); no broken rule reported. The second
+seeds were cut by my own 140 s command limit (a quarter takes 100 s), not by the product. Bursts
+of 50 on the Reviewer's staggered day 169 state (6 plans, 22 summaries, 22 exposure pages) while a
+checker loaded the machine: slots 1000: 0.346, 0.363, 0.273, 0.484, 0.381, 0.415, 0.262, 0.289 s
+(worst 0.484 of 8); slots 18: worst 0.322 of 5. Alone, day 169 slots 1000 plans in 0.106 s (the
+day's slots are not scarce, so the plan is the one of 234c93a). In checker runs under heavy load
+the slowest answers seen were 0.691 s and 0.752 s; the Spec Tester, with 14 runs of its own and
+18 processes of mine at once, saw 0.995 s and one plan over 1 s (shared seed 2 day 85; alone the
+same quarter 0.588 s under 7 runs).
+
+**Where a late plan comes from.** The clock stops only the improving work. Before it the day's
+tables are built, and after it the plan is finished the starting policy's way; neither is cut,
+and both stretch with the machine's load. Next: the clock takes the time that part took in the
+last plans (from the service's own records) off the time left, so a slow machine gets less
+improving work, and none when that part alone uses half the answer time.
+
+Not tried: keeping the sets found from one day to the next; answering reads while a plan is
+worked out; a largest quarter under bundle with the tool (not run: one takes several minutes).

@@ -86,3 +86,5 @@
 - 02:48 work in progress: `bundle` 0.4493 of the starting policy (all checker parts pass), `fit` 0.7885; with PLAN_SET_GUESS=1 bundle 0.4185 (loss part). Shortcut for days whose slots are not scarce. Next: guess 2 and 5, clock share, seeds 4-6, then the default.
 
 - 02:56 candidate: DEFAULT `bundle` (sets weighed first, clock share 0.25, clock counts waiting calls); loss part 0.3872 of the starting policy at clock 0.3; own tests 137 pass. Next: full checker on this commit, bursts on day 169, seeds 4-6 for bundle and fit, documents, container.
+
+- 03:26 notes: table of ways with seeds 4-6 (bundle 0.3094, fit 0.7388 of the starting policy), run-to-run movement, answer times. Spec Tester's check of f1d17c5: one plan over 1 s under 14+18 runs at once. Next: the clock counts the part of a plan it cannot cut, from the service's own records.
