@@ -1,0 +1,8 @@
+3cd10a4a5141eb7c5a6a4e43e520c05edf39814bf9812fd7988137e607c2afd5
+health 200 b'{"status":"ok"}'
+NetworkMode=none Running=true Image=sha256:294508be185c98428730477115109e1c0b304c603d3dfb542ae393341bb498cd
+rev-c10-s4-start
+rev-c10-s4-start
+health 200 b'{"status":"ok"}'
+(after kill+start)
+rev-c10-s4-start

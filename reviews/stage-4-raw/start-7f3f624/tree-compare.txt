@@ -1,0 +1,12 @@
+HEAD 7f3f624
+tree stage-3 8d3d742  tree stage-4 8d3d742
+files stage-3: 68  stage-4: 68
+--- git diff --no-index --stat stage-3 stage-4 (working tree):
+diff exit 0
+--- ls-tree blob compare (path relative, mode+sha):
+ls-tree diff exit 0
+--- stage-3 tree at 61e9abc expected: 8d3d742
+--- forbidden names tracked in stage-4:
+grep exit 1 (1 = none)
+--- files on disk in stage-4 not tracked:
+end
