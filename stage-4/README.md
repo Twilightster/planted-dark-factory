@@ -34,6 +34,9 @@ which upgrades to make each day. HTTP API only; Python standard library, no depe
 | `app/transfer.py` | export and import with a checksum (§13); reads a stage-1 and a stage-2 export as well |
 | `app/upgrade.py` | stage 2 and 3 "Upgrades": a state document of an earlier service brought to this one's form |
 | `app/past.py` | stage 3: `as_of`, the fleet as it stood at the end of an earlier day |
+| `app/handlers/amend.py` | stage 4: `POST /advisories/{id}/amendments` and `/withdrawal` |
+| `app/advisory_log.py` | stage 4: what an advisory said at each moment (publication, amendments, withdrawal) |
+| `app/late.py` | stage 4: a scan dated before the highest accepted day, put in its place among the deployment's scans |
 | `app/dashboard/` | `GET /dashboard`: `page.html` (markup), `page.css` (design system and layout), `page.js` (behaviour), put into one document |
 | `tests/` | unit tests |
 
@@ -81,6 +84,18 @@ been exploited (0 to the flag's `day`, not before its `published_day`): it becom
 `exploited_day`. The two calls are in `app/handlers/amend.py`; the state changes are the ops
 `amendment` and `withdrawal` in `app/state.py`, and `app/exposures.py` settles the exposures
 of the advisory from that day (`after_amendment`).
+
+## Moments and late scans (stage 4, group 2)
+
+Requests are ordered by `day` and, within a day, by the order of acceptance: the state counts
+accepted changes and keeps that number with every scan and with every entry of an advisory's
+history. A scan may be dated up to 14 days below the highest accepted `day` (lower is
+`409 stale_time`; every other request keeps the rule of §3). It changes what the deployment
+runs only until the deployment's next scan, `last_scan_day` stays the highest day, and the answer
+shows the deployment as it is now. The deployment's exposures are worked out again from the
+late scan's moment, against what each advisory said at each moment, so `?as_of=` shows every day
+as it is known now. An exposure's `fix_by`, and its weight in a summary, follow the advisory's
+severity on the day read.
 
 ## Reading the past and upgrades (stage 3)
 

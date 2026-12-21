@@ -984,3 +984,45 @@ Code: `app/handlers/amend.py` (the two calls), `app/handlers/feed.py` (`since`, 
 and has no ranges, so every reader of rule 2 sees it cover nothing), `app/exposures.py` (`after_amendment`),
 `app/service.py` (`parse_in`: a body read with the path's record at hand), `app/policy_common.py` (the cover
 table also goes when a range changes). Tests: `tests/test_s4_group1.py`, 18.
+
+## Stage 4 — group 2, "Moments", rule 5 restated, "Late scans" (handed over 21 Dec 04:44)
+
+My own examples, from the text alone. A1 on libz covers [1.0.0, 1.2.0), severity 75, published on day 3.
+
+| Sentence of the text | Example | What I expect |
+|---|---|---|
+| "A scan's `day` may be up to 14 lower than the highest accepted `day`. Any lower is `409 stale_time`" | highest day 20; scans of day 6 and day 5 | 200; 409 `stale_time` |
+| "Every other request keeps §3's rule" | highest day 20; a release and an amendment of day 19 | 409 `stale_time` each |
+| "A scan with a lower `day` than another scan of the same deployment changes what that deployment runs only until the later scan" | d1 scans 1.0.0 on day 4 and 1.2.0 on day 10; on day 12 a scan of day 7 with 1.3.0 | d1 runs 1.2.0 now; `as_of=6` 1.0.0, `as_of=8` 1.3.0, `as_of=10` 1.2.0 |
+| "`last_scan_day` is the highest `day` among the deployment's scans" | the same | 10 now and in the late scan's 200 (R4-a); 7 at `as_of=8` |
+| "An exposure ... runs from the moment rule 2 starts to hold until the moment it stops" | the same | A1 open from day 4, not shown from `as_of=7` on (before the late scan `as_of=8` showed it open) |
+| "Its `opened_day` is the day of its first moment" | d1 scans 1.3.0 on days 4 and 10; late scan of day 7 with 1.1.0 | `as_of=8`: A1 with `opened_day` 7, `fix_by` 37; `as_of=6` and `as_of=10`: nothing; nothing open now |
+| the same, no later scan | d1 scans 1.2.0 on day 4; on day 12 a scan of day 9 with 1.0.0 | open now with `opened_day` 9, `fix_by` 39; `last_scan_day` 9 |
+| the same, rule 2 never stops | 1.0.0 on days 4 and 10; late scan of day 7 with 1.1.0 | one exposure, `opened_day` 4, version 1.1.0 at `as_of=8` |
+| the same, it stops and starts again | 1.0.0 on day 4; late scans of day 7 (1.3.0) and day 9 (1.0.0) | a new exposure with `opened_day` 9; `as_of=6` shows the one of day 4, `as_of=8` nothing |
+| "It covers nothing before its publication or after its withdrawal" | A2 on [1.1.0, 1.2.0) published on day 8; late scan of day 6 with 1.1.0 | A1 from day 6, A2 from day 8 (not 6) |
+| "An advisory has, at a moment, the `ranges` and `severity` of its last amendment up to that moment, or those it was published with" | A1 amended on day 8 to [1.2.0, 1.3.0), withdrawn on day 11; late scans of day 5 (1.0.0) and day 9 (1.2.0) | open on days 5–7 as published, closed on day 8, open on days 9–10 by the amended ranges, nothing from day 11 |
+| "`fix_by` is its `opened_day` plus the days §9 gives for the advisory's `severity` on the day read: the highest accepted `day`, or `as_of`" | open from day 4 at severity 75; amended to 95 on day 12 | `as_of=9`: `fix_by` 34, not overdue, the summary of day 9 as before the amendment; `as_of=12` and now: `fix_by` 11, overdue (R4-g) |
+| "'Reading the past' shows each day as it is known now, including what a late scan received afterwards says about it" | `GET /summary?as_of=8` before and after the late scan of day 7 | `open_exposures` 0, then 1 |
+| R4-b | open from day 4, withdrawn on day 14 | `as_of=13` shows it, `as_of=14` does not |
+| "Requests are ordered by `day`, and requests with the same `day` by the order the service accepted them" | every example with two late scans of one deployment; restart, export and import | the same answers after a restart and after an import of the export |
+
+Choices the text leaves open (each one line in DECISIONS.md):
+
+1. A late scan of day D stands after every request already accepted with day D or lower and before every
+   request with a higher day: among requests of the same day the order of acceptance decides.
+2. The 409 at 15 days back is checked where `stale_time` always is: after the body and a repeated key.
+3. A late scan with no later scan of its deployment is what the deployment runs now.
+4. Exposures a late scan shows never to have run (or to have ended earlier) are no longer shown on any day,
+   and one that goes on through the late scan keeps its `opened_day`.
+5. A scan kept by an earlier stage carries no number of acceptance; it counts as the first of its day.
+
+How it is built: `state.seq` counts accepted changes; a scan is kept as `[day, changes, number]`, an
+advisory's publication, amendments and withdrawal as `[day, number, ranges, severity]` (`app/advisory_log.py`).
+A late scan (`app/late.py`) takes its place among the deployment's scans, the change list of the scan after it
+is worked out again, and the deployment's exposures are walked again from that moment on through the scans and
+the advisory entries after it. Days before the late scan are not touched. Past reads take `fix_by` and weight
+from the severity of the day read (`app/past.py`). Tests: `tests/test_s4_group2.py`, 11.
+
+Not covered by a test of mine: a late scan together with a freeze or yank, and a late scan that changes
+`via` of a package brought in by a requirement on a past day (the same code path as an ordinary scan).

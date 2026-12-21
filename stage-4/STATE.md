@@ -1,16 +1,16 @@
 # STATE — stage 4 (Builder)
 
 - Stage 4 handed over by the Lead on 21 Dec, 04:31 (text in the room, `spec/stage-4.md`; PLAN.md 68c1ac9).
-- `stage-4/` is a plain copy of `stage-3/` (7f3f624: its 68 tracked files, no data, logs or caches).
-  The history of stage 3 is in `stage-3/STATE.md`.
-- Group in hand: 1 (done-when lines 2–3): amendments, withdrawal, `409 withdrawn`, `amended_day` and
-  `withdrawn_day` on every advisory record, `since` on a flag.
-- Done: group 1. `app/handlers/amend.py`, `since` and the record in `app/handlers/feed.py`, the ops
-  `amendment` and `withdrawal` in `app/state.py`, `exposures.after_amendment`, `parse_in` in `app/service.py`,
-  two routes. Examples and open choices: NOTES-builder.md, "Stage 4 — group 1"; seven DECISIONS lines.
-- Last test result: `python -m unittest discover -s tests` in `stage-4/`: 168 tests, OK (04:40, 21 Dec),
-  18 of them new (`tests/test_s4_group1.py`); two older tests of mine now expect the two new record fields.
-- Not run yet for stage 4: the acceptance tests, the container build, world_4.
-- Next: group 2 (lines 4–6: moments, `fix_by` by the severity on the day read, late scans, the past as known
-  now) when the Lead hands it over. Known to be open until then: an `as_of` before an amendment reads the
-  advisory's values of now; `app/state.py` is at 302 lines and the advisory ops move out with group 2.
+- `stage-4/` is a plain copy of `stage-3/` (7f3f624). The history of stage 3 is in `stage-3/STATE.md`.
+- Group 1 (done-when lines 2–3): done, 34c9d3a, accepted by the Lead.
+- Group in hand: 2 (lines 4–6): moments, `fix_by` by the severity on the day read, late scans, the past as
+  known now. Done: 859b5d2 (slice 1: `app/advisory_log.py`, `app/late.py`, `state.seq`, past reads by the
+  severity of the day) and the commit after it (tests `tests/test_s4_group2.py`, 11; notes, five DECISIONS
+  lines, README). Examples and open choices: NOTES-builder.md, "Stage 4 — group 2".
+- Last test result: `python -m unittest discover -s tests` in `stage-4/`: 179 tests, OK (04:53, 21 Dec).
+- Not run yet for stage 4 group 2: the acceptance tests of any stage, the container build, world_4.
+- Not covered by a test of mine: a late scan with a freeze or a yank in between; `via` on a past day after a
+  late scan.
+- Next: group 3 (lines 7–12: `known`, acceptances, upgrades that fail, the stage-3 import with the format
+  names of stage 4, the starting policy without accepted exposures) when the Lead hands it over. `known`
+  builds on `state.seq` and the numbers kept with scans and advisory entries.

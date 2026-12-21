@@ -237,3 +237,8 @@
 - S4 R4-f: `"since": null`? | 422; an amendment repeating the values the advisory has is accepted and moves `amended_day` (matches the Builder's G1 choice 2) | "Anything else is `422 validation_failed`"; the text gives no refusal for a repeat.
 - S4 R4-g: which severity does the weight (§11) of a past day use? | the severity the advisory had on that day; an amendment counts from its day on | "An advisory has, at a moment, the ... `severity` of its last amendment up to that moment".
 - S4 G1 Builder's choices 1–6 (NOTES-builder): accepted. Flag refused for two reasons: withdrawn, then already_exploited, then before_publication. Reason: none conflicts with the text or the Spec Tester's rows S4-01..15.
+- (Builder) S4 G2: where does a late scan of day D stand among the requests of day D? | after every request already accepted with day D or lower, before every request of a higher day | "requests with the same `day` by the order the service accepted them"
+- (Builder) S4 G2: a late scan with no later scan of its deployment | it is what the deployment runs now, and `last_scan_day` is its day | "what its last scan up to that moment reported"
+- (Builder) S4 G2: an exposure a late scan shows to have ended earlier or never to have run | shown on no day from the late scan's day on; one rule 2 keeps holding for keeps its `opened_day` | "shows each day as it is known now"
+- (Builder) S4 G2: a scan kept by an earlier stage has no number of acceptance | it counts as the first request of its day | the stage-3 document does not record the order within a day
+- (Builder) S4 G2: the 409 `stale_time` of a scan more than 14 days back | checked where §4 puts `stale_time`: after the body and a repeated key | "Any lower is `409 stale_time`" names no other place
