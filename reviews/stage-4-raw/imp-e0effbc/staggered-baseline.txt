@@ -1,0 +1,6 @@
+started pid 29096 on port 18596, data C:\Users\HP\AppData\Local\Temp\loss-data-x8ojylx9
+world 4 staggered seed 7 [default] loss 336711363  (calls 13326, slowest 0.253 s, wall 146.1 s)
+world 4 staggered seed 8 [default] loss 276812107  (calls 13384, slowest 0.206 s, wall 118.0 s)
+world 4 staggered seed 9 [default] loss 322061179  (calls 12222, slowest 0.274 s, wall 132.8 s)
+stopped pid 29096
+TOTAL loss 935584649 over 3 quarters; broken 0 []; slowest answer 0.274 s

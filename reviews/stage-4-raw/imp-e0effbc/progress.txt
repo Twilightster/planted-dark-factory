@@ -8,3 +8,7 @@
 07:24:28 shared-unset start (heavy=0)
 07:31:17 shared-unset exit=0 TOTAL loss 336772141 over 3 quarters; broken 0 []; slowest answer 0.344 s
 07:31:19 staggered-baseline start (heavy=0)
+07:37:59 staggered-baseline exit=0 TOTAL loss 935584649 over 3 quarters; broken 0 []; slowest answer 0.274 s
+07:38:01 staggered-unset start (heavy=0)
+07:44:41 staggered-unset exit=0 TOTAL loss 314702265 over 3 quarters; broken 0 []; slowest answer 0.337 s
+07:44:42 interrupted-baseline start (heavy=0)
