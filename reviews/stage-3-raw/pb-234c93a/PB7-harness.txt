@@ -1,0 +1,11 @@
+building C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\stage-3 ...
+  stage 1: pass  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB7\stage-1.log)
+building upgrade source C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\stage-1 ...
+  stage 2: pass  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB7\stage-2.log)
+building upgrade source C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\stage-2 ...
+  stage 3: pass  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB7\stage-3.log)
+  stage 4: fail  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB7\stage-4.log)
+highest contiguous stage: 3
+claimed stage: 3 on the shipped checks
+report: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB7\report.json
+NOTE: this run only includes a portion of the full tests that are applied before judging; this is meant to provide directional feedback, and ultimately you may not pass the stage with the full set of tests.

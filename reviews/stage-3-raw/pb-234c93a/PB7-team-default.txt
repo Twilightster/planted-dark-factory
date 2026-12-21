@@ -1,0 +1,21 @@
+FAIL: test_two_slots_hold_neither (test_03_plans.AfterASet.test_two_slots_hold_neither)
+FAIL: test_one_slot_and_no_slot (test_03_plans.Example.test_one_slot_and_no_slot)
+FAIL: test_two_slots_in_plain (test_03_plans.Example.test_two_slots_in_plain)
+FAIL: test_two_slots_leave_the_exposure_open (test_03_plans.Example.test_two_slots_leave_the_exposure_open)
+FAIL: test_two_slots_then_three_on_the_next_day (test_03_plans.Example.test_two_slots_then_three_on_the_next_day)
+FAIL: test_a_deployment_without_clients_shares_the_slot (test_03_plans.PerDeployment.test_a_deployment_without_clients_shares_the_slot)
+FAIL: test_two_slots_reach_only_the_deployment_without_clients (test_03_plans.PerDeployment.test_two_slots_reach_only_the_deployment_without_clients)
+FAIL: test_a_requirement_of_the_upgraded_package_must_hold (test_03_plans.RuleThree.test_a_requirement_of_the_upgraded_package_must_hold)
+FAIL: test_one_slot_is_not_enough_for_the_set (test_03_plans.Sets.test_one_slot_is_not_enough_for_the_set)
+FAIL: test_two_slots_in_plain (test_03_plans.Sets.test_two_slots_in_plain)
+FAIL: test_the_past_and_the_requirements_survive_a_hard_kill (test_05_restart_import_parallel.Restart.test_the_past_and_the_requirements_survive_a_hard_kill)
+FAIL: test_an_export_holds_what_came_after_an_import (test_05_restart_import_parallel.Transfer.test_an_export_holds_what_came_after_an_import)
+FAIL: test_an_import_restores_the_past_and_the_requirements (test_05_restart_import_parallel.Transfer.test_an_import_restores_the_past_and_the_requirements)
+FAIL: test_two_slots_move_only_what_rule_3_allows_alone (test_06_ways.Bridge.test_two_slots_move_only_what_rule_3_allows_alone)
+FAIL: test_a_set_is_not_copied_to_a_deployment_it_breaks (test_06_ways.Bundle.test_a_set_is_not_copied_to_a_deployment_it_breaks)
+FAIL: test_no_part_of_a_set_beside_a_single_upgrade (test_06_ways.Bundle.test_no_part_of_a_set_beside_a_single_upgrade)
+----------------------------------------------------------------------
+Ran 127 tests in 36.882s
+
+FAILED (failures=16)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st3-oqetdvty\tests.txt

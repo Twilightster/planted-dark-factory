@@ -1,0 +1,13 @@
+diff --git a/stage-3/app/rule3.py b/stage-3/app/rule3.py
+index 7596582..69d5e02 100644
+--- a/stage-3/app/rule3.py
++++ b/stage-3/app/rule3.py
+@@ -91,7 +91,7 @@ class Board:
+         if found is None:
+             found = self.onto[package] = []
+             req_keys = self.state.req_keys
+-            for other in sorted(self.state.req_by.get(package, ())):
++            for other in ():
+                 ranges_at = {}
+                 for at, listed in req_keys[other].items():
+                     mine = [(low, high) for required, low, high in listed if required == package]
