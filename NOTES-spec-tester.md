@@ -499,3 +499,22 @@ plans accepted).
   0.4895, shared 0.3660, staggered 0.3417); seed 1 twice: spread 0.049 / 0.307 / 0.336 %; drive_s3
   0 differences (unset seeds 1700-1715, baseline 1500-1515). Slowest answer 0.363 s.
 - Open: nothing. Not done: plan-by-plan comparison of the two seed-1 runs.
+
+## Stage 4 (21 Dec)
+
+State: RULES.md rows S4-01..S4-43 committed (a5facf3 WIP, then the checked version). Values
+derived twice from spec/stage-4.md; second pass changed only the plan rows (S4-34..37 now
+release only libz 1.0.0 and 1.1.0 so one upgrade is lawful).
+HR: 06 10 14 18 19 21 22 26 32 38 40 42. PB: 10 18 19 21 22 26 32 40.
+Readings R4-a..R4-g are under the table; none ruled by the Lead yet.
+Timeline V (in RULES.md) is the shared fixture for S4-20, 22, 23, 25, 26, 27, 40, 41, 42.
+
+Next slices, in order (each: write, run nothing against product code I have read, commit, note):
+1. tests/stage-4/api.py + local.py (copy the stage-3 runner pattern, own port, fresh data dir)
+   + test_01 amendments/withdrawal (S4-01..11).
+2. test_02 since (12-15) + test_03 moments and late scans (16-24).
+3. test_04 known (25-27) + test_05 acceptances (28-33).
+4. test_06 plans/failed upgrades (34-36) + test_07 import (37-39), restart, export, parallel (40-42).
+5. make_plan.py -> TEST_PLAN.md; S4-43 run of tests/stage-1..3 against stage-4, DECISIONS lines.
+Then model_s4 / drive_s4 when the Lead sends it.
+stage-4/ product code: not read. Builder has uncommitted work there (amend.py etc.), not mine.
