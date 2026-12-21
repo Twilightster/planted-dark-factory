@@ -518,3 +518,18 @@ Next slices, in order (each: write, run nothing against product code I have read
 5. make_plan.py -> TEST_PLAN.md; S4-43 run of tests/stage-1..3 against stage-4, DECISIONS lines.
 Then model_s4 / drive_s4 when the Lead sends it.
 stage-4/ product code: not read. Builder has uncommitted work there (amend.py etc.), not mine.
+
+State 21 Dec, after slice 5a (bcf470b): tests/stage-4 is complete for S4-01..S4-42, 56 tests:
+test_01 amendments (11), test_02 since (4), test_03 moments and late scans (9), test_04 known
+(4), test_05 acceptances (6), test_06 plans (7), test_07 import (6), test_08 restart, export,
+parallel (9). own.py holds the own-service, transfer and parallel helpers. Every slice was
+dry-run on the finished stage-3 service: assertion failures only, no errors.
+Commits: c28cb03, 9a36502, de8077d, d42f3d4, 8db279b, d05e14d, bcf470b.
+Readings R4-a..g: all ruled by the Lead (DECISIONS.md lines 232-238).
+No size-limit test: the job text has no request-body limit (stage 1, Resource limits).
+Run: python tests/stage-4/local.py --src stage-4   (again with PLAN_POLICY=baseline).
+Open: S4-43. tools/earlier_on_s4.py is written and compiled, not yet run; run it for stage-3,
+stage-2 and stage-1 once the Builder's stage 4 is complete, then one DECISIONS.md line per
+failing earlier test with the sentence of the job text. Expected kinds: `amended_day` and
+`withdrawn_day` on an advisory, `accepted_until` on an exposure, a scan up to 14 days late
+now accepted. Then model_s4 / drive_s4 when the Lead sends it.
