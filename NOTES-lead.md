@@ -66,3 +66,5 @@ Stages in job: 4. Finished: 1 (verdict 9363742), 2 (verdict 6c5820c), 3 (verdict
 - 04:18 Reviewer measure (d5052d3): seeds 7-9, all profiles, improved/starting = 0.3332 (std 0.4150, shared 0.3078, stag 0.3011), lower on 9/9, 0 broken, slowest 0.398 s. Totals: starting 2,484,042,457, improved 827,676,738. Verdict step sent on 61e9abc (stage-3 final; only STATE.md since e5cd156).
 
 - 04:29 STAGE 3 PASSED: verdict 91bd7f6 on b6502d8 (stage-3 = 61e9abc). RULES S3 42/42 done. PB: team 8/8, harness 3/8. Loss: starting 2,306,178,349 vs improved 893,517,052 seeds 1-3 (0.3874); seeds 7-9 0.3332. Opening stage 4.
+
+- 04:33 Stage 4 spec opened (after verdict 91bd7f6). Done-when lines 1-13 in PLAN. Seats may open spec/stage-4.md and test/world_4.py. Builder: copy + G1. Spec Tester: rows + tests. Reviewer: prep (audit list, 8 PBs, loss.py world 4).
