@@ -490,3 +490,12 @@ One reading the traps rest on, as the judge and the model have had it since grou
 "added to the plan" holds no package the plan already moves, and it must fit the slots that
 are left. So a single upgrade in the plan can lawfully shut out a set (Whole, two slots: both
 plans accepted).
+
+## Stage 3 — recheck of e5cd156, the final improved version (21 Dec)
+
+- Report: reviews/stage-3-recheck-e5cd156.md. Frozen copy ../st-work/src3-e5cd156, --jobs 6, one heavy
+  run at a time, tasklist checked before. All parts PASS under both policies; 9 default quarters to day
+  90 under the judge, 810 plans, 0 breaches; loss 893517052 = 0.3874 of baseline 2306178349 (standard
+  0.4895, shared 0.3660, staggered 0.3417); seed 1 twice: spread 0.049 / 0.307 / 0.336 %; drive_s3
+  0 differences (unset seeds 1700-1715, baseline 1500-1515). Slowest answer 0.363 s.
+- Open: nothing. Not done: plan-by-plan comparison of the two seed-1 runs.
