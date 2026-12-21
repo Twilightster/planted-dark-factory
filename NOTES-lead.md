@@ -60,3 +60,5 @@ Stages in job: 4. Finished: 1 (verdict 9363742), 2 (verdict 6c5820c). Current: s
 - 03:56 Reviewer gate on e5cd156 PASS (70965f8): harness s1/s2/s3 pass, claimed 3; container ok network none; 50 in flight slots 1000 slowest std 0.569 / shared 0.452 / stag 0.433 s. Next in parallel: Spec Tester recheck of e5cd156 (jobs 6), Reviewer PB7-alt/PB7 on e5cd156.
 
 - 04:05 Reviewer PB7-alt/PB7 on e5cd156 (45015bc): team caught both (26, 18 tests), harness 1 of 2; other six in unchanged files. All 8: team 8/8, harness 3/8. RULES S3-19/23 done. Next: Reviewer measures both versions on seeds 7-9 after the Spec Tester recheck lands.
+
+- 04:12 Spec Tester recheck e5cd156 PASS (4da7392): tests 127 both, judge 810 plans 0 breaches, 9/9 played out, slowest 0.363 s, loss 0.3874 of baseline (std 0.4895, shared 0.3660, stag 0.3417), seed-1 spread 0.05-0.34 %, drive_s3 0 differences. Reviewer tagged to start the measure (seeds 7-9).
