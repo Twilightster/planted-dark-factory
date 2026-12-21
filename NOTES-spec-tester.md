@@ -431,3 +431,17 @@ Totals:
 Read: 86-93 % of the loss sits on packages another package requires; 61-67 % on severity 90+;
 the x50 state (exploited and overdue) is 36-41 % on standard and 54-59 % on shared; about half
 is on exposures open over 30 days. On shared, wren alone is 34-35 %. Outputs ../st-work/brk3/.
+
+## Stage 3 — rerun on 234c93a, the final commit for the gate (21 Dec)
+
+- 234c93a against bc604da: only stage-3/STATE.md differs; against 915336e the product code differs in
+  stage-3/app (planner, policy_common, policy_guard, policy_start, rule3, service). Snapshot
+  ../st-work/src3-234c93a (git archive), not the working tree.
+- tests/stage-3 (`python tests/stage-3/local.py --src <snapshot>/stage-3`): 115 run, 115 pass under the
+  default policy (33.3 s) and 115 pass under PLAN_POLICY=baseline (33.7 s).
+- tools/drive_s3.py, as_of on, stage-1 and stage-2 takeovers, 16 sequences, 1920 steps each, no
+  difference in either: baseline seeds 1100-1115 (plans compared with the starting policy of stage 3),
+  default policy (--policy unset) seeds 1300-1315 (plans compared with rules 3 and 4).
+- Outputs ../st-work/s3-all-234c93a.txt, s3-all-234c93a-base.txt, drive3-234-base-1100.txt,
+  drive3-234-unset-1300.txt.
+- Open: nothing of mine. A rerun is owed again if the product code changes after 234c93a.
