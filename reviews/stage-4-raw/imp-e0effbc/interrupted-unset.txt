@@ -1,0 +1,6 @@
+started pid 37048 on port 18599, data C:\Users\HP\AppData\Local\Temp\loss-data-obx0ksyy
+world 4 interrupted seed 7 [default] loss 141737342  (calls 12264, slowest 0.364 s, wall 131.0 s)
+world 4 interrupted seed 8 [default] loss 152222782  (calls 12411, slowest 0.386 s, wall 152.1 s)
+world 4 interrupted seed 9 [default] loss 106179159  (calls 11530, slowest 0.301 s, wall 122.8 s)
+stopped pid 37048
+TOTAL loss 400139283 over 3 quarters; broken 0 []; slowest answer 0.386 s

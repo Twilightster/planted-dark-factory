@@ -1,0 +1,6 @@
+started pid 43768 on port 18598, data C:\Users\HP\AppData\Local\Temp\loss-data-7ci0mqg9
+world 4 interrupted seed 7 [default] loss 362514364  (calls 13168, slowest 0.323 s, wall 160.0 s)
+world 4 interrupted seed 8 [default] loss 310026623  (calls 13241, slowest 0.2 s, wall 121.6 s)
+world 4 interrupted seed 9 [default] loss 343207243  (calls 12065, slowest 0.273 s, wall 143.4 s)
+stopped pid 43768
+TOTAL loss 1015748230 over 3 quarters; broken 0 []; slowest answer 0.323 s
