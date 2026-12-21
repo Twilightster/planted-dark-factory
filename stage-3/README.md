@@ -27,7 +27,9 @@ which upgrades to make each day. HTTP API only; Python standard library, no depe
 | `app/requires.py` | stage 3: the `requires` of a release as input and as kept, requires and holds, top-level packages and `via` |
 | `app/rule3.py` | stage 3: rule 3's requirements for a plan in the making, and the fewest upgrades of one deployment that close an exposure together (rule 4) |
 | `app/policy_start.py` | stage 3: the starting policy (walks, then sets) and `settle`, which makes every other way keep rules 3 and 4 |
-| `app/policy_group.py`, `policy_ride.py`, `policy_guard.py` | the stage 2 ways: upgrades that share a slot chosen together, free rides on slots taken (the kept policy), exposures kept from opening |
+| `app/policy_group.py`, `policy_ride.py`, `policy_guard.py` | the stage 2 ways: upgrades that share a slot chosen together, free rides on slots taken (the kept policy of stage 2), exposures kept from opening |
+| `app/policy_bundle.py` | stage 3: the ways `fit` and `bundle` (the kept policy): a set of one deployment's upgrades weighed as one choice |
+| `app/load.py` | the calls waiting behind the one in hand, counted for the planning clock |
 | `app/policy_trace.py`, `policy_boot.py` | a diagnostic line per plan (`PLAN_TRACE`), not used in normal running |
 | `app/transfer.py` | export and import with a checksum (§13); reads a stage-1 and a stage-2 export as well |
 | `app/upgrade.py` | stage 2 and 3 "Upgrades": a state document of an earlier service brought to this one's form |
@@ -90,21 +92,30 @@ the document's day is `422 validation_failed`. This service's own export is `exp
 ## Plans
 
 `POST /plans` keeps rules 3 and 4 of §1 with every policy. Started with no settings the service
-plans with `ride`. An upgrade is scored by all the weight it closes minus what it opens over the
-days ahead (the x5 after fix_by on the days it applies; the span is longer for a deployment
-whose next window is far off or falls on a day with few slots) and goes to the newest version
-among those that leave the same advisories. A slot goes to whichever removes most: one `plain`
-upgrade, or one version of a `wren`, `heron` or `crane` package for every deployment that gains
-from it, since those share the slot. Then every other deployment in its windows and not frozen
-that runs such a package at an older version is moved to a version that already has a slot,
-when that opens nothing for it: the upgrade is allowed by rule 3 and takes no slot of its own.
-This is done only in a plan that has taken every slot; with slots to spare a plan holds only
-upgrades that close an exposure (`PLAN_RIDE=always` rides in every plan).
-`PLAN_POLICY=baseline` is the starting policy of the text as written; `PLAN_POLICY=ahead` is the
-default of before the stage 2 improvement step. A plan works against a clock: the scoring stops once half of the one second
-an answer may take has passed since the call came in (`PLAN_CLOCK_SHARE`, default 0.5) and the
-rest is filled the quick way, so such an answer still keeps every rule but can differ from one
-run to the next.
+plans with `bundle`. An upgrade is scored by all the weight it closes minus what it opens over
+the days ahead (the x5 after fix_by on the days it applies; the span is longer for a deployment
+whose next window is far off or falls on a day with few slots). For a package no requirement
+touches the choice is that of the stage 2 way `ride`: the newest version among those that leave
+the same advisories, and a slot goes to whichever removes most, one `plain` upgrade or one
+version of a `wren`, `heron` or `crane` package for every deployment that gains from it. For a
+package a requirement ties to another, the version weighed is one rule 3 allows for that
+deployment. An exposure that no single allowed version closes is weighed as the set of its
+deployment's upgrades that closes it (rule 4's "set of upgrades of one deployment"), the whole
+set as one choice: what all its upgrades remove against the slots they take. Sets and single
+choices stand in one order, the most removed per slot first; the sets are looked for first,
+the heaviest exposure first, for as long as the clock allows. When every slot is taken, other
+deployments ride on the slots taken where rule 3 allows it. The plan is then finished the
+starting policy's way, so a slot stays free only when rule 4 lets it. On a day whose slots are
+not scarce (the way `ride`, finished that way, still leaves a slot free) that plan is the answer.
+
+`PLAN_POLICY=baseline` is the starting policy of the text as written; `PLAN_POLICY=ride` is the
+default of before the stage 3 improvement step, `fit` is `bundle` without the sets. A plan
+works against a clock: looking for sets stops once a quarter of the one second an answer may
+take has passed since the call came in (`PLAN_CLOCK_SHARE`, default 0.25); the time the calls
+waiting behind the plan are expected to take, from the service's own running mean of a read's
+time, counts against it. What is left is filled the quick way, and with no time left at all the
+plan is the starting policy's. Such an answer keeps every rule but can differ from one run to
+the next.
 
 ## Durability
 

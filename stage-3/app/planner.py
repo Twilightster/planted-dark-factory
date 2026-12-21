@@ -8,7 +8,9 @@ allows with the requirements of stage 3 (policy_start). The other names are the 
 were measured against it: "ahead" was the default up to the stage 2 gate, "ride" (choose
 together the upgrades that share a slot, then let every other deployment ride on the slots
 taken) measured the lowest loss in the stage 2 improvement step. Each of them is made to keep
-the stage 3 rules by policy_start.settle.
+the stage 3 rules by policy_start.settle. "bundle" (policy_bundle: a set of one deployment's
+upgrades weighed as one choice) measured the lowest loss in the stage 3 improvement step and
+is the default; "fit" is the same without the sets.
 """
 import bisect
 import os
