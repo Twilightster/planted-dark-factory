@@ -589,3 +589,14 @@ now accepted. Then model_s4 / drive_s4 when the Lead sends it.
   | 5 | baseline | every 2nd | 201-260 | 7200 | 0 |
   | 6 | unset | every 3rd | 301-350 | 6000 | 0 |
   | 4 | baseline | every 3rd | 1-12 | 1440 | 0 |
+
+### Stage 4: driver on the Builder's final improvement commit e0effbc (21 Dec, Lead's message 6d67c797)
+
+- stage-4 at e0effbc (default policy `sharp`) taken with `git archive` into ../st-work/s4-at-e0effbc; driver at 1b4337b,
+  model at 30fbed0; own free port, fresh data folder each run; outputs ../st-work/s4-e0effbc-N.txt.
+  Work in progress: the three unset runs done, the four baseline runs open.
+  | run | policy | takeovers | seeds | steps | differences |
+  |---|---|---|---|---|---|
+  | 8 | unset | every 2nd | 501-550 | 6000 | 0 |
+  | 6 | unset | every 3rd | 301-350 | 6000 | 0 |
+  | 3 | unset | no | 101-140 | 4800 | 0 |
