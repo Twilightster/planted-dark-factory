@@ -1,0 +1,16 @@
+diff --git a/stage-4/app/late.py b/stage-4/app/late.py
+index 1dc304f..dbdd783 100644
+--- a/stage-4/app/late.py
++++ b/stage-4/app/late.py
+@@ -46,9 +46,8 @@ def scan(state, op):
+     report = dict(op["packages"])
+     snaps = [(day, END, report)]   # (day, number, what it runs from that moment on)
+     changes = delta(running, report)
+-    if place == len(scans):
+-        dep["packages"] = report   # no later scan: this is what it runs now
+-    else:
++    dep["packages"] = report   # PLANTED PB-22
++    if place != len(scans):
+         for n, entry in enumerate(scans[place:]):
+             _apply(running, entry[1])   # what that later scan reported
+             if n == 0:

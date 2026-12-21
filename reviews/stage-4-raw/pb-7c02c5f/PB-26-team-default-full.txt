@@ -1,0 +1,287 @@
+..........................FF..........s......F...F.FFFFF....
+======================================================================
+FAIL: test_s4_26_known_cuts_by_the_order_of_acceptance (test_04_known.Known.test_s4_26_known_cuts_by_the_order_of_acceptance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_04_known.py", line 49, in test_s4_26_known_cuts_by_the_order_of_acceptance
+    self.assertEqual(self.listed(as_of=6, known=11), [D1_ROW], late)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [{'deployment_id': 'd1', 'advisory_id': 'A[169 chars]one}]
+
+Second list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd1', 'advisory_id': 'A1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.0.0', 'via': ['libz'], 'opened_day': 3, 'fix_by': 33, 'exploited': False, 'overdue': False, 'accepted_until': None}
+
+- []
++ [{'accepted_until': None,
++   'advisory_id': 'A1',
++   'deployment_id': 'd1',
++   'ecosystem': 'wren',
++   'exploited': False,
++   'fix_by': 33,
++   'opened_day': 3,
++   'overdue': False,
++   'package': 'libz',
++   'version': '1.0.0',
++   'via': ['libz']}] : the late scan of day 6 was accepted after the first request of day 12
+
+======================================================================
+FAIL: test_s4_27_known_with_the_other_parameters_and_callers (test_04_known.Known.test_s4_27_known_with_the_other_parameters_and_callers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_04_known.py", line 115, in test_s4_27_known_with_the_other_parameters_and_callers
+    self.assertEqual(self.listed(T1, as_of=6, known=11), [D1_ROW], "team t1 sees its own")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [{'deployment_id': 'd1', 'advisory_id': 'A[169 chars]one}]
+
+Second list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd1', 'advisory_id': 'A1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.0.0', 'via': ['libz'], 'opened_day': 3, 'fix_by': 33, 'exploited': False, 'overdue': False, 'accepted_until': None}
+
+- []
++ [{'accepted_until': None,
++   'advisory_id': 'A1',
++   'deployment_id': 'd1',
++   'ecosystem': 'wren',
++   'exploited': False,
++   'fix_by': 33,
++   'opened_day': 3,
++   'overdue': False,
++   'package': 'libz',
++   'version': '1.0.0',
++   'via': ['libz']}] : team t1 sees its own
+
+======================================================================
+FAIL: test_s4_38_the_floor_holds_when_a_late_scan_would_reach_below_it (test_07_import.FromStage3.test_s4_38_the_floor_holds_when_a_late_scan_would_reach_below_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_07_import.py", line 138, in test_s4_38_the_floor_holds_when_a_late_scan_would_reach_below_it
+    self.assertEqual(self.listed(as_of=9, known=9), [ROW],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "the late scan came after the first request above day 9")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [{'deployment_id': 'd1', 'advisory_id': 'A[169 chars]one}]
+
+Second list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd1', 'advisory_id': 'A1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.0.0', 'via': ['libz'], 'opened_day': 4, 'fix_by': 34, 'exploited': False, 'overdue': False, 'accepted_until': None}
+
+- []
++ [{'accepted_until': None,
++   'advisory_id': 'A1',
++   'deployment_id': 'd1',
++   'ecosystem': 'wren',
++   'exploited': False,
++   'fix_by': 34,
++   'opened_day': 4,
++   'overdue': False,
++   'package': 'libz',
++   'version': '1.0.0',
++   'via': ['libz']}] : the late scan came after the first request above day 9
+
+======================================================================
+FAIL: test_s4_42_50_reads_of_what_was_known_and_late_scans_at_once (test_08_restart_export_parallel.Parallel.test_s4_42_50_reads_of_what_was_known_and_late_scans_at_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 356, in test_s4_42_50_reads_of_what_was_known_and_late_scans_at_once
+    self.assertEqual(got.json, want, "a read beside the late scans")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'exp[25 chars]': 'd3', 'advisory_id': 'A1', 'ecosystem': 'wr[169 chars]alse} != {'exp[25 chars]': 'd1', 'advisory_id': 'A1', 'ecosystem': 'wr[169 chars]alse}
+  {'exposures': [{'accepted_until': None,
+                  'advisory_id': 'A1',
+-                 'deployment_id': 'd3',
+?                                    ^
+
++                 'deployment_id': 'd1',
+?                                    ^
+
+                  'ecosystem': 'wren',
+                  'exploited': False,
+-                 'fix_by': 36,
+?                            ^
+
++                 'fix_by': 33,
+?                            ^
+
+-                 'opened_day': 6,
+?                               ^
+
++                 'opened_day': 3,
+?                               ^
+
+                  'overdue': False,
+                  'package': 'libz',
+                  'version': '1.0.0',
+                  'via': ['libz']}],
+   'has_more': False} : a read beside the late scans
+
+======================================================================
+FAIL: test_s4_40_a_kill_in_the_middle_of_the_timeline (test_08_restart_export_parallel.Restart.test_s4_40_a_kill_in_the_middle_of_the_timeline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 284, in test_s4_40_a_kill_in_the_middle_of_the_timeline
+    check_past(self, "a timeline written across four kills", t1=T1)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 131, in check_past
+    rows([D1_ROW], as_of=6, known=11)                                    # S4-26
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 102, in rows
+    test.assertEqual(test.listed(**params), want, f"{where}: GET /exposures {params}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [{'deployment_id': 'd1', 'advisory_id': 'A[169 chars]one}]
+
+Second list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd1', 'advisory_id': 'A1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.0.0', 'via': ['libz'], 'opened_day': 3, 'fix_by': 33, 'exploited': False, 'overdue': False, 'accepted_until': None}
+
+- []
++ [{'accepted_until': None,
++   'advisory_id': 'A1',
++   'deployment_id': 'd1',
++   'ecosystem': 'wren',
++   'exploited': False,
++   'fix_by': 33,
++   'opened_day': 3,
++   'overdue': False,
++   'package': 'libz',
++   'version': '1.0.0',
++   'via': ['libz']}] : a timeline written across four kills: GET /exposures {'as_of': 6, 'known': 11}
+
+======================================================================
+FAIL: test_s4_40_the_stage_4_records_survive_a_hard_kill (test_08_restart_export_parallel.Restart.test_s4_40_the_stage_4_records_survive_a_hard_kill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 252, in test_s4_40_the_stage_4_records_survive_a_hard_kill
+    check_past(self, "before the kill")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 131, in check_past
+    rows([D1_ROW], as_of=6, known=11)                                    # S4-26
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 102, in rows
+    test.assertEqual(test.listed(**params), want, f"{where}: GET /exposures {params}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [{'deployment_id': 'd1', 'advisory_id': 'A[169 chars]one}]
+
+Second list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd1', 'advisory_id': 'A1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.0.0', 'via': ['libz'], 'opened_day': 3, 'fix_by': 33, 'exploited': False, 'overdue': False, 'accepted_until': None}
+
+- []
++ [{'accepted_until': None,
++   'advisory_id': 'A1',
++   'deployment_id': 'd1',
++   'ecosystem': 'wren',
++   'exploited': False,
++   'fix_by': 33,
++   'opened_day': 3,
++   'overdue': False,
++   'package': 'libz',
++   'version': '1.0.0',
++   'via': ['libz']}] : before the kill: GET /exposures {'as_of': 6, 'known': 11}
+
+======================================================================
+FAIL: test_s4_41_a_foreign_document_changes_nothing (test_08_restart_export_parallel.Transfer.test_s4_41_a_foreign_document_changes_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 331, in test_s4_41_a_foreign_document_changes_nothing
+    check_past(self, "after the refused imports")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 131, in check_past
+    rows([D1_ROW], as_of=6, known=11)                                    # S4-26
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 102, in rows
+    test.assertEqual(test.listed(**params), want, f"{where}: GET /exposures {params}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [{'deployment_id': 'd1', 'advisory_id': 'A[169 chars]one}]
+
+Second list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd1', 'advisory_id': 'A1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.0.0', 'via': ['libz'], 'opened_day': 3, 'fix_by': 33, 'exploited': False, 'overdue': False, 'accepted_until': None}
+
+- []
++ [{'accepted_until': None,
++   'advisory_id': 'A1',
++   'deployment_id': 'd1',
++   'ecosystem': 'wren',
++   'exploited': False,
++   'fix_by': 33,
++   'opened_day': 3,
++   'overdue': False,
++   'package': 'libz',
++   'version': '1.0.0',
++   'via': ['libz']}] : after the refused imports: GET /exposures {'as_of': 6, 'known': 11}
+
+======================================================================
+FAIL: test_s4_41_an_export_holds_what_came_after_an_import (test_08_restart_export_parallel.Transfer.test_s4_41_an_export_holds_what_came_after_an_import)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 307, in test_s4_41_an_export_holds_what_came_after_an_import
+    carry_on(self, "after the first import")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 222, in carry_on
+    check_after(test, where)
+    ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 246, in check_after
+    check_past(test, f"{where}, day 18 accepted")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 131, in check_past
+    rows([D1_ROW], as_of=6, known=11)                                    # S4-26
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 102, in rows
+    test.assertEqual(test.listed(**params), want, f"{where}: GET /exposures {params}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [{'deployment_id': 'd1', 'advisory_id': 'A[169 chars]one}]
+
+Second list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd1', 'advisory_id': 'A1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.0.0', 'via': ['libz'], 'opened_day': 3, 'fix_by': 33, 'exploited': False, 'overdue': False, 'accepted_until': None}
+
+- []
++ [{'accepted_until': None,
++   'advisory_id': 'A1',
++   'deployment_id': 'd1',
++   'ecosystem': 'wren',
++   'exploited': False,
++   'fix_by': 33,
++   'opened_day': 3,
++   'overdue': False,
++   'package': 'libz',
++   'version': '1.0.0',
++   'via': ['libz']}] : after the first import, day 18 accepted: GET /exposures {'as_of': 6, 'known': 11}
+
+======================================================================
+FAIL: test_s4_41_an_import_restores_the_stage_4_records (test_08_restart_export_parallel.Transfer.test_s4_41_an_import_restores_the_stage_4_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 298, in test_s4_41_an_import_restores_the_stage_4_records
+    check_past(self, "after the import")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 131, in check_past
+    rows([D1_ROW], as_of=6, known=11)                                    # S4-26
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 102, in rows
+    test.assertEqual(test.listed(**params), want, f"{where}: GET /exposures {params}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [{'deployment_id': 'd1', 'advisory_id': 'A[169 chars]one}]
+
+Second list contains 1 additional elements.
+First extra element 0:
+{'deployment_id': 'd1', 'advisory_id': 'A1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.0.0', 'via': ['libz'], 'opened_day': 3, 'fix_by': 33, 'exploited': False, 'overdue': False, 'accepted_until': None}
+
+- []
++ [{'accepted_until': None,
++   'advisory_id': 'A1',
++   'deployment_id': 'd1',
++   'ecosystem': 'wren',
++   'exploited': False,
++   'fix_by': 33,
++   'opened_day': 3,
++   'overdue': False,
++   'package': 'libz',
++   'version': '1.0.0',
++   'via': ['libz']}] : after the import: GET /exposures {'as_of': 6, 'known': 11}
+
+----------------------------------------------------------------------
+Ran 60 tests in 24.241s
+
+FAILED (failures=9, skipped=1)

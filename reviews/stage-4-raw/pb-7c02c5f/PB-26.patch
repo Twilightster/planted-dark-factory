@@ -1,0 +1,13 @@
+diff --git a/stage-4/app/moments.py b/stage-4/app/moments.py
+index fa5a139..7309273 100644
+--- a/stage-4/app/moments.py
++++ b/stage-4/app/moments.py
+@@ -35,7 +35,7 @@ def late_before(state, day, cut):
+     """deployment_id -> the lowest day, up to `day`, of its late scans the cut leaves out."""
+     found = {}
+     for number, scan_day, dep_id in state.late:
+-        if number >= cut and scan_day <= day and scan_day < found.get(dep_id, scan_day + 1):
++        if number < 0 and scan_day <= day and scan_day < found.get(dep_id, scan_day + 1):
+             found[dep_id] = scan_day
+     return found
+ 

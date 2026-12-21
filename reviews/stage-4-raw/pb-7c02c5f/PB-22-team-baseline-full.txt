@@ -1,0 +1,257 @@
+................FF.F.F.............................FFFFFF...
+======================================================================
+FAIL: test_s4_22_a_late_scan_holds_only_until_the_later_scan (test_03_moments_late_scans.LateScans.test_s4_22_a_late_scan_holds_only_until_the_later_scan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_03_moments_late_scans.py", line 181, in test_s4_22_a_late_scan_holds_only_until_the_later_scan
+    self.assertEqual(self.runs_at("d1"), running("d1", "t1", 3, 10, "1.1.0"),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "now: what the scan of day 10 reported")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dep[121 chars], 'package': 'libz', 'version': '1.2.0'}], 'last_scan_day': 10} != {'dep[121 chars], 'package': 'libz', 'version': '1.1.0'}], 'last_scan_day': 10}
+  {'criticality': 3,
+   'deployment_id': 'd1',
+   'last_scan_day': 10,
+-  'packages': [{'ecosystem': 'wren', 'package': 'libz', 'version': '1.2.0'}],
+?                                                                      ^
+
++  'packages': [{'ecosystem': 'wren', 'package': 'libz', 'version': '1.1.0'}],
+?                                                                      ^
+
+   'team_id': 't1',
+   'windows': [0, 1, 2, 3, 4, 5, 6]} : now: what the scan of day 10 reported
+
+======================================================================
+FAIL: test_s4_23_last_scan_day_is_the_highest_day_among_the_scans (test_03_moments_late_scans.LateScans.test_s4_23_last_scan_day_is_the_highest_day_among_the_scans)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_03_moments_late_scans.py", line 209, in test_s4_23_last_scan_day_is_the_highest_day_among_the_scans
+    self.assertEqual(self.runs_at("d4"), running("d4", "t2", 2, 16, "1.2.0"),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     f"after the late scan of day {day}")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dep[121 chars], 'package': 'libz', 'version': '1.0.0'}], 'last_scan_day': 16} != {'dep[121 chars], 'package': 'libz', 'version': '1.2.0'}], 'last_scan_day': 16}
+  {'criticality': 2,
+   'deployment_id': 'd4',
+   'last_scan_day': 16,
+-  'packages': [{'ecosystem': 'wren', 'package': 'libz', 'version': '1.0.0'}],
+?                                                                      ^
+
++  'packages': [{'ecosystem': 'wren', 'package': 'libz', 'version': '1.2.0'}],
+?                                                                      ^
+
+   'team_id': 't2',
+   'windows': [0, 1, 2, 3, 4, 5, 6]} : after the late scan of day 4
+
+======================================================================
+FAIL: test_s4_16_same_day_requests_in_the_order_they_were_accepted (test_03_moments_late_scans.Moments.test_s4_16_same_day_requests_in_the_order_they_were_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_03_moments_late_scans.py", line 28, in test_s4_16_same_day_requests_in_the_order_they_were_accepted
+    self.assertEqual(self.runs_at("d1"), running("d1", "t1", 3, 10, "1.0.0"),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "a scan of day 9 changes nothing from day 10 on")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dep[121 chars], 'package': 'libz', 'version': '1.2.0'}], 'last_scan_day': 10} != {'dep[121 chars], 'package': 'libz', 'version': '1.0.0'}], 'last_scan_day': 10}
+  {'criticality': 3,
+   'deployment_id': 'd1',
+   'last_scan_day': 10,
+-  'packages': [{'ecosystem': 'wren', 'package': 'libz', 'version': '1.2.0'}],
+?                                                                      ^
+
++  'packages': [{'ecosystem': 'wren', 'package': 'libz', 'version': '1.0.0'}],
+?                                                                      ^
+
+   'team_id': 't1',
+   'windows': [0, 1, 2, 3, 4, 5, 6]} : a scan of day 9 changes nothing from day 10 on
+
+======================================================================
+FAIL: test_s4_18_opened_day_is_the_day_of_the_first_moment (test_03_moments_late_scans.Moments.test_s4_18_opened_day_is_the_day_of_the_first_moment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_03_moments_late_scans.py", line 65, in test_s4_18_opened_day_is_the_day_of_the_first_moment
+    self.assertEqual(self.listed(), now,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+                     "the exposure of day 3 ended on day 6; the open one began on day 10")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[90 chars]: '1.2.0', 'via': ['libz'], 'opened_day': 10, [71 chars]one}] != [{'de[90 chars]: '1.0.0', 'via': ['libz'], 'opened_day': 10, [71 chars]one}]
+
+First differing element 0:
+{'dep[89 chars]: '1.2.0', 'via': ['libz'], 'opened_day': 10, [70 chars]None}
+{'dep[89 chars]: '1.0.0', 'via': ['libz'], 'opened_day': 10, [70 chars]None}
+
+  [{'accepted_until': None,
+    'advisory_id': 'A1',
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+    'fix_by': 40,
+    'opened_day': 10,
+    'overdue': False,
+    'package': 'libz',
+-   'version': '1.2.0',
+?                 ^
+
++   'version': '1.0.0',
+?                 ^
+
+    'via': ['libz']}] : the exposure of day 3 ended on day 6; the open one began on day 10
+
+======================================================================
+FAIL: test_s4_40_a_kill_in_the_middle_of_the_timeline (test_08_restart_export_parallel.Restart.test_s4_40_a_kill_in_the_middle_of_the_timeline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 284, in test_s4_40_a_kill_in_the_middle_of_the_timeline
+    check_past(self, "a timeline written across four kills", t1=T1)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 130, in check_past
+    d1(running("d1", "t1", 3, 10, "1.1.0"), as_of=16)
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 108, in d1
+    test.assertEqual(test.runs_at("d1", **params), want,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     f"{where}: GET /deployments/d1 {params}")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dep[121 chars], 'package': 'libz', 'version': '1.2.0'}], 'last_scan_day': 10} != {'dep[121 chars], 'package': 'libz', 'version': '1.1.0'}], 'last_scan_day': 10}
+  {'criticality': 3,
+   'deployment_id': 'd1',
+   'last_scan_day': 10,
+-  'packages': [{'ecosystem': 'wren', 'package': 'libz', 'version': '1.2.0'}],
+?                                                                      ^
+
++  'packages': [{'ecosystem': 'wren', 'package': 'libz', 'version': '1.1.0'}],
+?                                                                      ^
+
+   'team_id': 't1',
+   'windows': [0, 1, 2, 3, 4, 5, 6]} : a timeline written across four kills: GET /deployments/d1 {'as_of': 16}
+
+======================================================================
+FAIL: test_s4_40_the_stage_4_records_survive_a_hard_kill (test_08_restart_export_parallel.Restart.test_s4_40_the_stage_4_records_survive_a_hard_kill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 251, in test_s4_40_the_stage_4_records_survive_a_hard_kill
+    first = build(self)
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 80, in build
+    test.assertEqual(first["ks"].json, {"deployment": running("d1", "t1", 3, 10, "1.1.0")})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dep[137 chars] 'package': 'libz', 'version': '1.2.0'}], 'last_scan_day': 10}} != {'dep[137 chars] 'package': 'libz', 'version': '1.1.0'}], 'last_scan_day': 10}}
+  {'deployment': {'criticality': 3,
+                  'deployment_id': 'd1',
+                  'last_scan_day': 10,
+                  'packages': [{'ecosystem': 'wren',
+                                'package': 'libz',
+-                               'version': '1.2.0'}],
+?                                             ^
+
++                               'version': '1.1.0'}],
+?                                             ^
+
+                  'team_id': 't1',
+                  'windows': [0, 1, 2, 3, 4, 5, 6]}}
+
+======================================================================
+FAIL: test_s4_41_a_foreign_document_changes_nothing (test_08_restart_export_parallel.Transfer.test_s4_41_a_foreign_document_changes_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 323, in test_s4_41_a_foreign_document_changes_nothing
+    first = build(self)
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 80, in build
+    test.assertEqual(first["ks"].json, {"deployment": running("d1", "t1", 3, 10, "1.1.0")})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dep[137 chars] 'package': 'libz', 'version': '1.2.0'}], 'last_scan_day': 10}} != {'dep[137 chars] 'package': 'libz', 'version': '1.1.0'}], 'last_scan_day': 10}}
+  {'deployment': {'criticality': 3,
+                  'deployment_id': 'd1',
+                  'last_scan_day': 10,
+                  'packages': [{'ecosystem': 'wren',
+                                'package': 'libz',
+-                               'version': '1.2.0'}],
+?                                             ^
+
++                               'version': '1.1.0'}],
+?                                             ^
+
+                  'team_id': 't1',
+                  'windows': [0, 1, 2, 3, 4, 5, 6]}}
+
+======================================================================
+FAIL: test_s4_41_an_export_holds_what_came_after_an_import (test_08_restart_export_parallel.Transfer.test_s4_41_an_export_holds_what_came_after_an_import)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 303, in test_s4_41_an_export_holds_what_came_after_an_import
+    first = build(self)
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 80, in build
+    test.assertEqual(first["ks"].json, {"deployment": running("d1", "t1", 3, 10, "1.1.0")})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dep[137 chars] 'package': 'libz', 'version': '1.2.0'}], 'last_scan_day': 10}} != {'dep[137 chars] 'package': 'libz', 'version': '1.1.0'}], 'last_scan_day': 10}}
+  {'deployment': {'criticality': 3,
+                  'deployment_id': 'd1',
+                  'last_scan_day': 10,
+                  'packages': [{'ecosystem': 'wren',
+                                'package': 'libz',
+-                               'version': '1.2.0'}],
+?                                             ^
+
++                               'version': '1.1.0'}],
+?                                             ^
+
+                  'team_id': 't1',
+                  'windows': [0, 1, 2, 3, 4, 5, 6]}}
+
+======================================================================
+FAIL: test_s4_41_an_import_restores_the_stage_4_records (test_08_restart_export_parallel.Transfer.test_s4_41_an_import_restores_the_stage_4_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 293, in test_s4_41_an_import_restores_the_stage_4_records
+    first = build(self)
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 80, in build
+    test.assertEqual(first["ks"].json, {"deployment": running("d1", "t1", 3, 10, "1.1.0")})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'dep[137 chars] 'package': 'libz', 'version': '1.2.0'}], 'last_scan_day': 10}} != {'dep[137 chars] 'package': 'libz', 'version': '1.1.0'}], 'last_scan_day': 10}}
+  {'deployment': {'criticality': 3,
+                  'deployment_id': 'd1',
+                  'last_scan_day': 10,
+                  'packages': [{'ecosystem': 'wren',
+                                'package': 'libz',
+-                               'version': '1.2.0'}],
+?                                             ^
+
++                               'version': '1.1.0'}],
+?                                             ^
+
+                  'team_id': 't1',
+                  'windows': [0, 1, 2, 3, 4, 5, 6]}}
+
+======================================================================
+FAIL: test_s4_18_s4_20_via_follows_a_late_scan_and_opened_day_stays (test_09_between_then_and_now.BetweenThenAndNow.test_s4_18_s4_20_via_follows_a_late_scan_and_opened_day_stays)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_09_between_then_and_now.py", line 85, in test_s4_18_s4_20_via_follows_a_late_scan_and_opened_day_stays
+    self.assertEqual(self.listed(as_of=day), [by_app], f"day {day}: app and libz")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[105 chars]': ['libz'], 'opened_day': 3, 'fix_by': 33, 'e[55 chars]one}] != [{'de[105 chars]': ['app'], 'opened_day': 3, 'fix_by': 33, 'ex[54 chars]one}]
+
+First differing element 0:
+{'dep[104 chars]': ['libz'], 'opened_day': 3, 'fix_by': 33, 'e[54 chars]None}
+{'dep[104 chars]': ['app'], 'opened_day': 3, 'fix_by': 33, 'ex[53 chars]None}
+
+  [{'accepted_until': None,
+    'advisory_id': 'A1',
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+    'fix_by': 33,
+    'opened_day': 3,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+-   'via': ['libz']}]
+?            ^^^^
+
++   'via': ['app']}]
+?            ^^^
+ : day 10: app and libz
+
+----------------------------------------------------------------------
+Ran 60 tests in 22.687s
+
+FAILED (failures=10)

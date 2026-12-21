@@ -6,8 +6,8 @@ C="$(cygpath -u "$TEMP")/rev-c10-pb-s4-7c02c5f"; K=/c/Users/HP/Desktop/df26/star
 PY=$K/.venv/Scripts/python.exe; OUT=/c/Users/HP/Desktop/df26/c10/checks-c10/rev-s4-pb-7c02c5f-$PB
 cd "$C" || exit 2
 if [ "$PART" = harness ]; then
-  [ "$(git status --short stage-4 | wc -l)" = 0 ] || { echo "clone not clean"; exit 4; }
-  $PY $R/plant.py $PB stage-4/app || exit 3
+  if [ -z "$PLANTED" ]; then [ "$(git status --short stage-4 | wc -l)" = 0 ] || { echo "clone not clean"; exit 4; }
+  $PY $R/plant.py $PB stage-4/app || exit 3; fi
   git diff -- stage-4 > $R/$PB.patch
   echo "== $PB harness $(date +%T)"
   (cd $K && timeout 280 $PY -m harness run --track exposure --repo "$(cygpath -w "$C")" --stage 4 --out "$(cygpath -w "$OUT")") > $R/$PB-harness.txt 2>&1
@@ -24,5 +24,5 @@ else
     cp "$TEMP/rev-s4-pb-$PB-$POL.txt" $R/$PB-team-$POL-full.txt 2>/dev/null
     grep -E "^(FAIL|ERROR):" $R/$PB-team-$POL-full.txt 2>/dev/null
   done
-  git checkout -- stage-4; echo "dirty after restore: $(git status --short stage-4 | wc -l)"
+  [ -n "$KEEP" ] || git checkout -- stage-4; echo "dirty after restore: $(git status --short stage-4 | wc -l)"
 fi
