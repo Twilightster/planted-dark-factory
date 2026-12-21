@@ -1,4 +1,4 @@
-"""Stage 4 ways "doubt", "hold", "crew" and "sure": what an upgrade offered today is likely to do.
+"""Stage 4 ways "doubt", "hold", "crew", "sure", "late" and "both": what an upgrade offered today is likely to do.
 
 Rests on "Upgrades that fail": "A team may fail to carry out an upgrade of a plan. The deployment
 then runs what it ran before, and the scanner reports a change only when there is one (§8)." and
@@ -24,6 +24,9 @@ those records while the service runs, and with no records yet an offer counts in
   before counting twice the day before that: a team that carried out nothing yesterday is
   likely not to today.
 - "sure" is "doubt" and "crew" together.
+- "late" weighs an upgrade by the chance it is still owed, worked out from two shares of the
+  records: how often a first offer was carried out, and of the offers carried out, how many had
+  their scan come at least as many days late as this offer has waited. "both" is "late" and "crew".
 
 The ways only change the order in which the day's choices are taken (policy_ahead.kept_value);
 every upgrade is still added through the starting policy's Build and the plan is finished its
@@ -35,8 +38,8 @@ from . import versions
 
 WAIT = 15      # days after which a scan dated the day after an offer can no longer be accepted (14 late, 1 for the next day)
 LEVELS = 4     # levels 0, 1, 2 and "3 or more"
-MODES = {"doubt": (True, False, False), "hold": (False, True, False), "crew": (False, False, True),
-         "sure": (True, False, True)}
+MODES = {"doubt": {"doubt"}, "hold": {"hold"}, "crew": {"crew"}, "sure": {"doubt", "crew"},
+         "late": {"late"}, "both": {"late", "crew"}}
 
 _mode = [None]   # the way of the plan being made (one plan at a time: the service holds one lock)
 
@@ -65,10 +68,12 @@ class _Scans:
 
     def __init__(self, dep, day_of):
         self.changed = {}    # scan day -> {package: version} that scan changed
+        self.arrived = {}    # scan day -> the day that scan was accepted
         came = []            # (the day it was accepted, its own day)
         for entry in dep["scans"]:
             self.changed.setdefault(entry[0], {}).update(entry[1])
             came.append((max(entry[0], day_of(entry[2])) if len(entry) > 2 else entry[0], entry[0]))
+            self.arrived[entry[0]] = came[-1][0]
         came.sort()
         self.when = [c[0] for c in came]
         self.latest = []     # the highest scan day among those accepted so far
@@ -93,7 +98,8 @@ def factors(state, today):
     mode = MODES.get(_mode[0])
     if mode is None:
         return None
-    doubt, hold, crew = mode
+    doubt, hold, crew, late = "doubt" in mode, "hold" in mode, "crew" in mode, "late" in mode
+    waits = [0] * (WAIT + 1)      # waits[k]: offers carried out whose scan came k days after its own day
     day_of = _arrivals(state)
     scans = {}
     offered, carried = [0] * LEVELS, [0] * LEVELS
@@ -115,10 +121,17 @@ def factors(state, today):
             known = mine.last_known(day)
             level = min(LEVELS - 1, sum(1 for d in days if d >= known and d >= day - WAIT))
             days.append(day)
-            shown = mine.shows(day, package, versions.key(package, up["version"]))
-            if shown or (dep["last_scan_day"] or -1) > day or age > WAIT:   # how it went is on record
+            vkey = versions.key(package, up["version"])
+            shown = mine.shows(day, package, vkey)
+            runs = dep["packages"].get(package)
+            # how it went is on record: shown, or a later scan, or no scan can come any more, or
+            # the deployment is known to run that version by a scan that does not show this offer
+            if (shown or (dep["last_scan_day"] or -1) > day or age > WAIT
+                    or runs is None or versions.key(package, runs) >= vkey):
                 offered[level] += 1
                 carried[level] += shown
+            if shown:
+                waits[min(WAIT, mine.arrived[day + 1] - day - 1)] += 1
             if share:
                 team = dep["team_id"]
                 team_n[team] = team_n.get(team, 0.0) + share
@@ -128,15 +141,32 @@ def factors(state, today):
     rate[0] = 1.0
     crews = {team: (team_c[team] + 1.0) / (n + 1.0) for team, n in team_n.items()}
 
+    done = (carried[0] + 1.0) / (offered[0] + 2.0)      # the chance a first offer is carried out
+    total = float(sum(waits))
+    unseen = [1.0] + [sum(waits[k:]) / total if total else 0.0 for k in range(1, WAIT + 1)]
+
+    def owed(ages):
+        """The chance the upgrade is still owed, after offers that many days ago with no scan since.
+
+        Each offer was carried out with chance `done`, and its scan is then still to come with the
+        share of carried offers whose scan came that late; else the offer failed and the next one
+        was owed again.
+        """
+        fail, hidden = 1.0, 0.0
+        for age in ages:                  # oldest first
+            hidden += fail * done * unseen[min(age, WAIT)]
+            fail *= 1.0 - done
+        return fail / (fail + hidden)
+
     def factor(dep_id, package):
         value = 1.0
-        if doubt or hold:
+        if doubt or hold or late:
             days = standing.get((dep_id, package))
             if days:
                 known = deployments[dep_id]["last_scan_day"] or -1
-                level = min(LEVELS - 1, sum(1 for d in days if d >= known and d >= today - WAIT))
-                if level:
-                    value = 0.0 if hold else rate[level]
+                still = [today - d for d in days if d >= known and d >= today - WAIT]
+                if still:
+                    value = 0.0 if hold else owed(still) if late else rate[min(LEVELS - 1, len(still))]
         if crew:
             value *= crews.get(deployments[dep_id]["team_id"], 1.0)
         return value

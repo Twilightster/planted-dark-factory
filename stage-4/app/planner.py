@@ -130,6 +130,8 @@ POLICIES = {
     "hold": trusting("hold"),
     "crew": trusting("crew"),
     "sure": trusting("sure"),
+    "late": trusting("late"),
+    "both": trusting("both"),
 }
 
 
