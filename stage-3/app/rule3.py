@@ -235,6 +235,8 @@ class Board:
             limited = limited or found["cut"]
             if before is None and found["best"] is None:
                 self.dead[(dep_id, package, vkey)] = (self.count, found["cut"])
+        mend = step = None   # each names the other: left so, the two would hold this board, and
+        #                      through it the state, until the collector came by
         best = found["best"]
         if best is None:
             return None, limited

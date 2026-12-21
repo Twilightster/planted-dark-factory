@@ -45,5 +45,14 @@
   again only the rows a requirement ties to the upgraded package, add_set keeps a queue of rows
   instead of reading the whole list each time. Day 156 slots 1000 in-process: default 0.312 ->
   0.197 s, baseline 0.377 -> 0.205 s, cut short at once 0.326 -> 0.234 s. Own tests 109 pass.
-- Next: the burst itself on days 108, 144, 156, 168, 179 (6 plans, 22 summary, 22 exposures),
-  then the reads and the clock if an answer is still over 0.8 s; tests/stage-3; notes; report.
+- Slice 2 (this commit): the second cause, and the larger one. A state replaced by reset or
+  import stayed alive (the tables the ways keep per state, the days read lately, two functions
+  in rule 3's search that name each other) and was freed later by the collector inside some
+  timed answer: one pass of 0.41 to 0.47 s, about 230 000 objects. Now Service.replace_state
+  drops every name of the old state (planner.forget, state.past) and runs the collector once
+  inside the reset or import request; rule 3's search leaves no ring behind. Day 156, slots
+  1000, 8 bursts of the Reviewer's kind: slowest answer 0.643 s (before: 0.808 and 0.941 s in
+  one burst of five), every plan the full one (862 upgrades). Plans as at 915336e on days 108
+  and 156. Own tests 111 pass (tests/test_s3_let_go.py is new and fails without the change).
+- Next: the burst on days 108, 144, 168, 179 as well, several times each; the reads and the
+  clock if an answer is still over 0.8 s; tests/stage-3 and stage-2; the tool; container; report.

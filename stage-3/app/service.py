@@ -3,9 +3,10 @@
 Order of checks (spec §4): token, what the caller may do, ids in the path, the body,
 a repeated key, stale_time, then the state the request needs.
 """
+import gc
 import threading
 
-from . import policy_common, routes, validate
+from . import planner, policy_common, routes, validate
 from .errors import ApiError, conflict
 from .state import body_hash
 
@@ -76,5 +77,16 @@ class Service:
         return status, resp
 
     def replace_state(self, state):
+        """Make this the whole state, and let go of the old one here.
+
+        What still points to the old state is dropped and the collector runs once, inside this
+        request: left to a later moment, freeing a full quarter's state costs some answer
+        that came in meanwhile several tenths of a second.
+        """
+        old = self.state
         self.store.replace(state)
         self.state = state
+        old.past.clear()   # each Day read lately names its state
+        planner.forget()
+        del old
+        gc.collect()

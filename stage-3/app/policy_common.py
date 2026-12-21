@@ -23,6 +23,11 @@ def _tables(state):
     return _CACHE
 
 
+def forget():
+    """The service lets go of a state: what was worked out on it goes too, and so the state can."""
+    _CACHE.update(state=None, cover={}, options={})
+
+
 def cover(state, package):
     """[(version key, version, advisories whose ranges contain it)] for every release not yanked, oldest first."""
     tables = _tables(state)

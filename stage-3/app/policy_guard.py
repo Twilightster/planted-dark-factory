@@ -29,6 +29,12 @@ def scale():
         return 1.0
 
 
+def forget():
+    """The service lets go of a state: the counts kept on it go too."""
+    _KEPT.clear()
+    _KEPT["state"] = None
+
+
 class Outlook:
     """What the records say about exposures to come; read once per plan."""
 

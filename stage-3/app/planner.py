@@ -13,8 +13,8 @@ the stage 3 rules by policy_start.settle.
 import bisect
 import os
 
-from . import (policy_ahead, policy_fade, policy_gain, policy_group, policy_odds, policy_ride, policy_spare,
-               policy_start, versions)
+from . import (policy_ahead, policy_common, policy_fade, policy_gain, policy_group, policy_guard, policy_odds,
+               policy_ride, policy_spare, policy_start, versions)
 
 DEFAULT = "ride"
 
@@ -100,6 +100,12 @@ POLICIES = {
     "wager": settled(policy_ride.plan_odds),
     "guard": settled(policy_ride.plan_guard),
 }
+
+
+def forget():
+    """The service lets go of a state: no way keeps anything worked out on it."""
+    policy_common.forget()
+    policy_guard.forget()
 
 
 def make_plan(state, day, slots):
