@@ -1,0 +1,39 @@
+........................................................................................................F.F....................
+======================================================================
+FAIL: test_after_it_as_of_starts_at_the_highest_day_of_the_document (test_05_restart_import_parallel.FromStage1.test_after_it_as_of_starts_at_the_highest_day_of_the_document)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 552, in test_after_it_as_of_starts_at_the_highest_day_of_the_document
+    self.floor(3, 3, "after the import")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 359, in floor
+    self.error(query(path, as_of=bad), 422, "validation_failed",
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               f"{where}: GET {path}?as_of={bad}; from {lowest} to {highest}")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-1\api.py", line 221, in error
+    self.assertEqual(got.status, status, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 422 : after the import: GET /exposures?as_of=0; from 3 to 3 -> <200 {"exposures":[],"has_more":false}>
+
+======================================================================
+FAIL: test_after_it_as_of_starts_at_the_highest_day_of_the_document (test_05_restart_import_parallel.FromStage2.test_after_it_as_of_starts_at_the_highest_day_of_the_document)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 469, in test_after_it_as_of_starts_at_the_highest_day_of_the_document
+    self.floor(9, 9, "after the import")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-3\test_05_restart_import_parallel.py", line 359, in floor
+    self.error(query(path, as_of=bad), 422, "validation_failed",
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               f"{where}: GET {path}?as_of={bad}; from {lowest} to {highest}")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s3-234c93a\tests\stage-1\api.py", line 221, in error
+    self.assertEqual(got.status, status, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 422 : after the import: GET /exposures?as_of=0; from 9 to 9 -> <200 {"exposures":[],"has_more":false}>
+
+----------------------------------------------------------------------
+Ran 127 tests in 45.600s
+
+FAILED (failures=2)

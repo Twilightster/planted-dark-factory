@@ -133,3 +133,41 @@ FAIL: test_the_past_and_the_requirements_survive_a_hard_kill (test_05_restart_im
 FAIL: test_an_export_holds_what_came_after_an_import (test_05_restart_import_parallel.Transfer.test_an_export_holds_what_came_after_an_import)
 FAIL: test_an_import_restores_the_past_and_the_requirements (test_05_restart_import_parallel.Transfer.test_an_import_restores_the_past_and_the_requirements)
 dirty after restore: 0
+planted PB6
+== PB6 harness 03:19:20
+harness exit=0
+  stage 1: pass  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB6\stage-1.log)
+  stage 2: pass  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB6\stage-2.log)
+  stage 3: pass  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB6\stage-3.log)
+  stage 4: fail  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB6\stage-4.log)
+highest contiguous stage: 3
+claimed stage: 3 on the shipped checks
+6 passed in 23.06s
+plant in place: PB6.patch
+== PB6 team default 03:21:25
+team exit=1
+
+FAILED (failures=2)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st3-2njii5iw\tests.txt
+FAIL: test_a_kill_in_the_middle_of_the_timeline (test_05_restart_import_parallel.Restart.test_a_kill_in_the_middle_of_the_timeline)
+FAIL: test_the_past_and_the_requirements_survive_a_hard_kill (test_05_restart_import_parallel.Restart.test_the_past_and_the_requirements_survive_a_hard_kill)
+dirty after restore: 0
+planted PB8
+== PB8 harness 03:22:19
+harness exit=0
+  stage 1: pass  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB8\stage-1.log)
+  stage 2: pass  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB8\stage-2.log)
+  stage 3: pass  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB8\stage-3.log)
+  stage 4: fail  (log: C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s3-pb-234c93a-PB8\stage-4.log)
+highest contiguous stage: 3
+claimed stage: 3 on the shipped checks
+6 passed in 22.96s
+plant in place: PB8.patch
+== PB8 team default 03:24:28
+team exit=1
+
+FAILED (failures=2)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp\c10-st3-8fw727e8\tests.txt
+FAIL: test_after_it_as_of_starts_at_the_highest_day_of_the_document (test_05_restart_import_parallel.FromStage1.test_after_it_as_of_starts_at_the_highest_day_of_the_document)
+FAIL: test_after_it_as_of_starts_at_the_highest_day_of_the_document (test_05_restart_import_parallel.FromStage2.test_after_it_as_of_starts_at_the_highest_day_of_the_document)
+dirty after restore: 0
