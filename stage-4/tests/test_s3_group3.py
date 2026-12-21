@@ -190,11 +190,12 @@ class Stage2Import(unittest.TestCase):
         return self.s.call("GET", path, token=OPS)
 
     def as_stage_2(self, path):
-        """The read with `via` taken out, checked to name the package alone: nothing requires anything."""
+        """The read with `via` and stage 4's `accepted_until` taken out, checked: nothing requires anything, nothing is accepted."""
         status, body = self.get(path)
         self.assertEqual(status, 200, body)
         for e in body.get("exposures", ()):
             self.assertEqual(e.pop("via"), [e["package"]])
+            self.assertIsNone(e.pop("accepted_until"))
         return body
 
     def test_completed_responses_are_repeated_exactly(self):

@@ -3,7 +3,7 @@
 state.open maps deployment_id -> {advisory_id: [opened_day, fix_by]} for the exposures that
 hold now; state.closed lists the ones that stopped holding.
 """
-from . import requires, versions
+from . import accepted, requires, versions
 
 
 def fix_by(opened_day, severity):
@@ -79,6 +79,8 @@ def weight(state, dep_id, adv_id, day):
     """The weight of an open exposure on a day (§11), with the values in force on that day."""
     adv = state.advisories[adv_id]
     due = state.open[dep_id][adv_id][1]
+    if accepted.until(state, dep_id, adv_id, day) is not None:
+        return 0   # stage 4: accepted on that day
     crit = state.values_on(dep_id, day)[0]
     w = crit * adv["severity"]
     if adv["exploited_day"] is not None and adv["exploited_day"] <= day:
@@ -92,11 +94,14 @@ def view(state, dep_id, adv_id):
     adv = state.advisories[adv_id]
     opened, due = state.open[dep_id][adv_id]
     eco, name = versions.split(adv["package"])
+    until = accepted.until(state, dep_id, adv_id, state.day)
     return {"deployment_id": dep_id, "advisory_id": adv_id, "ecosystem": eco, "package": name,
             "version": state.deployments[dep_id]["packages"][adv["package"]],   # as the latest scan wrote it
             "via": requires.via(state, dep_id, adv["package"]),
             "opened_day": opened, "fix_by": due,
-            "exploited": adv["exploited_day"] is not None, "overdue": state.day > due}
+            "exploited": adv["exploited_day"] is not None,
+            "overdue": until is None and state.day > due,   # stage 4: not overdue on a day it is accepted
+            "accepted_until": until}
 
 
 def summary(state):
@@ -115,6 +120,7 @@ def summary(state):
         if not mine:
             continue
         crit = state.deployments[dep_id]["criticality"]  # the highest day: the latest values
+        waived = accepted.of_day(state, dep_id, day)       # stage 4: not overdue, weight 0
         for adv_id, (opened, due) in mine.items():
             adv = state.advisories[adv_id]
             w = crit * adv["severity"]
@@ -123,6 +129,8 @@ def summary(state):
                 exploited += 1
                 if adv["exploited_day"] <= day:
                     w *= 10
+            if adv_id in waived:
+                continue
             if day > due:
                 overdue += 1
                 w *= 5

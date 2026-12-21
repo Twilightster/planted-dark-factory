@@ -9,7 +9,7 @@ import os
 import threading
 import time
 
-from . import exposures, load, versions
+from . import accepted, exposures, load, versions
 from .slots import Slots
 
 _CACHE = {"state": None, "cover": {}, "options": {}}
@@ -117,7 +117,10 @@ def pairs(state, day, every_deployment=False):
         gap = next_window(windows, day)
         running = state.deployments[dep_id]["packages"]
         by_package = {}
+        waived = accepted.of_day(state, dep_id, day)   # stage 4: accepted on the plan's day, rule 4 does not count it
         for adv_id, (_, due) in mine.items():
+            if adv_id in waived:
+                continue
             package = state.advisories[adv_id]["package"]
             pair = by_package.get(package)
             if pair is None:

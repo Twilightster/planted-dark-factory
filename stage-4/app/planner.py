@@ -15,7 +15,7 @@ is the default; "fit" is the same without the sets.
 import bisect
 import os
 
-from . import (policy_ahead, policy_bundle, policy_common, policy_fade, policy_gain, policy_group, policy_guard,
+from . import (accepted, policy_ahead, policy_bundle, policy_common, policy_fade, policy_gain, policy_group, policy_guard,
                policy_odds, policy_ride, policy_spare, policy_start, versions)
 
 DEFAULT = "bundle"
@@ -58,7 +58,10 @@ def candidates(state, day):
         if day % 7 not in windows or state.frozen_on(dep_id, day):
             continue
         running = state.deployments[dep_id]["packages"]
+        waived = accepted.of_day(state, dep_id, day)   # stage 4: accepted on the plan's day, left off the list
         for adv_id, (opened, due) in mine.items():
+            if adv_id in waived:
+                continue
             adv = advisories[adv_id]
             package = adv["package"]
             target = closing_version(state, adv_id, package, running[package])

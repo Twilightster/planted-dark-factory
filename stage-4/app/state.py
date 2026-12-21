@@ -7,7 +7,7 @@ import bisect
 import hashlib
 import json
 
-from . import advisory_log, exposures, late, requires, versions
+from . import accepted, advisory_log, exposures, late, requires, versions
 
 FORMAT = "exposure-state/3"
 
@@ -47,6 +47,7 @@ class State:
         self.yanked = {}         # package key -> {version key of a yanked release}, derived
         self.freezes = []        # [deployment_id, from, until, day], in the order they came
         self.frozen = {}         # deployment_id -> [(from, until)], derived
+        self.acceptances = {}    # deployment_id -> {advisory_id: [[from, until, number]]}, see accepted
         self.change_log = []     # every change: op dicts
         self.open = {}           # deployment_id -> {advisory_id: [opened_day, fix_by]}
         self.closed = []         # [deployment_id, advisory_id, opened_day, fix_by, closed_day]
@@ -150,6 +151,9 @@ class State:
         self.freezes.append([op["deployment_id"], op["from"], op["until"], op["day"]])
         self.frozen.setdefault(op["deployment_id"], []).append((op["from"], op["until"]))
 
+    def _op_acceptance(self, op):
+        accepted.add(self, op)
+
     def frozen_on(self, dep_id, day):
         """Frozen on every day from `from` to `until` of each of its freezes, both ends included."""
         return any(first <= day <= last for first, last in self.frozen.get(dep_id, ()))
@@ -230,6 +234,7 @@ class State:
             "plans": [self.plans[d] for d in sorted(self.plans)],
             "yanks": self.yanks,
             "freezes": self.freezes,
+            "acceptances": self.acceptances,
         }
 
     @classmethod
@@ -274,6 +279,7 @@ class State:
         for dep_id, first, last, day in doc.get("freezes", []):
             s.freezes.append([dep_id, first, last, day])
             s.frozen.setdefault(dep_id, []).append((first, last))
+        s.acceptances = {dep: dict(mine) for dep, mine in doc.get("acceptances", {}).items()}
         s.change_log = list(doc["change_log"])
         s.open = {dep: dict(mine) for dep, mine in doc["open"].items()}
         s.closed = list(doc["closed"])

@@ -53,7 +53,8 @@ class Group3(unittest.TestCase):
         self.scan("d1", 4, libz="1.0.0")  # opens through the scan, on the scan's day
         self.assertEqual(self.exposures(), {"exposures": [
             {"deployment_id": "d1", "advisory_id": "A1", "ecosystem": "plain", "package": "libz", "version": "1.0.0",
-             "via": ["libz"], "opened_day": 4, "fix_by": 34, "exploited": False, "overdue": False}], "has_more": False})
+             "via": ["libz"], "opened_day": 4, "fix_by": 34, "exploited": False, "overdue": False,
+             "accepted_until": None}], "has_more": False})   # stage 4: every exposure record carries it
         self.scan("d1", 6, libz="1.1.0")  # still inside the range: the same exposure, new version
         e = self.exposures()["exposures"][0]
         self.assertEqual((e["version"], e["opened_day"], e["fix_by"]), ("1.1.0", 4, 34))

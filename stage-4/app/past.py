@@ -10,7 +10,7 @@ above the highest accepted one, so the end of an earlier day never changes again
 has worked out stays true: the days read lately are kept (state.past), and the five figures of
 a day's summary are kept for good (state.sums).
 """
-from . import advisory_log, exposures, requires, validate, versions
+from . import accepted, advisory_log, exposures, requires, validate, versions
 from .errors import invalid
 
 KEPT = 8   # the days read lately that stay worked out
@@ -94,11 +94,12 @@ class Day:
         reach = self.reach.get(dep_id)
         if reach is None:
             reach = self.reach[dep_id] = requires.Reach(self.state, packages)
+        until = accepted.until(self.state, dep_id, adv_id, self.day)
         return {"deployment_id": dep_id, "advisory_id": adv_id, "ecosystem": eco, "package": name,
                 "version": packages[adv["package"]], "via": reach.via(adv["package"]),
                 "opened_day": opened, "fix_by": due,
                 "exploited": adv["exploited_day"] is not None and adv["exploited_day"] <= self.day,
-                "overdue": self.day > due}
+                "overdue": until is None and self.day > due, "accepted_until": until}
 
     def deployment(self, dep_id):
         """The deployment as it stood: the criticality and windows of the day, its latest scan up to it."""
@@ -121,6 +122,7 @@ class Day:
                 if not mine:
                     continue
                 crit = state.values_on(dep_id, day)[0]
+                waived = accepted.of_day(state, dep_id, day)
                 for adv_id, _, due in mine:
                     adv = state.advisories[adv_id]
                     w = crit * advisory_log.severity_on(state, adv_id, day)   # the severity it had then
@@ -128,6 +130,8 @@ class Day:
                     if adv["exploited_day"] is not None and adv["exploited_day"] <= day:
                         exploited += 1
                         w *= 10
+                    if adv_id in waived:
+                        continue   # accepted on that day: not overdue, weight 0
                     if day > due:
                         overdue += 1
                         w *= 5

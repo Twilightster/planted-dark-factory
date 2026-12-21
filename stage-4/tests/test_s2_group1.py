@@ -160,7 +160,8 @@ class Records(unittest.TestCase):
         r = self.scan("d1", 4, ("wren", "libz", "1.4.0-rc.2+exp.7"), ("plain", "libz", "1.4.0"))
         self.assertEqual(r[0], 200, r)
         want = {"deployment_id": "d1", "advisory_id": "A1", "ecosystem": "wren", "package": "libz",
-                "version": "1.4.0-rc.2+exp.7", "via": ["libz"], "opened_day": 4, "fix_by": 34, "exploited": False, "overdue": False}
+                "version": "1.4.0-rc.2+exp.7", "via": ["libz"], "opened_day": 4, "fix_by": 34, "exploited": False, "overdue": False,
+                "accepted_until": None}
         self.assertEqual(self.s.call("GET", "/exposures", token=OPS), (200, {"exposures": [want], "has_more": False}))
         r = self.scan("d1", 5, ("wren", "libz", "1.4.0+exp.7"), ("plain", "libz", "1.4.0"))   # fixed is outside
         self.assertEqual(self.s.call("GET", "/exposures", token=OPS)[1]["exposures"], [])
