@@ -1,0 +1,19 @@
+$ git diff --stat 7c02c5f e0effbc -- stage-4
+ stage-4/README.md               |  21 +++-
+ stage-4/RUN.md                  |   6 +-
+ stage-4/STATE.md                |  15 +++
+ stage-4/app/planner.py          |  57 +++++++++-
+ stage-4/app/policy_ahead.py     |   6 +-
+ stage-4/app/policy_waived.py    |  39 +++++++
+ stage-4/app/trust.py            | 239 ++++++++++++++++++++++++++++++++++++++++
+ stage-4/tests/test_s3_bundle.py |   5 +-
+ stage-4/tests/test_s4_trust.py  | 160 +++++++++++++++++++++++++++
+ stage-4/tests/test_s4_waived.py |  53 +++++++++
+ 10 files changed, 586 insertions(+), 15 deletions(-)
+
+$ git diff --stat 7c02c5f e0effbc -- (the six planted-bug files, eight bugs)
+lines: 0
+
+$ git diff --stat 7c02c5f e0effbc -- tests stage-1 stage-2 stage-3
+ tests/stage-4/test_10_acceptance_edges.py | 79 +++++++++++++++++++++++++++++++
+ 1 file changed, 79 insertions(+)
