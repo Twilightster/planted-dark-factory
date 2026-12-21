@@ -1,0 +1,4 @@
+bursts 30 days [0, 12, 24, 36, 48, 60, 72, 84, 96, 108, 120, 132, 144, 156, 168]
+s1000 slowest plan 1.131 (day 156, slots 1000) 201 [1.011] slowest of all 1.140 (day 156) over 0.8: [(156, 1.1396623000036925)]
+sim slowest plan 0.345 (day 60, slots 18) 201 [0.302] slowest of all 0.370 (day 60) over 0.8: []
+statuses ['GET /exposures 200', 'GET /summary 200', 'POST /plans 201', 'POST /plans 409']

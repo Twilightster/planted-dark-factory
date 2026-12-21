@@ -1,4 +1,4 @@
-# Reviewer gate: stage 3 on commit 915336e (work in progress, slice by slice)
+# Reviewer gate: stage 3 on commit 915336e — gate checks PASS, answer time over 0.8 s (open)
 
 **Commit and clone:**
 - Commit 915336e exists.
@@ -107,5 +107,30 @@ Under S3-42 and its DECISIONS lines, these failures come only from `via`, `requi
   - After `docker kill` and `docker start`, the answers are the same. **BAD 0.**
 - The container was removed afterwards. The image is kept for later steps.
 
-**Still to come** in this file:
-- 50 in flight on the largest standard quarter against the 0.8 s line.
+## 5. Plan answer time, 50 in flight, world_3 largest standard quarter, seed 1, on 915336e
+- **Method:** `reviews/stage-3-raw/recheck-30af77d/rev_time_w3.py`, the same as in the 30af77d recheck, run on the clone's `stage-3/` from source on my ports 18504/18505.
+  - Every 12th day, A's state is copied to B, outside any timing.
+  - B then takes two bursts of 50 at once: 6 × `POST /plans` (slots 1000, then the simulator's own slots), 22 × `GET /summary` and 22 × `GET /exposures?limit=500`.
+- The 275 s deadline let the play reach day 168, which gives 15 burst days (0..168).
+- Every burst gave one 201 and five 409 already_planned, and every GET gave 200.
+
+| Burst | Slowest plan | Slowest of all 50 | Over 0.8 s |
+|---|---|---|---|
+| slots 1000 | **1.131 s** (day 156; the 201 itself 1.011 s) | **1.140 s** (day 156) | day 156 |
+| simulator slots | 0.345 s (day 60, slots 18) | 0.370 s | none |
+
+- The simulator's own slowest answer on A was 0.318 s.
+- The closing "ReadError 10054" is my own deadline stopping A. It is not an answer from the build.
+- **Against the 0.8 s line: over.** The slowest answer is 1.140 s, which is also above the Lead's 1 s condition (8a8cd80).
+- This is the same fault already sent back once on 30af77d (550ecfc, §2b: 1.273 s on day 179). The planner files have not changed since then.
+- I count it as the same send-back 1, still open, not a second one, because no repair has been handed in between.
+- Raw: `time-standard-every12.{txt,jsonl}`, `time-summary.txt`.
+
+## Gate result on 915336e: PASS on the gate checks, with one open answer-time fault
+**Gate checks: pass.**
+- Harness: stage 1 pass, stage 2 pass, stage 3 pass, claimed stage 3.
+- Team suite: tests/stage-3 115 OK in both policies.
+- Earlier stages' tests unchanged: only the expected S3-42 failures.
+- Container with network none: 115 OK inside, the same earlier-stage failures, and the restart probe BAD 0 (records, past and floor).
+
+**Open fault, for the Builder:** standard largest, slots 1000, 50 in flight. The slowest answer is 1.140 s (day 156), over 0.8 s, so it goes back for answer time. This is send-back 1, already with the Builder.
