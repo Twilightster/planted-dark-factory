@@ -132,6 +132,10 @@ POLICIES = {
     "sure": trusting("sure"),
     "late": trusting("late"),
     "both": trusting("both"),
+    "calm": trusting("calm"),
+    "spell": trusting("spell"),
+    "wait": trusting("wait"),
+    "chance": trusting("chance"),
 }
 
 

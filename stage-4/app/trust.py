@@ -27,6 +27,9 @@ those records while the service runs, and with no records yet an offer counts in
 - "late" weighs an upgrade by the chance it is still owed, worked out from two shares of the
   records: how often a first offer was carried out, and of the offers carried out, how many had
   their scan come at least as many days late as this offer has waited. "both" is "late" and "crew".
+- "spell" weighs an upgrade by how its team's last day with offers looked the morning after:
+  the share carried out on the next such day of teams whose day looked the same, as many days
+  before. "wait" is "hold" and "spell", "chance" is "late" and "spell", "calm" is "hold" and "crew".
 
 The ways only change the order in which the day's choices are taken (policy_ahead.kept_value);
 every upgrade is still added through the starting policy's Build and the plan is finished its
@@ -38,8 +41,10 @@ from . import versions
 
 WAIT = 15      # days after which a scan dated the day after an offer can no longer be accepted (14 late, 1 for the next day)
 LEVELS = 4     # levels 0, 1, 2 and "3 or more"
+SPAN = 4       # days between two days with offers of one team: 1, 2, 3 and "4 or more"
 MODES = {"doubt": {"doubt"}, "hold": {"hold"}, "crew": {"crew"}, "sure": {"doubt", "crew"},
-         "late": {"late"}, "both": {"late", "crew"}}
+         "late": {"late"}, "both": {"late", "crew"}, "calm": {"hold", "crew"},
+         "spell": {"spell"}, "wait": {"hold", "spell"}, "chance": {"late", "spell"}}
 
 _mode = [None]   # the way of the plan being made (one plan at a time: the service holds one lock)
 
@@ -93,12 +98,47 @@ class _Scans:
         return version is not None and versions.key(package, version) >= vkey
 
 
+def _spells(by_team, today):
+    """team -> the share of its offers likely carried out today, against the share of all offers.
+
+    A team's days with offers are read in pairs, one day and the team's next day with offers:
+    what the second day's share was, by how the first day looked the morning after (nothing
+    shown of one, two, three or more offers; or something shown) and by the days between them.
+    Today is weighed by the pairs that began like the team's last day with offers.
+    """
+    seen = {}       # (how the first day looked, days between) -> [offers, shown] of the second day
+    every = [0, 0]
+    last = {}
+    for team, days in by_team.items():
+        before = None
+        for day in sorted(days):
+            n, early, shown = days[day]
+            if before is not None:
+                row = seen.setdefault((before[1], min(SPAN, day - before[0])), [0, 0])
+                row[0] += n
+                row[1] += shown
+            every[0] += n
+            every[1] += shown
+            before = (day, "up" if early else min(n, 3))
+        last[team] = before
+    if not every[1]:
+        return {}
+    usual = every[1] / float(every[0])
+    found = {}
+    for team, (day, looked) in last.items():
+        n, shown = seen.get((looked, min(SPAN, today - day)), (0, 0))
+        found[team] = min(1.0, (shown + usual) / (n + 1.0) / usual)
+    return found
+
+
 def factors(state, today):
     """factor(deployment_id, package) for the plan of `today`, or None when no way of this module is on."""
     mode = MODES.get(_mode[0])
     if mode is None:
         return None
     doubt, hold, crew, late = "doubt" in mode, "hold" in mode, "crew" in mode, "late" in mode
+    spell = "spell" in mode
+    by_team = {}                  # team -> {day: [offers, shown by the next day, shown]}
     waits = [0] * (WAIT + 1)      # waits[k]: offers carried out whose scan came k days after its own day
     day_of = _arrivals(state)
     scans = {}
@@ -132,6 +172,11 @@ def factors(state, today):
                 carried[level] += shown
             if shown:
                 waits[min(WAIT, mine.arrived[day + 1] - day - 1)] += 1
+            if spell:
+                row = by_team.setdefault(dep["team_id"], {}).setdefault(day, [0, 0, 0])
+                row[0] += 1
+                row[1] += shown and mine.arrived[day + 1] <= day + 1
+                row[2] += shown
             if share:
                 team = dep["team_id"]
                 team_n[team] = team_n.get(team, 0.0) + share
@@ -140,6 +185,8 @@ def factors(state, today):
     rate = [min(1.0, (carried[lv] + 1.0) / (offered[lv] + 1.0) / first) for lv in range(LEVELS)]
     rate[0] = 1.0
     crews = {team: (team_c[team] + 1.0) / (n + 1.0) for team, n in team_n.items()}
+    if spell:
+        crews = _spells(by_team, today)
 
     done = (carried[0] + 1.0) / (offered[0] + 2.0)      # the chance a first offer is carried out
     total = float(sum(waits))
@@ -167,7 +214,7 @@ def factors(state, today):
                 still = [today - d for d in days if d >= known and d >= today - WAIT]
                 if still:
                     value = 0.0 if hold else owed(still) if late else rate[min(LEVELS - 1, len(still))]
-        if crew:
+        if crew or spell:
             value *= crews.get(deployments[dep_id]["team_id"], 1.0)
         return value
     return factor
