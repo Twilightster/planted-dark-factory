@@ -46,7 +46,7 @@ MODES = {"doubt": {"doubt"}, "hold": {"hold"}, "crew": {"crew"}, "sure": {"doubt
          "late": {"late"}, "both": {"late", "crew"}, "calm": {"hold", "crew"},
          "spell": {"spell"}, "wait": {"hold", "spell"}, "chance": {"late", "spell"},
          "even": {"hold", "even"}, "clear": {"hold", "clear"}, "quick": {"hold", "quick"},
-         "fresh": {"hold", "fresh"}}
+         "fresh": {"hold", "fresh"}, "sharp": {"hold", "quick", "clear"}}
 
 _mode = [None]   # the way of the plan being made (one plan at a time: the service holds one lock)
 

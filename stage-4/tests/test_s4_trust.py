@@ -83,6 +83,17 @@ class Counting(unittest.TestCase):
         both = factor_of("sure", st, 4)
         self.assertAlmostEqual(both("d5", "plain/liba"), 0.2 * 0.5)
 
+    def test_quick_weighs_a_team_against_all_teams_and_forgets_fast(self):
+        factor = factor_of("quick", self.late_scans(), 4)
+        # weights 1/16, 1/4, 1: t1 has 0.25 shown of 1.25, t2 has 0 of 1; all teams 0.25 of 2.25
+        self.assertEqual(factor("d1", "plain/liba"), 0.0)                                   # a standing offer is held
+        self.assertAlmostEqual(factor("d6", "plain/liba"), (0.0 + 1.0 / 9) / 2.0 * 9)       # half the usual share
+        st = self.late_scans()
+        st.deployments["d7"] = dep("t1", "1.0.0", 0, (0, {"plain/liba": "1.0.0"}, 7))
+        self.assertEqual(factor_of("quick", st, 4)("d7", "plain/liba"), 1.0)                # t1 is above the usual share
+        st.deployments["d8"] = dep("t9", "1.0.0", 0, (0, {"plain/liba": "1.0.0"}, 8))
+        self.assertEqual(factor_of("quick", st, 4)("d8", "plain/liba"), 1.0)                # a team with no offers yet
+
     def test_an_older_document_without_numbers(self):
         st = self.late_scans()
         for name in st.deployments:

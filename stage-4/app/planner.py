@@ -152,6 +152,7 @@ POLICIES = {
     "mind": sparing(trusting("quick")),
     "quick": trusting("quick"),
     "fresh": trusting("fresh"),
+    "sharp": trusting("sharp"),
     "clear": trusting("clear"),
     "quick": trusting("quick"),
 }
