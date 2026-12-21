@@ -207,3 +207,21 @@ Owed to me: the Reviewer's recheck of the PB6 test.
 - S3-42 done (9f43c39): stage-2 127 run / 13 fail, stage-1 177 run / 48 fail (25 on the stage-2 field alone, 22 also on via or requires, 1 restart test with its own service); 37 DECISIONS lines.
 - Open: re-run tests/stage-3 under default and PLAN_POLICY=baseline once as_of and the import floor are committed; the baseline_only stage-2 tests (4 skipped) not yet run against stage-3 under PLAN_POLICY=baseline; model and driver when the Lead asks.
 - Snapshots and outputs: ../st-work/src3-d61d1a9, on-s3-t2-b, on-s3-t1-eco, s3-all-d61d1a9.txt.
+
+## Stage 3 — model and driver (21 Dec)
+
+- tools/model_s3.py (b8ee510, 2647527): on model_s2; requires, via, the past (a copy of deployments,
+  exposures, advisories kept whenever the highest accepted day rises), the floor after a stage-2 or
+  stage-1 state, rule 3's third sentence and rule 4 in `judge`, the starting policy in `baseline`
+  (`sure` False when several sets with the fewest upgrades exist, `sets` counts the sets added).
+  `python tools/model_s3.py` runs the hand-worked self-check.
+- tools/drive_s3.py (2647527): `python tools/drive_s3.py --src stage-3 --src1 stage-1 --src2 stage-2
+  --seed 1 --sequences 24 [--policy unset] [--no-as-of] [--limit 240]`.
+- Runs, no difference in any: 30af77d as_of off: baseline seeds 1-6 and 100-123 (stage-1 takeovers),
+  default policy seeds 300-323. af90960 (group 3, product code same as 09a7a13) in full with stage-1
+  and stage-2 takeovers: baseline seeds 1-24, default policy seeds 500-523. 2880 steps each.
+- The driver notices faults planted in the model (../st-work/drive3_sens.py: requirement on an upgraded
+  package forgotten, no sets, via cut short, the past one day off): a difference each time.
+- Three model readings in DECISIONS.md (past after an own import, several fewest sets, packages of a set).
+- Open: tests/stage-3 in full on the group-3 commit under both policies; the 4 baseline-only stage-2
+  tests against stage-3.
