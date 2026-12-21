@@ -245,6 +245,17 @@ Owed to me: the Reviewer's recheck of the PB6 test.
   default policy (--policy unset) seeds 900-915: as_of a past day x64, today x17; plans that add a set
   x32; via not its own package x94, two or more in via x93.
   Outputs ../st-work/drive3-915-base-700.txt, drive3-915-unset-900.txt.
+- S3-42 rerun on 915336e (snapshot, default policy, tests unchanged; group 3 changed export, import
+  and restart after the 30af77d run):
+  tests/stage-2 (`python tools/earlier_on_s3.py --tests stage-2 --src <snapshot>/stage-3`): 127 run,
+  4 skipped (baseline-only), 13 fail, the same 13 names as on 30af77d: 12 only on `via`/`requires`,
+  1 the restart test with its own service, 0 for another reason. All 13 have their S3-42 line.
+  tests/stage-1 (`--tests stage-1`): 177 run, 48 fail, the same 48 names as on 30af77d: 47 only on the
+  fields stages 2 and 3 add, 1 the restart test, 0 for another reason. With only the stage-2 field
+  taken out (`python tools/s1_on_later.py --src <snapshot>/stage-3`): 25 pass, 22 still fail, and those
+  22 are exactly the 22 "S3-42 stage-1 test" lines. All 48 have their S2 line; the restart test is
+  named in the S3-42 header line. DECISIONS unchanged: 37 S3-42 lines, none missing, none to add.
+  Outputs ../st-work/on-s3-t2-915.txt, on-s3-t1-915.txt, on-s3-t1-915-eco.txt.
 - Open: nothing of mine. A rerun is owed again if the product code changes after 915336e (the working
   tree held uncommitted changes to stage-3/app/policy_start.py and rule3.py during these runs; they
   are not in the figures).
