@@ -292,7 +292,7 @@ def part_b():
     for path, declared, tok in (("/releases", 50_000_000, F), ("/deployments/d1/scans", 3_000_000, S), ("/_test/import", 600_000_000, O)):
         line, dt = oversized(path, declared, tok)
         check("standing-1", "input declared larger than a stated limit is refused within seconds",
-              f"POST {path} Content-Length {declared}, 11 bytes sent: '{line}' after {dt:.2f} s", "413" in line and dt < 5, [line, dt])
+              f"POST {path} Content-Length {declared}, 11 bytes sent: '{line}' after {dt:.2f} s", " 422 " in line and dt < 5, [line, dt])   # DECISIONS.md: 422 validation_failed at once (the text names no 413)
     r = call("GET", "/health"); check("standing-1", "service still answers after the refused bodies", "GET /health 200", r[0] == 200, r)
 
 

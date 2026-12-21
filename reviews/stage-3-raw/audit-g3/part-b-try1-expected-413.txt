@@ -1,0 +1,42 @@
+record rel-nr 201 {"release": {"ecosystem": "heron", "package": "hz", "version": "1.0", "day": 12, "requires": []}}
+record rel-plain 201 {"release": {"ecosystem": "plain", "package": "libp", "version": "1.0.0", "day": 12, "requires": []}}
+record rel-dup 409 {"error": {"code": "already_released", "message": "this package and version are already released"}}
+record rel-self 422 {"error": {"code": "validation_failed", "message": "a release cannot require its own package"}}
+record adv 201 {"advisory": {"advisory_id": "H1", "ecosystem": "heron", "package": "hz", "ranges": [{"introduced": null, "fixed": "2.0"}], "severity": 50, "likelihood": 10, "p
+record scan 200 {"deployment": {"deployment_id": "d4", "team_id": "t2", "criticality": 2, "windows": [0, 1, 2, 3, 4, 5, 6], "packages": [{"ecosystem": "heron", "package": "hz",
+record expl 200 {"advisory": {"advisory_id": "H1", "ecosystem": "heron", "package": "hz", "ranges": [{"introduced": null, "fixed": "2.0"}], "severity": 50, "likelihood": 10, "p
+record chg 200 {"deployment": {"deployment_id": "d4", "team_id": "t2", "criticality": 4, "windows": [0, 1, 2, 3, 4, 5, 6], "packages": [{"ecosystem": "heron", "package": "hz",
+record frz 201 {"freeze": {"deployment_id": "d3", "from": 20, "until": 25, "day": 12}}
+record yank 200 {"yank": {"ecosystem": "wren", "package": "libz", "version": "1.0.0", "day": 12}}
+record tok 200 {"token": {"team_id": "t2", "day": 12}}
+record plan 201 {"plan": {"day": 12, "slots": 3, "upgrades": []}}
+killed service pid 35636
+restarted service on the same data folder
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" after hard kill: key of rel-nr (201) repeats its first answer 
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" after hard kill: key of rel-plain (201) repeats its first answer 
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" after hard kill: key of rel-dup (409) repeats its first answer 
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" after hard kill: key of rel-self (422) repeats its first answer 
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" after hard kill: key of adv (201) repeats its first answer 
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" after hard kill: key of scan (200) repeats its first answer 
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" after hard kill: key of expl (200) repeats its first answer 
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" after hard kill: key of chg (200) repeats its first answer 
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" after hard kill: key of frz (201) repeats its first answer 
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" after hard kill: key of yank (200) repeats its first answer 
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" after hard kill: key of tok (200) repeats its first answer 
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" after hard kill: key of plan (201) repeats its first answer 
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" after hard kill: all 55 reads (as_of 0..12 on the three reads, and the present) equal 
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" after hard kill: as_of=13 still 422 
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" after hard kill: release under kq returns its 201 with requires 
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" after hard kill: the new team token works, the old one 401 
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" after hard kill: plan day 13 slots 1 does not move d3 libz to 2.x while api stays 1.0.0 
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" after hard kill: plan day 14 slots 2 keeps api's requirement on d3 
+plan13 [201, {"plan": {"day": 13, "slots": 1, "upgrades": [{"deployment_id": "d3", "ecosystem": "wren", "package": "libz", "version": "1.1.0"}]}}]
+plan14 [201, {"plan": {"day": 14, "slots": 2, "upgrades": [{"deployment_id": "d3", "ecosystem": "wren", "package": "libz", "version": "1.1.0"}]}}]
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" export, reset, import -> 204 
+PASS S3-37 "\u00a72 State survives a restart, and \u00a713 (keys), for the past and the stage-3 records" after export/reset/import: all 55 reads equal 
+FAIL standing-1 "input declared larger than a stated limit is refused within seconds" POST /releases Content-Length 50000000, 11 bytes sent: 'HTTP/1.1 422 Unprocessable Content' after 0.00 s | saw ["HTTP/1.1 422 Unprocessable Content", 0.000876499994774349]
+FAIL standing-1 "input declared larger than a stated limit is refused within seconds" POST /deployments/d1/scans Content-Length 3000000, 11 bytes sent: 'HTTP/1.1 422 Unprocessable Content' after 0.00 s | saw ["HTTP/1.1 422 Unprocessable Content", 0.0006331999902613461]
+FAIL standing-1 "input declared larger than a stated limit is refused within seconds" POST /_test/import Content-Length 600000000, 11 bytes sent: 'HTTP/1.1 422 Unprocessable Content' after 0.00 s | saw ["HTTP/1.1 422 Unprocessable Content", 0.0007831999973859638]
+PASS standing-1 "service still answers after the refused bodies" GET /health 200 
+killed service pid 35700
+FAILS 3
