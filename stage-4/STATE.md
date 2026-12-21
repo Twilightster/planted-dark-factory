@@ -22,4 +22,6 @@
 - Slice 3: stage-3 import (own formats are /4, a /3 document is a stage-3 export; state.base: scans before it are stale, `known` starts there); fixture tests/fixtures/stage3-export.json made by the stage-3 service; 206 unit tests OK.
 - Acceptance, run once on 74c6330: tests/stage-4 60 run, OK (1 skipped) by default and 60 OK with PLAN_POLICY=baseline; tests/stage-1 49 of 177, stage-2 16 of 127, stage-3 25 of 127 differ, all on fields or rules later stages changed (DECISIONS).
 - Slice 4: notes (NOTES-builder.md, group 3), DECISIONS lines, README section.
-- Next: the dashboard shows an accepted exposure; then the group report. Not yet run for stage 4: container build, world_4.
+- Slice 5: the dashboard shows an accepted exposure ("accepted to day N" beside the fix-by day, in place of the days late; the state word stays as the stage-2 text fixes it). Opened in headless Chrome at 390 and 1280 px with long ids: the narrow row was up to 409 px tall (the middle column collapsed to one letter per line); it is now two lines per row (61 px), no sideways scroll; desktop rows 39 px as before. Dashboard unit tests 3 OK.
+- Group 3 is reported to the Lead. Not yet run for stage 4: container build with the network off, world_4 (they belong to the stage-ready report).
+- Next: what the Lead hands over (review fixes, the improvement step, the stage-ready report).

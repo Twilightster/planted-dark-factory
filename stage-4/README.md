@@ -77,6 +77,10 @@ elements the text names carry its `data-testid`s and hold the exact value only; 
 package becomes a `plain` one, the day, the plans and the kept answers stay, so a stage-1 answer
 is repeated as stage 1 gave it.
 
+From stage 4 an exposure whose risk is accepted on the day shown reads "accepted to day N" beside its
+fix-by day instead of the days left or late. On a narrow screen a row is two lines: deployment, advisory
+and state, then package, version and the fix-by day.
+
 ## Amendments, withdrawals and exploits found late (stage 4, group 1)
 
 `POST /advisories/{advisory_id}/amendments` (feed) gives an advisory new `ranges`, a new `severity`

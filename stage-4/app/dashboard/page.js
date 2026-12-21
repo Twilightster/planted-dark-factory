@@ -50,9 +50,17 @@
     return td;
   }
 
-  function when(day, due) {
+  function when(day, due, accepted) {
     var span = document.createElement("span");
     var left = due - day;
+    if (accepted !== null && accepted !== undefined) {   // stage 4: the risk is accepted to that day, nothing is late
+      span.className = "when";
+      var word = document.createElement("span");   // left out on a narrow screen, so the row keeps to two lines
+      word.className = "wide";
+      word.textContent = "day ";
+      span.append("accepted to ", word, String(accepted));
+      return span;
+    }
     span.className = left < 0 ? "when late" : "when";
     span.textContent = left < 0 ? (-left) + (left === -1 ? " day late" : " days late")
       : left === 0 ? "today" : "in " + left + (left === 1 ? " day" : " days");
@@ -71,7 +79,7 @@
       cell(tr, "c-adv", e.advisory_id);
       cell(tr, "c-pkg", e.ecosystem + " " + e.package, id + "-package");
       cell(tr, "c-ver", e.version, id + "-version");
-      cell(tr, "c-due", String(e.fix_by), id + "-due").appendChild(when(summary.day, e.fix_by));
+      cell(tr, "c-due", String(e.fix_by), id + "-due").appendChild(when(summary.day, e.fix_by, e.accepted_until));
       cell(tr, "c-state", state, id + "-state").firstChild.className = "badge " + state;
       return tr;
     });
