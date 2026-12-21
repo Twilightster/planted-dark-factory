@@ -1,0 +1,42 @@
+.....................F................s.....................
+======================================================================
+FAIL: test_s4_18_opened_day_is_the_day_of_the_first_moment (test_03_moments_late_scans.Moments.test_s4_18_opened_day_is_the_day_of_the_first_moment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_03_moments_late_scans.py", line 65, in test_s4_18_opened_day_is_the_day_of_the_first_moment
+    self.assertEqual(self.listed(), now,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+                     "the exposure of day 3 ended on day 6; the open one began on day 10")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[127 chars]ay': 3, 'fix_by': 33, 'exploited': False, 'ove[33 chars]one}] != [{'de[127 chars]ay': 10, 'fix_by': 40, 'exploited': False, 'ov[34 chars]one}]
+
+First differing element 0:
+{'dep[126 chars]ay': 3, 'fix_by': 33, 'exploited': False, 'ove[32 chars]None}
+{'dep[126 chars]ay': 10, 'fix_by': 40, 'exploited': False, 'ov[33 chars]None}
+
+  [{'accepted_until': None,
+    'advisory_id': 'A1',
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+-   'fix_by': 33,
+?             ^^
+
++   'fix_by': 40,
+?             ^^
+
+-   'opened_day': 3,
+?                 ^
+
++   'opened_day': 10,
+?                 ^^
+
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}] : the exposure of day 3 ended on day 6; the open one began on day 10
+
+----------------------------------------------------------------------
+Ran 60 tests in 33.776s
+
+FAILED (failures=1, skipped=1)

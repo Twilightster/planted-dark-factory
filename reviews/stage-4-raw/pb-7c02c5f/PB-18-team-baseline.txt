@@ -1,0 +1,6 @@
+FAIL: test_s4_18_opened_day_is_the_day_of_the_first_moment (test_03_moments_late_scans.Moments.test_s4_18_opened_day_is_the_day_of_the_first_moment)
+----------------------------------------------------------------------
+Ran 60 tests in 36.768s
+
+FAILED (failures=1)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp/rev-s4-pb-PB-18-baseline.txt

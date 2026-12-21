@@ -1,0 +1,22 @@
+diff --git a/stage-4/app/late.py b/stage-4/app/late.py
+index 1dc304f..4d87749 100644
+--- a/stage-4/app/late.py
++++ b/stage-4/app/late.py
+@@ -92,7 +92,7 @@ def _walk(state, dep_id, day, snaps):
+         package = adv["package"]
+         moments = [(d, n) for d, n, _ in snaps] + [(e[0], e[1]) for e in state.adv_log[adv_id] if e[0] > day]
+         moments.sort()
+-        opened = alive.get(adv_id)
++        opened = alive.get(adv_id); first = opened   # PLANTED PB-18
+         for moment in moments:
+             running = [snap for snap in snaps if (snap[0], snap[1]) <= moment][-1][2]
+             said = advisory_log.at(state, adv_id, moment)
+@@ -100,7 +100,7 @@ def _walk(state, dep_id, day, snaps):
+             holds = (said is not None and version is not None and versions.inside_keys(
+                 versions.key(package, version), versions.range_keys(package, said[2])))
+             if holds and opened is None:
+-                opened = moment[0]
++                opened = first if first is not None else moment[0]
+             elif not holds and opened is not None:
+                 exposures.record_closed(state, dep_id, adv_id, opened, said[3] if said else adv["severity"], moment[0])
+                 opened = None

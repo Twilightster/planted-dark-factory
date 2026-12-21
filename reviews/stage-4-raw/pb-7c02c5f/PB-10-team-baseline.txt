@@ -1,0 +1,14 @@
+FAIL: test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag (test_01_amendments.Withdrawals.test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag) (request='an amendment')
+FAIL: test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag (test_01_amendments.Withdrawals.test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag) (request='an amendment of the ranges')
+FAIL: test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag (test_01_amendments.Withdrawals.test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag) (request='a second withdrawal')
+FAIL: test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag (test_01_amendments.Withdrawals.test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag) (request='a withdrawal on its own day')
+FAIL: test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag (test_01_amendments.Withdrawals.test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag) (request='a flag')
+FAIL: test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag (test_01_amendments.Withdrawals.test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag) (request='a flag with since')
+FAIL: test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag (test_01_amendments.Withdrawals.test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag)
+FAIL: test_s4_42_an_amendment_and_19_withdrawals_at_once (test_08_restart_export_parallel.Parallel.test_s4_42_an_amendment_and_19_withdrawals_at_once)
+FAIL: test_s4_41_an_export_holds_what_came_after_an_import (test_08_restart_export_parallel.Transfer.test_s4_41_an_export_holds_what_came_after_an_import)
+----------------------------------------------------------------------
+Ran 60 tests in 26.524s
+
+FAILED (failures=9)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp/rev-s4-pb-PB-10-baseline.txt

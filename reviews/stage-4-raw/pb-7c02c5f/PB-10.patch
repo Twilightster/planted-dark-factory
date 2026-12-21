@@ -1,0 +1,13 @@
+diff --git a/stage-4/app/handlers/amend.py b/stage-4/app/handlers/amend.py
+index 3c20e95..cab3bbe 100644
+--- a/stage-4/app/handlers/amend.py
++++ b/stage-4/app/handlers/amend.py
+@@ -30,6 +30,8 @@ class Amendments:
+ 
+     @staticmethod
+     def run(state, caller, params, clean):
++        if "severity" in clean:   # PLANTED PB-10
++            state.advisories[params["advisory_id"]]["severity"] = clean["severity"]
+         adv = standing(state, params["advisory_id"])
+         op = {"t": "amendment", "advisory_id": params["advisory_id"], "day": clean["day"]}
+         if "ranges" in clean:

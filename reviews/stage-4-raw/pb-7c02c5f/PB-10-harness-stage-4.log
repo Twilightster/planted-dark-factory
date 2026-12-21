@@ -1,0 +1,5 @@
+$ C:\Users\HP\Desktop\df26\starfield-buildathon-2026\.venv\Scripts\python.exe -m pytest C:\Users\HP\Desktop\df26\starfield-buildathon-2026\challenges\exposure\test\stage_4 --base-url http://127.0.0.1:65147 -p harness.plugin --rootdir C:\Users\HP\Desktop\df26\starfield-buildathon-2026\challenges\exposure\test -q --control-dir C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s4-pb-7c02c5f-PB-10\control --previous-base-url http://127.0.0.1:57345 --implementation-stage 4 --harness-summary C:\Users\HP\Desktop\df26\c10\checks-c10\rev-s4-pb-7c02c5f-PB-10\stage-4.counts.json
+
+......                                                                                                                                                                                           [100%]
+6 passed in 29.86s
+

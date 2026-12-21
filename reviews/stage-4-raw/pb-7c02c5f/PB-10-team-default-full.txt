@@ -1,0 +1,224 @@
+.........FFFFFFF............................s...........F...F.....
+======================================================================
+FAIL: test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag (test_01_amendments.Withdrawals.test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag) (request='an amendment')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_01_amendments.py", line 221, in test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag
+    self.assertEqual(self.advisory(), gone, f"{why} changed the record")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'adv[116 chars]ty': 95, 'likelihood': 120, 'published_day': 3[61 chars]: 14} != {'adv[116 chars]ty': 75, 'likelihood': 120, 'published_day': 3[61 chars]: 14}
+  {'advisory_id': 'A1',
+   'amended_day': None,
+   'ecosystem': 'wren',
+   'exploited_day': None,
+   'likelihood': 120,
+   'package': 'libz',
+   'published_day': 3,
+   'ranges': [{'fixed': '1.1.0', 'introduced': None}],
+-  'severity': 95,
+?              ^
+
++  'severity': 75,
+?              ^
+
+   'withdrawn_day': 14} : an amendment changed the record
+
+======================================================================
+FAIL: test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag (test_01_amendments.Withdrawals.test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag) (request='an amendment of the ranges')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_01_amendments.py", line 221, in test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag
+    self.assertEqual(self.advisory(), gone, f"{why} changed the record")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'adv[116 chars]ty': 95, 'likelihood': 120, 'published_day': 3[61 chars]: 14} != {'adv[116 chars]ty': 75, 'likelihood': 120, 'published_day': 3[61 chars]: 14}
+  {'advisory_id': 'A1',
+   'amended_day': None,
+   'ecosystem': 'wren',
+   'exploited_day': None,
+   'likelihood': 120,
+   'package': 'libz',
+   'published_day': 3,
+   'ranges': [{'fixed': '1.1.0', 'introduced': None}],
+-  'severity': 95,
+?              ^
+
++  'severity': 75,
+?              ^
+
+   'withdrawn_day': 14} : an amendment of the ranges changed the record
+
+======================================================================
+FAIL: test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag (test_01_amendments.Withdrawals.test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag) (request='a second withdrawal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_01_amendments.py", line 221, in test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag
+    self.assertEqual(self.advisory(), gone, f"{why} changed the record")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'adv[116 chars]ty': 95, 'likelihood': 120, 'published_day': 3[61 chars]: 14} != {'adv[116 chars]ty': 75, 'likelihood': 120, 'published_day': 3[61 chars]: 14}
+  {'advisory_id': 'A1',
+   'amended_day': None,
+   'ecosystem': 'wren',
+   'exploited_day': None,
+   'likelihood': 120,
+   'package': 'libz',
+   'published_day': 3,
+   'ranges': [{'fixed': '1.1.0', 'introduced': None}],
+-  'severity': 95,
+?              ^
+
++  'severity': 75,
+?              ^
+
+   'withdrawn_day': 14} : a second withdrawal changed the record
+
+======================================================================
+FAIL: test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag (test_01_amendments.Withdrawals.test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag) (request='a withdrawal on its own day')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_01_amendments.py", line 221, in test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag
+    self.assertEqual(self.advisory(), gone, f"{why} changed the record")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'adv[116 chars]ty': 95, 'likelihood': 120, 'published_day': 3[61 chars]: 14} != {'adv[116 chars]ty': 75, 'likelihood': 120, 'published_day': 3[61 chars]: 14}
+  {'advisory_id': 'A1',
+   'amended_day': None,
+   'ecosystem': 'wren',
+   'exploited_day': None,
+   'likelihood': 120,
+   'package': 'libz',
+   'published_day': 3,
+   'ranges': [{'fixed': '1.1.0', 'introduced': None}],
+-  'severity': 95,
+?              ^
+
++  'severity': 75,
+?              ^
+
+   'withdrawn_day': 14} : a withdrawal on its own day changed the record
+
+======================================================================
+FAIL: test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag (test_01_amendments.Withdrawals.test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag) (request='a flag')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_01_amendments.py", line 221, in test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag
+    self.assertEqual(self.advisory(), gone, f"{why} changed the record")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'adv[116 chars]ty': 95, 'likelihood': 120, 'published_day': 3[61 chars]: 14} != {'adv[116 chars]ty': 75, 'likelihood': 120, 'published_day': 3[61 chars]: 14}
+  {'advisory_id': 'A1',
+   'amended_day': None,
+   'ecosystem': 'wren',
+   'exploited_day': None,
+   'likelihood': 120,
+   'package': 'libz',
+   'published_day': 3,
+   'ranges': [{'fixed': '1.1.0', 'introduced': None}],
+-  'severity': 95,
+?              ^
+
++  'severity': 75,
+?              ^
+
+   'withdrawn_day': 14} : a flag changed the record
+
+======================================================================
+FAIL: test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag (test_01_amendments.Withdrawals.test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag) (request='a flag with since')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_01_amendments.py", line 221, in test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag
+    self.assertEqual(self.advisory(), gone, f"{why} changed the record")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'adv[116 chars]ty': 95, 'likelihood': 120, 'published_day': 3[61 chars]: 14} != {'adv[116 chars]ty': 75, 'likelihood': 120, 'published_day': 3[61 chars]: 14}
+  {'advisory_id': 'A1',
+   'amended_day': None,
+   'ecosystem': 'wren',
+   'exploited_day': None,
+   'likelihood': 120,
+   'package': 'libz',
+   'published_day': 3,
+   'ranges': [{'fixed': '1.1.0', 'introduced': None}],
+-  'severity': 95,
+?              ^
+
++  'severity': 75,
+?              ^
+
+   'withdrawn_day': 14} : a flag with since changed the record
+
+======================================================================
+FAIL: test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag (test_01_amendments.Withdrawals.test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_01_amendments.py", line 226, in test_s4_10_a_withdrawn_advisory_takes_no_amendment_withdrawal_or_flag
+    self.assertEqual(self.advisory(), gone)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'adv[116 chars]ty': 95, 'likelihood': 120, 'published_day': 3[61 chars]: 14} != {'adv[116 chars]ty': 75, 'likelihood': 120, 'published_day': 3[61 chars]: 14}
+  {'advisory_id': 'A1',
+   'amended_day': None,
+   'ecosystem': 'wren',
+   'exploited_day': None,
+   'likelihood': 120,
+   'package': 'libz',
+   'published_day': 3,
+   'ranges': [{'fixed': '1.1.0', 'introduced': None}],
+-  'severity': 95,
+?              ^
+
++  'severity': 75,
+?              ^
+
+   'withdrawn_day': 14}
+
+======================================================================
+FAIL: test_s4_42_an_amendment_and_19_withdrawals_at_once (test_08_restart_export_parallel.Parallel.test_s4_42_an_amendment_and_19_withdrawals_at_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 421, in test_s4_42_an_amendment_and_19_withdrawals_at_once
+    self.assertEqual(self.advisory(), want, "the record agrees with the amendment's answer")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'adv[116 chars]ty': 95, 'likelihood': 120, 'published_day': 3[61 chars]: 12} != {'adv[116 chars]ty': 75, 'likelihood': 120, 'published_day': 3[61 chars]: 12}
+  {'advisory_id': 'A1',
+   'amended_day': None,
+   'ecosystem': 'wren',
+   'exploited_day': None,
+   'likelihood': 120,
+   'package': 'libz',
+   'published_day': 3,
+   'ranges': [{'fixed': '1.1.0', 'introduced': None}],
+-  'severity': 95,
+?              ^
+
++  'severity': 75,
+?              ^
+
+   'withdrawn_day': 12} : the record agrees with the amendment's answer
+
+======================================================================
+FAIL: test_s4_41_an_export_holds_what_came_after_an_import (test_08_restart_export_parallel.Transfer.test_s4_41_an_export_holds_what_came_after_an_import)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 312, in test_s4_41_an_export_holds_what_came_after_an_import
+    check_after(self, "after the second import")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 230, in check_after
+    test.assertEqual(test.advisory("A1"), A1_GONE, where)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'adv[116 chars]ty': 10, 'likelihood': 120, 'published_day': 3[56 chars]: 18} != {'adv[116 chars]ty': 95, 'likelihood': 120, 'published_day': 3[56 chars]: 18}
+  {'advisory_id': 'A1',
+   'amended_day': 12,
+   'ecosystem': 'wren',
+   'exploited_day': 9,
+   'likelihood': 120,
+   'package': 'libz',
+   'published_day': 3,
+   'ranges': [{'fixed': '1.1.0', 'introduced': None}],
+-  'severity': 10,
+?              ^^
+
++  'severity': 95,
+?              ^^
+
+   'withdrawn_day': 18} : after the second import
+
+----------------------------------------------------------------------
+Ran 60 tests in 33.953s
+
+FAILED (failures=9, skipped=1)
