@@ -58,9 +58,18 @@ Docker. The services use the Python standard library only.
 
 | Check | Result |
 |---|---|
-| `python -m harness check <clone> --track exposure` | @@CHECK1@@ |
-| `docker build` of `stage-1/` from the clone, run, `GET /health` | @@CHECK2@@ |
-| The job's checking tool on all four stages | The Reviewer's stage-4 verdict ran it on a clean clone of the final commit: stages 1 to 4 `pass`, claimed stage 4 (`reviews/`, verdict commit `2561bcc`) |
+| `python -m harness check <clone> --track exposure` | `ok — gates 1, 2 and the mandate part of gate 4 pass` |
+| `docker build` of `stage-1/` and of `stage-4/` from the clone, run, `GET /health` | `{"status":"ok"}`, HTTP 200, for both |
+| `python -m harness run --track exposure --repo <clone> --all` | every stage folder claims its own stage; `claimed stage: 4 on the shipped checks` |
+
+All three ran on 21 December on a fresh clone of this repository. The Reviewer's stage-4
+verdict had run the job's checking tool on a clean clone of the final commit during the run
+(`reviews/`, verdict commit `2561bcc`).
+
+Two notes for Windows. `harness check` reads `room.json` in the system code page unless
+`PYTHONUTF8=1` is set, and then stops on a decoding error. The isolated mode of the kit stops
+on a path error on our machine, so the seats and we used the default mode, as the dispatch
+message says.
 
 ## Who wrote what
 
