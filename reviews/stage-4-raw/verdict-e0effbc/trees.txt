@@ -1,0 +1,6 @@
+clone HEAD: e0effbc5a5f977bb39b74ba34c64f5b4300bb704
+stage-4 tracked files: 85; own .git: 0; untracked/ignored: 0
+stage-1 verdict 90a0d3c tree 39842354e223c5dae7421ccfd7136a63d05775f5 | e0effbc tree 39842354e223c5dae7421ccfd7136a63d05775f5 | SAME
+stage-2 verdict 1e0bd11 tree 34c8ea4a09888c8bdb0f2c5691aeef12c57d9e57 | e0effbc tree 34c8ea4a09888c8bdb0f2c5691aeef12c57d9e57 | SAME
+stage-3 verdict b6502d8 tree 8d3d742fb446dd67179ff603fbecf0dc8b82e3f3 | e0effbc tree 8d3d742fb446dd67179ff603fbecf0dc8b82e3f3 | SAME
+stage-4 7c02c5f..e0effbc:  10 files changed, 586 insertions(+), 15 deletions(-)
