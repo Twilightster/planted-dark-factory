@@ -300,6 +300,30 @@ Owed to me: the Reviewer's recheck of the PB6 test.
 
   450 plans, 410 of them below their slots; 12056 cross checks of the quick search, 0 different.
   Outputs ../st-work/judge3-bc6-*.txt.
+- Loss table on bc604da, the starting figures for the improvement step (taken over from the Builder).
+  The Reviewer's tools/loss.py, run with the kickoff Python from the snapshot, own ports 19611-19636:
+  `<kickoff>/.venv/Scripts/python.exe tools/loss.py --world 3 --profile P --seeds N --start
+  "python -m app" --cwd <snapshot>/stage-3 --port PORT`, PLAN_POLICY unset for the default policy and
+  PLAN_POLICY=baseline for the starting policy. Default size, 90 days, the simulator's audit at the end.
+  No quarter broke; slowest answer in any quarter 0.297 s (six quarters ran side by side).
+
+  | profile   | seed | loss, default | loss, baseline | default/baseline |
+  |-----------|------|---------------|----------------|------------------|
+  | standard  | 1    | 212667055     | 226395759      | 0.9394           |
+  | standard  | 2    | 171240008     | 188795925      | 0.9070           |
+  | standard  | 3    | 115664833     | 152185874      | 0.7600           |
+  | shared    | 1    | 319962842     | 323625810      | 0.9887           |
+  | shared    | 2    | 294664776     | 317930990      | 0.9268           |
+  | shared    | 3    | 201335799     | 249145729      | 0.8081           |
+  | staggered | 1    | 314823662     | 316092810      | 0.9960           |
+  | staggered | 2    | 288628747     | 302201889      | 0.9551           |
+  | staggered | 3    | 198316958     | 229803563      | 0.8630           |
+  | standard  | 1-3  | 499571896     | 567377558      | 0.8805           |
+  | shared    | 1-3  | 815963417     | 890702529      | 0.9161           |
+  | staggered | 1-3  | 801769367     | 848098262      | 0.9454           |
+  | all       | 1-3  | 2117304680    | 2306178349     | 0.9181           |
+
+  Outputs ../st-work/loss-bc6-<policy>-<profile>-<seed>.txt and .json.
 - Open: nothing of mine. A rerun is owed again if the product code changes after 915336e (the working
   tree held uncommitted changes to stage-3/app/policy_start.py and rule3.py during these runs; they
   are not in the figures).
