@@ -48,3 +48,5 @@ Stages in job: 4. Finished: 1 (verdict 9363742), 2 (verdict 6c5820c). Current: s
 - 02:48 Rule audit on 234c93a passes 42/42 (6fdb3a9). PB1/3/7-alt/7 sent to the Reviewer (clone of 234c93a, tests at 848e929). Builder improvement WIP 6c42ab4: wager 0.9967, guard 1.0029 dropped; bundle first look 0.32-0.53 of baseline (not all quarters finished, watch); step ends about 03:50.
 
 - 02:57 Builder candidate f1d17c5: default=bundle, loss 0.3872 of baseline (seeds 1-3, Builder checker); fit 0.7885, wager 0.9967, guard 1.0029 dropped. Spec Tester sent the independent check (tests/judge/loss both policies, determinism of seed 1) -> reviews/stage-3-candidate-f1d17c5.md. Reviewer on PB1-4 since 02:48.
+
+- 03:10 Spec Tester f1d17c5 check: lawful, 0.4149 of baseline, but one quarter broke (plan over 1 s under load) and the plans are not the same between runs. Sent back to the Builder as a build fault inside the improvement step. One heavy run at a time (DECISIONS). The Spec Tester rechecks the next candidate.
