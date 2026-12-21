@@ -596,3 +596,44 @@ service started on a copy of the data folder the stopped service left, so this i
   `docker kill` and `docker start`.
 - `python tests/stage-3/local.py --src stage-3` (00:52): 115 run, OK. `python tests/stage-2/local.py --src stage-3`
   (01:06): 127 run, 16 failed, 4 skipped, the same 16 as before group 3, each on `requires` or `via`.
+
+### Stage 3 — POST /plans with 50 in flight went past 0.8 s (Reviewer's early notice c9873f1; 21 Dec, 01:05 on)
+
+The Reviewer's burst: on a copy of the state before a simulator plan (world_3 standard, largest, seed 1),
+6 x `POST /plans {"day": d, "slots": 1000}`, 22 x `GET /summary`, 22 x `GET /exposures?limit=500` at once.
+At 30af77d: up to 0.858 s (day 156), and 1.273 s on day 179 in the Reviewer's later run (550ecfc).
+
+Where the time went (my own saved states of days 96 to 168, scratch scripts outside the repo):
+
+1. The finish after the clock. A plan that waits behind 44 reads uses up its planning clock; the finish is
+   stage 3's completion for rules 3 and 4 (walks and sets) and took as long as the starting policy itself:
+   day 156, slots 1000, in-process 0.312 s default, 0.377 s baseline, 0.326 to 0.477 s when cut short at once.
+   Slice 1 (6431777): rule 3's checks cheaper, same plans. No copy of what a deployment runs per check
+   (`Board.holds`), the requirements on a package indexed once per plan (`Board.required_by`), a walk tries
+   again only the rows a requirement ties to the upgraded package (`Board.near`), `add_set` keeps a queue
+   of rows. Day 156: default 0.197 s, baseline 0.205 s, cut short 0.234 s; day 108 baseline 0.200 -> 0.141 s.
+2. The larger one: the state a reset or an import replaces was freed late. It stayed alive through the
+   tables the ways keep per state (`policy_common._CACHE`, `policy_guard._KEPT`), the days read lately
+   (`state.past`, each Day names its state) and two functions in rule 3's search that name each other
+   (`closing_set`: `mend` and `step`, and through them the Board and its state). The collector then freed
+   it inside some later answer: its log showed one pass of 0.467 s that freed 229 145 objects in the middle
+   of a burst, and one of 0.414 s. A pass over a live full state costs 0.055 s; it is the freeing that costs.
+   Slice 2 (bc604da): `Service.replace_state` drops every name of the old state (`planner.forget`,
+   `state.past.clear()`) and runs the collector once before the reset or import answers; `closing_set`
+   leaves no ring. `tests/test_s3_let_go.py` holds it (fails without `planner.forget`).
+
+The simulator replaces the state only at the start of a play, so its own measure was not touched by cause 2;
+a check that imports a state before each burst was. Cause 1 touches any plan that waits.
+
+Measured after slice 2 (one run at a time, from source, machine clock 01:24 to 01:34):
+
+| state | bursts | slowest answer | slowest before |
+|---|---|---|---|
+| day 108, slots 1000 | 6 | 0.309 s | 0.813 s (Reviewer) |
+| day 144, slots 1000 | 6 | 0.478 s | |
+| day 156, slots 1000 | 8 + 12 | 0.643 s, 0.611 s | 0.858 s (Reviewer), 0.941 s (mine, after slice 1) |
+| day 168, slots 1000 | 6 | 0.400 s | |
+| the Reviewer's `rev_time_w3.py ... standard 1 12`, days 0 to 168, both bursts | 30 | 0.389 s | 0.858 s |
+
+Every plan in these bursts was the full one (862 upgrades on day 156; before, a burst that hit the late
+freeing was also cut short, 844). Plans as at 915336e: same plan on days 108 and 156 at slots 1000.
