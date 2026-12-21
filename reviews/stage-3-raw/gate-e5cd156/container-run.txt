@@ -1,0 +1,7 @@
+e6b4d9ba83a60f8f3c1d5cab6c1bcf7f2cbd1639f96d27c99406fa4310586a06
+NetworkMode=none Running=true Image=sha256:3b0e9ce2ab71a2cea2a26c77e76b8dd211275eb75761ce35cae7d5845b397780
+health 200 b'{"status":"ok"}'
+rev-c10-s3-gate-e5
+rev-c10-s3-gate-e5
+health after kill+start 200
+rev-c10-s3-gate-e5
