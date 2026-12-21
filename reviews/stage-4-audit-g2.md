@@ -41,3 +41,8 @@ No group 2 value differs.
 - **To the Builder:** no group 2 findings.
 - **To the Spec Tester:** no test covers U1a (a yank between a late scan's day and now), U1b (a freeze in between, and a plan inside and after it) or U2 (`via` on past days after a late scan). test_03 uses yank and freeze only as stale_time requests.
 - **Size:** state.py is 283 lines; policy_common.py is 295. No file is over 300.
+
+## Addendum: Spec Tester test_09 (0fb5af1) for U1a, U1b, U2
+- On bc38613: 4 run, 3 fail, only on the missing `accepted_until` (group 3); the flag test passes. Raw: `tests-s4-0fb5af1-test09*.txt`.
+- On 0fb5af1 (group 3 slice 1 included), fresh clone: 4 run, OK under the default policy and under PLAN_POLICY=baseline. Raw: `tests-s4-test09-on-0fb5af1-*.txt`.
+- U1a, U1b and U2 are now covered.

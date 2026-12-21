@@ -1,0 +1,111 @@
+FFF.
+======================================================================
+FAIL: test_s4_18_s4_20_via_follows_a_late_scan_and_opened_day_stays (test_09_between_then_and_now.BetweenThenAndNow.test_s4_18_s4_20_via_follows_a_late_scan_and_opened_day_stays)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-4\test_09_between_then_and_now.py", line 78, in test_s4_18_s4_20_via_follows_a_late_scan_and_opened_day_stays
+    self.assertEqual(self.listed(), [by_app], "app requires libz: app is the top-level one")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[147 chars] 'exploited': False, 'overdue': False}] != [{'de[147 chars] 'exploited': False, 'overdue': False, 'accepted_until': None}]
+
+First differing element 0:
+{'dep[145 chars], 'exploited': False, 'overdue': False}
+{'dep[145 chars], 'exploited': False, 'overdue': False, 'accepted_until': None}
+
++ [{'accepted_until': None,
+- [{'advisory_id': 'A1',
+? ^^
+
++   'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+    'fix_by': 33,
+    'opened_day': 3,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['app']}] : app requires libz: app is the top-level one
+
+======================================================================
+FAIL: test_s4_22_a_freeze_between_a_late_scans_day_and_now (test_09_between_then_and_now.BetweenThenAndNow.test_s4_22_a_freeze_between_a_late_scans_day_and_now)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-4\test_09_between_then_and_now.py", line 57, in test_s4_22_a_freeze_between_a_late_scans_day_and_now
+    self.assertEqual(self.listed(), opened, "opened on the late scan's day, 7 + 30")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[148 chars] 'exploited': False, 'overdue': False}] != [{'de[148 chars] 'exploited': False, 'overdue': False, 'accepted_until': None}]
+
+First differing element 0:
+{'dep[146 chars], 'exploited': False, 'overdue': False}
+{'dep[146 chars], 'exploited': False, 'overdue': False, 'accepted_until': None}
+
++ [{'accepted_until': None,
+- [{'advisory_id': 'A1',
+? ^^
+
++   'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+    'fix_by': 37,
+    'opened_day': 7,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}] : opened on the late scan's day, 7 + 30
+
+======================================================================
+FAIL: test_s4_22_a_yank_between_a_late_scans_day_and_now (test_09_between_then_and_now.BetweenThenAndNow.test_s4_22_a_yank_between_a_late_scans_day_and_now)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-s4-g2-bc38613\tests\stage-4\test_09_between_then_and_now.py", line 31, in test_s4_22_a_yank_between_a_late_scans_day_and_now
+    self.assertEqual(self.listed(as_of=6), [d1, d3], "day 6: d2 runs 1.1.0, outside A1")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[180 chars]False}, {'deployment_id': 'd3', 'advisory_id':[148 chars]lse}] != [{'de[180 chars]False, 'accepted_until': None}, {'deployment_i[196 chars]one}]
+
+First differing element 0:
+{'dep[146 chars], 'exploited': False, 'overdue': False}
+{'dep[146 chars], 'exploited': False, 'overdue': False, 'accepted_until': None}
+
++ [{'accepted_until': None,
+- [{'advisory_id': 'A1',
+? ^^
+
++   'advisory_id': 'A1',
+? ^^
+
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': False,
+    'fix_by': 33,
+    'opened_day': 3,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']},
++  {'accepted_until': None,
+-  {'advisory_id': 'A1',
+?  ^
+
++   'advisory_id': 'A1',
+?  ^
+
+    'deployment_id': 'd3',
+    'ecosystem': 'wren',
+    'exploited': False,
+    'fix_by': 36,
+    'opened_day': 6,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}] : day 6: d2 runs 1.1.0, outside A1
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.623s
+
+FAILED (failures=3)

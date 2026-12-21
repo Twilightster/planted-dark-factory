@@ -1,0 +1,6 @@
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.017s
+
+OK
+exit 0; full output: C:\Users\HP\Desktop\df26\c10\result-c10\reviews\stage-4-raw\audit-g2\tests-s4-test09-on-0fb5af1-default-full.txt

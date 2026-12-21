@@ -1,0 +1,8 @@
+FAIL: test_s4_18_s4_20_via_follows_a_late_scan_and_opened_day_stays (test_09_between_then_and_now.BetweenThenAndNow.test_s4_18_s4_20_via_follows_a_late_scan_and_opened_day_stays)
+FAIL: test_s4_22_a_freeze_between_a_late_scans_day_and_now (test_09_between_then_and_now.BetweenThenAndNow.test_s4_22_a_freeze_between_a_late_scans_day_and_now)
+FAIL: test_s4_22_a_yank_between_a_late_scans_day_and_now (test_09_between_then_and_now.BetweenThenAndNow.test_s4_22_a_yank_between_a_late_scans_day_and_now)
+----------------------------------------------------------------------
+Ran 4 tests in 0.623s
+
+FAILED (failures=3)
+exit 1; full output: C:\Users\HP\Desktop\df26\c10\result-c10\reviews\stage-4-raw\audit-g2\tests-s4-0fb5af1-test09-full.txt
