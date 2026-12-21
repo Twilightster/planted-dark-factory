@@ -574,3 +574,13 @@ now accepted. Then model_s4 / drive_s4 when the Lead sends it.
 - tests/stage-4/test_10_acceptance_edges.py (6077772), 62 tests: an acceptance of the opening day alone; four acceptances
   at once with the closing scans of their day. Both pass on 7c02c5f under both policies.
 - Open: the Lead will tag me to rerun drive_s4 with the same seeds on the Builder's improvement commit.
+
+### Stage 4: driver on the Builder's improvement commit 110acdd (21 Dec, Lead's message a2016015)
+
+- stage-4 at 110acdd taken with `git archive` into ../st-work/s4-at-110acdd; driver at 1b4337b, model at 30fbed0; own free
+  port, fresh data folder; outputs ../st-work/s4-110acdd-N.txt. Work in progress: three of six runs done.
+  | run | policy | takeovers | seeds | steps | differences |
+  |---|---|---|---|---|---|
+  | 7 | baseline | every 3rd | 401-450 | 6000 | 0 |
+  | 8 | unset | every 2nd | 501-550 | 6000 | 0 |
+  | 1+2 | baseline | no | 1-68 | 8160 | 0 |
