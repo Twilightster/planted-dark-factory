@@ -132,8 +132,10 @@ class Run(three.Run):
                     len(model.unaccepted(asked[0])) < len(model.exposures)
                 TALLY["s4 plans with an upgrade an earlier plan held too (not carried out)"] += any(
                     json.dumps(one, sort_keys=True) in earlier for one in made)
+        names = dict(pairs)
+        if step["method"] == "GET" and status == 422 and names.get("known", "").isdigit()                 and names.get("as_of", "").isdigit() and split.path in ("/exposures", "/summary"):
+            TALLY["s4 known refused below the imported document's day"] +=                 int(names["as_of"]) <= int(names["known"]) < model.start
         if step["method"] == "GET" and status == 200:
-            names = dict(pairs)
             if "known" in names and split.path in ("/exposures", "/summary"):
                 TALLY["s4 known answered"] += 1
                 TALLY["s4 known answered, below the highest day"] += int(names["known"]) < model.day
@@ -281,6 +283,8 @@ class Maker(three.Maker):
         if not (isinstance(as_of, str) and as_of.isdigit() and len(as_of) < 9):
             return model.day
         day, roll = int(as_of), self.rng.random()
+        if day < model.start and self.chance(0.2):                 # below the imported document's day: 422
+            return self.rng.randint(day, model.start - 1)
         if roll < 0.55:                                            # after an import: from the document's day
             return self.rng.randint(max(day, model.start), model.day) if day <= model.day else day
         if roll < 0.7:
@@ -321,6 +325,16 @@ class Maker(three.Maker):
         path += ("&" if "?" in path else "?") + f"as_of={as_of}"
         if not path.startswith("/deployments") and self.chance(0.75):
             path += f"&known={self.rng.randint(max(as_of, model.start), model.day)}"
+        return self.call(model, "GET", path, "ops", plain=True)
+
+    def before(self, model):
+        """A read of a day the imported document already held, as known below, on and after the
+        document's highest day: "`known` must be at least that day" ("Upgrades")."""
+        as_of = self.rng.randint(min(model.floor, model.start), model.start)
+        path = self.pick(["/exposures", "/summary", "/exposures", "/summary",
+                          "/deployments/" + self.deployment_id(model, 0.05)]) + f"?as_of={as_of}"
+        if not path.startswith("/deployments") and self.chance(0.7):
+            path += f"&known={self.rng.randint(as_of, min(model.day, model.start + 1))}"
         return self.call(model, "GET", path, "ops", plain=True)
 
     # ---- "Exposures over time", with whatever exposure there is ----------------------------------------
@@ -436,6 +450,8 @@ class Maker(three.Maker):
         return {"kind": "takeover", "stage": 3, "steps": steps}
 
     def step(self, model):
+        if not self.queue and self.as_of and model.start > 0 and self.chance(0.04):
+            return self.before(model)
         if not self.queue:
             roll = self.rng.random()
             for share, maker in ((0.06, self.amend), (0.03, self.withdraw), (0.06, self.accept), (0.03, self.accept_twice),
