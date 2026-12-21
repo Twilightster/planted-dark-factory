@@ -83,6 +83,16 @@ After the first different plan the two fleets part, so later plans differ for th
 the first day is the evidence. Both runs of every quarter are lawful. What follows from it: a
 measured loss of this candidate is not one number, and a grader's machine gets its own plans.
 
+## The load was not only mine
+
+After the last run I listed the machine's Python processes: the Builder's own checker was
+running on another candidate (`scratch-builder/cand-b6`, loss runs on seeds 4-6, about 18
+processes). I do not know when it started, so "14 runs at once", "7 at once" and "20 at once"
+above count my runs only; the real load was that or more. I ran at the full `--jobs 14`
+without first looking whether the Builder was measuring, so my runs may have slowed the
+Builder's figures as well. The break and the different plans stand as observed; how much
+load it takes to produce them is not measured.
+
 ## Not done
 
 - No timing beyond the slowest answer the tools print.
