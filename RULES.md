@@ -327,4 +327,4 @@ PB (8): S4-10 a refused call on a withdrawn advisory still stores something, S4-
 - R4-e: with `known`, `fix_by`, `exploited`, `overdue` and `accepted_until` are also those the service knew then (S4-15, S4-26).
 - R4-f: `"since": null` is "anything else": 422. An amendment that sends the values the advisory already has is accepted and moves `amended_day`: not tested.
 - R4-g: an amendment changes `severity` for the weight (§11) from its day on; a past day keeps the severity it had (S4-19).
-- Not tested: a late scan naming a release made after the scan's `day`; a flag that is refused for two reasons at once (withdrawn, already_exploited, before_publication); `known` on `GET /deployments/{id}`; `known` written `05` or `+5`; an acceptance of an exposure that is already accepted beyond what S4-32 shows (it is 201).
+- Not tested: a late scan naming a release made after the scan's `day`; `known` on `GET /deployments/{id}`; `known` written `05` or `+5`; an acceptance of an exposure that is already accepted beyond what S4-32 shows (it is 201).
