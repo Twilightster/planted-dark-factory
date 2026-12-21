@@ -69,7 +69,10 @@ try:
             continue
         doc = json.loads(f.read_text(encoding="utf-8"))
         raw = json.dumps(doc["export"]).encode()
+        only = os.environ.get("REV_BURSTS", "s1000,sim").split(",")   # e.g. REV_BURSTS=s1000 for slots-1000 repeats
         for name, body in (("s1000", {"day": day, "slots": 1000}), ("sim", doc["sim_body"])):
+            if name not in only:
+                continue
             st, _ = call("POST", "/_test/import", raw, None, 120)
             if st != 204:
                 print("import", day, st, flush=True); continue

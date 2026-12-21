@@ -1,0 +1,28 @@
+saved day 150 slots 18
+saved day 151 slots 18
+saved day 152 slots 6
+saved day 153 slots 6
+saved day 154 slots 18
+saved day 155 slots 18
+saved day 156 slots 18
+saved day 157 slots 18
+saved day 158 slots 18
+saved day 159 slots 6
+saved day 160 slots 6
+saved day 161 slots 18
+saved day 162 slots 18
+saved day 163 slots 18
+saved day 164 slots 18
+saved day 165 slots 18
+saved day 166 slots 6
+saved day 167 slots 6
+saved day 168 slots 18
+saved day 169 slots 18
+saved day 170 slots 18
+saved day 171 slots 18
+saved day 172 slots 18
+saved day 173 slots 6
+saved day 174 slots 6
+DEADLINE
+standard seed 1 {"seed": 1, "size": "largest", "profile": "standard", "loss": null, "broke": "WorldError: POST /releases: no response within 1 s", "day": 175, "calls": 15138, "slowest_s": 0.224, "wall_s": 273.9}
+stopped service pid 36228
