@@ -1213,3 +1213,33 @@ and fix_by from its day on") beyond what the weight of the day already gives; an
 ahead of its `until` (only free slots were tried, `mend`/`mind`); `sure`, `chance`, `mend` unmeasured; baseline
 and `bundle` on all of seeds 4–6; the weights of `sharp` (the ten days, the four-to-one fading, the two standard
 deviations) were not tuned one at a time.
+
+### Answer times of the version handed in (`sharp`, no settings; 06:28–07:00, one run at a time, nothing else of mine running)
+
+Measured with the job's tool (`tools/loss.py`'s `play` on `world_4`), which stops with an error when an answer
+takes over 1 s or a rule is broken. Shared was the kind with the slowest answer at the default size, so the
+largest size and the run with the clock at zero were played on shared.
+
+| input | size | clock | loss | calls | slowest answer, s |
+|---|---|---|---|---|---|
+| standard, seed 2 | default | default | 108519312 | 11350 | 0.395 |
+| shared, seed 2 | default | default | 130811425 | 11686 | 0.559 |
+| staggered, seed 2 | default | default | 113926484 | 11637 | 0.352 |
+| interrupted, seed 2 | default | default | 157032920 | 11298 | 0.394 |
+| standard, seed 3 | default | default | 76021508 | 11414 | 0.304 |
+| shared, seed 3 | default | default | 91993309 | 11911 | 0.314 |
+| staggered, seed 3 | default | default | 86812601 | 11847 | 0.305 |
+| interrupted, seed 3 | default | default | 115941054 | 11761 | 0.322 |
+| shared, seed 2 | default | `PLAN_CLOCK_SHARE=0` | 320206005 | 12217 | 0.292 |
+| shared, seed 2 | largest | default | stopped at day 155 by my own limit | 16573 | 0.461 |
+
+- The slowest answer in these runs: 0.559 s; at the default size 0.559 s. A fifth of the second stays spare in
+  every run (the mark is 0.8 s). No run reported a broken rule.
+- With the clock at zero the tool reports no broken rule: an answer cut short is the starting policy's plan
+  and keeps rules 3 and 4; its loss is that of the starting policy on that input, as expected.
+- The largest quarter did not finish inside the five minutes a command of mine may run: my own limit stopped
+  the service at day 155 after 16573 calls (the tool then reports "no response within 1 s" for the call that met
+  the stopped service; that is my limit, not a late answer). Up to that day no answer took more than 0.461 s.
+  The days after it were not measured.
+- Six runs at once (the measuring batches above, all under load): the slowest answer of `sharp` was 0.58 s.
+- The clock setting stays at the default `PLAN_CLOCK_SHARE=0.25`.

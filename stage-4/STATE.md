@@ -35,3 +35,8 @@
 - Slice 4 (110acdd): `spell`, `wait`, `chance`, `even`, `clear`, `quick`, `fresh`; `app/policy_waived.py` (`mend`, `mind`).
 - Slice 5 (dadff9b): tests `tests/test_s4_waived.py`; seed 1 on four profiles: quick 0.422, calm 0.430, hold 0.434, bundle 0.469 of baseline.
 - Slice 6 (533646d, 522854e): `sharp`; the table of ways in NOTES-builder.md.
+- Slice 7 (73c4386, 7fb3f06): the default is `sharp`; on unseen seeds 4-6 (four profiles) sharp 1033404587, quick 1050286772.
+- Tests on 73c4386: `python -m unittest discover -s tests` 263 OK; `python tests/stage-4/local.py --src stage-4` 62 run OK (1 skipped) by default, 62 OK with `PLAN_POLICY=baseline`.
+- Slice 8: answer times, one run at a time: slowest 0.559 s at the default size (two inputs of every profile), 0.292 s with `PLAN_CLOCK_SHARE=0`, 0.461 s on a largest shared quarter up to day 155 (stopped by my five-minute limit). No rule reported broken.
+- The improvement step is reported to the Lead. Not run in this step: the container build with the network off, the acceptance tests of earlier stages.
+- Next: what the Lead hands over (review fixes, the stage-ready report).
