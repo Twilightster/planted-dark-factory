@@ -11,7 +11,7 @@
 | 1 | stage-1/ | spec/stage-1.md | PASSED — verdict 9363742 on 90a0d3c (stage-1 = fc05056) |
 | 2 | stage-2/ | spec/stage-2.md (opened 21:17 after stage 1 pass) | PASSED — verdict 6c5820c on 1e0bd11 (stage-2 = 4ee3e91) |
 | 3 | stage-3/ | spec/stage-3.md (opened 23:58 after stage 2 pass) | PASSED — verdict 91bd7f6 on b6502d8 (stage-3 = 61e9abc) |
-| 4 | stage-4/ | spec/stage-4.md (opened 04:29 after stage 3 pass) | in progress |
+| 4 | stage-4/ | spec/stage-4.md (opened 04:29 after stage 3 pass) | PASSED — verdict 2561bcc on e0effbc (stage-4 = e0effbc) |
 
 Each stage: tests + RULES rows (Spec Tester) | build in rule groups (Builder) | reference model + driver (Spec Tester) | gate -> rule audit + loss improvement (90 min, >=3 measured ways) -> planted bugs (8, 4 per message) -> measure both versions -> verdict (Reviewer).
 

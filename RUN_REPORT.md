@@ -9,9 +9,9 @@ Seats: Lead (coordination, PLAN / RULES / DECISIONS), Builder (product code), Sp
 | 1 | stage-1/ | PASSED | 9363742 | 90a0d3c | fc05056 |
 | 2 | stage-2/ | PASSED | 6c5820c | 1e0bd11 | 4ee3e91 |
 | 3 | stage-3/ | PASSED | 91bd7f6 | b6502d8 | 61e9abc |
-| 4 | stage-4/ | STAGE4_STATUS | STAGE4_VERDICT | STAGE4_REPO | e0effbc |
+| 4 | stage-4/ | PASSED | 2561bcc | e0effbc | e0effbc |
 
-Final commit: FINAL_COMMIT (stage-4 product code as at e0effbc; later commits only add notes, reviews and this report).
+Final commit: e0effbc holds the product, with all four stage folders as handed in. Later commits add only reviews, notes and this report: the stage-4 verdict 2561bcc and the Lead commit that adds this file. The stage-4 verdict ran the job's check on a clean clone of e0effbc and quoted "stage 1: pass", "stage 2: pass", "stage 3: pass", "stage 4: pass", "highest contiguous stage: 4" and "claimed stage: 4 on the shipped checks". The counts were 8/8, 12/12, 6/6 and 6/6. The container was built and run with `--network none`, and a kill and restart kept 29 records with 0 bad. tests/stage-4 ran 62 OK under both policies.
 
 Every verdict ran the job's own checking tool on the final commit and quoted each stage up to the current one as `pass`. Stages 1–3 were not edited after their next spec was opened; the stage-4 verdict confirms their trees are unchanged.
 
@@ -84,4 +84,5 @@ DECISIONS.md holds every reading the job text left open, one line each: question
 
 - Stage 3: during the run, one answer on 234c93a took 0.899 s, measured under load from other seats. The kept version (e5cd156) stayed under 0.8 s on every profile's largest quarter, at a slowest 0.398 s. Not open at the verdict.
 - Stage 4: the largest shared quarter ran in full with a slowest answer of 0.632 s, under the 0.8 s margin. Untried ideas are recorded in NOTES-builder.md "Stage 4 — improvement": exploits found late, amendments, acceptances about to end, and tuning the weights of `sharp`. These are not faults.
-STAGE4_OPEN
+- Earlier stages' team tests run against stage 4 (S4-43): the Spec Tester's clean count is 49/177, 13/127 and 16/127 failing. In the Reviewer's verdict environment it is 49, 23 and 25, the extra ones being dashboard tests that need a browser there. The same names failed at the gate. Every failure traces to a stage-4 sentence in DECISIONS.md. None is a fault.
+- No open fault at the end of the run.
