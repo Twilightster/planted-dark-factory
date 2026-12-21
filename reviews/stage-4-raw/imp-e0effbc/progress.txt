@@ -16,3 +16,5 @@
 07:51:53 interrupted-unset start (heavy=0)
 07:58:43 interrupted-unset exit=0 TOTAL loss 400139283 over 3 quarters; broken 0 []; slowest answer 0.386 s
 07:58:44 largest-shared-2-unset start (heavy=0)
+08:05:28 largest-shared-2-unset exit=0 TOTAL loss 781231276 over 1 quarters; broken 0 []; slowest answer 0.632 s
+08:05:29 runner done
