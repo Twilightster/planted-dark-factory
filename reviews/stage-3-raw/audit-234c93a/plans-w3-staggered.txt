@@ -1,0 +1,4 @@
+staggered seed 1 {"seed": 1, "size": "default", "profile": "staggered", "loss": 314823662, "calls": 9615, "slowest_s": 0.078, "wall_s": 114.2}
+stopped service pid 8824
+staggered seed 1 PLANS {"plans": 90, "lawful": 90, "broken": 0, "upgrades": 4468}
+exit 0

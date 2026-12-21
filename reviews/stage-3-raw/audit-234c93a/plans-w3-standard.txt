@@ -1,0 +1,4 @@
+standard seed 1 {"seed": 1, "size": "default", "profile": "standard", "loss": 212667055, "calls": 9553, "slowest_s": 0.097, "wall_s": 111.3}
+stopped service pid 38900
+standard seed 1 PLANS {"plans": 90, "lawful": 90, "broken": 0, "upgrades": 4851}
+exit 0

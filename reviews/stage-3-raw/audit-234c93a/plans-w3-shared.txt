@@ -1,0 +1,4 @@
+shared seed 1 {"seed": 1, "size": "default", "profile": "shared", "loss": 319962842, "calls": 9722, "slowest_s": 0.193, "wall_s": 115.9}
+stopped service pid 17488
+shared seed 1 PLANS {"plans": 90, "lawful": 90, "broken": 0, "upgrades": 4747}
+exit 0
