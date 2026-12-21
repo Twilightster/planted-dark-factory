@@ -7,7 +7,7 @@ import bisect
 import hashlib
 import json
 
-from . import accepted, advisory_log, exposures, late, requires, versions
+from . import accepted, advisory_log, exposures, late, moments, requires, versions
 
 FORMAT = "exposure-state/3"
 
@@ -42,6 +42,10 @@ class State:
         self.ever_by_package = {}  # package -> [advisory_id], the withdrawn ones too, derived
         self.adv_log = {}        # advisory_id -> [[day, number, ranges, severity]], see advisory_log
         self.seq = 0             # the requests that changed the state, counted: the order of acceptance
+        self.rises = []          # [day, number] each time the highest accepted day rose, see moments
+        self.late = []           # [number, day, deployment_id] of every late scan
+        self.flagged = {}        # advisory_id -> the number of its flag
+        self.base = 0            # the highest day of an earlier service's export: no order is on record before it
         self.live_rel = {}       # package -> [(version key, version)] oldest first, yanked ones left out, derived
         self.yanks = []          # [package key, version as released, day], in the order they came
         self.yanked = {}         # package key -> {version key of a yanked release}, derived
@@ -91,8 +95,7 @@ class State:
     def apply(self, op):
         self.seq += 1
         getattr(self, "_op_" + op["t"])(op)
-        if op["day"] > self.day:
-            self.day = op["day"]
+        moments.rise(self, op)
 
     def _op_token(self, op):
         caller = op["caller"]
@@ -160,6 +163,7 @@ class State:
 
     def _op_exploited(self, op):
         self.advisories[op["advisory_id"]]["exploited_day"] = op.get("since", op["day"])
+        self.flagged[op["advisory_id"]] = self.seq
         self.figures += 1
         if "since" in op:   # stage 4: it counts from an earlier day, so days already read change
             self.past.clear()
@@ -213,7 +217,7 @@ class State:
             self.req_by.setdefault(required, set()).add(package)
 
     def to_doc(self):
-        return {
+        return moments.save(self, {
             "format": FORMAT,
             "reset": self.reset_doc,
             "deployments": self.deployments,
@@ -226,16 +230,13 @@ class State:
             "releases": self.releases,
             "requires": self.requires,
             "advisories": self.advisories,
-            "adv_log": self.adv_log,
-            "seq": self.seq,
             "change_log": self.change_log,
             "open": self.open,
             "closed": [entry for entry in self.closed if entry[4] != exposures.GONE],
             "plans": [self.plans[d] for d in sorted(self.plans)],
             "yanks": self.yanks,
             "freezes": self.freezes,
-            "acceptances": self.acceptances,
-        }
+        })
 
     @classmethod
     def from_doc(cls, doc):
@@ -260,8 +261,7 @@ class State:
         s.token_log = list(doc["token_log"])
         s.releases = dict(doc["releases"])
         s.advisories = dict(doc["advisories"])
-        s.seq = doc.get("seq", 0)
-        s.adv_log = {adv_id: list(log) for adv_id, log in doc.get("adv_log", {}).items()}
+        moments.load(s, doc)
         for adv in s.advisories.values():
             s._index_advisory(adv)
         for package, released in s.releases.items():
@@ -279,7 +279,6 @@ class State:
         for dep_id, first, last, day in doc.get("freezes", []):
             s.freezes.append([dep_id, first, last, day])
             s.frozen.setdefault(dep_id, []).append((first, last))
-        s.acceptances = {dep: dict(mine) for dep, mine in doc.get("acceptances", {}).items()}
         s.change_log = list(doc["change_log"])
         s.open = {dep: dict(mine) for dep, mine in doc["open"].items()}
         s.closed = list(doc["closed"])

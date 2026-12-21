@@ -55,6 +55,7 @@ def scan(state, op):
                 entry[1] = delta(report, running)   # it now follows this scan
             snaps.append((entry[0], entry[2] if len(entry) > 2 else 0, dict(running)))
     scans.insert(place, [day, changes, state.seq])
+    state.late.append([state.seq, day, dep_id])
     if dep["last_scan_day"] is None or day > dep["last_scan_day"]:
         dep["last_scan_day"] = day
     state.reach_at.pop(dep_id, None)

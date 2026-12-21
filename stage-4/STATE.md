@@ -14,3 +14,9 @@
 - Next: group 3 (lines 7–12: `known`, acceptances, upgrades that fail, the stage-3 import with the format
   names of stage 4, the starting policy without accepted exposures) when the Lead hands it over. `known`
   builds on `state.seq` and the numbers kept with scans and advisory entries.
+
+## Group 3 (in hand)
+
+- Slice 1 (65c6ffa): `POST /acceptances`, `accepted_until`, accepted is not overdue and weighs 0, plans leave it off.
+- Slice 2: `known` with `as_of` on `GET /exposures` and `GET /summary` (app/moments.py, app/known.py); 198 unit tests OK.
+- Next: stage-3 import (own formats become /4, a /3 document is a stage-3 export, base day), then notes, DECISIONS, README, acceptance runs.

@@ -24,7 +24,8 @@ class GetExposures:
             if len(parts) != 2 or not validate.is_id(parts[0]) or not validate.is_id(parts[1]):
                 raise invalid("after must be <deployment_id>/<advisory_id>")
             after = (parts[0], parts[1])
-        then = past.on(state, past.as_of(state, query))   # the day to read, None for the present
+        day = past.as_of(state, query)
+        then = past.on(state, day, past.known(state, query, day))   # the day to read, None for the present
         eco = _one(query, "ecosystem")
         if eco is not None and eco not in versions.ECOSYSTEMS:
             raise invalid("ecosystem is not one of plain, wren, heron, crane")
@@ -59,5 +60,6 @@ class Summary:
 
     @staticmethod
     def run(state, caller, params, query):
-        then = past.on(state, past.as_of(state, query))
+        day = past.as_of(state, query)
+        then = past.on(state, day, past.known(state, query, day))
         return 200, exposures.summary(state) if then is None else then.summary()

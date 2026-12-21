@@ -10,7 +10,7 @@ above the highest accepted one, so the end of an earlier day never changes again
 has worked out stays true: the days read lately are kept (state.past), and the five figures of
 a day's summary are kept for good (state.sums).
 """
-from . import accepted, advisory_log, exposures, requires, validate, versions
+from . import accepted, advisory_log, exposures, moments, requires, validate, versions
 from .errors import invalid
 
 KEPT = 8   # the days read lately that stay worked out
@@ -27,15 +27,37 @@ def as_of(state, query):
     return day
 
 
-def on(state, day):
-    """The Day to read from; None when no day is asked, or the highest accepted one: that is the present."""
+def known(state, query, day):
+    """The `known` of a query, checked after `as_of`: None when not given, else a day from `as_of` to the highest accepted day."""
+    text = validate.one(query, "known")
+    if text is None:
+        return None
+    value = validate.whole(text)
+    if day is None or value is None or not max(day, state.base) <= value <= state.day:
+        raise invalid("known goes with as_of and is a day from as_of to %d" % state.day)
+    return value
+
+
+def on(state, day, known=None):
+    """The Day to read from; None when no day is asked, or the highest accepted one: that is the present.
+
+    With `known`, the day as the service knew it at the end of that day (app/known.py); the
+    highest accepted day as `known` is what it knows now.
+    """
     if day is None or day >= state.day:
         return None
-    found = state.past.get(day)
+    cut = None if known is None else moments.cut_of(state, known)
+    key = day if cut is None else (day, cut)
+    found = state.past.get(key)
     if found is None:
         if len(state.past) >= KEPT:
             del state.past[next(iter(state.past))]
-        found = state.past[day] = Day(state, day)
+        if cut is None:
+            found = Day(state, day)
+        else:
+            from .known import Known
+            found = Known(state, day, cut)
+        state.past[key] = found
     return found
 
 
@@ -47,6 +69,7 @@ class Day:
         self.opened = {}     # deployment_id -> [(advisory_id, opened_day, fix_by)] open at the end of the day
         self.reach = {}      # deployment_id -> requires.Reach of what it ran
         self.figures = None  # the summary
+        self.sums = state.sums   # where a day's summary is kept once worked out
 
     def scan(self, dep_id):
         """What the deployment's latest scan up to the day reported, with that scan's day."""
@@ -98,8 +121,11 @@ class Day:
         return {"deployment_id": dep_id, "advisory_id": adv_id, "ecosystem": eco, "package": name,
                 "version": packages[adv["package"]], "via": reach.via(adv["package"]),
                 "opened_day": opened, "fix_by": due,
-                "exploited": adv["exploited_day"] is not None and adv["exploited_day"] <= self.day,
+                "exploited": self.exploited(adv),
                 "overdue": until is None and self.day > due, "accepted_until": until}
+
+    def exploited(self, adv):
+        return adv["exploited_day"] is not None and adv["exploited_day"] <= self.day
 
     def deployment(self, dep_id):
         """The deployment as it stood: the criticality and windows of the day, its latest scan up to it."""
@@ -113,7 +139,7 @@ class Day:
     def summary(self):
         """The summary's figures from the exposures open then, with the weights of that day (§11)."""
         if self.figures is None:
-            self.figures = self.state.sums.get(self.day)
+            self.figures = self.sums.get(self.day)
         if self.figures is None:
             state, day = self.state, self.day
             count = overdue = exploited = risk = 0
@@ -127,7 +153,7 @@ class Day:
                     adv = state.advisories[adv_id]
                     w = crit * advisory_log.severity_on(state, adv_id, day)   # the severity it had then
                     count += 1
-                    if adv["exploited_day"] is not None and adv["exploited_day"] <= day:
+                    if self.exploited(adv):
                         exploited += 1
                         w *= 10
                     if adv_id in waived:
@@ -136,6 +162,6 @@ class Day:
                         overdue += 1
                         w *= 5
                     risk += w
-            self.figures = state.sums[day] = {"day": day, "open_exposures": count, "overdue": overdue,
+            self.figures = self.sums[day] = {"day": day, "open_exposures": count, "overdue": overdue,
                                               "exploited_open": exploited, "risk": risk}
         return dict(self.figures)
