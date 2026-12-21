@@ -1,0 +1,12 @@
+diff --git a/stage-3/app/policy_bundle.py b/stage-3/app/policy_bundle.py
+index af9699f..26e97b2 100644
+--- a/stage-3/app/policy_bundle.py
++++ b/stage-3/app/policy_bundle.py
+@@ -237,6 +237,7 @@ def plan(state, day, slots, ranked_of, sets=True):
+             load.plan_rest(time.monotonic() - began)
+             return upgrades
+     build = policy_start.Build(state, slots)
++    build.board.required_by = lambda package: ()
+     weigher = Weigher(state, day, slots)
+     rest = time.monotonic() - began   # the tables before and the finish after: what the clock does not cut
+     fill(build, weigher, choices(build, weigher, proposed, clock, sets), clock)
