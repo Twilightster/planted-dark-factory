@@ -1236,7 +1236,8 @@ largest size and the run with the clock at zero were played on shared.
 - The slowest answer in these runs: 0.559 s; at the default size 0.559 s. A fifth of the second stays spare in
   every run (the mark is 0.8 s). No run reported a broken rule.
 - With the clock at zero the tool reports no broken rule: an answer cut short is the starting policy's plan
-  and keeps rules 3 and 4; its loss is that of the starting policy on that input, as expected.
+  and keeps rules 3 and 4. Its loss on that input, 320206005, is 2.45 times that of the default with its
+  clock (130811425); baseline itself was not run on that input.
 - The largest quarter did not finish inside the five minutes a command of mine may run: my own limit stopped
   the service at day 155 after 16573 calls (the tool then reports "no response within 1 s" for the call that met
   the stopped service; that is my limit, not a late answer). Up to that day no answer took more than 0.461 s.
