@@ -1,0 +1,6 @@
+PASS S3-41 "\u00a72 Concurrent requests: up to 50 in flight, with as_of and requires" 50 at once (42 as_of reads, 8 day-12 scans): every read equals its single answer, scans accepted; slowest 0.078 s < 1 s 
+PASS S3-41 "\u00a72 Concurrent requests: up to 50 in flight, with as_of and requires" 20 releases of api 3.0.0 at once (10 with requires libz, 10 without): 1 x 201, 19 x 409 already_released 
+PASS S3-41 "\u00a72 Concurrent requests: up to 50 in flight, with as_of and requires" via of (d4,L9) under api 3.0.0 is ['libz'], agreeing with the record of the 201 (requires []) 
+killed service pid 37760
+FAILS 0
+exit 0

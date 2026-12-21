@@ -1,0 +1,250 @@
+tests/stage-1 on stage-3: straight: ran 177, failed 48; filtered: ran 177, failed 1; outputs in C:\Users\HP\AppData\Local\Temp\c10-on-s3-wxo1u4dz
+
+47 fail only on the fields stage 3 adds:
+  test_02_feed.py::Advisories.test_a_known_advisory_id_already_exists
+      AssertionError: {'adv[26 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[127 chars]one}} != {'adv[26 chars]1', 'package': 'libz', 'ranges': [{'introduced[105 chars]one}}
+        {'advisory': {'advisory_id': 'A1',
+      -               'ecosystem': 'plain',
+                      'exploited_day':
+  test_02_feed.py::Advisories.test_an_advisory_is_answered_with_201_and_the_advisory
+      AssertionError: {'adv[26 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[127 chars]one}} != {'adv[26 chars]1', 'package': 'libz', 'ranges': [{'introduced[105 chars]one}}
+        {'advisory': {'advisory_id': 'A1',
+      -               'ecosystem': 'plain',
+                      'exploited_day':
+  test_02_feed.py::Advisories.test_ops_reads_an_advisory
+      AssertionError: {'adv[26 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[127 chars]one}} != {'adv[26 chars]1', 'package': 'libz', 'ranges': [{'introduced[105 chars]one}}
+        {'advisory': {'advisory_id': 'A1',
+      -               'ecosystem': 'plain',
+                      'exploited_day':
+  test_02_feed.py::Advisories.test_ranges_are_kept_as_given
+      AssertionError: {'adv[26 chars]2', 'ecosystem': 'plain', 'package': 'libz', '[204 chars]one}} != {'adv[26 chars]2', 'package': 'libz', 'ranges': [{'introduced[182 chars]one}}
+        {'advisory': {'advisory_id': 'A2',
+      -               'ecosystem': 'plain',
+                      'exploited_day':
+  test_02_feed.py::Exploited.test_a_flag_sets_exploited_day
+      AssertionError: {'adv[26 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[124 chars]: 9}} != {'adv[26 chars]1', 'package': 'libz', 'ranges': [{'introduced[102 chars]: 9}}
+        {'advisory': {'advisory_id': 'A1',
+      -               'ecosystem': 'plain',
+                      'exploited_day':
+  test_02_feed.py::Releases.test_a_lower_day_is_stale
+      AssertionError: {'release': {'ecosystem': 'plain', 'package': 'libz', '[40 chars] []}} != {'release': {'package': 'libz', 'version': '1.1.0', 'day': 5}}
+      + {'release': {'day': 5, 'package': 'libz', 'version': '1.1.0'}}
+      - {'release': {'day': 5,
+      -              'ecosystem': 'plain',
+  
+  test_02_feed.py::Releases.test_a_release_is_answered_with_201_and_the_release
+      AssertionError: {'release': {'ecosystem': 'plain', 'package': 'libz', '[40 chars] []}} != {'release': {'package': 'libz', 'version': '1.2.0', 'day': 0}}
+      + {'release': {'day': 0, 'package': 'libz', 'version': '1.2.0'}}
+      - {'release': {'day': 0,
+      -              'ecosystem': 'plain',
+  
+  test_03_deployments.py::Changes.test_a_change_keeps_what_the_deployment_runs
+      AssertionError: {'dep[98 chars]: [{'ecosystem': 'plain', 'package': 'libz', '[36 chars]: 2}} != {'dep[98 chars]: [{'package': 'libz', 'version': '1.0.0'}], '[14 chars]: 2}}
+        {'deployment': {'criticality': 4,
+                        'deployment_id': 'd1',
+                        'last_scan_day
+  test_03_deployments.py::Scans.test_a_package_listed_twice_is_refused
+      AssertionError: {'dep[83 chars]: [{'ecosystem': 'plain', 'package': 'libq', '[35 chars]': 4} != {'dep[83 chars]: [{'package': 'libq', 'version': '2.0.0'}], '[13 chars]': 4}
+        {'criticality': 3,
+         'deployment_id': 'd1',
+         'last_scan_day': 4,
+      -  'packages': [{'ecosystem': 'pl
+  test_03_deployments.py::Scans.test_a_scan_is_answered_with_the_deployment
+      AssertionError: {'dep[98 chars]: [{'ecosystem': 'plain', 'package': 'libz', '[36 chars]: 4}} != {'dep[98 chars]: [{'package': 'libz', 'version': '1.0.0'}], '[14 chars]: 4}}
+        {'deployment': {'criticality': 3,
+                        'deployment_id': 'd1',
+                        'last_scan_day
+  test_03_deployments.py::Scans.test_a_scan_replaces_everything_the_deployment_runs
+      AssertionError: Lists differ: [{'ecosystem': 'plain', 'package': 'libq', 'version': '2.0.0'}] != [{'package': 'libq', 'version': '2.0.0'}]
+      
+      First differing element 0:
+      {'ecosystem': 'plain', 'package': 'libq', 'version': '2.0.0'}
+      {'package': 'libq', 'version': '2.0.0'}
+      
+
+  test_03_deployments.py::Scans.test_a_scan_touches_one_deployment
+      AssertionError: Lists differ: [{'ecosystem': 'plain', 'package': 'libz', 'version': '1.0.0'}] != [{'package': 'libz', 'version': '1.0.0'}]
+      
+      First differing element 0:
+      {'ecosystem': 'plain', 'package': 'libz', 'version': '1.0.0'}
+      {'package': 'libz', 'version': '1.0.0'}
+      
+
+  test_03_deployments.py::Scans.test_a_stale_scan_changes_nothing
+      AssertionError: {'dep[83 chars]: [{'ecosystem': 'plain', 'package': 'libq', '[35 chars]': 4} != {'dep[83 chars]: [{'package': 'libq', 'version': '2.0.0'}], '[13 chars]': 4}
+        {'criticality': 3,
+         'deployment_id': 'd1',
+         'last_scan_day': 4,
+      -  'packages': [{'ecosystem': 'pl
+  test_03_deployments.py::Scans.test_the_body_of_a_scan
+      AssertionError: {'dep[83 chars]: [{'ecosystem': 'plain', 'package': 'libq', '[35 chars]': 4} != {'dep[83 chars]: [{'package': 'libq', 'version': '2.0.0'}], '[13 chars]': 4}
+        {'criticality': 3,
+         'deployment_id': 'd1',
+         'last_scan_day': 4,
+      -  'packages': [{'ecosystem': 'pl
+  test_03_deployments.py::Scans.test_thirty_packages
+      AssertionError: Lists differ: [{'ecosystem': 'plain', 'package': 'pkg-0', [1891 chars].1'}] != [{'package': 'pkg-0', 'version': '3.2.1'}, {[1231 chars].1'}]
+      
+      First differing element 0:
+      {'ecosystem': 'plain', 'package': 'pkg-0', 'version': '3.2.1'}
+      {'package': 'pkg-0', 'versio
+  test_03_deployments.py::Scans.test_what_was_not_released_is_unknown_release
+      AssertionError: {'dep[83 chars]: [{'ecosystem': 'plain', 'package': 'libq', '[35 chars]': 4} != {'dep[83 chars]: [{'package': 'libq', 'version': '2.0.0'}], '[13 chars]': 4}
+        {'criticality': 3,
+         'deployment_id': 'd1',
+         'last_scan_day': 4,
+      -  'packages': [{'ecosystem': 'pl
+  test_04_exposures.py::Listing.test_ops_sees_all_in_order
+      AssertionError: {'exp[51 chars]0', 'ecosystem': 'plain', 'package': 'libz', '[1085 chars]alse} != {'exp[51 chars]0', 'package': 'libz', 'version': '1.0.0', 'op[851 chars]alse}
+        {'exposures': [{'advisory_id': 'A0',
+                        'deployment_id': 'd1',
+      -                 'ecosyst
+  test_04_exposures.py::Opening.test_a_publication_opens_an_exposure
+      AssertionError: Lists differ: [{'de[37 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[100 chars]lse}] != [{'de[37 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[61 chars]lse}]
+      
+      First differing element 0:
+      {'dep[36 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[99 c
+  test_04_exposures.py::Opening.test_a_publication_opens_one_on_every_deployment_inside
+      AssertionError: Lists differ: [{'de[37 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[293 chars]lse}] != [{'de[37 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[215 chars]lse}]
+      
+      First differing element 0:
+      {'dep[36 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[99 
+  test_04_exposures.py::Opening.test_a_scan_closes_only_its_own_deployment
+      AssertionError: Lists differ: [{'de[37 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[100 chars]lse}] != [{'de[37 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[61 chars]lse}]
+      
+      First differing element 0:
+      {'dep[36 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[99 c
+  test_04_exposures.py::Opening.test_a_scan_opens_an_exposure
+      AssertionError: {'exp[51 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[120 chars]alse} != {'exp[51 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[81 chars]alse}
+        {'exposures': [{'advisory_id': 'A1',
+                        'deployment_id': 'd1',
+      -                 'ecosystem
+  test_04_exposures.py::Opening.test_another_package_is_not_exposed
+      AssertionError: Lists differ: [{'de[37 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[100 chars]lse}] != [{'de[37 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[61 chars]lse}]
+      
+      First differing element 0:
+      {'dep[36 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[99 c
+  test_04_exposures.py::Opening.test_closed_and_open_again_is_a_new_exposure
+      AssertionError: Lists differ: [{'de[37 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[100 chars]lse}] != [{'de[37 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[61 chars]lse}]
+      
+      First differing element 0:
+      {'dep[36 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[99 c
+  test_04_exposures.py::Opening.test_exploited_follows_the_advisory
+      AssertionError: Lists differ: [{'de[37 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[293 chars]lse}] != [{'de[37 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[215 chars]lse}]
+      
+      First differing element 0:
+      {'dep[36 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[99 
+  test_04_exposures.py::Opening.test_fix_by_never_moves
+      AssertionError: Lists differ: [{'de[37 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[100 chars]lse}] != [{'de[37 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[61 chars]lse}]
+      
+      First differing element 0:
+      {'dep[36 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[99 c
+  test_04_exposures.py::Opening.test_null_bounds
+      AssertionError: Lists differ: [{'de[37 chars]F', 'ecosystem': 'plain', 'package': 'libz', '[100 chars]lse}] != [{'de[37 chars]F', 'package': 'libz', 'version': '0.9.9', 'op[61 chars]lse}]
+      
+      First differing element 0:
+      {'dep[36 chars]F', 'ecosystem': 'plain', 'package': 'libz', '[99 c
+  test_04_exposures.py::Opening.test_overdue_is_later_than_fix_by
+      AssertionError: Lists differ: [{'de[37 chars]9', 'ecosystem': 'plain', 'package': 'libz', '[99 chars]lse}] != [{'de[37 chars]9', 'package': 'libz', 'version': '1.0.0', 'op[60 chars]lse}]
+      
+      First differing element 0:
+      {'dep[36 chars]9', 'ecosystem': 'plain', 'package': 'libz', '[98 ch
+  test_04_exposures.py::Opening.test_overlapping_ranges_give_one_exposure
+      AssertionError: Lists differ: [{'de[37 chars]4', 'ecosystem': 'plain', 'package': 'libz', '[100 chars]lse}] != [{'de[37 chars]4', 'package': 'libz', 'version': '1.0.0', 'op[61 chars]lse}]
+      
+      First differing element 0:
+      {'dep[36 chars]4', 'ecosystem': 'plain', 'package': 'libz', '[99 c
+  test_04_exposures.py::Opening.test_range_bounds
+      AssertionError: Lists differ: [{'de[37 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[100 chars]lse}] != [{'de[37 chars]1', 'package': 'libz', 'version': '1.0.0', 'op[61 chars]lse}]
+      
+      First differing element 0:
+      {'dep[36 chars]1', 'ecosystem': 'plain', 'package': 'libz', '[99 c
+  test_04_exposures.py::Opening.test_several_ranges
+      AssertionError: Lists differ: [{'de[37 chars]3', 'ecosystem': 'plain', 'package': 'libz', '[100 chars]lse}] != [{'de[37 chars]3', 'package': 'libz', 'version': '1.0.0', 'op[61 chars]lse}]
+      
+      First differing element 0:
+      {'dep[36 chars]3', 'ecosystem': 'plain', 'package': 'libz', '[99 c
+  test_04_exposures.py::Opening.test_versions_compare_as_numbers
+      AssertionError: Lists differ: [{'de[37 chars]1', 'ecosystem': 'plain', 'package': 'num', 'v[290 chars]lse}] != [{'de[37 chars]1', 'package': 'num', 'version': '1.10.0', 'op[214 chars]lse}]
+      
+      First differing element 0:
+      {'dep[36 chars]1', 'ecosystem': 'plain', 'package': 'num', 'v[98 
+  test_05_plans_summary.py::PlanRules.test_a_change_moves_the_windows_of_later_plans
+      AssertionError: Items in the first set but not the second:
+      'ecosystem' : {'deployment_id': 'd1', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.2.0'}
+  test_05_plans_summary.py::PlanRules.test_a_plan_changes_nothing_a_deployment_runs
+      AssertionError: Items in the first set but not the second:
+      'ecosystem' : {'deployment_id': 'd1', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.2.0'}
+  test_05_plans_summary.py::PlanRules.test_an_upgrade_closes_when_no_range_holds_the_version
+      AssertionError: Items in the first set but not the second:
+      'ecosystem' : {'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'mr', 'version': '1.5.0'}
+  test_05_plans_summary.py::PlanRules.test_between_two_ranges_closes
+      AssertionError: Items in the first set but not the second:
+      'ecosystem' : {'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'mr', 'version': '1.2.0'}
+  test_05_plans_summary.py::PlanRules.test_one_upgrade_for_a_deployment_and_package
+      AssertionError: Items in the first set but not the second:
+      'ecosystem' : {'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.3.0'}
+  test_05_plans_summary.py::PlanRules.test_only_inside_a_window
+      AssertionError: Items in the first set but not the second:
+      'ecosystem' : {'deployment_id': 'd3', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.2.0'}
+  test_05_plans_summary.py::PlanRules.test_slots_are_used_while_an_upgrade_closes_something
+      AssertionError: Items in the first set but not the second:
+      'ecosystem' : {'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'libz', 'version': '1.2.0'}
+  test_05_plans_summary.py::PlanRules.test_two_packages_on_one_deployment
+      AssertionError: Items in the first set but not the second:
+      'ecosystem' : {'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'libq', 'version': '2.0.0'}
+  test_05_plans_summary.py::PlanRules.test_versions_are_compared_as_numbers
+      AssertionError: Items in the first set but not the second:
+      'ecosystem' : {'deployment_id': 'd2', 'ecosystem': 'plain', 'package': 'num', 'version': '2.0.0'}
+  test_06_order_keys_parallel.py::Keys.test_a_repeated_plan_is_the_first_plan
+      AssertionError: Lists differ: [{'de[16 chars]2', 'ecosystem': 'plain', 'package': 'libz', '[14 chars].0'}] != [{'de[16 chars]2', 'package': 'libz', 'version': '1.2.0'}]
+      
+      First differing element 0:
+      {'dep[15 chars]2', 'ecosystem': 'plain', 'package': 'libz', '[13 chars]2.0'}
+      {'
+  test_07_restart_transfer.py::Transfer.test_a_document_the_service_did_not_produce
+      AssertionError: {'dep[98 chars]: [{'ecosystem': 'plain', 'package': 'libz', '[36 chars]: 2}} != {'dep[98 chars]: [{'package': 'libz', 'version': '1.0.0'}], '[14 chars]: 2}}
+        {'deployment': {'criticality': 4,
+                        'deployment_id': 'd1',
+                        'last_scan_day
+  test_07_restart_transfer.py::Transfer.test_an_export_changes_nothing
+      AssertionError: {'dep[98 chars]: [{'ecosystem': 'plain', 'package': 'libz', '[36 chars]: 2}} != {'dep[98 chars]: [{'package': 'libz', 'version': '1.0.0'}], '[14 chars]: 2}}
+        {'deployment': {'criticality': 4,
+                        'deployment_id': 'd1',
+                        'last_scan_day
+  test_07_restart_transfer.py::Transfer.test_an_import_restores_the_exporting_service
+      AssertionError: {'dep[98 chars]: [{'ecosystem': 'plain', 'package': 'libz', '[36 chars]: 2}} != {'dep[98 chars]: [{'package': 'libz', 'version': '1.0.0'}], '[14 chars]: 2}}
+        {'deployment': {'criticality': 4,
+                        'deployment_id': 'd1',
+                        'last_scan_day
+  test_07_restart_transfer.py::Transfer.test_its_own_export_with_one_part_altered
+      AssertionError: {'dep[98 chars]: [{'ecosystem': 'plain', 'package': 'libz', '[36 chars]: 2}} != {'dep[98 chars]: [{'package': 'libz', 'version': '1.0.0'}], '[14 chars]: 2}}
+        {'deployment': {'criticality': 4,
+                        'deployment_id': 'd1',
+                        'last_scan_day
+  test_08_volume.py::Volume.test_2_the_full_volume_is_all_there
+      AssertionError: {'dep[45 chars]0', 'ecosystem': 'plain', 'package': 'pkg050',[104 chars]alse} != {'dep[45 chars]0', 'package': 'pkg050', 'version': '1.0.0', '[63 chars]alse}
+        {'advisory_id': 'A-050-0',
+         'deployment_id': 'dep150',
+      -  'ecosystem': 'plain',
+         'exploited': Fa
+  test_08_volume.py::Volume.test_3_fifty_in_flight_each_within_1_s
+      AssertionError: Items in the first set but not the second:
+      'ecosystem'
+      
+      ----------------------------------------------------------------------
+      Ran 177 tests in 66.667s
+      
+      FAILED (failures=48)
+
+1 start their own service (not filtered):
+  test_07_restart_transfer.py::Restart.test_every_record_survives_a_hard_kill
+      AssertionError: {'dep[98 chars]: [{'ecosystem': 'plain', 'package': 'libz', '[36 chars]: 2}} != {'dep[98 chars]: [{'package': 'libz', 'version': '1.0.0'}], '[14 chars]: 2}}
+        {'deployment': {'criticality': 4,
+                        'deployment_id': 'd1',
+                        'last_scan_day': 2,
+      +                 'packages': [{'package': 'libz', 'version': '1.0.0'}],
+      -                 'packages': [{'ecosy
+
+0 fail for another reason:
+exit 0
