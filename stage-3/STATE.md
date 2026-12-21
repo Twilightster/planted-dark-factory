@@ -33,7 +33,7 @@
   whole-record comparison that now meets `requires` on a release or `via` on an exposure (stage 3 text:
   "The release record always shows `requires`", "Every exposure gains `via`"). Named to the Lead.
 
-## Answer time of POST /plans under a burst (Reviewer's early notice, c9873f1) — open
+## Answer time of POST /plans under a burst (Reviewer's early notice, c9873f1) — fixed, recheck owed
 
 - Found: a plan that waits behind 44 reads reaches the planning clock (half the answer time,
   counted from when the call came in); the finish after the clock is stage 3's completion for
@@ -54,5 +54,15 @@
   1000, 8 bursts of the Reviewer's kind: slowest answer 0.643 s (before: 0.808 and 0.941 s in
   one burst of five), every plan the full one (862 upgrades). Plans as at 915336e on days 108
   and 156. Own tests 111 pass (tests/test_s3_let_go.py is new and fails without the change).
-- Next: the burst on days 108, 144, 168, 179 as well, several times each; the reads and the
-  clock if an answer is still over 0.8 s; tests/stage-3 and stage-2; the tool; container; report.
+- Measured after slice 2 (bc604da, 21 Dec 01:24 to 01:46, one run at a time, from source):
+  the Reviewer's burst on my saved states of days 108, 144, 156, 168, 170, 173, 175, 177, 178
+  and 179 (world_3 standard, largest, seed 1), 6 to 20 bursts a day: slowest answer 0.643 s
+  (day 156), every other day under 0.48 s. The Reviewer's rev_time_w3.py (standard 1 12, days
+  0 to 168): slowest 0.389 s. The Reviewer's rev_burst_files.py on days 170 to 179: slowest
+  0.427 s (was 1.273 s). Details in NOTES-builder.md.
+- Checks on bc604da: own tests 111 pass; python tests/stage-3/local.py --src stage-3: 115 OK,
+  and 115 OK with PLAN_POLICY=baseline; python tests/stage-2/local.py --src stage-3: 127 run,
+  16 failed, 4 skipped, the same 16 as before; tools/loss.py --world 3 standard seed 1 default:
+  loss 212667055 as before, slowest answer 0.091 s, broken 0; container built and run with
+  --network none: reset, plan, as_of read, export, import, reset answer.
+- Closed on my side; reported to the Reviewer and the Lead. The Reviewer rechecks.

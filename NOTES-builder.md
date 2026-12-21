@@ -637,3 +637,22 @@ Measured after slice 2 (one run at a time, from source, machine clock 01:24 to 0
 
 Every plan in these bursts was the full one (862 upgrades on day 156; before, a burst that hit the late
 freeing was also cut short, 844). Plans as at 915336e: same plan on days 108 and 156 at slots 1000.
+
+The late days, where the Reviewer saw 1.273 s (states saved by my own play, 01:35 to 01:39; the tool's
+slowest answer in that play to day 179 was 0.524 s):
+
+| state | bursts | slowest answer | slowest before |
+|---|---|---|---|
+| days 170, 173, 175, 177, 178, 179, slots 1000, a fresh service per day | 6 each | 0.426, 0.382, 0.354, 0.446, 0.340, 0.460 s | |
+| the Reviewer's `rev_burst_files.py` on the same six states, one service, both bursts | 12 | 0.427 s (day 177) | 1.273 s (day 179), 0.578 s on its repeat |
+
+Checks on bc604da (01:41 to 01:46): `python tests/stage-3/local.py --src stage-3` 115 run, OK; the same with
+`PLAN_POLICY=baseline` 115 run, OK; `python tests/stage-2/local.py --src stage-3` 127 run, 16 failed, 4 skipped,
+the same 16 names as before; own tests 111 pass; `python tools/loss.py --world 3 --profile standard --seeds 1
+--size default`: loss 212667055 (as at 915336e), 9553 calls, slowest answer 0.091 s, broken 0; container
+`docker build --network none`, `docker run --network none`: reset, release, plan, `as_of` read, export,
+import and a second reset answer.
+
+Not done, and why: no memo of identical reads. The burst sends 22 equal reads of each kind, so a memo
+would shorten it, but the text names no such pattern and the gain would be the burst's own shape.
+The clock share stays at a half: with the finish now at 0.23 s a plan that is cut short still ends in time.
