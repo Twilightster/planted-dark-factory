@@ -1,0 +1,6 @@
+07:01:53 runner pid 83621
+07:02:41 standard-baseline start (heavy=0)
+07:09:59 standard-baseline exit=0 TOTAL loss 689689531 over 3 quarters; broken 0 []; slowest answer 0.277 s
+07:10:01 standard-unset start (heavy=0)
+07:17:33 standard-unset exit=0 TOTAL loss 315955985 over 3 quarters; broken 0 []; slowest answer 0.394 s
+07:17:35 shared-baseline start (heavy=0)

@@ -1,0 +1,6 @@
+started pid 32784 on port 18592, data C:\Users\HP\AppData\Local\Temp\loss-data-7sxh_2ml
+world 4 standard seed 7 [default] loss 251271324  (calls 13068, slowest 0.161 s, wall 148.1 s)
+world 4 standard seed 8 [default] loss 207396712  (calls 13055, slowest 0.244 s, wall 149.7 s)
+world 4 standard seed 9 [default] loss 231021495  (calls 12080, slowest 0.277 s, wall 135.0 s)
+stopped pid 32784
+TOTAL loss 689689531 over 3 quarters; broken 0 []; slowest answer 0.277 s

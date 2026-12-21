@@ -1,0 +1,29 @@
+[
+ {
+  "seed": 7,
+  "size": "default",
+  "profile": "standard",
+  "loss": 112132190,
+  "calls": 12233,
+  "slowest_s": 0.341,
+  "wall_s": 157.9
+ },
+ {
+  "seed": 8,
+  "size": "default",
+  "profile": "standard",
+  "loss": 118293969,
+  "calls": 12158,
+  "slowest_s": 0.394,
+  "wall_s": 148.6
+ },
+ {
+  "seed": 9,
+  "size": "default",
+  "profile": "standard",
+  "loss": 85529826,
+  "calls": 11491,
+  "slowest_s": 0.297,
+  "wall_s": 141.0
+ }
+]

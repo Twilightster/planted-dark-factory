@@ -1,0 +1,6 @@
+started pid 40092 on port 18593, data C:\Users\HP\AppData\Local\Temp\loss-data-yy5v8_84
+world 4 standard seed 7 [default] loss 112132190  (calls 12233, slowest 0.341 s, wall 157.9 s)
+world 4 standard seed 8 [default] loss 118293969  (calls 12158, slowest 0.394 s, wall 148.6 s)
+world 4 standard seed 9 [default] loss 85529826  (calls 11491, slowest 0.297 s, wall 141.0 s)
+stopped pid 40092
+TOTAL loss 315955985 over 3 quarters; broken 0 []; slowest answer 0.394 s
