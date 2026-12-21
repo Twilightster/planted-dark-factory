@@ -1,0 +1,13 @@
+diff --git a/stage-4/app/state.py b/stage-4/app/state.py
+index 67ad8f3..63de3a6 100644
+--- a/stage-4/app/state.py
++++ b/stage-4/app/state.py
+@@ -205,7 +205,7 @@ class State:
+         self.idem[(caller, key)] = [path, bhash, status, resp]
+ 
+     def replay(self, entry):
+-        if entry.get("op") is not None:
++        if entry.get("op") is not None and entry["op"].get("t") != "acceptance":   # PLANTED PB-40
+             self.apply(entry["op"])
+         i = entry.get("idem")
+         if i is not None:

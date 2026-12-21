@@ -1,0 +1,235 @@
+.......................F.....F..FF..................F.FF....
+======================================================================
+FAIL: test_s4_20_the_past_as_it_is_known_now (test_03_moments_late_scans.Moments.test_s4_20_the_past_as_it_is_known_now)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_03_moments_late_scans.py", line 139, in test_s4_20_the_past_as_it_is_known_now
+    self.assertEqual(self.listed(as_of=18), [open_now])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[148 chars], 'exploited': True, 'overdue': False, 'accepted_until': None}] != [{'de[148 chars], 'exploited': True, 'overdue': False, 'accepted_until': 18}]
+
+First differing element 0:
+{'dep[146 chars]0, 'exploited': True, 'overdue': False, 'accepted_until': None}
+{'dep[146 chars]0, 'exploited': True, 'overdue': False, 'accepted_until': 18}
+
+- [{'accepted_until': None,
+?                     ^^^^
+
++ [{'accepted_until': 18,
+?                     ^^
+
+    'advisory_id': 'A1',
+    'deployment_id': 'd2',
+    'ecosystem': 'wren',
+    'exploited': True,
+    'fix_by': 20,
+    'opened_day': 13,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}]
+
+======================================================================
+FAIL: test_s4_29_until_is_a_day_at_least_day (test_05_acceptances.Acceptances.test_s4_29_until_is_a_day_at_least_day)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_05_acceptances.py", line 75, in test_s4_29_until_is_a_day_at_least_day
+    self.assertEqual(self.until("d1"), 12)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 12
+
+======================================================================
+FAIL: test_s4_32_accepted_until_is_the_highest_until_covering_the_day_read (test_05_acceptances.Acceptances.test_s4_32_accepted_until_is_the_highest_until_covering_the_day_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_05_acceptances.py", line 146, in test_s4_32_accepted_until_is_the_highest_until_covering_the_day_read
+    self.assertEqual(self.until(), 20, "the day `until` is still accepted")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 20 : the day `until` is still accepted
+
+======================================================================
+FAIL: test_s4_33_an_accepted_exposure_is_not_overdue_and_weighs_nothing (test_05_acceptances.Acceptances.test_s4_33_an_accepted_exposure_is_not_overdue_and_weighs_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_05_acceptances.py", line 173, in test_s4_33_an_accepted_exposure_is_not_overdue_and_weighs_nothing
+    self.assertEqual(self.listed(as_of=40),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+                     [xrow("d1", "1.0.0", 3, 33, exploited=True, accepted_until=40),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      xrow("d2", "1.0.0", 3, 33, exploited=True, overdue=True)])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[174 chars]ue': True, 'accepted_until': None}, {'deployme[198 chars]one}] != [{'de[174 chars]ue': False, 'accepted_until': 40}, {'deploymen[197 chars]one}]
+
+First differing element 0:
+{'dep[144 chars]33, 'exploited': True, 'overdue': True, 'accepted_until': None}
+{'dep[144 chars]33, 'exploited': True, 'overdue': False, 'accepted_until': 40}
+
+- [{'accepted_until': None,
+?                     ^^^^
+
++ [{'accepted_until': 40,
+?                     ^^
+
+    'advisory_id': 'A1',
+    'deployment_id': 'd1',
+    'ecosystem': 'wren',
+    'exploited': True,
+    'fix_by': 33,
+    'opened_day': 3,
+-   'overdue': True,
+?              ^^^
+
++   'overdue': False,
+?              ^^^^
+
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']},
+   {'accepted_until': None,
+    'advisory_id': 'A1',
+    'deployment_id': 'd2',
+    'ecosystem': 'wren',
+    'exploited': True,
+    'fix_by': 33,
+    'opened_day': 3,
+    'overdue': True,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}]
+
+======================================================================
+FAIL: test_s4_40_the_stage_4_records_survive_a_hard_kill (test_08_restart_export_parallel.Restart.test_s4_40_the_stage_4_records_survive_a_hard_kill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 260, in test_s4_40_the_stage_4_records_survive_a_hard_kill
+    carry_on(self, "after two kills")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 218, in carry_on
+    test.assertEqual(test.listed(), DAY_17, where)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[362 chars], 'exploited': True, 'overdue': False, 'accepted_until': None}] != [{'de[362 chars], 'exploited': True, 'overdue': False, 'accepted_until': 17}]
+
+First differing element 1:
+{'dep[146 chars]4, 'exploited': True, 'overdue': False, 'accepted_until': None}
+{'dep[146 chars]4, 'exploited': True, 'overdue': False, 'accepted_until': 17}
+
+  [{'accepted_until': 18,
+    'advisory_id': 'A1',
+    'deployment_id': 'd2',
+    'ecosystem': 'wren',
+    'exploited': True,
+    'fix_by': 20,
+    'opened_day': 13,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']},
+-  {'accepted_until': None,
+?                     ^^^^
+
++  {'accepted_until': 17,
+?                     ^^
+
+    'advisory_id': 'A1',
+    'deployment_id': 'd3',
+    'ecosystem': 'wren',
+    'exploited': True,
+    'fix_by': 24,
+    'opened_day': 17,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}] : after two kills
+
+======================================================================
+FAIL: test_s4_41_an_export_holds_what_came_after_an_import (test_08_restart_export_parallel.Transfer.test_s4_41_an_export_holds_what_came_after_an_import)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 307, in test_s4_41_an_export_holds_what_came_after_an_import
+    carry_on(self, "after the first import")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 218, in carry_on
+    test.assertEqual(test.listed(), DAY_17, where)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[362 chars], 'exploited': True, 'overdue': False, 'accepted_until': None}] != [{'de[362 chars], 'exploited': True, 'overdue': False, 'accepted_until': 17}]
+
+First differing element 1:
+{'dep[146 chars]4, 'exploited': True, 'overdue': False, 'accepted_until': None}
+{'dep[146 chars]4, 'exploited': True, 'overdue': False, 'accepted_until': 17}
+
+  [{'accepted_until': 18,
+    'advisory_id': 'A1',
+    'deployment_id': 'd2',
+    'ecosystem': 'wren',
+    'exploited': True,
+    'fix_by': 20,
+    'opened_day': 13,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']},
+-  {'accepted_until': None,
+?                     ^^^^
+
++  {'accepted_until': 17,
+?                     ^^
+
+    'advisory_id': 'A1',
+    'deployment_id': 'd3',
+    'ecosystem': 'wren',
+    'exploited': True,
+    'fix_by': 24,
+    'opened_day': 17,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}] : after the first import
+
+======================================================================
+FAIL: test_s4_41_an_import_restores_the_stage_4_records (test_08_restart_export_parallel.Transfer.test_s4_41_an_import_restores_the_stage_4_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 300, in test_s4_41_an_import_restores_the_stage_4_records
+    carry_on(self, "after the import")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 218, in carry_on
+    test.assertEqual(test.listed(), DAY_17, where)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[362 chars], 'exploited': True, 'overdue': False, 'accepted_until': None}] != [{'de[362 chars], 'exploited': True, 'overdue': False, 'accepted_until': 17}]
+
+First differing element 1:
+{'dep[146 chars]4, 'exploited': True, 'overdue': False, 'accepted_until': None}
+{'dep[146 chars]4, 'exploited': True, 'overdue': False, 'accepted_until': 17}
+
+  [{'accepted_until': 18,
+    'advisory_id': 'A1',
+    'deployment_id': 'd2',
+    'ecosystem': 'wren',
+    'exploited': True,
+    'fix_by': 20,
+    'opened_day': 13,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']},
+-  {'accepted_until': None,
+?                     ^^^^
+
++  {'accepted_until': 17,
+?                     ^^
+
+    'advisory_id': 'A1',
+    'deployment_id': 'd3',
+    'ecosystem': 'wren',
+    'exploited': True,
+    'fix_by': 24,
+    'opened_day': 17,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}] : after the import
+
+----------------------------------------------------------------------
+Ran 60 tests in 29.247s
+
+FAILED (failures=7)

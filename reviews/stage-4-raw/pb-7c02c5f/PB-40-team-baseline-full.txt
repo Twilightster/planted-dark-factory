@@ -1,0 +1,61 @@
+...................................................FF.......
+======================================================================
+FAIL: test_s4_40_a_kill_in_the_middle_of_the_timeline (test_08_restart_export_parallel.Restart.test_s4_40_a_kill_in_the_middle_of_the_timeline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 287, in test_s4_40_a_kill_in_the_middle_of_the_timeline
+    check_past(self, "and read after a fifth", t1=T1)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 123, in check_past
+    rows([D2_NOW], as_of=16)
+    ~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 102, in rows
+    test.assertEqual(test.listed(**params), want, f"{where}: GET /exposures {params}")
+                     ~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\api.py", line 108, in listed
+    got = self.status(query("/exposures", token, **params), 200, f"GET /exposures {params}")
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-1\api.py", line 216, in status
+    self.assertEqual(got.status, want, f"{why} -> {got!r}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 422 != 200 : GET /exposures {'as_of': 16} -> <422 {"error":{"code":"validation_failed","message":"as_of must be a day from 0 to 15"}}>
+
+======================================================================
+FAIL: test_s4_40_the_stage_4_records_survive_a_hard_kill (test_08_restart_export_parallel.Restart.test_s4_40_the_stage_4_records_survive_a_hard_kill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 255, in test_s4_40_the_stage_4_records_survive_a_hard_kill
+    check_past(self, "after the first kill")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 123, in check_past
+    rows([D2_NOW], as_of=16)
+    ~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Temp\rev-c10-pb-s4-7c02c5f\tests\stage-4\test_08_restart_export_parallel.py", line 102, in rows
+    test.assertEqual(test.listed(**params), want, f"{where}: GET /exposures {params}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'de[148 chars], 'exploited': True, 'overdue': False, 'accepted_until': None}] != [{'de[148 chars], 'exploited': True, 'overdue': False, 'accepted_until': 18}]
+
+First differing element 0:
+{'dep[146 chars]0, 'exploited': True, 'overdue': False, 'accepted_until': None}
+{'dep[146 chars]0, 'exploited': True, 'overdue': False, 'accepted_until': 18}
+
+- [{'accepted_until': None,
+?                     ^^^^
+
++ [{'accepted_until': 18,
+?                     ^^
+
+    'advisory_id': 'A1',
+    'deployment_id': 'd2',
+    'ecosystem': 'wren',
+    'exploited': True,
+    'fix_by': 20,
+    'opened_day': 13,
+    'overdue': False,
+    'package': 'libz',
+    'version': '1.0.0',
+    'via': ['libz']}] : after the first kill: GET /exposures {'as_of': 16}
+
+----------------------------------------------------------------------
+Ran 60 tests in 48.800s
+
+FAILED (failures=2)

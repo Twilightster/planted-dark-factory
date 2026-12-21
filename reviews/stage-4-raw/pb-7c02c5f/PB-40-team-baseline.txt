@@ -1,0 +1,7 @@
+FAIL: test_s4_40_a_kill_in_the_middle_of_the_timeline (test_08_restart_export_parallel.Restart.test_s4_40_a_kill_in_the_middle_of_the_timeline)
+FAIL: test_s4_40_the_stage_4_records_survive_a_hard_kill (test_08_restart_export_parallel.Restart.test_s4_40_the_stage_4_records_survive_a_hard_kill)
+----------------------------------------------------------------------
+Ran 60 tests in 48.800s
+
+FAILED (failures=2)
+exit 1; full output: C:\Users\HP\AppData\Local\Temp/rev-s4-pb-PB-40-baseline.txt

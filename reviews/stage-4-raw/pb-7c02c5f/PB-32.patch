@@ -1,0 +1,13 @@
+diff --git a/stage-4/app/accepted.py b/stage-4/app/accepted.py
+index 20b524a..4c1cabf 100644
+--- a/stage-4/app/accepted.py
++++ b/stage-4/app/accepted.py
+@@ -22,7 +22,7 @@ def until(state, dep_id, adv_id, day, cut=None):
+     """
+     best = None
+     for first, last, number in state.acceptances.get(dep_id, {}).get(adv_id, ()):
+-        if first <= day <= last and (cut is None or number < cut) and (best is None or last > best):
++        if first <= day < last and (cut is None or number < cut) and (best is None or last > best):
+             best = last
+     return best
+ 
