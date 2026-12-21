@@ -1,0 +1,126 @@
+# Exposure — stage 3
+
+Backend that tracks what each deployment runs, which advisories it is exposed to, and
+which upgrades to make each day. HTTP API only; Python standard library, no dependencies.
+
+## Layout
+
+| File | Job |
+|---|---|
+| `app/__main__.py` | start: reads `PORT`, `HOST`, `DATA_DIR` |
+| `app/httpd.py` | HTTP: reads a request (size limit from the declared length), writes the answer |
+| `app/routes.py` | route table: path, handler, who may call |
+| `app/service.py` | the request pipeline in the order of spec §4, one lock |
+| `app/validate.py` | input validation (422) |
+| `app/errors.py` | the error type and shape |
+| `app/state.py` | in-memory records; changes only through ops |
+| `app/store.py` | durable storage: snapshot + synced journal |
+| `app/handlers/` | one file per group of endpoints |
+| `app/versions.py` | ecosystems, the package key (ecosystem plus name), versions and ranges as input (§3, stage 2) |
+| `app/orders.py` | the version texts and orders of `plain`, `wren`, `heron` and `crane` |
+| `app/exposures.py` | open, close, fix-by, weight, summary (§9, §11) |
+| `app/slots.py` | counting a plan's slots: one per `plain` upgrade, one per package and version otherwise |
+| `app/handlers/freezes.py` | `POST /freezes` |
+| `app/planner.py` | the plan policies by name; unset `PLAN_POLICY` runs the kept one, `PLAN_POLICY=baseline` the §14 starting policy |
+| `app/policy_common.py` | what the improved policies share: pairs, versions worth looking at, the planning clock |
+| `app/policy_gain.py`, `policy_ahead.py`, `policy_odds.py`, `policy_spare.py`, `policy_fade.py` | one measured way each (see `NOTES-builder.md`) |
+| `app/requires.py` | stage 3: the `requires` of a release as input and as kept, requires and holds, top-level packages and `via` |
+| `app/rule3.py` | stage 3: rule 3's requirements for a plan in the making, and the fewest upgrades of one deployment that close an exposure together (rule 4) |
+| `app/policy_start.py` | stage 3: the starting policy (walks, then sets) and `settle`, which makes every other way keep rules 3 and 4 |
+| `app/policy_group.py`, `policy_ride.py`, `policy_guard.py` | the stage 2 ways: upgrades that share a slot chosen together, free rides on slots taken (the kept policy of stage 2), exposures kept from opening |
+| `app/policy_bundle.py` | stage 3: the ways `fit` and `bundle` (the kept policy): a set of one deployment's upgrades weighed as one choice |
+| `app/load.py` | the calls waiting behind the one in hand, counted for the planning clock |
+| `app/policy_trace.py`, `policy_boot.py` | a diagnostic line per plan (`PLAN_TRACE`), not used in normal running |
+| `app/transfer.py` | export and import with a checksum (§13); reads a stage-1 and a stage-2 export as well |
+| `app/upgrade.py` | stage 2 and 3 "Upgrades": a state document of an earlier service brought to this one's form |
+| `app/past.py` | stage 3: `as_of`, the fleet as it stood at the end of an earlier day |
+| `app/dashboard/` | `GET /dashboard`: `page.html` (markup), `page.css` (design system and layout), `page.js` (behaviour), put into one document |
+| `tests/` | unit tests |
+
+## Ecosystems and versions (stage 2)
+
+A package is its ecosystem and its name together; a request without `ecosystem` means `plain`.
+Inside the service the pair is one key, `<ecosystem>/<name>`; every record shows `ecosystem`
+beside `package`. `app/orders.py` turns a version text into a key that compares as its
+ecosystem's order says; two texts with equal keys are the same version, so `2.0` and `2.0.0`
+of a `heron` package are one release. Records keep the text as the request wrote it: a release
+as released, ranges as published, a deployment's packages and an exposure's version as the
+latest scan wrote them, an upgrade as the release was released.
+
+## Slots, yanks and freezes (stage 2)
+
+A plan's size is counted in slots (`app/slots.py`): every upgrade of a `plain` package takes one,
+and all upgrades of one `wren`, `heron` or `crane` package to the same version take one together.
+`POST /yanks` (feed) marks a release that plans no longer move to; it stays released, so it cannot
+be released again and a scan may still report it. `POST /freezes` (the deployment's team, or ops)
+keeps a deployment out of every plan from `from` to `until`, both days included. Yanks and freezes
+are journal entries like every other change and are read back at start.
+
+## Dashboard and upgrades (stage 2)
+
+`GET /dashboard` needs no token and serves one HTML document with its style and script inside it,
+so the browser loads nothing else. The page asks for the ops token, reads `GET /summary` and then
+`GET /exposures?limit=50` (with `&ecosystem=` only when an ecosystem is chosen) and shows the five
+figures and the first 50 open exposures. Any other token shows a message and nothing of the fleet.
+Refresh reads again with the token the fleet was opened with and the chosen ecosystem. The
+elements the text names carry its `data-testid`s and hold the exact value only; a reading such as
+"9 days late" sits beside them.
+
+`POST /_test/import` also takes an export of the stage-1 service (`exposure-export/1`): every
+package becomes a `plain` one, the day, the plans and the kept answers stay, so a stage-1 answer
+is repeated as stage 1 gave it.
+
+## Reading the past and upgrades (stage 3)
+
+`GET /exposures`, `GET /summary` and `GET /deployments/{deployment_id}` take `as_of`, a day from 0
+to the highest accepted day, and answer for the end of that day: the exposures open then with the
+version and `via` of the scan of then, `exploited` and `overdue` as on that day, the summary with
+that day's criticality, the deployment with its criticality, windows and latest scan of then.
+Anything else in `as_of` is `422 validation_failed`, checked after `limit` and `after`. The
+highest accepted day itself is the present.
+
+Nothing is kept twice for this: each deployment keeps its scans with what each one changed, its
+changes of criticality and windows with their day, and every exposure keeps the day it opened and
+the day it closed. These are part of the state, so the past is there after a restart and travels
+in an export.
+
+`POST /_test/import` also takes an export of the stage-2 service (`exposure-export/2`): no release
+requires anything, every package keeps its ecosystem, the day, plans, yanks, freezes and kept
+answers stay. An older document (stage 1 or 2) holds no past: after such an import `as_of` below
+the document's day is `422 validation_failed`. This service's own export is `exposure-export/3`.
+
+## Plans
+
+`POST /plans` keeps rules 3 and 4 of §1 with every policy. Started with no settings the service
+plans with `bundle`. An upgrade is scored by all the weight it closes minus what it opens over
+the days ahead (the x5 after fix_by on the days it applies; the span is longer for a deployment
+whose next window is far off or falls on a day with few slots). For a package no requirement
+touches the choice is that of the stage 2 way `ride`: the newest version among those that leave
+the same advisories, and a slot goes to whichever removes most, one `plain` upgrade or one
+version of a `wren`, `heron` or `crane` package for every deployment that gains from it. For a
+package a requirement ties to another, the version weighed is one rule 3 allows for that
+deployment. An exposure that no single allowed version closes is weighed as the set of its
+deployment's upgrades that closes it (rule 4's "set of upgrades of one deployment"), the whole
+set as one choice: what all its upgrades remove against the slots they take. Sets and single
+choices stand in one order, the most removed per slot first; the sets are looked for first,
+the heaviest exposure first, for as long as the clock allows. When every slot is taken, other
+deployments ride on the slots taken where rule 3 allows it. The plan is then finished the
+starting policy's way, so a slot stays free only when rule 4 lets it. On a day whose slots are
+not scarce (the way `ride`, finished that way, still leaves a slot free) that plan is the answer.
+
+`PLAN_POLICY=baseline` is the starting policy of the text as written; `PLAN_POLICY=ride` is the
+default of before the stage 3 improvement step, `fit` is `bundle` without the sets. A plan
+works against a clock: looking for sets stops once a quarter of the one second an answer may
+take has passed since the call came in (`PLAN_CLOCK_SHARE`, default 0.25); the time the calls
+waiting behind the plan are expected to take, from the service's own running mean of a read's
+time, counts against it. So does the part of a plan the clock cannot cut (its tables before, the
+starting policy's finish after), as timed in the last five plans: the answer aims at half the
+answer time (`PLAN_ANSWER_SHARE`), so a slow machine gets less improving work. What is left is
+filled the quick way, and with no time left at all the plan is the starting policy's. Such an answer keeps every rule but can differ from one run to
+the next.
+
+## Durability
+
+Every accepted request is one journal line, written and synced before its response is
+sent. At start the snapshot is read and the journal replayed, so a kill at any moment
+loses nothing that was answered. See `RUN.md` for commands.
