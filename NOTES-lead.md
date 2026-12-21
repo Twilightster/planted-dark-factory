@@ -50,3 +50,5 @@ Stages in job: 4. Finished: 1 (verdict 9363742), 2 (verdict 6c5820c). Current: s
 - 02:57 Builder candidate f1d17c5: default=bundle, loss 0.3872 of baseline (seeds 1-3, Builder checker); fit 0.7885, wager 0.9967, guard 1.0029 dropped. Spec Tester sent the independent check (tests/judge/loss both policies, determinism of seed 1) -> reviews/stage-3-candidate-f1d17c5.md. Reviewer on PB1-4 since 02:48.
 
 - 03:10 Spec Tester f1d17c5 check: lawful, 0.4149 of baseline, but one quarter broke (plan over 1 s under load) and the plans are not the same between runs. Sent back to the Builder as a build fault inside the improvement step. One heavy run at a time (DECISIONS). The Spec Tester rechecks the next candidate.
+
+- 03:12 Reviewer PB1-4 on 234c93a (6331968): team tests caught 4/4 (1, 4, 37, 16 tests); harness caught 1 (PB7-alt). RULES rows marked. PB4/5/6/8 sent, same clone. S3-19/S3-23 to be replanted on the final improved commit at the verdict.
