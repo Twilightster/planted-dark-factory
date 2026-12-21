@@ -240,6 +240,29 @@ class Maker(three.Maker):
             body[self.pick(["deployment_id", "advisory_id", "until"])] = self.pick(["d 1", "", 7, None, "3", 2.0])
         return self.call(model, "POST", "/acceptances", caller, body)
 
+    def accept_twice(self, model):
+        """Two acceptances of one pair that cover the same days: "the highest `until` among the
+        acceptances covering the day read"."""
+        if not model.exposures:
+            return self.accept(model)
+        deployment_id, advisory_id = self.pick(sorted(model.exposures))
+        first, second = self.pick([(7, 1), (1, 7), (3, 0), (0, 30), (30, 2), (2, 2)])
+
+        def accept(more):
+            return lambda m: self.call(m, "POST", "/acceptances", "ops", {
+                "deployment_id": deployment_id, "advisory_id": advisory_id, "until": m.day + more,
+                "day": m.day}, plain=True)
+
+        def listed(m):
+            return self.call(m, "GET", "/exposures", "ops", plain=True)
+
+        self.queue = [listed, accept(second), listed,
+                      lambda m: self.call(m, "GET", "/summary", "ops", plain=True),
+                      lambda m: self.call(m, "POST", "/plans", "ops", {
+                          "day": self.free_day(m, m.day + self.pick([0, 1, 2, 3])), "slots": 1000}, plain=True),
+                      listed, lambda m: self.call(m, "GET", "/summary", "ops", plain=True)]
+        return accept(first)(model)
+
     def plans_twice(self, model):
         """Two plans on two days and no scan in between: "the deployment runs what it ran before"."""
         slots = self.pick([1, 2, 3, 1000])
@@ -415,7 +438,7 @@ class Maker(three.Maker):
     def step(self, model):
         if not self.queue:
             roll = self.rng.random()
-            for share, maker in ((0.06, self.amend), (0.03, self.withdraw), (0.06, self.accept),
+            for share, maker in ((0.06, self.amend), (0.03, self.withdraw), (0.06, self.accept), (0.03, self.accept_twice),
                                  (0.03, self.plans_twice), (0.03, self.restate)):
                 if roll < share:
                     return maker(model)
