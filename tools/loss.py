@@ -62,8 +62,8 @@ def wait_healthy(url: str, limit: float) -> None:
     raise SystemExit(f"service at {url} not healthy within {limit:g} s")
 
 
-TERMS = ((90, "severity 90-100, fix within 7 days"), (70, "severity 70-89, fix within 30 days"),
-         (40, "severity 40-69, fix within 90 days"), (0, "severity 0-39, fix within 180 days"))
+TERMS = ((90, 7, "severity 90-100, fix within 7 days"), (70, 30, "severity 70-89, fix within 30 days"),
+         (40, 90, "severity 40-69, fix within 90 days"), (0, 180, "severity 0-39, fix within 180 days"))
 STATES = {(False, False): "open, x1", (False, True): "overdue, x5",
           (True, False): "exploited, x10", (True, True): "exploited and overdue, x50"}
 
@@ -78,10 +78,13 @@ class Breakdown:  # pylint: disable=too-many-instance-attributes
     ops over a connection of its own. The plan's upgrades are carried out on the plan's day
     (§10) but the scanner reports them later (§8), so it applies them itself: an exposure on
     an upgraded package holds only if the advisory's ranges contain the upgrade's version
-    (§10), and an advisory whose ranges contain it opens a new exposure that day. Severity,
-    ranges, exploited days and criticality are taken from the service's own answers to the
-    simulator's POSTs. Nothing is read from the simulator but the loss it reports, which the
-    total is checked against."""
+    (§10), and an advisory whose ranges contain it opens a new exposure that day. An exposure
+    opens on the first day it holds so and closes on the day it stops (§9), and its fix-by day
+    is that opening day plus the term of its severity (§9); a day's `recorded fix_by differs`
+    counts the exposure-days where the service's record, which follows the scans, has another
+    fix-by day. Severity, ranges, exploited days and criticality are taken from the service's
+    own answers to the simulator's POSTs. Nothing is read from the simulator but the loss it
+    reports, which the total is checked against."""
 
     def __init__(self, inner, url: str, band: int):
         import model_s2  # pylint: disable=import-outside-toplevel  (tools/: the version orders of the stage-2 text)
@@ -94,6 +97,8 @@ class Breakdown:  # pylint: disable=too-many-instance-attributes
         self.parts: dict = {}
         self.total = 0
         self.days = 0
+        self.began: dict = {}
+        self.differ = 0
 
     def __getattr__(self, name):                 # calls, slowest, close, reconnect, get, ...
         return getattr(self.inner, name)
@@ -103,6 +108,7 @@ class Breakdown:  # pylint: disable=too-many-instance-attributes
         self.criticality = {row["deployment_id"]: row["criticality"] for row in body["deployments"]}
         self.advisories, self.on_package = {}, {}
         self.plan_day, self.upgrades, self.parts, self.total, self.days = None, [], {}, 0, 0
+        self.began, self.differ = {}, 0
 
     def learn(self, row: dict) -> dict:
         known = self.advisories.setdefault(row["advisory_id"], {})
@@ -110,7 +116,7 @@ class Breakdown:  # pylint: disable=too-many-instance-attributes
             self.on_package.setdefault((row.get("ecosystem", "plain"), row["package"]), []).append(
                 row["advisory_id"])
         known.update(
-            ecosystem=row.get("ecosystem", "plain"), package=row["package"], severity=row["severity"],
+            advisory_id=row["advisory_id"], ecosystem=row.get("ecosystem", "plain"), package=row["package"], severity=row["severity"],
             exploited_day=row.get("exploited_day"),
             ranges=[{"introduced": r.get("introduced"), "fixed": r.get("fixed")} for r in row["ranges"]])
         return known
@@ -141,19 +147,23 @@ class Breakdown:  # pylint: disable=too-many-instance-attributes
         return self.advisories.get(advisory_id) or self.learn(
             self.read(f"/advisories/{advisory_id}")["advisory"])
 
-    def add(self, day: int, deployment_id: str, known: dict, row: dict | None) -> None:
-        """One exposure that holds at the end of `day`; `row` is None when the day's plan opened it."""
+    def add(self, day: int, deployment_id: str, known: dict, row: dict | None, opened: int) -> None:  # pylint: disable=too-many-arguments,too-many-positional-arguments,too-many-locals
+        """One exposure that holds at the end of `day`, open since `opened`; `row` is the
+        service's record of it, None when the day's plan opened it."""
         exploited = row["exploited"] if row else (known["exploited_day"] is not None
                                                   and known["exploited_day"] <= day)
-        overdue = bool(row) and day > row["fix_by"]
+        term, name = next((days, text) for least, days, text in TERMS if known["severity"] >= least)
+        overdue = day > opened + term
+        if row and row["fix_by"] != opened + term:
+            self.differ += 1
         level = self.criticality[deployment_id]
         weight = level * known["severity"] * (10 if exploited else 1) * (5 if overdue else 1)
-        age = day - row["opened_day"] if row else 0
+        age = day - opened
         low = day - day % self.band
         names = {
             "day": f"days {low:3d}-{low + self.band - 1:3d}",
             "state": STATES[(bool(exploited), overdue)],
-            "fix_by": next(text for least, text in TERMS if known["severity"] >= least),
+            "fix_by": name,
             "criticality": f"criticality {level}",
             "open since": ("opened that day" if age == 0 else "1-7 days" if age <= 7
                            else "8-30 days" if age <= 30 else "over 30 days"),
@@ -177,7 +187,7 @@ class Breakdown:  # pylint: disable=too-many-instance-attributes
         day, self.plan_day = self.plan_day, None
         moved = {(u["deployment_id"], u.get("ecosystem", "plain"), u["package"]): u["version"]
                  for u in self.upgrades}
-        seen, after = set(), None
+        seen, held, after = set(), {}, None
         while True:
             params = {"limit": 500, **({"after": after} if after else {})}
             page = self.read("/exposures", **params)
@@ -186,7 +196,7 @@ class Breakdown:  # pylint: disable=too-many-instance-attributes
                 seen.add((row["deployment_id"], row["advisory_id"]))
                 version = moved.get((row["deployment_id"], known["ecosystem"], row["package"]))
                 if version is None or self.inside(known["ecosystem"], version, known["ranges"]):
-                    self.add(day, row["deployment_id"], known, row)
+                    held[(row["deployment_id"], row["advisory_id"])] = row
             if not page["has_more"] or not page["exposures"]:
                 break
             after = f"{page['exposures'][-1]['deployment_id']}/{page['exposures'][-1]['advisory_id']}"
@@ -194,11 +204,14 @@ class Breakdown:  # pylint: disable=too-many-instance-attributes
             for advisory_id in self.on_package.get((ecosystem, package), ()):
                 known = self.advisories[advisory_id]
                 if (deployment_id, advisory_id) not in seen and self.inside(ecosystem, version, known["ranges"]):
-                    self.add(day, deployment_id, known, None)
+                    held[(deployment_id, advisory_id)] = None
+        self.began = {pair: self.began.get(pair, day) for pair in held}
+        for pair, row in held.items():
+            self.add(day, pair[0], self.advisories[pair[1]], row, self.began[pair])
         self.days += 1
 
     def table(self) -> dict:
-        return {"total": self.total, "days": self.days,
+        return {"total": self.total, "days": self.days, "recorded_fix_by_differs": self.differ,
                 "splits": {split: {part: {"loss": cell[0], "exposure_days": cell[1],
                                           "share": round(cell[0] / self.total, 4) if self.total else 0.0}
                                    for part, cell in sorted(parts.items())}
@@ -214,6 +227,8 @@ def show(table: dict, loss: int | None) -> None:
     else:
         print(f"  breakdown: the parts add up to {table['total']}, the simulator's loss is {loss} "
               f"(DIFFERS by {table['total'] - loss})")
+    print(f"  exposure-days whose recorded fix_by differs from opening day plus term: "
+          f"{table['recorded_fix_by_differs']}")
     for split, parts in table["splits"].items():
         print(f"  by {split}:")
         for part, cell in parts.items():
