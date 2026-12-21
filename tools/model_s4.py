@@ -17,7 +17,10 @@ state is needed, `view` walks the log again in the order of the text ("Requests 
 what each deployment runs, what each advisory covers and which exposures run, at the end of a
 day (`as_of`) and from a part of the log (`known`). The state "now" is the walk over all of it.
 
-Not here yet: the takeover of a stage-3, stage-2 or stage-1 state ("Upgrades").
+"Upgrades": `Model.from_stage_3(old)` goes on from the state of a stage-3 model (and
+`from_stage_2`, `from_stage_1` through the stage-3 model, as a stage-3 service would have taken
+them): the walk then starts from that state on the document's highest day, a day before it is
+read from the stage-3 past as it stood, a scan dated before it is stale and `known` starts there.
 """
 from __future__ import annotations
 
@@ -73,6 +76,32 @@ class Model(model_s3.Model):
         self.days = []             # the `day` of every accepted request, in the order of acceptance
         self.accepts = []          # (deployment_id, advisory_id, from, until) of the state at hand
         self.number = 0            # the number of acceptance the request at hand would get
+        self.start = 0             # "Upgrades": the highest `day` an imported stage-3 document records
+        self.old_advisories = {}   # the advisories of that document
+        self.old_opened = {}       # (deployment_id, advisory_id) -> opened_day of its open exposures
+
+    # ---- "Upgrades" ----------------------------------------------------------------------------------
+    @classmethod
+    def from_stage_3(cls, old):
+        """ "Its advisories were never amended or withdrawn, there are no acceptances, and the
+        quarter continues from where the export left it. A response completed before the export
+        is repeated exactly as it was." The kept answers stay as they were."""
+        new = cls()
+        new.__dict__.update(old.export())
+        for advisory in new.advisories.values():
+            advisory.update(amended_day=None, withdrawn_day=None)
+        new.fleet, new.old_advisories = copy.deepcopy(new.deployments), copy.deepcopy(new.advisories)
+        new.old_opened = {pair: kept["opened_day"] for pair, kept in new.exposures.items()}
+        new.start, new.log, new.days, new.accepts, new.number = new.day, [], [], [], 0
+        return new
+
+    @classmethod
+    def from_stage_2(cls, old):
+        return cls.from_stage_3(model_s3.Model.from_stage_2(old))
+
+    @classmethod
+    def from_stage_1(cls, old):
+        return cls.from_stage_3(model_s3.Model.from_stage_1(old))
 
     def reset(self, raw):
         answer = super().reset(raw)
@@ -98,7 +127,8 @@ class Model(model_s3.Model):
                 and self.floor <= int(as_of[0]) <= self.day)
         if good and known:                                   # "a day from `as_of` up to the highest accepted `day`"
             good = (len(known) == 1 and AS_OF.fullmatch(known[0]) is not None
-                    and int(as_of[0]) <= int(known[0]) <= self.day)
+                    and max(int(as_of[0]), self.start) <= int(known[0]) <= self.day)
+            # "Upgrades": "`known` must also be at least that day; earlier is `422`"
         taken = ("as_of", "known") if both else ("as_of",)
         rest = split.path + "?" + urllib.parse.urlencode([pair for pair in pairs if pair[0] not in taken])
         try:
@@ -172,8 +202,9 @@ class Model(model_s3.Model):
             raise Refuse(409, "idempotency_key_reuse")
         self.caller, self.kind, self.number = caller, kind, len(self.days)
         try:
-            if body["day"] < self.day - (LATE if name == "scans" else 0):
-                raise Refuse(409, "stale_time")              # "Every other request keeps §3's rule."
+            if body["day"] < (max(self.day - LATE, self.start) if name == "scans" else self.day):
+                raise Refuse(409, "stale_time")              # "Every other request keeps §3's rule."; "Upgrades":
+                # "a scan dated before the highest `day` the document records is `409 stale_time`"
             status, answer = getattr(self, "do_" + name)(body, parts)
         except Refuse as no:
             status, answer = no.status, {"error": {"code": no.code, "message": no.code}}
@@ -286,7 +317,14 @@ class Model(model_s3.Model):
         lines = [line for line in self.log if cut is None or line[0] < cut]
         timed = sorted((line for line in lines if as_of is None or line[1] <= as_of),
                        key=lambda line: line[1])             # by day; the sort keeps the order of acceptance
-        deployments, advisories, opened, accepts = copy.deepcopy(self.fleet), {}, {}, []
+        deployments, advisories = copy.deepcopy(self.fleet), copy.deepcopy(self.old_advisories)
+        opened, accepts, exposures = dict(self.old_opened), [], None
+        if as_of is not None and as_of < self.start:         # "Upgrades": a day of the stage-3 document,
+            timed = []                                       # as its past stood (every later `day` is higher)
+            deployments, exposures, advisories = copy.deepcopy(
+                [kept for day, kept in self.past if day <= as_of][-1])
+            for advisory in advisories.values():
+                advisory.update(amended_day=None, withdrawn_day=None)
         for number, day, kind, carried in timed:
             if kind == "scan":                               # "what its last scan up to that moment reported"
                 record = deployments[carried["deployment_id"]]
@@ -325,9 +363,10 @@ class Model(model_s3.Model):
                 advisories[carried["advisory_id"]]["exploited_day"] = carried["exploited_day"]
             elif kind == "accept":
                 accepts.append(carried["pair"] + (day, carried["until"]))
-        exposures = {pair: {"opened_day": day,               # rule 5: the severity on the day read
-                            "fix_by": day + fix_days(advisories[pair[1]]["severity"])}
-                     for pair, day in opened.items()}
+        if exposures is None:
+            exposures = {pair: {"opened_day": day,           # rule 5: the severity on the day read
+                                "fix_by": day + fix_days(advisories[pair[1]]["severity"])}
+                         for pair, day in opened.items()}
         return deployments, exposures, advisories, accepts
 
     # ---- records -----------------------------------------------------------------------------------
@@ -563,6 +602,46 @@ def self_check():
     assert [(one["deployment_id"], one["opened_day"], one["fix_by"]) for one in listed()] == [("d1", 44, 224)]
     assert [(one["deployment_id"], one["opened_day"], one["fix_by"]) for one in listed("?as_of=43")] == [
         ("d2", 42, 72)]
+    # S4-37, S4-38: the state of a stage-3 model taken over ("Upgrades"), worked by hand
+    old = model_s3.Model()
+
+    def earlier(method, path, token, body, key):
+        return old.handle(method, path, token, key, json.dumps(body).encode())
+
+    assert earlier("POST", "/_test/reset", None, fleet, None) == (204, None)
+    for number, version in enumerate(("1.0.0", "1.1.0")):
+        assert earlier("POST", "/releases", "feed-tok", {"ecosystem": "wren", "package": "libz",
+                                                         "version": version, "day": 0}, f"r{number}")[0] == 201
+    first = earlier("POST", "/advisories", "feed-tok", a1, "ka")
+    assert first[0] == 201 and "amended_day" not in first[1]["advisory"]
+    assert earlier("POST", "/deployments/d1/scans", "scan-tok", {"day": 4, "packages": libz("1.0.0")}, "s1")[0] == 200
+    upgrade = {"deployment_id": "d1", "ecosystem": "wren", "package": "libz", "version": "1.1.0"}
+    assert earlier("POST", "/plans", "ops-tok", {"day": 9, "slots": 1}, "p1")[1]["plan"]["upgrades"] == [upgrade]
+    model = Model.from_stage_3(old)
+    assert send("GET", "/advisories/A1", "ops-tok") == (200, {"advisory": record})
+    assert send("POST", "/advisories", "feed-tok", a1, "ka") == first and model.repeated
+    assert listed() == listed("?as_of=9&known=9") == listed("?as_of=5&known=9") == listed("?as_of=5") \
+        == [row("d1", "1.0.0", 4, 34)]
+    assert listed("?as_of=3") == []
+    totals("", 9, 1, 0, 0, 225)
+    totals("?as_of=5&known=9", 5, 1, 0, 0, 225)
+    for query in ("?as_of=5&known=8", "?as_of=5&known=5"):
+        assert send("GET", "/exposures" + query, "ops-tok")[0] == 422, query
+        assert send("GET", "/summary" + query, "ops-tok")[0] == 422, query
+    code(send("POST", "/deployments/d1/scans", "scan-tok", {"day": 8, "packages": libz("1.0.0")}), 409, "stale_time")
+    assert send("POST", "/deployments/d1/scans", "scan-tok", {"day": 9, "packages": libz("1.0.0")})[0] == 200
+    assert send("POST", "/releases", "feed-tok", {"ecosystem": "wren", "package": "libz", "version": "1.2.0",
+                                                  "day": 30})[0] == 201
+    assert send("POST", "/deployments/d1/scans", "scan-tok", {"day": 16, "packages": libz("1.0.0")})[0] == 200
+    code(send("POST", "/deployments/d1/scans", "scan-tok", {"day": 15, "packages": libz("1.0.0")}), 409, "stale_time")
+    assert send("POST", "/advisories/A1/exploited", "feed-tok", {"day": 30, "since": 4})[0] == 200
+    assert listed("?as_of=5") == [row("d1", "1.0.0", 4, 34, True)]                # R4-e: as it is known now
+    assert listed("?as_of=5&known=29") == [row("d1", "1.0.0", 4, 34)]
+    assert send("POST", "/advisories/A1/amendments", "feed-tok", {"day": 31, "severity": 95})[0] == 200
+    assert listed() == [row("d1", "1.0.0", 4, 11, True, True)]
+    assert listed("?as_of=30") == listed("?as_of=5") == [row("d1", "1.0.0", 4, 34, True)]
+    totals("", 31, 1, 1, 1, 3 * 95 * 10 * 5)
+    totals("?as_of=5", 5, 1, 0, 1, 3 * 75 * 10)
     print("model self-check ok (stage 4)")
 
 
