@@ -533,3 +533,32 @@ stage-2 and stage-1 once the Builder's stage 4 is complete, then one DECISIONS.m
 failing earlier test with the sentence of the job text. Expected kinds: `amended_day` and
 `withdrawn_day` on an advisory, `accepted_until` on an exposure, a scan up to 14 days late
 now accepted. Then model_s4 / drive_s4 when the Lead sends it.
+
+### Stage 4: reference model and driver (21 Dec, Lead's message 32804af3)
+
+- tests/stage-4 is 60 tests (last tests commit 0fb5af1, test_09: what lands between a late scan's day and now; a flag refused twice).
+- tools/model_s4.py (cf3895e, takeover 30fbed0): Model(model_s3.Model). Keeps `fleet` (what ran at the start), `log` of accepted
+  lines (number of acceptance, day, kind, what it carried), `accepts`, `start` (highest day of an imported stage-3 document),
+  `old_advisories`, `old_opened`. `view(as_of, cut)` walks the log by day (a late scan after everything already accepted with its
+  day or lower, R4-f) and keeps only lines accepted up to `cut` when `known` is given. from_stage_3/2/1 take a model over.
+  `python tools/model_s4.py` works the examples of the text by hand (prints three "self-check ok" lines).
+- tools/drive_s4.py (f5ea3b0, takeovers 4f96756, accept_twice 553c0f1, before() 1b4337b): Run/Maker over drive_s3. New steps:
+  amend, withdraw, accept, accept_twice, plans_twice, restate (a chain around one exposure), before (reads below an imported
+  document's day), late scans (1..14 back, 15 and more for the refusal), flags with since, known on 60 % of as_of reads.
+  Every third sequence (or --takeover-every N) begins on a stage-1/2/3 service and its export is imported.
+- tools/wrong_models_s4.py: the model made wrong one rule at a time, 12 rules; all 12 are caught by the driver's sequences
+  (two were not at first: the lowest `until` of two acceptances, and `known` below an imported document's day; the driver got
+  accept_twice and before() for them).
+- Runs against stage-4 (last stage-4 commit 5b3c24d), own free port, fresh data folder, outputs in ../st-work/s4-drive-N.txt:
+  | run | policy | takeovers | seeds | steps | differences |
+  |---|---|---|---|---|---|
+  | 1 | baseline | no | 1-8 | 960 | 0 |
+  | 2 | baseline | no | 9-68 | 7200 | 0 |
+  | 3 | unset | no | 101-140 | 4800 | 0 |
+  | 4 | baseline | every 3rd | 1-12 | 1440 | 0 |
+  | 5 | baseline | every 2nd | 201-260 | 7200 | 0 |
+  | 6 | unset | every 3rd | 301-350 | 6000 | 0 |
+  | 7 (driver at 1b4337b) | baseline | every 3rd | 401-450 | 6000 | 0 |
+  | 8 (driver at 1b4337b) | unset | every 2nd | 501-550 | 6000 | 0 |
+  330 sequences, 39 600 steps, no difference. The same driver on the stage-3 service differs at step 3 (no amended_day).
+- Open: S4-43 (earlier tests on stage-4, tools/earlier_on_s4.py) waits for the Lead's word that the build is complete.
