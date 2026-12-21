@@ -111,7 +111,7 @@ Each of stages 1, 2 and 3 shows pass on its own line, and the claimed stage is 3
   - The command is `rev_burst_files.py <stage-3> <port> <states> 169 169 <out>` with `REV_BURSTS=s1000`.
 - **Reading:** this is not steady. The same input answers in 0.32–0.51 s in 6 of 8 runs and goes over 0.8 s in 2. The machine was shared with other seats' runs at the time.
   - My rule counts the slowest answer: 0.899 s is over four fifths of the 1 s limit.
-  - It is under the 1 s timeout itself, and no answer in the 132 bursts got near 1 s.
+  - It is under the 1 s timeout itself, and no answer in the 126 bursts got near 1 s.
 
 ## Result
 - **Harness:** PASS. Stages 1, 2 and 3 show pass, and the claimed stage is 3.
