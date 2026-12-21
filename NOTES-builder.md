@@ -590,3 +590,9 @@ service started on a copy of the data folder the stopped service left, so this i
 - Before the summary's figures were kept per day (they were worked out again whenever a day fell out of the
   eight kept): slowest read 0.720 s, slowest plan 0.688 s in the same run. A day below the highest accepted one
   cannot change, so its five figures are kept for good (`state.sums`).
+- Hard kill (01:05): a short quarter played on `python -m app`, every day 0..6 read on the three reads, the
+  process killed, started again on the same folder: the 35 answers are identical. In the container
+  (`docker build --network none`, `docker run --network none`): `as_of` reads answer, and again after
+  `docker kill` and `docker start`.
+- `python tests/stage-3/local.py --src stage-3` (00:52): 115 run, OK. `python tests/stage-2/local.py --src stage-3`
+  (01:06): 127 run, 16 failed, 4 skipped, the same 16 as before group 3, each on `requires` or `via`.

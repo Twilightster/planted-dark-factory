@@ -21,7 +21,12 @@
   `python tests/stage-3/local.py --src stage-3`: 115 run, OK (00:52). world_3, one seed per profile, default
   size and one largest: no broken rule, slowest answer 0.547 s. Reads of the past with 50 in flight at full
   volume: slowest 0.471 s.
-- Next: hard-kill check of the past, container build with network off, report of group 3 to the Lead.
+  Checked after slice 4 (01:05 to 01:07): the past after a hard kill of `python -m app` (35 reads of days 0..6
+  identical after the restart); image built with `--network none`, run with `--network none`, `as_of` reads
+  inside it, again after `docker kill` and `docker start`; `python tests/stage-2/local.py --src stage-3`
+  127 run, 16 failed, 4 skipped (the same 16, each on `requires` or `via`).
+- Group 3 is reported to the Lead. Next: what the Lead hands over (test_05 of tests/stage-3 when it lands, the
+  stage-ready report, then the improvement step on world_3).
 - Last commit: see `git log -- stage-3`.
 - Last test result: `cd stage-3 && python -m unittest discover -s tests` -> 109 passed, 0 failed (01:04, 21 Dec).
 - `python tests/stage-2/local.py --src stage-3` (run once, 00:42): 127 run, 16 failed, 4 skipped; every failure is a
