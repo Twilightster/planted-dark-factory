@@ -68,3 +68,4 @@ Stages in job: 4. Finished: 1 (verdict 9363742), 2 (verdict 6c5820c), 3 (verdict
 - 04:29 STAGE 3 PASSED: verdict 91bd7f6 on b6502d8 (stage-3 = 61e9abc). RULES S3 42/42 done. PB: team 8/8, harness 3/8. Loss: starting 2,306,178,349 vs improved 893,517,052 seeds 1-3 (0.3874); seeds 7-9 0.3332. Opening stage 4.
 
 - 04:33 Stage 4 spec opened (after verdict 91bd7f6). Done-when lines 1-13 in PLAN. Seats may open spec/stage-4.md and test/world_4.py. Builder: copy + G1. Spec Tester: rows + tests. Reviewer: prep (audit list, 8 PBs, loss.py world 4).
+- 04:46 ca919a3: R4-a..g accepted; G1 (34c9d3a) examples = ST rows S4-01..15, no differences. Out: ST tests/stage-4 slices + TEST_PLAN + S4-43 run; Builder G2 (lines 4-6); Reviewer early audit of G1 on 34c9d3a. Next: compare G2 examples, then G3 (lines 7-11 + 12); after tests in: ST model_s4/drive_s4.
