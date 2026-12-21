@@ -1,0 +1,2 @@
+shared bursts 30 slowest all 0.430 day 161 slowest plan 0.422 day 152 over0.8 0 odd []
+staggered bursts 30 slowest all 0.466 day 150 slowest plan 0.448 day 150 over0.8 0 odd []
