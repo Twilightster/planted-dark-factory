@@ -594,9 +594,15 @@ now accepted. Then model_s4 / drive_s4 when the Lead sends it.
 
 - stage-4 at e0effbc (default policy `sharp`) taken with `git archive` into ../st-work/s4-at-e0effbc; driver at 1b4337b,
   model at 30fbed0; own free port, fresh data folder each run; outputs ../st-work/s4-e0effbc-N.txt.
-  Work in progress: the three unset runs done, the four baseline runs open.
+  All seven runs of 883dcdf, the same seeds and step counts: 330 sequences, 39,600 steps, 0 differences
+  (06:00 to 06:16 UTC). Runs 5 and 4 ran side by side by my slip, the others one at a time; the Reviewer's
+  measurement of the same commit (tools/loss.py) was running on the machine at the end of my runs.
   | run | policy | takeovers | seeds | steps | differences |
   |---|---|---|---|---|---|
   | 8 | unset | every 2nd | 501-550 | 6000 | 0 |
   | 6 | unset | every 3rd | 301-350 | 6000 | 0 |
   | 3 | unset | no | 101-140 | 4800 | 0 |
+  | 7 | baseline | every 3rd | 401-450 | 6000 | 0 |
+  | 5 | baseline | every 2nd | 201-260 | 7200 | 0 |
+  | 4 | baseline | every 3rd | 1-12 | 1440 | 0 |
+  | 1+2 | baseline | no | 1-68 | 8160 | 0 |
