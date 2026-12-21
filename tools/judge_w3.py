@@ -12,6 +12,8 @@ counts them, day and slots as asked).
         [--cross]      also compare the quick search of sets with the model's try-every-one
                        search on every plan (small quarters only)
         [--limit 240]  seconds; the run stops by itself and says how far it came
+        [--plans FILE] every plan as answered (day, slots, upgrades), one JSON line each, so
+                       two runs of one quarter can be compared
 
 The model (tools/model_s3.py, written from the job text alone) is sent every POST the world
 sends, so it holds the fleet the service was told; a POST the two answer with a different status
@@ -134,6 +136,7 @@ class Tap:
         self.plans = self.upgrades = self.below = self.breaches = self.parted = 0
         self.cross_asked = self.cross_differ = 0
         self.lines = []
+        self.given = []                                  # every plan as it was answered, for --plans
 
     def close(self):
         if self.conn is not None:
@@ -195,6 +198,9 @@ class Tap:
             raise self.world_error(f"POST {path} answered {status} without JSON: {answer[:200]!r}") from None
         if path == "/plans":
             if status == 201:
+                plan = answer.get("plan") if isinstance(answer, dict) else None
+                self.given.append({"day": body["day"], "slots": body["slots"],
+                                   "upgrades": plan.get("upgrades") if isinstance(plan, dict) else None})
                 self.judge(body, answer)
                 self.model.day = max(self.model.day, body["day"])
             return status, answer
@@ -254,6 +260,7 @@ def main():
     parser.add_argument("--cross", action="store_true")
     parser.add_argument("--world", default=str(WORLD), help="the folder of the job's world_3.py")
     parser.add_argument("--limit", type=float, default=240.0)
+    parser.add_argument("--plans", default=None, help="write every plan's day, slots and upgrades here")
     args = parser.parse_args()
     if (args.src is None) == (args.url is None):
         raise SystemExit("give --src or --url")
@@ -287,6 +294,9 @@ def main():
         tap.close()
         if owned:
             owned.kill()
+    if args.plans:
+        pathlib.Path(args.plans).write_text(
+            "".join(json.dumps(one, sort_keys=True) + chr(10) for one in tap.given), "utf-8")
     for line in tap.lines:
         print(line)
     print(f"{args.profile} seed {args.seed}, policy {args.policy}: {day} of {args.days} days played"
